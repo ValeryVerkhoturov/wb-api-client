@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "4.0.0"
+__version__ = "5.0.0"
 
 # import apis into sdk package
 from wb_api_client.orders_fbs.api.orders_fbs_api import OrdersFbsApi

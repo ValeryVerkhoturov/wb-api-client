@@ -1559,6 +1559,7 @@ components:
       type: object
       required:
         - orderId
+        - isError
       properties:
         orderId:
           description: Assembly order ID
@@ -1614,6 +1615,8 @@ components:
           nullable: false
     api.CheckedIdentity:
       type: object
+      required:
+        - ok
       properties:
         ok:
           type: boolean
@@ -1624,6 +1627,9 @@ components:
     Error:
       type: object
       nullable: false
+      required:
+        - code
+        - message
       properties:
         code:
           type: string
@@ -1651,6 +1657,8 @@ components:
         passcode: '4567'
     api.Error:
       type: object
+      required:
+        - code
       properties:
         code:
           type: string
@@ -1660,6 +1668,30 @@ components:
           type: string
     api.NewOrder:
       type: object
+      required:
+        - ddate
+        - salePrice
+        - requiredMeta
+        - article
+        - rid
+        - createdAt
+        - warehouseAddress
+        - orderCode
+        - payMode
+        - skus
+        - id
+        - warehouseId
+        - nmId
+        - chrtId
+        - price
+        - finalPrice
+        - convertedPrice
+        - convertedFinalPrice
+        - currencyCode
+        - convertedCurrencyCode
+        - cargoType
+        - isZeroOrder
+        - options
       properties:
         ddate:
           type: string
@@ -1799,6 +1831,8 @@ components:
         options:
           type: object
           description: Order options
+          required:
+            - isB2b
           properties:
             isB2b:
               type: boolean
@@ -1808,6 +1842,8 @@ components:
                   - `true` — B2B sale
     api.NewOrders:
       type: object
+      required:
+        - orders
       properties:
         orders:
           type: array
@@ -1816,6 +1852,27 @@ components:
             $ref: '#/components/schemas/api.NewOrder'
     api.Order:
       type: object
+      required:
+        - article
+        - rid
+        - createdAt
+        - warehouseAddress
+        - orderCode
+        - payMode
+        - skus
+        - id
+        - warehouseId
+        - nmId
+        - chrtId
+        - price
+        - finalPrice
+        - convertedPrice
+        - convertedFinalPrice
+        - currencyCode
+        - convertedCurrencyCode
+        - cargoType
+        - isZeroOrder
+        - options
       properties:
         article:
           type: string
@@ -1951,6 +2008,8 @@ components:
         options:
           type: object
           description: Order options
+          required:
+            - isB2b
           properties:
             isB2b:
               example: false
@@ -1961,6 +2020,11 @@ components:
                   - `true` — B2B sale
     api.OrderClientInfo:
       type: object
+      required:
+        - phone
+        - firstName
+        - orderID
+        - phoneCode
       properties:
         phone:
           type: string
@@ -1981,6 +2045,8 @@ components:
           description: Phone extension code
     api.OrderClientInfoResp:
       type: object
+      required:
+        - orders
       properties:
         orders:
           type: array
@@ -1988,6 +2054,9 @@ components:
             $ref: '#/components/schemas/api.OrderClientInfo'
     api.Orders:
       type: object
+      required:
+        - next
+        - orders
       properties:
         next:
           type: integer
@@ -2124,6 +2193,7 @@ components:
         - origin
         - requestId
         - title
+        - detail
       properties:
         detail:
           type: object
@@ -2143,6 +2213,9 @@ components:
           description: Error title
           example: IncorrectRequest
     api.BatchErrorResponse:
+      required:
+        - code
+        - detail
       properties:
         code:
           type: integer
@@ -2531,6 +2604,8 @@ components:
           description: Error details
     api.OrderStatusesV2:
       type: object
+      required:
+        - orders
       example:
         orders:
           - supplierStatus: confirm
@@ -2553,6 +2628,9 @@ components:
       type: object
       required:
         - orderId
+        - supplierStatus
+        - wbStatus
+        - errors
       properties:
         errors:
           description: Error detail
@@ -2622,6 +2700,7 @@ components:
                   required:
                     - decision
                     - key
+                    - value
                   properties:
                     key:
                       type: string
