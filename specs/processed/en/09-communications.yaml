@@ -3,8 +3,11 @@ info:
   title: Customer Communication
   version: communication
   description: |-
-    Management of customer inquiries and feedback, chats, and returns processing
-
+    Using the methods in this section, you can work with:
+    - work with buyer [questions](https://dev.wildberries.ru/openapi/customer-communication#tag/questions) and [feedbacks](https://dev.wildberries.ru/openapi/customer-communication#tag/feedbacks)
+    - manage [pinned feedbacks](https://dev.wildberries.ru/openapi/customer-communication#tag/pinnedFeedbacks)
+    - reply in [chats with buyers](https://dev.wildberries.ru/openapi/customer-communication#tag/buyersChat) and get information about them
+    - get [buyer return applications](https://dev.wildberries.ru/openapi/customer-communication#tag/buyersReturns) and respond to them
     You can test the customer communication methods in the [sandbox](https://dev.wildberries.ru/en/sandbox). Also you can use [special methods](https://dev.wildberries.ru/en/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) in the sandbox for managing test feedbacks and questions
 
     You can learn how to use methods in business cases in the [instructions](https://dev.wildberries.ru/en/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/communicating-with-customers) on working with **Customer Communication** section
@@ -20,6 +23,15 @@ tags:
     <div class="description_auth">
       To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Feedbacks and Questions</strong> category
     </div>
+
+    Using methods from this subsection, you can get:
+      - [unseen feedbacks and questions](./customer-communication#tag/questions/operation/getV1NewFeedbacksQuestions)
+      - [unanswered questions](./customer-communication#tag/questions/operation/getV1QuestionsCountUnanswered)
+      - [number of questions](./customer-communication#tag/questions/operation/getV1QuestionsCount)
+      - [questions list](./customer-communication#tag/questions/operation/getV1Questions)
+      - [question by its ID](./customer-communication#tag/questions/operation/getV1Question)
+
+    You can also [process](./customer-communication#tag/questions/operation/patchV1Questions) the questions you received.
 - name: Feedbacks
   x-displayName: Feedbacks
   description: ''
@@ -28,6 +40,19 @@ tags:
     <div class="description_auth">
       To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Feedbacks and Questions</strong> category
     </div>
+
+    Using methods from this subsection, you can get:
+      - [unseen feedbacks and questions](./customer-communication#tag/questions/operation/getV1NewFeedbacksQuestions)
+      - [unanswered feedbacks](./customer-communication#tag/feedbacks/operation/getV1FeedbacksCountUnanswered)
+      - [number of feedbacks](./customer-communication#tag/feedbacks/operation/getV1FeedbacksCount)
+      - [feedbacks list](./customer-communication#tag/feedbacks/operation/getV1Feedbacks)
+      - [feedback by its ID](./customer-communication#tag/feedbacks/operation/getV1Feedback)
+      - [archived feedbacks list](./customer-communication#tag/feedbacks/operation/getV1FeedbacksArchive)
+
+    You can also:
+      - [reply to feedback](./customer-communication#tag/feedbacks/operation/postV1FeedbacksAnswer)
+      - [edit response to feedback](./customer-communication#tag/feedbacks/operation/patchV1FeedbacksAnswer)
+      - [return item by feedback ID](./customer-communication#tag/feedbacks/operation/postV1FeedbacksOrderReturn)
 - name: Pinned Feedbacks
   x-displayName: Pinned Feedbacks
   description: ''
@@ -37,12 +62,12 @@ tags:
       To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Feedbacks and Questions</strong> category
     </div>
 
-    Use these methods for:
-      1. [Getting the list of pinned and unpinned feedbacks](./customer-communication#tag/pinnedFeedbacks/operation/getV1Pins)
-      2. [Pinning feedbacks](./customer-communication#tag/pinnedFeedbacks/operation/postV1Pins). The method is available for [Jam subscription](https://seller.wildberries.ru/monetization/jam) or **Pin a feedback** option in the [Plan Builder](https://seller.wildberries.ru/tariff-constructor)
-      3. [Unpinning feedbacks](./customer-communication#tag/pinnedFeedbacks/operation/deleteV1Pins)
-      4. [Getting pinned and unpinned feedback number](./customer-communication#tag/pinnedFeedbacks/operation/getV1PinsCount)
-      5. [Getting pinned feedback limits](./customer-communication#tag/pinnedFeedbacks/operation/getV1PinsLimits)
+    Using methods from this subsection, you can:
+      - [get the list of pinned and unpinned feedbacks](./customer-communication#tag/pinnedFeedbacks/operation/getV1Pins)
+      - [pin feedbacks](./customer-communication#tag/pinnedFeedbacks/operation/postV1Pins). The method is available for [Jam subscription](https://seller.wildberries.ru/monetization/jam) or **Pin a feedback** option in the [Plan Builder](https://seller.wildberries.ru/tariff-constructor)
+      - [unpin feedbacks](./customer-communication#tag/pinnedFeedbacks/operation/deleteV1Pins)
+      - [get pinned and unpinned feedback number](./customer-communication#tag/pinnedFeedbacks/operation/getV1PinsCount)
+      - [get pinned feedback limits by subscription and plan option](./customer-communication#tag/pinnedFeedbacks/operation/getV1PinsLimits)
 - name: Buyers Chat
   x-displayName: Buyers Chat
   description: ''
@@ -51,18 +76,20 @@ tags:
     <div class="description_auth">
       To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Buyers chat</strong> category
     </div>
-    Buyers chat allows sellers and buyers to communicate directly.
-      <br>Buyers can ask questions about items or file reports. We recommended to respond to the messages in the chat within 10 days.
-      <br>The buyer always starts the chat. In one chat you can communicate only with one buyer.
-    <div class="description_important">
-      Processing requests for item refunds is only available in <a class="link" target="_blank" href="https://seller.wildberries.ru/chat-with-clients">the web version of buyers chat</a>.
-    </div>
-      <br>
 
-    Chat operations:
-      1. [Get a chats list](./customer-communication#tag/buyersChat/operation/getV1SellerChats). Save the chat ID in your database — this will allow you to update the chat information when receiving events.
-      2. [Get chat events](./customer-communication#tag/buyersChat/operation/getV1SellerEvents): messages. New chats will have the `isNewChat` parameter set to `true`.
-      3. [Send messages to the chat](./customer-communication#tag/buyersChat/operation/postV1SellerMessage)
+    Buyers chat allows sellers and buyers to communicate directly.
+    <br>Buyers can ask questions about items or file reports. We recommend responding to chat messages within 10 days.
+
+    <br><br>The buyer always starts the chat. You can communicate only with one buyer in one chat.
+
+    <div class="description_important">
+      Processing requests for item refunds is only available in the <a class="link" target="_blank" href="https://seller.wildberries.ru/chat-with-clients">web version of buyers chat</a>.
+    </div>
+
+    Using the buyers chat methods, you can:
+      - [get a chats list](./customer-communication#tag/buyersChat/operation/getV1SellerChats). Save the chat ID in your database — this will allow you to update the chat information when receiving events
+      - [get chat events](./customer-communication#tag/buyersChat/operation/getV1SellerEvents) — the messages. New chats will have the `isNewChat` parameter set to `true`
+      - [send messages to the chat](./customer-communication#tag/buyersChat/operation/getV1SellerMessage)
 - name: Buyers Returns
   x-displayName: Buyers Returns
   description: ''
@@ -71,6 +98,10 @@ tags:
     <div class="description_auth">
       To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Buyers returns</strong> category
     </div>
+
+    Using methods from this subsection, you can:
+      - track [buyer return applications](./customer-communication#tag/buyersReturns/operation/getV1Claims)
+      - [answer to applications](./customer-communication#tag/buyersReturns/operation/patchV1Claim)
 paths:
   /api/v1/new-feedbacks-questions:
     servers:
@@ -2284,6 +2315,7 @@ paths:
                 result:
                   addTime: 1712848270018
                   chatID: 1:641b623c-5c0e-295b-db03-3d5b4d484c32
+                  sign: ''
                 errors: []
         '400':
           description: Bad request

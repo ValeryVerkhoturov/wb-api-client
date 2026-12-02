@@ -1,6 +1,6 @@
 /*
  * Заказы FBS
- * С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры - добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий - управлять [поставками](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies) - создавать, редактировать и удалять [пропуска](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) на склады WB Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs) по работе с **заказами FBS**  Узнать больше о заказах FBS можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d)
+ * С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры - добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий - управлять [поставками](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies) - создавать, редактировать и удалять [пропуска](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) на склады WB Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs) по работе с **заказами FBS**  Узнать больше о заказах FBS можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d)
  *
  * The version of the OpenAPI document: order
  *
@@ -62,18 +62,6 @@ public class CrossborderTurkeyClientInfo {
   @SerializedName(SERIALIZED_NAME_ORDER_I_D)
   @jakarta.annotation.Nullable
   private Long orderID;
-
-  public static final String SERIALIZED_NAME_PHONE = "phone";
-
-  @SerializedName(SERIALIZED_NAME_PHONE)
-  @jakarta.annotation.Nullable
-  private String phone;
-
-  public static final String SERIALIZED_NAME_PHONE_CODE = "phoneCode";
-
-  @SerializedName(SERIALIZED_NAME_PHONE_CODE)
-  @jakarta.annotation.Nullable
-  private String phoneCode;
 
   public CrossborderTurkeyClientInfo() {}
 
@@ -172,44 +160,6 @@ public class CrossborderTurkeyClientInfo {
     this.orderID = orderID;
   }
 
-  public CrossborderTurkeyClientInfo phone(@jakarta.annotation.Nullable String phone) {
-    this.phone = phone;
-    return this;
-  }
-
-  /**
-   * Телефон для связи с клиентом
-   *
-   * @return phone
-   */
-  @jakarta.annotation.Nullable
-  public String getPhone() {
-    return phone;
-  }
-
-  public void setPhone(@jakarta.annotation.Nullable String phone) {
-    this.phone = phone;
-  }
-
-  public CrossborderTurkeyClientInfo phoneCode(@jakarta.annotation.Nullable String phoneCode) {
-    this.phoneCode = phoneCode;
-    return this;
-  }
-
-  /**
-   * Не используется
-   *
-   * @return phoneCode
-   */
-  @jakarta.annotation.Nullable
-  public String getPhoneCode() {
-    return phoneCode;
-  }
-
-  public void setPhoneCode(@jakarta.annotation.Nullable String phoneCode) {
-    this.phoneCode = phoneCode;
-  }
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -223,14 +173,12 @@ public class CrossborderTurkeyClientInfo {
         && Objects.equals(this.fullName, crossborderTurkeyClientInfo.fullName)
         && Objects.equals(this.lastName, crossborderTurkeyClientInfo.lastName)
         && Objects.equals(this.middleName, crossborderTurkeyClientInfo.middleName)
-        && Objects.equals(this.orderID, crossborderTurkeyClientInfo.orderID)
-        && Objects.equals(this.phone, crossborderTurkeyClientInfo.phone)
-        && Objects.equals(this.phoneCode, crossborderTurkeyClientInfo.phoneCode);
+        && Objects.equals(this.orderID, crossborderTurkeyClientInfo.orderID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(firstName, fullName, lastName, middleName, orderID, phone, phoneCode);
+    return Objects.hash(firstName, fullName, lastName, middleName, orderID);
   }
 
   @Override
@@ -242,8 +190,6 @@ public class CrossborderTurkeyClientInfo {
     sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
     sb.append("    middleName: ").append(toIndentedString(middleName)).append("\n");
     sb.append("    orderID: ").append(toIndentedString(orderID)).append("\n");
-    sb.append("    phone: ").append(toIndentedString(phone)).append("\n");
-    sb.append("    phoneCode: ").append(toIndentedString(phoneCode)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -269,8 +215,6 @@ public class CrossborderTurkeyClientInfo {
     openapiFields.add("lastName");
     openapiFields.add("middleName");
     openapiFields.add("orderID");
-    openapiFields.add("phone");
-    openapiFields.add("phoneCode");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -331,20 +275,6 @@ public class CrossborderTurkeyClientInfo {
           String.format(
               "Expected the field `middleName` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("middleName").toString()));
-    }
-    if ((jsonObj.get("phone") != null && !jsonObj.get("phone").isJsonNull())
-        && !jsonObj.get("phone").isJsonPrimitive()) {
-      throw new IllegalArgumentException(
-          String.format(
-              "Expected the field `phone` to be a primitive type in the JSON string but got `%s`",
-              jsonObj.get("phone").toString()));
-    }
-    if ((jsonObj.get("phoneCode") != null && !jsonObj.get("phoneCode").isJsonNull())
-        && !jsonObj.get("phoneCode").isJsonPrimitive()) {
-      throw new IllegalArgumentException(
-          String.format(
-              "Expected the field `phoneCode` to be a primitive type in the JSON string but got `%s`",
-              jsonObj.get("phoneCode").toString()));
     }
   }
 

@@ -1,6 +1,6 @@
 /*
  * Документы и бухгалтерия
- * Узнать больше о документах и бухгалтерии можно в [справочном центре](https://seller.wildberries.ru/instructions/category/ba929b64-1f89-4426-82d7-ce998ee552bd?goBackOption=prevRoute&categoryId=3c971375-9939-45e8-ab82-376019be8942)  Просмотр [баланса](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/balance), [финансовых отчётов](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/financialReports) и [документов](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/documents) продавца.
+ * Узнать больше о документах и бухгалтерии можно в [справочном центре](https://seller.wildberries.ru/instructions/category/ba929b64-1f89-4426-82d7-ce998ee552bd?goBackOption=prevRoute&categoryId=3c971375-9939-45e8-ab82-376019be8942)  С помощью методов этого раздела вы можете: - посмотреть [баланс](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/balance) продавца - получить [финансовые отчёты](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/financialReports) - работать с [документами](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/documents) продавца
  *
  * The version of the OpenAPI document: finances
  *
@@ -16,7 +16,7 @@ package io.github.valeryverkhoturov.wbapi.finances;
     value = "org.openapitools.codegen.languages.JavaClientCodegen",
     comments = "Generator version: 7.10.0")
 public class Configuration {
-  public static final String VERSION = "5.0.0";
+  public static final String VERSION = "6.0.0";
 
   private static ApiClient defaultApiClient = new ApiClient();
 

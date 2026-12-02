@@ -107,7 +107,7 @@ ItemsApi api = new ItemsApi(client);
 - добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий
 - управлять [поставками](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies)
 - создавать, редактировать и удалять [пропуска](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) на склады WB
-Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя
+Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.
 
 Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs) по работе с **заказами FBS**
 
@@ -171,8 +171,9 @@ DbsApi api = new DbsApi(client);
 
 ### in-store-pickup — Самовывоз
 
-Управление [сборочными заданиями](https://dev.wildberries.ru/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) и [идентификаторами маркировки](https://dev.wildberries.ru/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers) Самовывоза.
-
+С помощью методов раздела Самовывоз вы можете:
+- управлять [сборочными заданиями](https://dev.wildberries.ru/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders)
+- добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers)
 Протестировать методы Самовывоза вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceInStorePickup) для эмуляции действий пользователя
 
 **Reference:** https://dev.wildberries.ru/openapi/in-store-pickup
@@ -214,13 +215,14 @@ OrdersFbwApi api = new OrdersFbwApi(client);
 
 Узнать больше о маркетинге и продвижении можно в [справочном центре](https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e)
 
-Методы маркетинга и продвижения позволяют:
-1. Получать информацию о кампаниях [продвижения](https://dev.wildberries.ru/openapi/promotion#tag/campaigns) и [медиакампаниях](https://dev.wildberries.ru/openapi/promotion#tag/media)
-2. [Создавать](https://dev.wildberries.ru/openapi/promotion#tag/creatingCampaigns) и [управлять](https://dev.wildberries.ru/openapi/promotion#tag/campaignManagement) кампаниями
-3. Управлять [финансами](https://dev.wildberries.ru/openapi/promotion#tag/finances) кампаний
-4. Выгружать [статистику](https://dev.wildberries.ru/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний
-5. Работать с [календарём акций](https://dev.wildberries.ru/openapi/promotion#tag/promoCalendar)
-Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.
+С помощью методов этого раздела вы можете:
+- получать информацию о кампаниях [продвижения](https://dev.wildberries.ru/openapi/promotion#tag/campaigns) и [медиакампаниях](https://dev.wildberries.ru/openapi/promotion#tag/media)
+- [создавать](https://dev.wildberries.ru/openapi/promotion#tag/creatingCampaigns) кампании
+- [управлять](https://dev.wildberries.ru/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](https://dev.wildberries.ru/openapi/promotion#tag/finances) кампаний
+- настраивать [поисковые кластеры](https://dev.wildberries.ru/openapi/promotion#tag/searchClusters) кампаний
+- выгружать [статистику](https://dev.wildberries.ru/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний
+- работать с [календарём акций](https://dev.wildberries.ru/openapi/promotion#tag/promoCalendar)
+Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.
 
 **Reference:** https://dev.wildberries.ru/openapi/promotion
 
@@ -239,11 +241,11 @@ PromotionApi api = new PromotionApi(client);
 
 Узнать больше об общении с покупателями можно в [справочном центре](https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b)
 
-С помощью методов общения с покупателями вы можете работать с:
-1. [Вопросами](https://dev.wildberries.ru/openapi/customer-communication#tag/questions) и [отзывами](https://dev.wildberries.ru/openapi/customer-communication#tag/feedbacks) покупателей
-2. [Закреплёнными отзывами](https://dev.wildberries.ru/openapi/customer-communication#tag/pinnedFeedbacks)
-3. [Чатами с покупателями](https://dev.wildberries.ru/openapi/customer-communication#tag/buyersChat)
-4. [Заявками покупателей на возврат](https://dev.wildberries.ru/openapi/customer-communication#tag/buyersReturns)
+С помощью методов этого раздела вы можете:
+- работать с [вопросами](https://dev.wildberries.ru/openapi/customer-communication#tag/questions) и [отзывами](https://dev.wildberries.ru/openapi/customer-communication#tag/feedbacks) покупателей
+- управлять [закреплёнными отзывами](https://dev.wildberries.ru/openapi/customer-communication#tag/pinnedFeedbacks)
+- отвечать в [чатах с покупателями](https://dev.wildberries.ru/openapi/customer-communication#tag/buyersChat) и получать информацию о них
+- получать [заявки покупателей на возврат](https://dev.wildberries.ru/openapi/customer-communication#tag/buyersReturns) и отвечать на них
 Протестировать методы общения с покупателями вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами
 
 Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami) по работе с разделом **Общение с покупателями**
@@ -265,11 +267,11 @@ CommunicationsApi api = new CommunicationsApi(client);
 
 Узнать больше о тарифах можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/material/fees-site-section)
 
-В разделе описаны методы получения:
-1. [Комиссий](https://dev.wildberries.ru/openapi/rates#tag/fees)
-2. [Тарифов на поставку](https://dev.wildberries.ru/openapi/rates#tag/supplyRates)
-3. [Тарифов на остаток](https://dev.wildberries.ru/openapi/rates#tag/stockRates)
-4. [Тарифов на возврат товаров продавцу](https://dev.wildberries.ru/openapi/rates#tag/returnCostToSeller)
+С помощью методов этого раздела вы можете получить:
+- [комиссии](https://dev.wildberries.ru/openapi/rates#tag/fees)
+- [тарифы на поставку](https://dev.wildberries.ru/openapi/rates#tag/supplyRates)
+- [тарифы на остаток](https://dev.wildberries.ru/openapi/rates#tag/stockRates)
+- [тарифы на возврат товаров продавцу](https://dev.wildberries.ru/openapi/rates#tag/returnCostToSeller)
 
 **Reference:** https://dev.wildberries.ru/openapi/rates
 
@@ -288,13 +290,13 @@ RatesApi api = new RatesApi(client);
 
 Узнать больше об аналитике и данных можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/subcategory/seller-analytics)
 
-В разделе описаны методы получения:
-1. [Воронки продаж](https://dev.wildberries.ru/openapi/analytics#tag/salesFunnel)
-2. [Ленты заказов](https://dev.wildberries.ru/openapi/analytics#tag/orderFeed)
-3. [Поисковых запросов по вашим товарам](https://dev.wildberries.ru/openapi/analytics#tag/searchQueriesForYourItems)
-4. [Истории остатков](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport)
-5. [Оценки товара](https://dev.wildberries.ru/openapi/analytics#tag/itemRating)
-6. [Аналитики продавца в формате CSV](https://dev.wildberries.ru/openapi/analytics#tag/sellerAnalyticsCsv)
+С помощью методов этого раздела вы можете получить данные:
+- [воронки продаж](https://dev.wildberries.ru/openapi/analytics#tag/salesFunnel)
+- [ленты заказов](https://dev.wildberries.ru/openapi/analytics#tag/orderFeed)
+- [поисковых запросов по вашим товарам](https://dev.wildberries.ru/openapi/analytics#tag/searchQueriesForYourItems)
+- [истории остатков](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport)
+- [оценки товара](https://dev.wildberries.ru/openapi/analytics#tag/itemRating)
+- [аналитики продавца в формате CSV](https://dev.wildberries.ru/openapi/analytics#tag/sellerAnalyticsCsv)
 
 **Reference:** https://dev.wildberries.ru/openapi/analytics
 
@@ -313,15 +315,16 @@ AnalyticsApi api = new AnalyticsApi(client);
 
 Узнать больше об отчётах можно в [справочном центре](https://seller.wildberries.ru/instructions/subcategory/5f2162c5-069b-416d-a4e1-48da2a76e6b0)
 
-С помощью этих методов вы можете получать [основные отчёты](https://dev.wildberries.ru/openapi/reports#tag/mainReports) и отчёты о:
-1. [Остатках на складах](https://dev.wildberries.ru/openapi/reports#tag/warehousesInventoryReport)
-2. [Товарах с обязательной маркировкой](https://dev.wildberries.ru/openapi/reports#tag/reportOnItemsWithMandatoryLabeling)
-3. [Удержаниях](https://dev.wildberries.ru/openapi/reports#tag/retentionReports)
-4. [Операциях при приёмке](https://dev.wildberries.ru/openapi/reports#tag/acceptanceExpenses)
-5. [Платном хранении](https://dev.wildberries.ru/openapi/reports#tag/paidStorage)
-6. [Доле бренда в продажах](https://dev.wildberries.ru/openapi/reports#tag/shareOfBrandInSales)
-7. [Заблокированных карточках](https://dev.wildberries.ru/openapi/reports#tag/blockedItems)
-8. [Возвратах и перемещении товаров](https://dev.wildberries.ru/openapi/reports#tag/returnsAndItemMovementReport)
+С помощью методов этого раздела вы можете получать:
+- [основные отчёты](https://dev.wildberries.ru/openapi/reports#tag/mainReports)
+- отчёты об [остатках на складах](https://dev.wildberries.ru/openapi/reports#tag/warehousesInventoryReport)
+- отчёты о [товарах с обязательной маркировкой](https://dev.wildberries.ru/openapi/reports#tag/reportOnItemsWithMandatoryLabeling)
+- отчёты об [удержаниях](https://dev.wildberries.ru/openapi/reports#tag/retentionReports)
+- отчёты о [операциях при приёмке](https://dev.wildberries.ru/openapi/reports#tag/acceptanceExpenses)
+- отчёты о [платном хранении](https://dev.wildberries.ru/openapi/reports#tag/paidStorage)
+- отчёты о [доле бренда в продажах](https://dev.wildberries.ru/openapi/reports#tag/shareOfBrandInSales)
+- отчёты о [заблокированных карточках](https://dev.wildberries.ru/openapi/reports#tag/blockedItems)
+- отчёты о [возвратах и перемещении товаров](https://dev.wildberries.ru/openapi/reports#tag/returnsAndItemMovementReport)
 
 **Reference:** https://dev.wildberries.ru/openapi/reports
 
@@ -340,7 +343,10 @@ ReportsApi api = new ReportsApi(client);
 
 Узнать больше о документах и бухгалтерии можно в [справочном центре](https://seller.wildberries.ru/instructions/category/ba929b64-1f89-4426-82d7-ce998ee552bd?goBackOption=prevRoute&categoryId=3c971375-9939-45e8-ab82-376019be8942)
 
-Просмотр [баланса](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/balance), [финансовых отчётов](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/financialReports) и [документов](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/documents) продавца.
+С помощью методов этого раздела вы можете:
+- посмотреть [баланс](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/balance) продавца
+- получить [финансовые отчёты](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/financialReports)
+- работать с [документами](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/documents) продавца
 
 **Reference:** https://dev.wildberries.ru/openapi/documents-and-accounting
 

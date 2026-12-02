@@ -5,7 +5,7 @@ info:
   description: |+
     <div class="api-block">
 
-    Use the methods in this section to:
+    Using the methods from this section, you can:
       - [list items](/openapi/item-management#tag/listingItems) and [edit listings](/openapi/item-management#tag/listings)
       - get [item categories, subcategories, characteristics, and brands](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics)
       - upload [media files](/openapi/item-management#tag/mediaFiles) for listings
@@ -31,7 +31,7 @@ tags:
     x-displayName: Categories, Subcategories, and Characteristics
     description: ''
     x-tagKey: categoriesSubcategoriesAndCharacteristics
-    x-description: |+
+    x-description: |
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Content</strong> category
       </div>
@@ -41,11 +41,17 @@ tags:
         You can learn how to use methods in business cases in the <a href="/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items">instructions</a> on <strong>working with items</strong>
       </div>
 
+
+      To [list items](./item-management#tag/listingItems), you need to:
+        1. Determine the [category](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectParentAll) that the item will belong to.
+        2. Within the category, select a [subcategory](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectAll).
+        3. Choose the item [characteristics](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId) for each subcategory. Get the [Color](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryColors), [Gender](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryKinds), [Country of origin](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryCountries), [Season](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectorySeasons), [VAT rate](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryVat) and [HS-code](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryTnved) characteristics separately.
+        4. Select the item [brand](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV1Brands).
   - name: Listing Items
     x-displayName: Listing Items
     description: ''
     x-tagKey: listingItems
-    x-description: |+
+    x-description: |
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Content</strong> category
       </div>
@@ -55,11 +61,21 @@ tags:
         You can learn how to use methods in business cases in the <a href="/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items">instructions</a> on <strong>working with items</strong>
       </div>
 
+
+      Once you have gotten [categories, subcategories and item characteristics](./item-management#tag/categoriesSubcategoriesAndCharacteristics), you can create a listing. To do this:
+        1. Check the [limits for creating listings](./item-management#tag/listingItems/operation/getV2CardsLimits).
+        2. You can [generate SKUs](./item-management#tag/listingItems/operation/postV2Barcodes) for listings. But if you create a listing without a SKU, one will be generated automatically. Alternatively, you can use your own SKU.
+
+      You can list items:
+        - [merged or separate](./item-management#tag/listingItems/operation/postV2CardsUpload)
+        - [merged](./item-management#tag/listingItems/operation/postV2CardsUploadAdd) with existing listings
+
+      Listings can be [merged and separated](./item-management#tag/listings/operation/postV2CardsMoveNm) using `imtID` — the WB ID for [merged](/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) listings.
   - name: Listings
     x-displayName: Listings
     description: ''
     x-tagKey: listings
-    x-description: |+
+    x-description: |
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Content</strong> category
       </div>
@@ -69,11 +85,19 @@ tags:
         You can learn how to use methods in business cases in the <a href="/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items">instructions</a> on <strong>working with items</strong>
       </div>
 
+
+      Using methods from this subsection, you can:
+        - get [lists with detailed information](./item-management#tag/listings/operation/postV2GetCardsList) about already created listings
+        - get listings that [had errors](./item-management#tag/listings/operation/postV2CardsErrorList) during creation or editing
+        - [merge and separate created listings](./item-management#tag/listings/operation/postV2CardsMoveNm)
+        - [edit listing data](./item-management#tag/listings/operation/postV2CardsUpdate)
+        - work with the trash: you can [move listings](./item-management#tag/listings/operation/postV2CardsDeleteTrash) to the trash and [restore them](./item-management#tag/listings/operation/postV2CardsRecover) from there
+        - get [listings in the trash](./item-management#tag/listings/operation/postV2GetCardsTrash)
   - name: Media Files
     x-displayName: Media Files
     description: ''
     x-tagKey: mediaFiles
-    x-description: |+
+    x-description: |
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Content</strong> category
       </div>
@@ -83,6 +107,10 @@ tags:
         You can learn how to use methods in business cases in the <a href="/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items">instructions</a> on <strong>working with items</strong>
       </div>
 
+
+      You can manage media files in a listing in two ways:
+        1. By directly [uploading a single media file](./item-management#tag/mediaFiles/operation/postV3MediaFile) to the listing.
+        1. By [listing links to media files](./item-management#tag/mediaFiles/operation/postV3MediaSave). In this case, the new media files replace the media files already added to the listing.
   - name: Labels
     x-displayName: Labels
     description: ''
@@ -98,7 +126,12 @@ tags:
       </div>
 
 
-      Service for operating with the labels of listings. Labels are designed to quickly find a listing in your user panel.
+      Labels let you quickly filter and search for listings in your seller account. This section provides the following methods:
+        - [get a list of the seller labels](./item-management#tag/labels/operation/getV2Tags)
+        - [add new labels](./item-management#tag/labels/operation/postV2Tag)
+        - [edit existing labels](./item-management#tag/labels/operation/patchV2TagId)
+        - [delete labels](./item-management#tag/labels/operation/deleteV2TagId)
+        - [manage labels in a listing](./item-management#tag/labels/operation/postV2TagNomenclatureLink): add or remove a label
   - name: Recommendations
     x-displayName: Recommendations
     description: ''
@@ -108,9 +141,9 @@ tags:
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Content</strong> category
       </div>
 
-      Using these methods, you can:
-        1. [Get](./item-management#tag/recommendations/operation/postV1RecommendationsList) item recommendations list
-        2. [Set](./item-management#tag/recommendations/operation/postV1RecommendationsSet) item recommendations
+      Using methods from this subsection, you can:
+        1. [Get](./item-management#tag/recommendations/operation/postV1RecommendationsList) item recommendations list.
+        2. [Set](./item-management#tag/recommendations/operation/postV1RecommendationsSet) item recommendations.
 
       <div class="description_important">
         You can use these methods only with the <strong>Advanced</strong> or <strong>Premium</strong> rates of the <a href='https://seller.wildberries.ru/monetization/jam'>Jam</a> subscription or with the <strong>Seller Recommendations in listings</strong> option of <a href='https://seller.wildberries.ru/tariff-constructor'>Plan Builder</a>
@@ -119,12 +152,12 @@ tags:
     x-displayName: Prices and Discounts
     description: ''
     x-tagKey: pricesAndDiscounts
-    x-description: "<div class=\"description_auth\">\n  To access the methods, use a <a href=\"./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token\">token</a> for the <strong>Prices and Discounts</strong> category\n</div>\n\n\n<div class=\"description_ref\">\n  You can learn how to use methods in business cases in the <a href=\"/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items\">instructions</a> on <strong>working with items</strong>\n</div>\n\n\nMethods to\_set prices and discounts.\n<br><br>\nWhen you update price or discounts, some item data may be not updated. For example, if you set incorrect price or discount. Check the upload status with the [processed upload state](./item-management#tag/pricesAndDiscounts/operation/getV2HistoryTasks) methods.\n<br><br>\nUpload statuses:\n  - `3`\_— processed, no errors in items, prices and discounts were updated\n  - `4`\_— canceled\n  - `5`\_— processed, but some items have errors. Prices and Discounts for the other items were updated. You can get errors with the [processed upload details](./item-management#tag/pricesAndDiscounts/operation/getV2HistoryGoodsTask) method.\n  - `6`\_— processed, but all items have errors. You can get errors with the [processed upload details](./item-management#tag/pricesAndDiscounts/operation/getV2HistoryGoodsTask) method too.\n\nIf you set discounts with [promo calendar](./promotion#tag/promoCalendar), uploads are processing. Discount will be set at promo start. This upload has status `1`, and you can get upload state and details with the [unprocessed upload state](./item-management#tag/pricesAndDiscounts/operation/getV2BufferTasks) and [unprocessed upload details](./item-management#tag/pricesAndDiscounts/operation/getV2BufferGoodsTask) methods.<br><br>\n\nYou can create listings in the [Content](./api-information#tag/authorization/Token-categories) sandbox and then edit the cards prices in the Prices and Discounts <a href='/en/sandbox'>sandbox</a>.\n\n<div class=\"description_important\">\n  There is no upload status <code>2</code>.\n</div>\n"
+    x-description: "<div class=\"description_auth\">\n  To access the methods, use a <a href=\"./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token\">token</a> for the <strong>Prices and Discounts</strong> category\n</div>\n\n\n<div class=\"description_ref\">\n  You can learn how to use methods in business cases in the <a href=\"/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items\">instructions</a> on <strong>working with items</strong>\n</div>\n\n\nUsing methods from this subsection, you can set [prices and discounts](./item-management#tag/pricesAndDiscounts/operation/postV2UploadTask), including [prices for sizes of a single item](./item-management#tag/pricesAndDiscounts/operation/postV2UploadTaskSize), [WB Club discounts](./item-management#tag/pricesAndDiscounts/operation/postV2UploadTaskClubDiscount) and [wholesale discounts for B2B sales](./item-management#tag/pricesAndDiscounts/operation/postV1UploadTaskB2bWholesale).\n<br><br>\nWhen you update price or discounts, some item data may be not updated. For example, if you set incorrect price or discount. Check the upload status with the [processed upload state](./item-management#tag/pricesAndDiscounts/operation/getV2HistoryTasks) methods.\n<br><br>\nUpload statuses:\n  - `3`\_— processed, no errors in items, prices and discounts were updated\n  - `4`\_— canceled\n  - `5`\_— processed, but some items have errors. Prices and Discounts for the other items were updated. You can get errors with the [processed upload details](./item-management#tag/pricesAndDiscounts/operation/getV2HistoryGoodsTask) method.\n  - `6`\_— processed, but all items have errors. You can get errors with the [processed upload details](./item-management#tag/pricesAndDiscounts/operation/getV2HistoryGoodsTask) method too.\n\nIf you set discounts with [promo calendar](./promotion#tag/promoCalendar), uploads are processing. Discount will be set at promo start. This upload has status `1`, and you can get upload state and details with the [unprocessed upload state](./item-management#tag/pricesAndDiscounts/operation/getV2BufferTasks) and [unprocessed upload details](./item-management#tag/pricesAndDiscounts/operation/getV2BufferGoodsTask) methods.<br><br>\n\nYou can list items in the [Content](./api-information#tag/authorization/Token-categories) sandbox and then edit the cards prices in the Prices and Discounts <a href='/en/sandbox'>sandbox</a>.\n\n<div class=\"description_important\">\n  There is no upload status <code>2</code>.\n</div>\n"
   - name: Seller Warehouses
     x-displayName: Seller Warehouses
     description: ''
     x-tagKey: sellerWarehouses
-    x-description: |+
+    x-description: |
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Marketplace</strong> category
       </div>
@@ -134,6 +167,16 @@ tags:
         You can learn how to use methods in business cases in the <a href="/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items">instructions</a> on <strong>working with items</strong>
       </div>
 
+
+      [Item inventory management](./item-management#tag/sellerWarehousesInventory) is available in seller warehouses.
+
+      Using methods from this subsection, you can:
+        - get the [list of WB warehouses](./item-management#tag/sellerWarehouses/operation/getV3Offices) so you can link WB warehouses to seller warehouses when [creating](./item-management#tag/sellerWarehouses/operation/postV3Warehouses) and [editing](./item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId) a warehouse
+        - get the [list of seller warehouses](./item-management#tag/sellerWarehouses/operation/getV3Warehouses)
+        - [get](./item-management#tag/sellerWarehouses/operation/getV3DbwWarehousesWarehouseIdContacts) and [update](./item-management#tag/sellerWarehouses/operation/putV3DbwWarehousesWarehouseIdContacts) the list of contacts for DBW model warehouses
+        - [create](./item-management#tag/sellerWarehouses/operation/postV3Warehouses) FBS model warehouses
+        - [update](./item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId) seller warehouses
+        - [delete](./item-management#tag/sellerWarehouses/operation/deleteV3WarehousesWarehouseId) seller warehouses
   - name: Seller Warehouses Inventory
     x-displayName: Seller Warehouses Inventory
     description: ''
@@ -149,7 +192,10 @@ tags:
       </div>
 
 
-      Inventory in seller warehouses
+      If you sell from a [seller warehouse](./item-management#tag/sellerWarehouses), using this methods you can:
+        1. [Update item inventory](./item-management#tag/sellerWarehousesInventory/operation/putV3StocksWarehouseId).
+        2. [Delete inventory](./item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId). After deletion, the inventory can be uploaded again.
+        3. Check the [inventory quantity](./item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).
 paths:
   /content/v2/object/parent/all:
     servers:
@@ -4173,7 +4219,7 @@ paths:
       tags:
         - Listing Items
       summary: List Items
-      description: "Lists items. You can specify item description and characteristics.<br>\n\nHow to list an item:\n\n  1. Get [parent categories list](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectParentAll)\n  2. Get [the category and get all subcategories](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectAll)\n  3. Choose [the subcategory and get all available characteristics](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId). For `Color`, `Gender`, `Country of origin`, `Season`, `VAT rate`, `HS-code` characteristics use values from [category](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics).\n  4. Send the request. If the response is Success (`200`) but the item was not listed, check errors using [failed listing with errors](/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.\n\nThe dimensions of the items can only be specified in `centimeters`, and the weight of packed items must be specified in `kilograms`.<br>\n\nWith one request you can list maximum 100\_individual items or 100 groups of [merged](/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items#merging-and-unmerging-listings) listings, 30\_listings (`nmID`) in\_each. Maximum request size is 10 Mb.<br>\n\nItems are listed asynchronously. The process of synchronizing a new listing with services may take up to 30 minutes. During this time, you can't add inventory to warehouses and set prices. In the sandbox, the product card is created immediately, without waiting.<br><br>\n\nTo add documents to the listing, pass the document data in the `documents` request object.<br>\nTo confirm that no documents are required for the item, pass `true` in the `excludeDocuments` parameter.<br><br>\nDocument validation is performed asynchronously and can take up to 3 days. When the listing or document is changed, the validation is started again.<br>\nThe validation results are displayed in the [listings](/openapi/item-management#tag/listings/operation/postV2GetCardsList), the `documents` object:\n  - the result for each document in the `verdict` fields of the `items` object. If `verdict` is not returned in the response, the document validation is not completed yet\n  - the final overall result for the listing in the `overallVerdict` field. During the listing validation, not only the results of the document validation are taken into account, but also other data. For example, the data of required labeling codes and information from external registries. If `overallVerdict` is not returned in the response, the listing validation is not completed yet\n\n<div class=\"description_important\">\n  The types of documents that you can add for the item are specified in <a href=\"/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId\">subcategory characteristics</a>.\n  <br>\n  Not all the documents that you can add are required and are being validated. You independently determine which permits are required for the item in accordance with the law.\n</div>\n\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Rate-Limits\">Request limit</a> per one seller account for all methods in the <strong>Content</strong> category:\n\n| Period | Limit | Interval | Burst |\n| --- | --- | --- | --- |\n| 1 min | 10 requests | 6 s | 5 requests |\n\nExceptions are the methods:\n<ul>\n    <li><a href=\"/openapi/item-management#tag/listingItems/operation/postV2CardsUpload\">creating listings</a></li>\n    <li><a href=\"/openapi/item-management#tag/listingItems/operation/postV2CardsUploadAdd\">creating listings with merge</a></li>\n    <li><a href=\"/openapi/item-management#tag/listings/operation/postV2CardsUpdate\">editing listings</a></li>\n    <li><a href=\"/openapi/item-management#tag/listings/operation/postV2CardsRecover\">recovering product card from trash</a></li>\n    <li><a href=\"/openapi/item-management#tag/recommendations/operation/postV1RecommendationsList\">getting item recommendation list</a></li>\n    <li><a href=\"/openapi/item-management#tag/recommendations/operation/postV1RecommendationsSet\">setting item recommendations</a></li>\n</ul>\n\n<hr>\n\nIn <a href='/en/sandbox'>Sandbox</a> — maximum of 1 request per second for all <strong>Content</strong> methods in total.\n\n</div>\n"
+      description: "Lists items. You can specify item description and characteristics.<br>\n\nHow to list an item:\n\n  1. Get [parent categories list](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectParentAll)\n  2. Get the [category and get all subcategories](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectAll)\n  3. Choose the [subcategory and get all available characteristics](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId). For `Color`, `Gender`, `Country of origin`, `Season`, `VAT rate`, `HS-code` characteristics use values from [category](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics).\n  4. Send the request. If the response is Success (`200`) but the item was not listed, check errors using [failed listing with errors](/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.\n\nThe dimensions of the items can only be specified in `centimeters`, and the weight of packed items must be specified in `kilograms`.<br>\n\nWith one request you can list maximum 100\_individual items or 100 groups of [merged](/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items#merging-and-unmerging-listings) listings, 30\_listings (`nmID`) in\_each. Maximum request size is 10 Mb.<br>\n\nItems are listed asynchronously. The process of synchronizing a new listing with services may take up to 30 minutes. During this time, you can't add inventory to warehouses and set prices. In the sandbox, the listing is created immediately, without waiting.<br><br>\n\nTo add documents to the listing, pass the document data in the `documents` request object.<br>\nTo confirm that no documents are required for the item, pass `true` in the `excludeDocuments` parameter.<br><br>\nDocument validation is performed asynchronously and can take up to 3 days. When the listing or document is changed, the validation is started again.<br>\nThe validation results are displayed in the [listings](/openapi/item-management#tag/listings/operation/postV2GetCardsList), the `documents` object:\n  - the result for each document in the `verdict` fields of the `items` object. If `verdict` is not returned in the response, the document validation is not completed yet\n  - the final overall result for the listing in the `overallVerdict` field. During the listing validation, not only the results of the document validation are taken into account, but also other data. For example, the data of required labeling codes and information from external registries. If `overallVerdict` is not returned in the response, the listing validation is not completed yet\n\n<div class=\"description_important\">\n  The types of documents that you can add for the item are specified in <a href=\"/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId\">subcategory characteristics</a>.\n  <br>\n  Not all the documents that you can add are required and are being validated. You independently determine which permits are required for the item in accordance with the law.\n</div>\n\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Rate-Limits\">Request limit</a> per one seller account for all methods in the <strong>Content</strong> category:\n\n| Period | Limit | Interval | Burst |\n| --- | --- | --- | --- |\n| 1 min | 10 requests | 6 s | 5 requests |\n\nExceptions are the methods:\n<ul>\n    <li><a href=\"/openapi/item-management#tag/listingItems/operation/postV2CardsUpload\">creating listings</a></li>\n    <li><a href=\"/openapi/item-management#tag/listingItems/operation/postV2CardsUploadAdd\">creating listings with merge</a></li>\n    <li><a href=\"/openapi/item-management#tag/listings/operation/postV2CardsUpdate\">editing listings</a></li>\n    <li><a href=\"/openapi/item-management#tag/listings/operation/postV2CardsRecover\">recovering product card from trash</a></li>\n    <li><a href=\"/openapi/item-management#tag/recommendations/operation/postV1RecommendationsList\">getting item recommendation list</a></li>\n    <li><a href=\"/openapi/item-management#tag/recommendations/operation/postV1RecommendationsSet\">setting item recommendations</a></li>\n</ul>\n\n<hr>\n\nIn <a href='/en/sandbox'>Sandbox</a> — maximum of 1 request per second for all <strong>Content</strong> methods in total.\n\n</div>\n"
       requestBody:
         content:
           application/json:
@@ -4435,7 +4481,7 @@ paths:
         <br><br>
         The dimensions of the items can only be specified in `centimeters`, and the weight of packed items must be specified in `kilograms`.<br>
         If this method response is Success (`200`) but listing was not updated, check errors using [failed listings with errors](/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.<br>
-        Items are listed asynchronously. The process of synchronizing a new listing with services may take up to 30 minutes. During this time, you can't add inventory to warehouses and set prices. In the sandbox, the product card is created immediately, without waiting.<br><br>
+        Items are listed asynchronously. The process of synchronizing a new listing with services may take up to 30 minutes. During this time, you can't add inventory to warehouses and set prices. In the sandbox, the listing is created immediately, without waiting.<br><br>
 
         To add documents to the listing, pass the document data in the `documents` request object.<br>
         To confirm that no documents are required for the item, pass `true` in the `excludeDocuments` parameter.<br>
@@ -5805,7 +5851,7 @@ paths:
         To get data for all items, do not set the item number, set `limit=1000`, and use the `offset` field to set the data offset. The offset should be calculated using the formula: `offset` plus `limit` from the previous request. Repeat the request until you receive a response with an empty array.<br><br>
         Use separate methods to get data:
           - for [more than one item by item number](/openapi/item-management#tag/pricesAndDiscounts/operation/postV2ListGoodsFilter)
-          - for [the size of the item](/openapi/item-management#tag/pricesAndDiscounts/operation/getV2ListGoodsSizeNm)
+          - for the [size of the item](/openapi/item-management#tag/pricesAndDiscounts/operation/getV2ListGoodsSizeNm)
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Rate-Limits">Request limit</a> per one seller account for all methods in the <strong>Prices and Discounts</strong> category:
@@ -5879,7 +5925,7 @@ paths:
         <br><br>
         Use separate methods to get data:
           - for [all items without specifying item numbers](/openapi/item-management#tag/pricesAndDiscounts/operation/getV2ListGoodsFilter)
-          - for [the size of the item](/openapi/item-management#tag/pricesAndDiscounts/operation/getV2ListGoodsSizeNm).
+          - for the [size of the item](/openapi/item-management#tag/pricesAndDiscounts/operation/getV2ListGoodsSizeNm).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Rate-Limits">Request limit</a> per one seller account for all methods in the <strong>Prices and Discounts</strong> category:

@@ -1,6 +1,6 @@
 /*
  * Заказы FBS
- * С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры - добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий - управлять [поставками](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies) - создавать, редактировать и удалять [пропуска](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) на склады WB Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs) по работе с **заказами FBS**  Узнать больше о заказах FBS можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d)
+ * С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры - добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий - управлять [поставками](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies) - создавать, редактировать и удалять [пропуска](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) на склады WB Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs) по работе с **заказами FBS**  Узнать больше о заказах FBS можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d)
  *
  * The version of the OpenAPI document: order
  *
@@ -4971,8 +4971,7 @@ public class OrdersFbsApi {
    * [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus)
    * &#x60;cancel&#x60; — отменено продавцом. Сборочное задание можно отменить до его передачи
    * Wildberries. Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения
-   * [статусов сборочных
-   * заданий](https://dev.wildberries.ru/docs/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus),
+   * [статусов сборочных заданий](./orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus),
    * поле &#x60;isCancellable&#x60;. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
@@ -5009,8 +5008,7 @@ public class OrdersFbsApi {
    * [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus)
    * &#x60;cancel&#x60; — отменено продавцом. Сборочное задание можно отменить до его передачи
    * Wildberries. Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения
-   * [статусов сборочных
-   * заданий](https://dev.wildberries.ru/docs/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus),
+   * [статусов сборочных заданий](./orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus),
    * поле &#x60;isCancellable&#x60;. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
@@ -5050,8 +5048,7 @@ public class OrdersFbsApi {
    * [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus)
    * &#x60;cancel&#x60; — отменено продавцом. Сборочное задание можно отменить до его передачи
    * Wildberries. Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения
-   * [статусов сборочных
-   * заданий](https://dev.wildberries.ru/docs/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus),
+   * [статусов сборочных заданий](./orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus),
    * поле &#x60;isCancellable&#x60;. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
@@ -5444,7 +5441,7 @@ public class OrdersFbsApi {
    * отгрузки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3SuppliesOrdersReshipment)
    * В пустую поставку можно добавить любые сборочные задания, поступившие на один и тот же склад.
    * Поставка приобретает признаки первого добавленного в неё сборочного задания из
-   * [полей](https://dev.wildberries.ru/docs/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId):-
+   * [полей](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId):-
    * &#x60;crossBorderType&#x60; — трансграничная или внутренняя поставка - &#x60;cargoType&#x60; —
    * габаритный тип - &#x60;isB2b&#x60; — B2B-продажа После этого в поставку можно добавить
    * сборочные задания только с такими же признаками &#x60;crossBorderType&#x60;,
@@ -5491,7 +5488,7 @@ public class OrdersFbsApi {
    * отгрузки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3SuppliesOrdersReshipment)
    * В пустую поставку можно добавить любые сборочные задания, поступившие на один и тот же склад.
    * Поставка приобретает признаки первого добавленного в неё сборочного задания из
-   * [полей](https://dev.wildberries.ru/docs/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId):-
+   * [полей](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId):-
    * &#x60;crossBorderType&#x60; — трансграничная или внутренняя поставка - &#x60;cargoType&#x60; —
    * габаритный тип - &#x60;isB2b&#x60; — B2B-продажа После этого в поставку можно добавить
    * сборочные задания только с такими же признаками &#x60;crossBorderType&#x60;,
@@ -5542,7 +5539,7 @@ public class OrdersFbsApi {
    * отгрузки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3SuppliesOrdersReshipment)
    * В пустую поставку можно добавить любые сборочные задания, поступившие на один и тот же склад.
    * Поставка приобретает признаки первого добавленного в неё сборочного задания из
-   * [полей](https://dev.wildberries.ru/docs/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId):-
+   * [полей](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId):-
    * &#x60;crossBorderType&#x60; — трансграничная или внутренняя поставка - &#x60;cargoType&#x60; —
    * габаритный тип - &#x60;isB2b&#x60; — B2B-продажа После этого в поставку можно добавить
    * сборочные задания только с такими же признаками &#x60;crossBorderType&#x60;,
@@ -7035,7 +7032,7 @@ public class OrdersFbsApi {
   /**
    * Build call for postV3OrdersStickersCrossBorder
    *
-   * @param postV3OrdersStickersCrossBorderRequest (optional)
+   * @param postV3OrdersStickersCrossBorderRequest (required)
    * @param _callback Callback for upload/download progress
    * @return Call to execute
    * @throws ApiException If fail to serialize the request body object
@@ -7112,6 +7109,12 @@ public class OrdersFbsApi {
       PostV3OrdersStickersCrossBorderRequest postV3OrdersStickersCrossBorderRequest,
       final ApiCallback _callback)
       throws ApiException {
+    // verify the required parameter 'postV3OrdersStickersCrossBorderRequest' is set
+    if (postV3OrdersStickersCrossBorderRequest == null) {
+      throw new ApiException(
+          "Missing the required parameter 'postV3OrdersStickersCrossBorderRequest' when calling postV3OrdersStickersCrossBorder(Async)");
+    }
+
     return postV3OrdersStickersCrossBorderCall(postV3OrdersStickersCrossBorderRequest, _callback);
   }
 
@@ -7135,7 +7138,7 @@ public class OrdersFbsApi {
    * как 10 запросов Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-v3-orders-stickers-cross-border
    *
-   * @param postV3OrdersStickersCrossBorderRequest (optional)
+   * @param postV3OrdersStickersCrossBorderRequest (required)
    * @return PostV3OrdersStickersCrossBorderResponse200
    * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
    *     response body
@@ -7179,7 +7182,7 @@ public class OrdersFbsApi {
    * как 10 запросов Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-v3-orders-stickers-cross-border
    *
-   * @param postV3OrdersStickersCrossBorderRequest (optional)
+   * @param postV3OrdersStickersCrossBorderRequest (required)
    * @return ApiResponse&lt;PostV3OrdersStickersCrossBorderResponse200&gt;
    * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
    *     response body
@@ -7227,7 +7230,7 @@ public class OrdersFbsApi {
    * как 10 запросов Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-v3-orders-stickers-cross-border
    *
-   * @param postV3OrdersStickersCrossBorderRequest (optional)
+   * @param postV3OrdersStickersCrossBorderRequest (required)
    * @param _callback The callback to be executed when the API call finishes
    * @return The request call
    * @throws ApiException If fail to process the API call, e.g. serializing the request body object

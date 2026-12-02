@@ -5,10 +5,15 @@ info:
   description: |
     <div class="api-block">
 
-    Promo calendar, campaign management, bid settings, financial data accounting, and settings for with standard and custom bid and media campaigns.
+    Using the methods from this section, you can:
+      - get information about [promotion](/openapi/promotion#tag/campaigns) campaigns and [media campaigns](/openapi/promotion#tag/media)
+      - [create](/openapi/promotion#tag/creatingCampaigns) campaigns
+      - [manage](/openapi/promotion#tag/campaignManagement) campaigns and campaign [finances](/openapi/promotion#tag/finances)
+      - set up campaign [search clusters](/openapi/promotion#tag/searchClusters)
+      - export [statistics](/openapi/promotion#tag/statistics) for promotion campaigns and media campaigns
+      - work with the [promo calendar](/openapi/promotion#tag/promoCalendar)
 
-    Data synchronization from the database occurs every 3 minutes. Status changes occur every 1 minute. The bid change occurs every 30 seconds. The latest changes are saved within the intervals.<br><br>
-
+    Data is synced with the database every 3 minutes. Campaign statuses are updated once a minute, and campaign bids — once every 30 seconds.
 
     </div>
   x-file-name: promotion
@@ -23,6 +28,10 @@ tags:
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Promotion</strong> category
       </div>
+
+      Using methods from this subsection, you can get:
+        - [lists of campaigns](./promotion#tag/campaigns/operation/getV1PromotionCount)
+        - [information about campaigns](./promotion#tag/campaigns/operation/getV3Adverts)
   - name: Creating Campaigns
     x-displayName: Creating Campaigns
     description: ''
@@ -31,6 +40,11 @@ tags:
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Promotion</strong> category
       </div>
+
+      Using methods from this subsection, you can [create a campaign](./promotion#tag/creatingCampaigns/operation/postV2SeacatSaveAd) and get:
+        - [minimum bids for listings](./promotion#tag/creatingCampaigns/operation/postV1BidsMin)
+        - [subcategories for campaigns](./promotion#tag/creatingCampaigns/operation/getV1SupplierSubjects)
+        - [listings for campaigns](./promotion#tag/creatingCampaigns/operation/postV2SupplierNms)
   - name: Campaign Management
     x-displayName: Campaign Management
     description: ''
@@ -39,6 +53,20 @@ tags:
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Promotion</strong> category
       </div>
+
+      Using the campaign management methods, you can:
+        - [delete](./promotion#tag/campaignManagement/operation/getV0Delete) the campaign
+        - [change the name](./promotion#tag/campaignManagement/operation/getV0Delete) of the campaign
+        - [launch](./promotion#tag/campaignManagement/operation/getV0Start) the campaign
+        - [pause](./promotion#tag/campaignManagement/operation/getV0Pause) the campaign
+        - [stop](./promotion#tag/campaignManagement/operation/getV0Stop) the campaign
+        - change the [listings in campaigns](./promotion#tag/campaignManagement/operation/patchV0AuctionNms)
+        - get [promotion configuration values](./promotion#tag/campaignManagement/operation/getV1Config)
+        - get the [list of recommended bids](./promotion#tag/campaignManagement/operation/getV0BidsRecommendations)
+        - change [bids in campaigns](./promotion#tag/campaignManagement/operation/patchV1Bids)
+        - change [placements in campaigns with custom bid](./promotion#tag/campaignManagement/operation/putV0AuctionPlacements)
+        - get [campaign daily limits settings](./promotion#tag/campaignManagement/operation/getV0DailyLimits)
+        - set [campaign daily limits](./promotion#tag/campaignManagement/operation/putV0DailyLimits)
   - name: Search Clusters
     x-displayName: Search Clusters
     description: ''
@@ -48,9 +76,7 @@ tags:
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Promotion</strong> category
       </div>
 
-      **Search Clusters**<br><br>
-
-      **Request cluster** is a grouped list of requests that buyers use to search for items on WB. The cluster includes:
+      **Search cluster** is a grouped list of requests that buyers use to search for items on WB. The cluster includes:
         - synonyms
         - requests in different genders
         - requests with typos
@@ -59,13 +85,18 @@ tags:
 
       For example, the `men t-shirt` cluster will also include requests like `mren t-shirt`, `men t-shirts with sleeves`, `man t-shirts`, and other similar phrases.<br><br>
 
-      To get clusters that have already had views, use the [search clusters statistics](./promotion#tag/statistics/operation/postV0NormqueryStats) method.<br><br>
+      Using methods from this subsection, you can:
+        - get [statistics for search clusters](./promotion#tag/statistics/operation/postV0NormqueryStats) that have already had views
+        - check [lists of active and inactive search clusters](./promotion#tag/searchClusters/operation/postV0NormqueryList)
+        - set [bids](./promotion#tag/searchClusters/operation/postV0NormqueryBids) for campaigns with custom bids
+        - set [bids in the currency of the seller account](./promotion#tag/searchClusters/operation/postV1NormqueryBids) for campaigns with custom bids
+        - [delete](./promotion#tag/searchClusters/operation/deleteV0NormqueryBids) bids for campaigns
 
-      You can [set](./promotion#tag/searchClusters/operation/postV0NormqueryBids) or [delete](./promotion#tag/searchClusters/operation/deleteV0NormqueryBids) bids for campaigns with custom bids. You can specify the [seller account currency](https://cmp.wildberries.ru/campaigns/finances) and bid steps in the response of the method for getting [promotion configuration values](./promotion#tag/campaignManagement/operation/getV1Config). Bids are individual for each search cluster.<br><br>
+      Use the method for getting [promotion configuration values](./promotion#tag/campaignManagement/operation/getV1Config) to check seller account currency and bid steps. You can set one bid for each search cluster.
 
-      **Exclusions**<br><br>
-
-      [Set minus phrases](./promotion#tag/searchClusters/operation/postV0NormquerySetMinus) to exclude request clusters from campaigns. The item will not be promoted for minus phrases.
+      <div class="description_important">
+        <a href="./promotion#tag/searchClusters/operation/postV0NormquerySetMinus">Set minus phrases</a> to exclude search clusters from campaigns. The item will not be promoted for minus phrases. You can <a href="./promotion#tag/searchClusters/operation/postV0NormqueryGetMinus">check</a> set minus phrases.
+      </div>
   - name: Finances
     x-displayName: Finances
     description: ''
@@ -75,7 +106,7 @@ tags:
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Promotion</strong> category
       </div>
 
-      Using the methods in this section, you can:
+      Using methods from this subsection, you can:
         - get information about the [balance and account](./promotion#tag/finances/operation/getV1Balance)
         - get information about [campaign budget balances](./promotion#tag/finances/operation/postV2Budget)
         - get the history of [costs](./promotion#tag/finances/operation/getV1Upd)
@@ -89,6 +120,11 @@ tags:
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Promotion</strong> category
       </div>
+
+      Using methods from this subsection, you can get data on [WB Media](https://cmp.wildberries.ru/cmpf/list) campaigns:
+        - [number of media campaigns](./promotion#tag/media/operation/getV1Count)
+        - [list of media campaigns](./promotion#tag/media/operation/getV1Adverts)
+        - [media campaign information](./promotion#tag/media/operation/getV1Advert)
   - name: Statistics
     x-displayName: Statistics
     description: ''
@@ -97,6 +133,14 @@ tags:
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Promotion</strong> category
       </div>
+
+      Using methods from this subsection, you can get statistics:
+        - [search clusters](./promotion#tag/statistics/operation/postV0NormqueryStats)
+        - [WB Promotion campaigns](./promotion#tag/statistics/operation/getV3Fullstats)
+        - [WB Media campaigns](./promotion#tag/statistics/operation/postV1Stats)
+        - [search clusters with a breakdown by day](./promotion#tag/statistics/operation/postV1NormqueryStats)
+        - [flat campaign statistics](./promotion#tag/statistics/operation/getV4Fullstats)
+        - [listing positions in search results](./promotion#tag/statistics/operation/getV0Positions)
   - name: Promo Calendar
     x-displayName: Promo Calendar
     description: ''
@@ -106,7 +150,12 @@ tags:
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Prices and Discounts</strong> category
       </div>
 
-      Using these methods, you can obtain information about promos and participate in them.
+      Using methods from this subsection, you can get:
+        - [list of promos](./promotion#tag/promoCalendar/operation/getV1CalendarPromotions)
+        - [detailed information about promos](./promotion#tag/promoCalendar/operation/getV1CalendarPromotionsDetails)
+        - [list of items for participating in promos](./promotion#tag/promoCalendar/operation/getV1CalendarPromotionsNomenclatures)
+
+      You can also [add items to participate in promos](./promotion#tag/promoCalendar/operation/postV1CalendarPromotionsUpload).
 paths:
   /adv/v1/promotion/count:
     servers:
@@ -558,9 +607,8 @@ paths:
         - HeaderApiKey: []
       summary: Create Campaign
       description: |
-        The method creates campaign:
-          - with custom bid for promo items in search and/or recommendations
-          - with standard bid for promo items both in search and recommendations
+        The method creates a campaign with cost-per-click payment — `cpc`.
+        You can select placements — search, recommendations, or both.
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Rate-Limits">Request limit</a> per one seller account:
@@ -1153,7 +1201,7 @@ paths:
         - HeaderApiKey: []
       summary: Changing Placements in Campaigns with Custom Bid
       description: |
-        The method allows you to change placements in campaigns with custom bid and per mille payment model — `cpm`.
+        The method changes placements in campaigns with a custom bid and payment models for impressions — `cpm` and for clicks — `cpc`.
         <br><br>
         For campaigns in statuses `4`, `9` and `11`.
 
@@ -2008,6 +2056,7 @@ paths:
             application/json:
               schema:
                 type: object
+                nullable: true
                 required:
                   - nms
                 properties:
@@ -2203,6 +2252,8 @@ paths:
                         norm_query: Фраза 1
                         orders: 19
                         views: 1949
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 68
                         avg_pos: 3.6
@@ -2213,6 +2264,8 @@ paths:
                         norm_query: Фраза 2
                         orders: 19
                         views: 1949
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 68
                         avg_pos: 3.6
@@ -2223,6 +2276,8 @@ paths:
                         norm_query: Фраза 3
                         orders: 19
                         views: 1949
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 36
                         avg_pos: 3.9
@@ -2233,6 +2288,8 @@ paths:
                         norm_query: Фраза 4
                         orders: 28
                         views: 1916
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 36
                         avg_pos: 3.9
@@ -2243,6 +2300,8 @@ paths:
                         norm_query: Фраза 5
                         orders: 28
                         views: 1916
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 79
                         avg_pos: 2.2
@@ -2253,6 +2312,8 @@ paths:
                         norm_query: Фраза 6
                         orders: 14
                         views: 1702
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 79
                         avg_pos: 2.2
@@ -2263,6 +2324,8 @@ paths:
                         norm_query: Фраза 7
                         orders: 14
                         views: 1702
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 67
                         avg_pos: 9.9
@@ -2273,6 +2336,8 @@ paths:
                         norm_query: Фраза 8
                         orders: 26
                         views: 1658
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 67
                         avg_pos: 9.9
@@ -2283,6 +2348,8 @@ paths:
                         norm_query: Фраза 9
                         orders: 26
                         views: 1658
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 46
                         avg_pos: 2
@@ -2293,6 +2360,8 @@ paths:
                         norm_query: Фраза 10
                         orders: 23
                         views: 1570
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 46
                         avg_pos: 2
@@ -2303,6 +2372,8 @@ paths:
                         norm_query: Фраза 11
                         orders: 23
                         views: 1570
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 79
                         avg_pos: 7.1
@@ -2313,6 +2384,8 @@ paths:
                         norm_query: Фраза 12
                         orders: 13
                         views: 1493
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 79
                         avg_pos: 7.1
@@ -2323,6 +2396,8 @@ paths:
                         norm_query: Фраза 13
                         orders: 13
                         views: 1493
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 61
                         avg_pos: 6
@@ -2333,6 +2408,8 @@ paths:
                         norm_query: Фраза 14
                         orders: 27
                         views: 1401
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 61
                         avg_pos: 6
@@ -2343,6 +2420,8 @@ paths:
                         norm_query: Фраза 15
                         orders: 27
                         views: 1401
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 26
                         avg_pos: 6.9
@@ -2353,6 +2432,9 @@ paths:
                         norm_query: Фраза 16
                         orders: 3
                         views: 1329
+                        shks: 2
+                        spend: 245.28
+                        currency: RUB
                       - atbs: 26
                         avg_pos: 6.9
                         clicks: 1029
@@ -2362,6 +2444,8 @@ paths:
                         norm_query: Фраза 17
                         orders: 3
                         views: 1329
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 67
                         avg_pos: 3.8
@@ -2372,6 +2456,8 @@ paths:
                         norm_query: Фраза 18
                         orders: 3
                         views: 1316
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 67
                         avg_pos: 3.8
@@ -2382,6 +2468,8 @@ paths:
                         norm_query: Фраза 19
                         orders: 3
                         views: 1316
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 18
                         avg_pos: 10
@@ -2392,6 +2480,8 @@ paths:
                         norm_query: Фраза 20
                         orders: 4
                         views: 1150
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
                       - atbs: 18
                         avg_pos: 10
@@ -2402,6 +2492,8 @@ paths:
                         norm_query: Фраза 21
                         orders: 4
                         views: 1150
+                        shks: 2
+                        spend: 245.28
                         currency: RUB
         '400':
           description: Bad request
@@ -2998,6 +3090,9 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - adverts
+                  - all
                 properties:
                   all:
                     description: Total number of media campaigns with all statuses and types
@@ -5440,6 +5535,11 @@ components:
             Minimum allowed daily limit amount, regardless of the campaign bids. Specified in minor currency units — 0.01 of the base currency of the [seller account](https://cmp.wildberries.ru/campaigns/finances)
     V0BidsRecommendationsCpmResponse1:
       type: object
+      required:
+        - advertId
+        - nmId
+        - paymentType
+        - normQueries
       properties:
         advertId:
           type: integer
@@ -5465,6 +5565,11 @@ components:
               - `cpm` — for views
     V0BidsRecommendationsCpcResponse2:
       type: object
+      required:
+        - advertId
+        - nmId
+        - paymentType
+        - levels
       properties:
         advertId:
           type: integer
@@ -5543,6 +5648,8 @@ components:
           description: Recommended bid in minor currency units — 0.01 of the base unit of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency
     V0BidRecommendationNormQuery:
       type: object
+      required:
+        - normQuery
       properties:
         normQuery:
           type: string
@@ -5622,6 +5729,10 @@ components:
             $ref: '#/components/schemas/V0GetNormQueryListResponseItem'
     V0GetNormQueryListResponseItem:
       type: object
+      required:
+        - advertId
+        - nmId
+        - normQueries
       properties:
         advertId:
           type: integer
@@ -5636,6 +5747,10 @@ components:
     V0GetNormQueryListResponseItemNormQueries:
       type: object
       description: Search clusters
+      required:
+        - active
+        - excluded
+        - archived
       properties:
         active:
           type: array
@@ -5645,14 +5760,14 @@ components:
           nullable: true
         excluded:
           type: array
-          nullable: true
+          nullable: false
           items:
             type: string
           description: Inactive search clusters
         archived:
           type: array
           description: Archived search clusters
-          nullable: true
+          nullable: false
           items:
             type: string
     V1GetNormQueryStatsRequest:
@@ -5730,6 +5845,15 @@ components:
           $ref: '#/components/schemas/V1GetNormQueryStatsResponseItemStat'
     V1GetNormQueryStatsResponseItemStat:
       type: object
+      required:
+        - normQuery
+        - clicks
+        - atbs
+        - orders
+        - cpc
+        - avgPos
+        - shks
+        - spend
       properties:
         normQuery:
           type: string
@@ -5849,6 +5973,16 @@ components:
             $ref: '#/components/schemas/V0GetNormQueryStatsItemStat'
     V0GetNormQueryStatsItemStat:
       type: object
+      required:
+        - norm_query
+        - clicks
+        - atbs
+        - orders
+        - cpc
+        - avg_pos
+        - shks
+        - spend
+        - currency
       properties:
         norm_query:
           type: string
@@ -6074,6 +6208,9 @@ components:
             $ref: '#/components/schemas/V0GetNormQueryMinusRequestItem'
     V0GetNormQueryMinusResponseItem:
       type: object
+      required:
+        - advert_id
+        - nm_id
       properties:
         advert_id:
           type: integer

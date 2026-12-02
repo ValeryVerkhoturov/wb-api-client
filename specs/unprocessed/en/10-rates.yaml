@@ -5,7 +5,11 @@ info:
   description: |
     <div class="api-block">
 
-    Management of rates and fees.
+    Using the methods in this section, you can get:
+      - [fees](/openapi/rates#tag/fees)
+      - [supply rates](/openapi/rates#tag/supplyRates)
+      - [stock rates](/openapi/rates#tag/stockRates)
+      - [return cost to seller rates](/openapi/rates#tag/returnCostToSeller)
 
     </div>
   x-file-name: rates
@@ -28,8 +32,6 @@ tags:
       <div class="description_auth">
         You can get Supply Rates with a token of any <a href="./api-information#tag/authorization/Token-categories">category</a>
       </div>
-
-      Data on [supply rates](./rates#tag/supplyRates/operation/getV1AcceptanceCoefficients) fixed coefficients
   - name: Stock Rates
     x-displayName: Stock Rates
     description: ''
@@ -39,11 +41,11 @@ tags:
         You can get Stock Rates with a token of any <a href="./api-information#tag/authorization/Token-categories">category</a>
       </div>
 
-      Data on current and archived rates for:
+      Using methods from this subsection, you can get data on current and archived rates for:
         - [boxes](./rates#tag/stockRates/operation/getV1TariffsBox)
         - [pallets](./rates#tag/stockRates/operation/getV1TariffsPallet)
 
-      The methods return rate coefficients that are not fixed to a specific supply
+      The methods return rate coefficients that are not fixed to a specific supply.
   - name: Return Cost to Seller
     x-displayName: Return Cost to Seller
     description: ''

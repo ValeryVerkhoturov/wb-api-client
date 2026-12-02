@@ -2319,7 +2319,7 @@ public class ItemsApi {
 
   /**
    * Код ОКПД2 предмета Метод возвращает список кодов ОКПД2 по ID
-   * [предмета](https://dev.wildberries.ru/openapi/work-with-products#tag/categoriesSubcategoriesAndCharacteristics/paths/~1content~1v2~1object~1all/get)
+   * [предмета](https://dev.wildberries.ru/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/paths/~1content~1v2~1object~1all/get)
    * и фрагменту кода ОКПД2. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для всех методов категории **Контент**: | Период | Лимит | Интервал |
@@ -2366,7 +2366,7 @@ public class ItemsApi {
 
   /**
    * Код ОКПД2 предмета Метод возвращает список кодов ОКПД2 по ID
-   * [предмета](https://dev.wildberries.ru/openapi/work-with-products#tag/categoriesSubcategoriesAndCharacteristics/paths/~1content~1v2~1object~1all/get)
+   * [предмета](https://dev.wildberries.ru/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/paths/~1content~1v2~1object~1all/get)
    * и фрагменту кода ОКПД2. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для всех методов категории **Контент**: | Период | Лимит | Интервал |
@@ -2414,7 +2414,7 @@ public class ItemsApi {
 
   /**
    * Код ОКПД2 предмета (asynchronously) Метод возвращает список кодов ОКПД2 по ID
-   * [предмета](https://dev.wildberries.ru/openapi/work-with-products#tag/categoriesSubcategoriesAndCharacteristics/paths/~1content~1v2~1object~1all/get)
+   * [предмета](https://dev.wildberries.ru/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/paths/~1content~1v2~1object~1all/get)
    * и фрагменту кода ОКПД2. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для всех методов категории **Контент**: | Период | Лимит | Интервал |

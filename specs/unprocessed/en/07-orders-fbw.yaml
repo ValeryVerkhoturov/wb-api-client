@@ -5,7 +5,7 @@ info:
   description: |
     <div class="api-block">
 
-    Use the FBW Supplies methods to:
+    Using the FBW Supplies methods, you can:
       - get [information for forming supplies](/openapi/orders-fbw#tag/informationForFormingSupplies)
       - get [supplies information](/openapi/orders-fbw#tag/suppliesInformation)
       - manage [supplies drafts](/openapi/orders-fbw#tag/suppliesInformation)
@@ -24,10 +24,10 @@ tags:
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Supplies</strong> category
       </div>
 
-      Getting information for forming supplies to WB warehouses:
-        1. [Acceptance options](./orders-fbw#tag/informationForFormingSupplies/operation/postV1AcceptanceOptions)
-        2. [Warehouses list](./orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)
-        3. [Transit directions](./orders-fbw#tag/informationForFormingSupplies/operation/getV1TransitTariffs)
+      Using methods from this subsection, you can get information for forming supplies to WB warehouses:
+        - [acceptance options](./orders-fbw#tag/informationForFormingSupplies/operation/postV1AcceptanceOptions)
+        - [warehouses list](./orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)
+        - [transit directions](./orders-fbw#tag/informationForFormingSupplies/operation/getV1TransitTariffs)
   - name: Supplies Information
     x-displayName: Supplies Information
     description: ''
@@ -37,11 +37,11 @@ tags:
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Supplies</strong> category
       </div>
 
-      Getting information about item supplies for storage in WB warehouses:
-        1. [Supplies list](./orders-fbw#tag/suppliesInformation/operation/postV1Supplies)
-        2. [Supply details](./orders-fbw#tag/suppliesInformation/operation/getV1SuppliesId)
-        3. [Supply items](./orders-fbw#tag/suppliesInformation/operation/getV1SuppliesIdGoods)
-        4. [Supply package](./orders-fbw#tag/suppliesInformation/operation/getV1SuppliesIdPackage)
+      Using methods from this subsection, you can get information about supplies of items for storage in WB warehouses:
+        - [supplies list](./orders-fbw#tag/suppliesInformation/operation/postV1Supplies)
+        - [supply details](./orders-fbw#tag/suppliesInformation/operation/getV1SuppliesId)
+        - [supply items](./orders-fbw#tag/suppliesInformation/operation/getV1SuppliesIdGoods)
+        - [supply package](./orders-fbw#tag/suppliesInformation/operation/getV1SuppliesIdPackage)
   - name: Supply Drafts
     x-displayName: Supply Drafts
     description: ''
@@ -51,13 +51,13 @@ tags:
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Supplies</strong> category
       </div>
 
-      Methods for working with supply drafts:
-        1. [Create Draft](./orders-fbw#tag/supplyDrafts/operation/postV1Drafts)
-        2. [Add Items to Draft](./orders-fbw#tag/supplyDrafts/operation/postV1DraftsDraftIdItems)
-        3. [Drafts List](./orders-fbw#tag/supplyDrafts/operation/getV1Drafts)
-        4. [Items List in Draft](./orders-fbw#tag/supplyDrafts/operation/getV1DraftsDraftIdItems)
-        5. [Delete Items from Draft](./orders-fbw#tag/supplyDrafts/operation/deleteV1DraftsDraftIdItems)
-        6. [Delete Draft](./orders-fbw#tag/supplyDrafts/operation/deleteV1DraftsDraftId)
+      Using the methods for working with supply drafts, you can:
+        - [create draft](./orders-fbw#tag/supplyDrafts/operation/postV1Drafts)
+        - [add items to draft](./orders-fbw#tag/supplyDrafts/operation/postV1DraftsDraftIdItems)
+        - [get drafts list](./orders-fbw#tag/supplyDrafts/operation/getV1Drafts)
+        - [get items list in draft](./orders-fbw#tag/supplyDrafts/operation/getV1DraftsDraftIdItems)
+        - [delete items from draft](./orders-fbw#tag/supplyDrafts/operation/deleteV1DraftsDraftIdItems)
+        - [delete draft](./orders-fbw#tag/supplyDrafts/operation/deleteV1DraftsDraftId)
 paths:
   /api/v1/acceptance/options:
     servers:
@@ -1589,6 +1589,11 @@ components:
           type: string
           description: SKU specified in the listing
     models.TransitTariff:
+      required:
+        - boxTariff
+        - destinationWarehouseName
+        - palletTariff
+        - transitWarehouseName
       type: object
       properties:
         transitWarehouseName:
@@ -1612,6 +1617,10 @@ components:
           description: Tariff per pallet, ₽
     models.VolumeTariff:
       type: object
+      required:
+        - from
+        - to
+        - value
       properties:
         from:
           type: integer
@@ -1674,6 +1683,16 @@ components:
       type: object
     models.GoodInSupply:
       type: object
+      required:
+        - acceptedQuantity
+        - barcode
+        - needKiz
+        - nmID
+        - quantity
+        - readyForSaleQuantity
+        - techSize
+        - unloadingQuantity
+        - vendorCode
       properties:
         barcode:
           description: Item barcode
@@ -1768,6 +1787,20 @@ components:
       type: object
     models.SupplyDetails:
       type: object
+      required:
+        - acceptedQuantity
+        - actualWarehouseName
+        - boxTypeID
+        - createDate
+        - depersonalizedQuantity
+        - phone
+        - quantity
+        - readyForSaleQuantity
+        - statusID
+        - transitWarehouseName
+        - unloadingQuantity
+        - warehouseID
+        - warehouseName
       properties:
         phone:
           description: Phone number of the user that created the supply
@@ -1947,6 +1980,11 @@ components:
         - Virtual
         - UnloadedOnGate
     models.Supply:
+      required:
+        - boxTypeID
+        - phone
+        - preorderID
+        - statusID
       properties:
         phone:
           description: Phone number of the user that created the supply
@@ -2008,6 +2046,11 @@ components:
       type: object
     models.WarehousesResultItems:
       type: object
+      required:
+        - ID
+        - isActive
+        - isTransitActive
+        - name
       properties:
         ID:
           type: integer
@@ -2072,16 +2115,24 @@ components:
           description: Service that returned the error
     models.OptionsResultModel:
       type: object
+      required:
+        - result
       properties:
         result:
           type: array
           items:
+            required:
+              - barcode
+              - warehouses
             type: object
             properties:
               barcode:
                 type: string
                 description: Listing barcode
               error:
+                required:
+                  - title
+                  - detail
                 type: object
                 description: Error data. If an error is present
                 properties:
@@ -2102,6 +2153,12 @@ components:
                 nullable: true
                 description: Warehouses list. Will be `null` if an error is present
                 items:
+                  required:
+                    - canBox
+                    - canMonopallet
+                    - canSupersafe
+                    - isBoxOnPallet
+                    - warehouseID
                   type: object
                   properties:
                     warehouseID:

@@ -8,7 +8,7 @@ info:
     - добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий
     - управлять [поставками](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies)
     - создавать, редактировать и удалять [пропуска](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) на склады WB
-    Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя
+    Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.
 
     Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs) по работе с **заказами FBS**
 
@@ -49,10 +49,10 @@ tags:
     </div>
 
     <div class="description_important">
-      Узнать больше об идентификаторах маркировки можно в <a href="https://seller.wildberries.ru/instructions/material/A-305?goBackOption=prevRoute&categoryId=6d85301c-719b-4145-9275-2ac8b793f345">справочном центре</a>, а так же в <a href="/knowledge-base/articles/019e9273-118b-7b69-a25a-ea1d756f05d9/rabota-s-markirovkoi-po-modeli-fbs">инструкции по работе с маркировкой</a>.
+      Узнать больше об идентификаторах маркировки можно в <a href="https://seller.wildberries.ru/instructions/material/A-305?goBackOption=prevRoute&categoryId=6d85301c-719b-4145-9275-2ac8b793f345">справочном центре</a>, а также в <a href="/knowledge-base/articles/019e9273-118b-7b69-a25a-ea1d756f05d9/rabota-s-markirovkoi-po-modeli-fbs">инструкции по работе с маркировкой</a>.
     </div>
 
-    С помощью этих методов вы можете [получить](./orders-fbs#tag/fbsLabelIdentifiers/operation/postV3OrdersMeta), [удалить](./orders-fbs#tag/fbsLabelIdentifiers/operation/deleteV3OrdersOrderIdMeta) и отредактировать идентификаторы маркировки [сборочных заданий](./orders-fbs#tag/fbsAssemblyOrders):
+    С помощью методов этого подраздела вы можете [получить](./orders-fbs#tag/fbsLabelIdentifiers/operation/postV3OrdersMeta), [удалить](./orders-fbs#tag/fbsLabelIdentifiers/operation/deleteV3OrdersOrderIdMeta) и отредактировать идентификаторы маркировки [сборочных заданий](./orders-fbs#tag/fbsAssemblyOrders):
       - [Код маркировки Честного знака](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaSgtin)
       - [УИН](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaUin)
       - [IMEI](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaImei)
@@ -77,7 +77,7 @@ tags:
     Для работы с поставками:
 
       <div class="description_important">
-      Пункты 3-5 обязательны к выполнению при доставке поставки на пункт выдачи заказов (ПВЗ).
+        Пункты 3-5 обязательны к выполнению при доставке поставки на пункт выдачи заказов (ПВЗ).
       </div>
 
       1. [Создайте новую поставку](./orders-fbs#tag/fbsSupplies/operation/postV3Supplies). В ответ вернется ID созданной поставки в формате `WB-GI-1234567`.
@@ -97,7 +97,7 @@ tags:
       - получить информацию [обо всех поставках продавца](./orders-fbs#tag/fbsSupplies/operation/getV3Supplies) или [о конкретной поставке](./orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId)
       - [удалить поставку](./orders-fbs#tag/fbsSupplies/operation/deleteV3SuppliesSupplyId) при условии, что она активна и за ней не закреплены сборочные задания
       - [перемещать сборочные задания между активными поставками](./orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdOrders). Нельзя перемещать сборочное задание из уже закрытой поставки, только если оно не требует повторной отгрузки
-      - [переводить сборочные задания из доставки на сборку](/docs/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesSupplyIdOrdersTransfer)
+      - [переводить сборочные задания из доставки на сборку](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesSupplyIdOrdersTransfer)
       - получить [QR-код поставки](./orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdBarcode) в форматах SVG, ZPL или PNG. Доступно только после передачи поставки в доставку
 - name: Пропуска FBS
   x-displayName: Пропуска FBS
@@ -108,7 +108,7 @@ tags:
       Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Маркетплейс</strong>
     </div>
 
-    С помощью методов этого раздела вы можете:
+    С помощью методов этого подраздела вы можете:
       - получить [список складов WB, для которых требуется пропуск](./orders-fbs#tag/fbsPasses/operation/getV3PassesOffices)
       - получить [список пропусков](./orders-fbs#tag/fbsPasses/operation/getV3Passes)
       - [создать новые пропуска](./orders-fbs#tag/fbsPasses/operation/postV3Passes)
@@ -123,10 +123,10 @@ tags:
       Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Маркетплейс</strong>
     </div>
 
-    С помощью методов этого раздела вы можете управлять [настройками автовозврата](https://seller.wildberries.ru/marketplace-settings) малогабаритных товаров:
-      - [получить](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturns) и [обновить](/openapi/orders-fbs#tag/autoreturnSettings/operation/patchV3FbsSettingsAutoreturns) настройки автовозврата продавца
-      - [получить](./orders-fbs#tag/autoreturnSettings/operation/postV3FbsSettingsAutoreturnsItems) и [обновить](/openapi/orders-fbs#tag/autoreturnSettings/operation/patchV3FbsSettingsAutoreturnsItems) настройки автовозврата товара
-      - получить [список предметов, которые не хранятся на складах WB](/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted)
+    С помощью методов этого подраздела вы можете управлять [настройками автовозврата](https://seller.wildberries.ru/marketplace-settings) малогабаритных товаров:
+      - [получить](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturns) и [обновить](./orders-fbs#tag/autoreturnSettings/operation/patchV3FbsSettingsAutoreturns) настройки автовозврата продавца
+      - [получить](./orders-fbs#tag/autoreturnSettings/operation/postV3FbsSettingsAutoreturnsItems) и [обновить](./orders-fbs#tag/autoreturnSettings/operation/patchV3FbsSettingsAutoreturnsItems) настройки автовозврата товара
+      - получить [список предметов, которые не хранятся на складах WB](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted)
 paths:
   /api/v3/passes/offices:
     servers:
@@ -915,7 +915,7 @@ paths:
         Метод отменяет [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders) и переводит в [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus) `cancel` — отменено продавцом.
 
         Сборочное задание можно отменить до его передачи Wildberries.
-        Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения [статусов сборочных заданий](https://dev.wildberries.ru/docs/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus), поле `isCancellable`.
+        Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения [статусов сборочных заданий](./orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus), поле `isCancellable`.
 
         [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
         | Период | Лимит | Интервал | Всплеск |
@@ -1059,6 +1059,8 @@ paths:
           application/json:
             schema:
               type: object
+              required:
+              - orders
               properties:
                 orders:
                   type: array
@@ -1156,6 +1158,7 @@ paths:
 
         Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-v3-orders-stickers-cross-border
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -2493,7 +2496,7 @@ paths:
         - из закрытой поставки в активную, если сборочные задания требуют [повторной отгрузки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3SuppliesOrdersReshipment)
 
         В пустую поставку можно добавить любые сборочные задания, поступившие на один и тот же склад.
-        Поставка приобретает признаки первого добавленного в неё сборочного задания из [полей](https://dev.wildberries.ru/docs/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId):- `crossBorderType` — трансграничная или внутренняя поставка
+        Поставка приобретает признаки первого добавленного в неё сборочного задания из [полей](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId):- `crossBorderType` — трансграничная или внутренняя поставка
         - `cargoType` — габаритный тип
         - `isB2b` — B2B-продажа
         После этого в поставку можно добавить сборочные задания только с такими же признаками `crossBorderType`, `cargoType`, `isB2b`, как у поставки.
@@ -3766,7 +3769,7 @@ paths:
                   example: allToWarehouse
                   description: |
                     Тип автовозврата малогабаритных товаров:
-                      - `allToWarehouse` — отправлять все товары на склад WB, кроме товаров тех [предметов](https://dev.wildberries.ru/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
+                      - `allToWarehouse` — отправлять все товары на склад WB, кроме товаров тех [предметов](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
                       - `allToPickupPoint` — отправлять все товары на пункт выдачи заказов
                       - `manual` — использовать ручные настройки
                   enum:
@@ -5112,7 +5115,7 @@ components:
               - `true` — B2B-продажа
               - `false` — не B2B-продажа
               - `null` — признак отсутствует, сборочные задания не добавлены к поставке
-        isPickupPointDispatchAllowed:
+        isPickupPointShipmentAllowed:
           type: boolean
           nullable: false
           example: true
@@ -5451,7 +5454,7 @@ components:
               - `false` — заказ сделан на товар с ненулевым остатком
               - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену
           example: false
-        isPickupPointDispatchAllowed:
+        isPickupPointShipmentAllowed:
           type: boolean
           nullable: false
           example: true
@@ -5611,14 +5614,6 @@ components:
           description: Номер заказа
           example: 134567
           format: int64
-        phone:
-          type: string
-          description: Телефон для связи с клиентом
-          example: '79871234567'
-        phoneCode:
-          type: string
-          description: Не используется
-          example: '0'
     CrossborderTurkeyClientInfoResp:
       properties:
         orders:
@@ -6185,7 +6180,7 @@ components:
                           - `accepted_at_wb_sc` — Принят СЦ WB
                           - `canceled` — Отмена
                           - `failed_to_reach_client` — Не дозвонились до клиента
-                      example: SORTED
+                      example: sorted
               orderID:
                 description: ID сборочного задания
                 type: integer
@@ -6260,7 +6255,7 @@ components:
           nullable: false
           description: |
             Тип автовозврата:
-              - `allToWarehouse` — все товары отправляются на склад WB, кроме товаров тех [предметов](https://dev.wildberries.ru/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
+              - `allToWarehouse` — все товары отправляются на склад WB, кроме товаров тех [предметов](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
               - `allToPickupPoint` — все товары отправляются на пункт выдачи заказов
               - `manual` — используются ручные настройки
           enum:
@@ -6304,7 +6299,7 @@ components:
                     - `auto` — место возврата определяется автоматически
                     - `byWarehouse` — на склад WB
                     - `byPickupPoint` — на пункт выдачи заказов
-                    - `byCourier` — продавцу курьером. Всегда для товаров тех [предметов](https://dev.wildberries.ru/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
+                    - `byCourier` — продавцу курьером. Всегда для товаров тех [предметов](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
               changeable:
                 type: boolean
                 description: |

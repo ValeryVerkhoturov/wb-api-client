@@ -3,7 +3,7 @@ info:
   title: DBW Orders
   version: ordersdbw
   description: |-
-    Use DBW (Delivery WB) orders methods to:
+    Using DBW (Delivery WB) orders methods, you can:
     - get [assembly orders](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders) information, manage statuses, and cancel assembly orders
     - get, add, edit, and delete [label identifiers](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) for assembly orders
 
@@ -22,15 +22,15 @@ tags:
     </div>
 
     How to work with DBW assembly orders:
-    1. [Get a new assembly order](./orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrdersNew).
-    2. [Transfer it for assembly](./orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm).
-    3. After the assembly order is moved to assembly, [information about the courier](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersCourier) (phone, vehicle number) becomes available. To allow the courier to contact you, [link](./item-management#tag/sellerWarehouses/operation/putV3DbwWarehousesWarehouseIdContacts) your contacts to the warehouse. You can also [get](./item-management#tag/sellerWarehouses/operation/getV3DbwWarehousesWarehouseIdContacts) the current list of your contacts.
+    1. Get a [new] assembly order(./orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrdersNew).
+    2. Transfer it [to assembly](./orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm).
+    3. Get the [courier information](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersCourier) (phone, vehicle number). To allow the courier to contact you, [link](./item-management#tag/sellerWarehouses/operation/putV3DbwWarehousesWarehouseIdContacts) your contacts to the warehouse. You can also [get](./item-management#tag/sellerWarehouses/operation/getV3DbwWarehousesWarehouseIdContacts) the current list of your contacts.
     4. [Get](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStickers), print, and attach the stickers.
-    5. [Transfer to delivery](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver).
-    6. Waiting for the courier.
+    5. Transfer the assembly order [to delivery](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver).
+    6. Wait for the courier.
     7. The courier picks up the order and delivers it to the buyer.
     8. The buyer accepts or declines the order.
-    9. If the buyer accepts the order, the courier changes the assembly order status to `receive`. If the buyer declines, it is changed to `reject`.
+    9. If the buyer accepts the order, the courier changes the assembly order status to `receive`. If the buyer declines, the status is changed to `reject`.
 - name: DBW Label Identifiers
   x-displayName: DBW Label Identifiers
   description: ''
@@ -39,6 +39,12 @@ tags:
     <div class="description_auth">
       To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Marketplace</strong> category
     </div>
+
+    Using methods from this subsection, you can [get](./orders-dbw#tag/dbwLabelIdentifiers/operation/postV3DbwOrdersMetaDetails), [delete](./orders-dbw#tag/dbwLabelIdentifiers/operation/postV3DbwOrdersMetaDelete), and edit the label identifiers of [assembly orders](./orders-dbw#tag/dbwAssemblyOrders):
+      - [Labeling code Chestny ZNAK](./orders-dbw#tag/dbwLabelIdentifiers/operation/postV3DbwOrdersMetaSgtin)
+      - [UIN](./orders-dbw#tag/dbwLabelIdentifiers/operation/putV3DbwOrdersOrderIdMetaUin)
+      - [IMEI](./orders-dbw#tag/dbwLabelIdentifiers/operation/putV3DbwOrdersOrderIdMetaImei)
+      - [GTIN](./orders-dbw#tag/dbwLabelIdentifiers/operation/putV3DbwOrdersOrderIdMetaGtin)
 paths:
   /api/v3/dbw/orders/new:
     servers:

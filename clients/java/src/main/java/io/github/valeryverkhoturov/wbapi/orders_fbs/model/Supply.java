@@ -1,6 +1,6 @@
 /*
  * Заказы FBS
- * С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры - добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий - управлять [поставками](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies) - создавать, редактировать и удалять [пропуска](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) на склады WB Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs) по работе с **заказами FBS**  Узнать больше о заказах FBS можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d)
+ * С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры - добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий - управлять [поставками](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies) - создавать, редактировать и удалять [пропуска](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) на склады WB Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs) по работе с **заказами FBS**  Узнать больше о заказах FBS можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d)
  *
  * The version of the OpenAPI document: order
  *
@@ -46,12 +46,12 @@ public class Supply {
   @jakarta.annotation.Nullable
   private Boolean isB2b;
 
-  public static final String SERIALIZED_NAME_IS_PICKUP_POINT_DISPATCH_ALLOWED =
-      "isPickupPointDispatchAllowed";
+  public static final String SERIALIZED_NAME_IS_PICKUP_POINT_SHIPMENT_ALLOWED =
+      "isPickupPointShipmentAllowed";
 
-  @SerializedName(SERIALIZED_NAME_IS_PICKUP_POINT_DISPATCH_ALLOWED)
+  @SerializedName(SERIALIZED_NAME_IS_PICKUP_POINT_SHIPMENT_ALLOWED)
   @jakarta.annotation.Nullable
-  private Boolean isPickupPointDispatchAllowed;
+  private Boolean isPickupPointShipmentAllowed;
 
   public static final String SERIALIZED_NAME_DONE = "done";
 
@@ -342,25 +342,25 @@ public class Supply {
     this.isB2b = isB2b;
   }
 
-  public Supply isPickupPointDispatchAllowed(
-      @jakarta.annotation.Nullable Boolean isPickupPointDispatchAllowed) {
-    this.isPickupPointDispatchAllowed = isPickupPointDispatchAllowed;
+  public Supply isPickupPointShipmentAllowed(
+      @jakarta.annotation.Nullable Boolean isPickupPointShipmentAllowed) {
+    this.isPickupPointShipmentAllowed = isPickupPointShipmentAllowed;
     return this;
   }
 
   /**
    * Можно ли отгрузить заказ на ПВЗ: - &#x60;false&#x60; — нет - &#x60;true&#x60; — да
    *
-   * @return isPickupPointDispatchAllowed
+   * @return isPickupPointShipmentAllowed
    */
   @jakarta.annotation.Nullable
-  public Boolean getIsPickupPointDispatchAllowed() {
-    return isPickupPointDispatchAllowed;
+  public Boolean getIsPickupPointShipmentAllowed() {
+    return isPickupPointShipmentAllowed;
   }
 
-  public void setIsPickupPointDispatchAllowed(
-      @jakarta.annotation.Nullable Boolean isPickupPointDispatchAllowed) {
-    this.isPickupPointDispatchAllowed = isPickupPointDispatchAllowed;
+  public void setIsPickupPointShipmentAllowed(
+      @jakarta.annotation.Nullable Boolean isPickupPointShipmentAllowed) {
+    this.isPickupPointShipmentAllowed = isPickupPointShipmentAllowed;
   }
 
   public Supply done(@jakarta.annotation.Nullable Boolean done) {
@@ -648,7 +648,7 @@ public class Supply {
     Supply supply = (Supply) o;
     return Objects.equals(this.id, supply.id)
         && Objects.equals(this.isB2b, supply.isB2b)
-        && Objects.equals(this.isPickupPointDispatchAllowed, supply.isPickupPointDispatchAllowed)
+        && Objects.equals(this.isPickupPointShipmentAllowed, supply.isPickupPointShipmentAllowed)
         && Objects.equals(this.done, supply.done)
         && Objects.equals(this.createdAt, supply.createdAt)
         && Objects.equals(this.closedAt, supply.closedAt)
@@ -670,7 +670,7 @@ public class Supply {
     return Objects.hash(
         id,
         isB2b,
-        isPickupPointDispatchAllowed,
+        isPickupPointShipmentAllowed,
         done,
         createdAt,
         closedAt,
@@ -693,8 +693,8 @@ public class Supply {
     sb.append("class Supply {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    isB2b: ").append(toIndentedString(isB2b)).append("\n");
-    sb.append("    isPickupPointDispatchAllowed: ")
-        .append(toIndentedString(isPickupPointDispatchAllowed))
+    sb.append("    isPickupPointShipmentAllowed: ")
+        .append(toIndentedString(isPickupPointShipmentAllowed))
         .append("\n");
     sb.append("    done: ").append(toIndentedString(done)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
@@ -734,7 +734,7 @@ public class Supply {
     openapiFields = new HashSet<String>();
     openapiFields.add("id");
     openapiFields.add("isB2b");
-    openapiFields.add("isPickupPointDispatchAllowed");
+    openapiFields.add("isPickupPointShipmentAllowed");
     openapiFields.add("done");
     openapiFields.add("createdAt");
     openapiFields.add("closedAt");

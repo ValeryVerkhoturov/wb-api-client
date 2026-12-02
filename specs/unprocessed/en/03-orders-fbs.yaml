@@ -5,13 +5,13 @@ info:
   description: |+
     <div class="api-block">
 
-    Use the FBS Orders (Fulfillment by Seller) methods to:
+    Using the FBS Orders (Fulfillment by Seller) methods, you can:
       - get information about [assembly orders](/openapi/orders-fbs#tag/fbsAssemblyOrders) and their statuses, cancel assembly orders, and get stickers
       - get, add, edit, and delete [label identifiers](/openapi/orders-fbs#tag/fbsLabelIdentifiers) for assembly orders
       - manage [supplies](/openapi/orders-fbs#tag/fbsSupplies)
       - create, edit, and delete [passes](/openapi/orders-fbs#tag/fbsPasses) to WB warehouses
 
-    You can test the FBS order methods in the [sandbox](/en/sandbox). Also you can use [special methods](/en/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) in the sandbox for emulating user actions
+    You can test the FBS order methods in the [sandbox](/en/sandbox). Also you can use [special methods](/en/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) in the sandbox for emulating user actions.
 
     </div>
 
@@ -32,6 +32,16 @@ tags:
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Marketplace</strong> category
       </div>
+
+      When a buyer orders an item, the seller receives an **assembly order**. An assembly order always contains 1 unit of the item. If a buyer orders 10 units of the same item in a single cart, the seller will receive 10 assembly orders. They can be grouped by the same `orderUid`.
+
+      To work with FBS assembly orders:
+      1. [Get new assembly orders](./orders-fbs#tag/fbsAssemblyOrders/operation/getV3OrdersNew).
+      2. [Create a supply and add assembly orders to it](./orders-fbs#tag/fbsSupplies).
+      3. [Get stickers](./orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStickers) for the assembly orders, print them, and label the assembly orders.
+      4. If necessary, add to the assembly orders a [labeling code Chestny ZNAK](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaSgtin), [UIN](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaUin), [IMEI](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaImei), [GTIN](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaGtin), [item expiration date](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaExpiration) or [customs declaration number](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaCustomsDeclaration).
+      5. If the supply is delivered to an order pickup point, go to step 3 of the [instructions](./orders-fbs#tag/fbsSupplies). If it is delivered to a WB warehouse, go to step 6.
+      6. [Check](./orders-fbs#tag/fbsPasses/operation/getV3PassesOffices) whether a pass is required for the warehouse the supply will go to. If one is needed, [create](./orders-fbs#tag/fbsPasses/operation/postV3Passes) a pass.
   - name: FBS Label Identifiers
     x-displayName: FBS Label Identifiers
     description: ''
@@ -41,7 +51,7 @@ tags:
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Marketplace</strong> category
       </div>
 
-      With these methods, you can [get](./orders-fbs#tag/fbsLabelIdentifiers/operation/postV3OrdersMeta), [delete](./orders-fbs#tag/fbsLabelIdentifiers/operation/deleteV3OrdersOrderIdMeta) and edit the label identifiers of [assembly orders](./orders-fbs#tag/fbsAssemblyOrders):
+      Using methods from this subsection, you can [get](./orders-fbs#tag/fbsLabelIdentifiers/operation/postV3OrdersMeta), [delete](./orders-fbs#tag/fbsLabelIdentifiers/operation/deleteV3OrdersOrderIdMeta) and edit the label identifiers of [assembly orders](./orders-fbs#tag/fbsAssemblyOrders):
         - [Labeling code Chestny ZNAK](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaSgtin)
         - [UIN](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaUin)
         - [IMEI](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaImei)
@@ -49,7 +59,7 @@ tags:
         - [Expiration date](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaExpiration)
         - [Customs declaration number](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaCustomsDeclaration)
 
-      Specifying label identifiers for the assembly order in the sandbox is optional
+      Specifying label identifiers for the assembly orders in the sandbox is optional
   - name: FBS Supplies
     x-displayName: FBS Supplies
     description: ''
@@ -58,21 +68,23 @@ tags:
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Marketplace</strong> category
       </div>
-      Work order:
-      <div class="description_important">
-        Items 3-5 must be completed when delivering a supply to a pickup point
+
+      To work with the supplies:
+
+        <div class="description_important">
+          Items 3-5 must be completed when delivering a supply to an order pickup point.
         </div>
 
         1. [Create a new supply](./orders-fbs#tag/fbsSupplies/operation/postV3Supplies). The ID of the created supply will be returned in the format `WB-GI-1234567`.
-        1. In the current new supply, [add assembly orders](./orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdOrders) that you will transport to the warehouse or pickup point. When adding assembly order to the supply, they will be moved to the `confirm` status — in assembly.
+        1. In the current new supply, [add assembly orders](./orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdOrders) that you will transport to the warehouse or pickup point. When adding assembly orders to the supply, they will be moved to the `confirm` status — in assembly.
         1. [Set the supply dispatch method](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod). To do this, get the [list of supply dispatch points](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints). Available only for sellers from the Russian Federation.<br>
         
         1. [Create a shipping unit in the supply](./orders-fbs#tag/fbsSupplies/operation/postV3SuppliesSupplyIdTrbx).
         1. [Check the list of shipping units](./orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx).
-        1. [Get the shipping unit stickers](./orders-fbs#tag/fbsSupplies/operation/postV3SuppliesSupplyIdTrbxStickers), print them out and affix the stickers to the shipping units according to the orders distributed in them.
-        1. After the supply has been equipped with the necessary assembly orders, it must [be handed over for delivery](./orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver). If the supply is not handed over for delivery, accepting the first item at the pickup point will automatically close the supply. When handing over assembly order for delivery, they will automatically be assembled and moved to the `complete` status — in delivery.
+        1. [Get the shipping unit stickers](./orders-fbs#tag/fbsSupplies/operation/postV3SuppliesSupplyIdTrbxStickers), print them out and affix the stickers to the shipping units.
+        1. After the supply has been equipped with the necessary assembly orders, it must [be handed over for delivery](./orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver). If the supply was not handed over for delivery, it will close automatically when its QR code is scanned or when the first item is accepted at the pickup point. When assembly orders are handed over for delivery, they will automatically be assembled and moved to the `complete` status — in delivery.
         
-        1. If a supply was scanned at the acceptance point but still has unscanned items, after a certain time, you must deliver them again. Check [all assembly order requiring redispatch at this time](./orders-fbs#tag/fbsAssemblyOrders/operation/getV3SuppliesOrdersReshipment). [These assembly order can be transferred to another active supply](./orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdOrders). The assembly order will also be moved to the `confirm` status — in assembly.
+        1. If a supply was scanned at the acceptance point but still has unscanned items, after a certain time, you must deliver them again. Check [all assembly orders requiring redispatch at this time](./orders-fbs#tag/fbsAssemblyOrders/operation/getV3SuppliesOrdersReshipment). [These assembly orders can be transferred to another active supply](./orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdOrders). The assembly order will also be moved to the `confirm` status — in assembly.
 
         You can also:
         - [remove a shipping unit from the supply](./orders-fbs#tag/fbsSupplies/operation/deleteV3SuppliesSupplyIdTrbx), but only while the supply is still in assembly
@@ -80,6 +92,7 @@ tags:
         - get information [about all the seller supplies](./orders-fbs#tag/fbsSupplies/operation/getV3Supplies) or [about a specific supply](./orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId)
         - [delete a supply](./orders-fbs#tag/fbsSupplies/operation/deleteV3SuppliesSupplyId) provided that it is active and not tied to any assembly orders
         - [move assembly orders between active supplies](./orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdOrders). You cannot move an assembly order from a supply that is already closed, unless it requires redispatch
+        - [transfer assembly orders from delivery to assembly](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesSupplyIdOrdersTransfer)
         - [get the supply's QR code](./orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdBarcode) in SVG, ZPL, or PNG formats. Available only after the supply has been handed over for delivery
   - name: FBS Passes
     x-displayName: FBS Passes
@@ -89,6 +102,13 @@ tags:
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Marketplace</strong> category
       </div>
+
+      Using the methods in this subsection, you can:
+        - get the [list of WB warehouses that require a pass](./orders-fbs#tag/fbsPasses/operation/getV3PassesOffices)
+        - get the [list of passes](./orders-fbs#tag/fbsPasses/operation/getV3Passes)
+        - [create new passes](./orders-fbs#tag/fbsPasses/operation/postV3Passes)
+        - [update passes](./orders-fbs#tag/fbsPasses/operation/putV3PassesPassId)
+        - [delete passes](./orders-fbs#tag/fbsPasses/operation/deleteV3PassesPassId)
   - name: Auto-return Settings
     x-displayName: Auto-return Settings
     description: ''
@@ -98,10 +118,10 @@ tags:
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Marketplace</strong> category
       </div>
 
-      With these methods, you can manage [auto-return settings](https://seller.wildberries.ru/marketplace-settings) for small-sized items:
-        - [get](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturns) and [update](/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturns) seller auto-return settings
-        - [get](./orders-fbs#tag/autoreturnSettings/operation/postV3FbsSettingsAutoreturnsItems) and [update](/openapi/orders-fbs#tag/autoreturnSettings/operation/patchV3FbsSettingsAutoreturnsItems) item auto-return settings
-        - get [list of subcategories that can not be returned to WB warehouses](/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted)
+      Using methods from this subsection, you can manage [auto-return settings](https://seller.wildberries.ru/marketplace-settings) for small-sized items:
+        - [get](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturns) and [update](./orders-fbs#tag/autoreturnSettings/operation/patchV3FbsSettingsAutoreturns) seller auto-return settings
+        - [get](./orders-fbs#tag/autoreturnSettings/operation/postV3FbsSettingsAutoreturnsItems) and [update](./orders-fbs#tag/autoreturnSettings/operation/patchV3FbsSettingsAutoreturnsItems) item auto-return settings
+        - get the [list of subcategories that are not stored in WB warehouses](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted)
 paths:
   /api/v3/passes/offices:
     servers:
@@ -313,6 +333,8 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - id
                 properties:
                   id:
                     type: integer
@@ -577,6 +599,8 @@ paths:
               schema:
                 type: object
                 nullable: false
+                required:
+                  - orders
                 properties:
                   orders:
                     type: array
@@ -663,6 +687,9 @@ paths:
               schema:
                 type: object
                 nullable: false
+                required:
+                  - next
+                  - orders
                 properties:
                   next:
                     $ref: '#/components/schemas/Next'
@@ -790,12 +817,20 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - orders
                 properties:
                   orders:
                     type: array
                     nullable: false
                     items:
                       type: object
+                      required:
+                        - supplierStatus
+                        - wbStatus
+                        - isCancellable
+                        - isTransferable
+                        - id
                       properties:
                         id:
                           type: integer
@@ -927,12 +962,17 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - orders
                 properties:
                   orders:
                     description: Assembly orders list
                     type: array
                     items:
                       type: object
+                      required:
+                        - supplyID
+                        - orderID
                       properties:
                         supplyID:
                           description: Supply ID
@@ -995,7 +1035,7 @@ paths:
 
         <div class="description_important">
         You can cancel an assembly order before it is handed over to Wildberries.
-        To check whether an assembly order can be canceled, use the method for getting <a href ="/en/docs/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus">assembly order statuses</a> and the <code>isCancellable</code> field.
+        To check whether an assembly order can be canceled, use the method for getting <a href ="./orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus">assembly order statuses</a> and the <code>isCancellable</code> field.
         </div>
 
         <div class="description_limit">
@@ -1142,6 +1182,8 @@ paths:
           application/json:
             schema:
               type: object
+              required:
+                - orders
               properties:
                 orders:
                   type: array
@@ -1159,12 +1201,20 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - stickers
                 properties:
                   stickers:
                     type: array
                     nullable: false
                     items:
                       type: object
+                      required:
+                        - partA
+                        - partB
+                        - barcode
+                        - file
+                        - orderId
                       properties:
                         orderId:
                           type: integer
@@ -1276,6 +1326,7 @@ paths:
 
         </div>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -1297,12 +1348,17 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - stickers
                 properties:
                   stickers:
                     type: array
                     nullable: false
                     items:
                       type: object
+                      required:
+                        - orderId
+                        - status
                       properties:
                         orderId:
                           type: integer
@@ -1453,12 +1509,17 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - orders
                 properties:
                   orders:
                     type: array
                     description: Assembly orders list
                     items:
                       type: object
+                      required:
+                        - statuses
+                        - orderID
                       properties:
                         deliveryDate:
                           type: string
@@ -1469,6 +1530,9 @@ paths:
                           type: array
                           items:
                             type: object
+                            required:
+                              - date
+                              - code
                             properties:
                               date:
                                 type: string
@@ -1526,7 +1590,7 @@ paths:
                                     - `accepted_at_wb_sc` — Accepted by the WB SC
                                     - `canceled` — Canceled
                                     - `failed_to_reach_client` — Could not reach the client
-                                example: SORTED
+                                example: sorted
                         orderID:
                           description: Assembly order ID
                           type: integer
@@ -1681,7 +1745,7 @@ paths:
             maximum: 12
         - name: next
           in: query
-          description: Pagination parameter. Sets the value from which to retrieve the next batch. It should start at 0 to get the full list of data. For the subsequent requests, you must take the value from the `next` field in the response.
+          description: Pagination parameter. Sets the value from which to get the next batch. It should start at 0 to get the full list of data. For the subsequent requests, you must take the value from the `next` field in the response.
           required: true
           example: 0
           schema:
@@ -2625,6 +2689,8 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - id
                 properties:
                   id:
                     type: string
@@ -2699,6 +2765,9 @@ paths:
               schema:
                 type: object
                 nullable: false
+                required:
+                  - next
+                  - supplies
                 properties:
                   next:
                     $ref: '#/components/schemas/Next'
@@ -2765,7 +2834,7 @@ paths:
 
         <div class="description_important">
           You can add any assembly orders that arrived at the same warehouse to an empty supply.<br>
-          The supply acquires the attributes of the first assembly order added to it from the <a href="/en/docs/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId">fields</a>:
+          The supply acquires the attributes of the first assembly order added to it from the <a href="/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId">fields</a>:
           <ul>
             <li><code>crossBorderType</code> — crossborder or non-crossborder</li>
             <li><code>cargoType</code> — dimensional type</li>
@@ -3546,6 +3615,9 @@ paths:
               schema:
                 type: object
                 nullable: false
+                required:
+                  - barcode
+                  - file
                 properties:
                   barcode:
                     type: string
@@ -3643,6 +3715,8 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - trbxes
                 properties:
                   trbxes:
                     type: array
@@ -3734,6 +3808,8 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - trbxIds
                 properties:
                   trbxIds:
                     type: array
@@ -3919,6 +3995,8 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - stickers
                 properties:
                   stickers:
                     type: array
@@ -4017,7 +4095,7 @@ paths:
                     nullable: false
                     description: |
                       Auto-return type:
-                        - `allToWarehouse` — all items are sent to the WB warehouse, except for items of [subcategories](/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted) that are automatically returned to the pickup point
+                        - `allToWarehouse` — all items are sent to the WB warehouse, except for items of [subcategories](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted) that are automatically returned to the pickup point
                         - `allToPickupPoint` — all items are sent to the pickup point
                         - `manual` — manual settings are used
                     enum:
@@ -4090,7 +4168,7 @@ paths:
                   example: allToWarehouse
                   description: |
                     Auto-return type for small-sized items:
-                      - `allToWarehouse` — send all items to WB warehouse, except for items of [subcategories](/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted) that are automatically returned to the pickup point
+                      - `allToWarehouse` — send all items to WB warehouse, except for items of [subcategories](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted) that are automatically returned to the pickup point
                       - `allToPickupPoint` — send all items to the pickup point
                       - `manual` — use manual settings
                   enum:
@@ -4223,7 +4301,7 @@ paths:
                             - `auto` — return location is determined automatically
                             - `byWarehouse` — to WB warehouse
                             - `byPickupPoint` — to pickup point
-                            - `byCourier` — by courier to the seller. Always for items of [subcategories](/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted) that are automatically returned to the pickup point
+                            - `byCourier` — by courier to the seller. Always for items of [subcategories](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted) that are automatically returned to the pickup point
                         changeable:
                           type: boolean
                           description: |
@@ -4438,7 +4516,7 @@ paths:
       parameters:
         - name: next
           in: query
-          description: Pagination parameter. Sets the value from which to retrieve the next batch. It should start at 0 to get the full list of data. For the subsequent requests, you must take the value from the `next` field in the response.
+          description: Pagination parameter. Sets the value from which to get the next batch. It should start at 0 to get the full list of data. For the subsequent requests, you must take the value from the `next` field in the response.
           required: true
           example: 0
           schema:
@@ -4554,7 +4632,7 @@ components:
       schema:
         type: integer
         format: int64
-      description: Pagination parameter. Sets the value from which to retrieve the next batch. It should start at 0 to get the full list of data. For the subsequent requests, you must take the value from the `next` field in the response.
+      description: Pagination parameter. Sets the value from which to get the next batch. It should start at 0 to get the full list of data. For the subsequent requests, you must take the value from the `next` field in the response.
     Limit:
       name: limit
       in: query
@@ -4985,6 +5063,8 @@ components:
             timestamp: '2024-09-30T06:52:38Z'
   schemas:
     v3.TransferOrdersToAssemblyResponse:
+      required:
+        - transferredOrders
       properties:
         transferredOrders:
           items:
@@ -5087,6 +5167,8 @@ components:
           description: Cross-border order information
           type: object
           nullable: true
+          required:
+            - parcel
           properties:
             parcel:
               description: Parcel ID
@@ -5117,6 +5199,8 @@ components:
         options:
           description: Order options
           type: object
+          required:
+            - isB2B
           properties:
             isB2B:
               description: |
@@ -5235,6 +5319,8 @@ components:
           type: integer
     v3.SupplyOrderIDsAPI:
       type: object
+      required:
+        - orderIds
       properties:
         orderIds:
           type: array
@@ -5250,6 +5336,10 @@ components:
     PassOffice:
       type: object
       description: Office details, for which a pass is required
+      required:
+        - name
+        - address
+        - id
       properties:
         name:
           type: string
@@ -5424,10 +5514,41 @@ components:
       example: 13833711
     Order:
       type: object
+      required:
+        - address
+        - scanPrice
+        - comment
+        - deliveryType
+        - supplyId
+        - trackNumber
+        - officeId
+        - orderUid
+        - article
+        - colorCode
+        - rid
+        - createdAt
+        - offices
+        - skus
+        - id
+        - warehouseId
+        - nmId
+        - chrtId
+        - price
+        - convertedPrice
+        - currencyCode
+        - convertedCurrencyCode
+        - cargoType
+        - crossBorderType
+        - isZeroOrder
+        - options
       properties:
         address:
           type: object
           nullable: true
+          required:
+            - fullAddress
+            - longitude
+            - latitude
           description: Exact buyer's address for delivery, if applicable. Some of the fields may be empty due to the specifics of the address.
           properties:
             fullAddress:
@@ -5610,6 +5731,8 @@ components:
         options:
           type: object
           description: Order options
+          required:
+            - isB2B
           properties:
             isB2B:
               type: boolean
@@ -5620,6 +5743,22 @@ components:
     Supply:
       type: object
       required:
+        - closedAt
+        - scanDt
+        - destinationOfficeId
+        - crossBorderType
+        - isB2b
+        - shippingPointId
+        - waybillUuid
+        - shippingDt
+        - shippingType
+        - id
+        - name
+        - createdAt
+        - recommendedWhId
+        - cargoType
+        - done
+        - isPickupPointShipmentAllowed
         - spotAvailable
       properties:
         id:
@@ -5635,7 +5774,7 @@ components:
               - `true` — B2B sale
               - `false` — not B2B sale
               - `null` — no value, no assembly orders added to the supply
-        isPickupPointDispatchAllowed:
+        isPickupPointShipmentAllowed:
           type: boolean
           nullable: false
           example: true
@@ -5747,10 +5886,45 @@ components:
               - `false` — no
     OrderNew:
       type: object
+      required:
+        - address
+        - scanPrice
+        - salePrice
+        - requiredMeta
+        - optionalMeta
+        - deliveryType
+        - comment
+        - officeId
+        - finalPrice
+        - convertedFinalPrice
+        - orderUid
+        - article
+        - colorCode
+        - rid
+        - createdAt
+        - offices
+        - skus
+        - id
+        - warehouseId
+        - nmId
+        - chrtId
+        - price
+        - convertedPrice
+        - currencyCode
+        - convertedCurrencyCode
+        - cargoType
+        - crossBorderType
+        - isZeroOrder
+        - isPickupPointShipmentAllowed
+        - options
       properties:
         address:
           type: object
           nullable: true
+          required:
+            - fullAddress
+            - longitude
+            - latitude
           example: null
           description: |
             Exact buyer address for delivery. <br>
@@ -5968,7 +6142,7 @@ components:
               - `false` — the order is made for a item with a non-zero inventory
               - `true` — the order is made for a item with zero inventory. Such an order can be canceled without a cancellation fee
           example: false
-        isPickupPointDispatchAllowed:
+        isPickupPointShipmentAllowed:
           type: boolean
           nullable: false
           example: true
@@ -5979,6 +6153,8 @@ components:
         options:
           type: object
           description: Order options
+          required:
+            - isB2B
           properties:
             isB2B:
               type: boolean
@@ -5988,6 +6164,8 @@ components:
                   - `true` — B2B sale
     SupplyTrbx:
       type: object
+      required:
+        - id
       properties:
         id:
           description: Shipping unit ID
@@ -5995,6 +6173,9 @@ components:
           example: WB-TRBX-1234567
     TrbxStickers:
       type: object
+      required:
+        - barcode
+        - file
       properties:
         barcode:
           type: string
@@ -6009,6 +6190,10 @@ components:
       description: Assembly order label identifiers
       items:
         type: object
+        required:
+          - key
+          - value
+          - decision
         properties:
           key:
             type: string
@@ -6123,6 +6308,8 @@ components:
             - 234567
             - 345678
     v3.OrdersMetaAPI:
+      required:
+        - orders
       properties:
         orders:
           items:
@@ -6131,6 +6318,9 @@ components:
       type: object
     v3.OrderMetaAPI:
       type: object
+      required:
+        - metaDetails
+        - id
       properties:
         id:
           type: integer
@@ -6142,6 +6332,16 @@ components:
     Pass:
       type: object
       description: Seller pass details
+      required:
+        - firstName
+        - dateEnd
+        - lastName
+        - carModel
+        - carNumber
+        - officeName
+        - officeAddress
+        - officeId
+        - id
       properties:
         firstName:
           type: string
@@ -6191,6 +6391,12 @@ components:
           description: Pass ID
           example: 1
     CrossborderTurkeyClientInfo:
+      required:
+        - fullName
+        - firstName
+        - lastName
+        - middleName
+        - orderID
       properties:
         firstName:
           type: string
@@ -6212,15 +6418,9 @@ components:
           type: integer
           description: Order number
           example: 134567
-        phone:
-          type: string
-          description: Phone number for contacting the client
-          example: '79871234567'
-        phoneCode:
-          type: string
-          description: Not used
-          example: '0'
     CrossborderTurkeyClientInfoResp:
+      required:
+        - orders
       properties:
         orders:
           description: Client information for Cross-Border orders from Turkey

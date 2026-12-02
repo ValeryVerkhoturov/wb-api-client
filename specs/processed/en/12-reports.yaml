@@ -3,7 +3,16 @@ info:
   title: Reports
   version: reports
   description: |-
-    Reports on items, retentions, and paid storage
+    Using methods from this section, you can get:
+    - [main reports](https://dev.wildberries.ru/openapi/reports#tag/mainReports)
+    - [warehouses inventory](https://dev.wildberries.ru/openapi/reports#tag/warehousesInventoryReport) reports
+    - [items with mandatory labeling](https://dev.wildberries.ru/openapi/reports#tag/reportOnItemsWithMandatoryLabeling) reports
+    - [retentions](https://dev.wildberries.ru/openapi/reports#tag/retentionReports) reports
+    - [acceptance expenses](https://dev.wildberries.ru/openapi/reports#tag/acceptanceExpenses) reports
+    - [paid storage](https://dev.wildberries.ru/openapi/reports#tag/paidStorage) reports
+    - [share of brand in sales](https://dev.wildberries.ru/openapi/reports#tag/shareOfBrandInSales) reports
+    - [blocked items](https://dev.wildberries.ru/openapi/reports#tag/blockedItems) reports
+    - [returns and item movement](https://dev.wildberries.ru/openapi/reports#tag/returnsAndItemMovementReport) reports
   x-file-name: reports
 security:
 - BearerAuth: []
@@ -16,6 +25,10 @@ tags:
     <div class="description_auth">
       To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Statistics</strong> category
     </div>
+
+    Using methods from this subsection, you can get statistics on:
+      - [orders](./reports#tag/mainReports/operation/getV1SupplierOrders)
+      - [sales](./reports#tag/mainReports/operation/getV1SupplierSales)
 
     You can save the main reports in <a href="/en/knowledge-base/articles/019d49a4-650c-7b04-9596-ba441936f9d3">sheets format</a>
 - name: Warehouses Inventory Report
@@ -47,6 +60,13 @@ tags:
     <div class="description_auth">
       To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Analytics</strong> category
     </div>
+
+    Using methods from this subsection, you can get reports on [retentions](https://seller.wildberries.ru/analytics-reports/dimensions-penalties):
+      - [logistics and storage costs multiplier](./reports#tag/retentionReports/operation/getV1MeasurementPenalties)
+      - [warehouse measurements](./reports#tag/retentionReports/operation/getV1WarehouseMeasurements)
+      - [substitutions and incorrect attachments](./reports#tag/retentionReports/operation/getV1Deductions)
+      - [self-purchases](./reports#tag/retentionReports/operation/getV1AnalyticsAntifraudDetails)
+      - [item labeling](./reports#tag/retentionReports/operation/getV1AnalyticsGoodsLabeling)
 - name: Acceptance Expenses
   x-displayName: Acceptance Expenses
   description: ''
@@ -71,9 +91,9 @@ tags:
 
     To get the report:
 
-      1. [Generate the report](./reports#tag/paidStorage/operation/getV1PaidStorage)
+      1. [Generate the report](./reports#tag/paidStorage/operation/getV1PaidStorage).
       2. Check if the report is generated with [Check the status](./reports#tag/paidStorage/operation/getV1PaidStorageTasksTaskIdStatus) method. Generated report is available during 2 hours.
-      3. [Get the report](./reports#tag/paidStorage/operation/getV1PaidStorageTasksTaskIdDownload)
+      3. [Get the report](./reports#tag/paidStorage/operation/getV1PaidStorageTasksTaskIdDownload).
 - name: Share of Brand in Sales
   x-displayName: Share of Brand in Sales
   description: ''
@@ -83,13 +103,11 @@ tags:
       To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Analytics</strong> category
     </div>
 
-    [Reports](https://seller.wildberries.ru/analytics-reports/brand-share) on the seller brand share in sales.
+    To [get](./reports#tag/shareOfBrandInSales/operation/getV1AnalyticsBrandShare) the report on the [seller brand share in sales](https://seller.wildberries.ru/analytics-reports/brand-share), use the methods:
+      - [seller brands](./reports#tag/shareOfBrandInSales/operation/getV1AnalyticsBrandShareBrands)
+      - [parent categories of the brand](./reports#tag/shareOfBrandInSales/operation/getV1AnalyticsBrandShareParentSubjects)
 
-    To [obtain a report](./reports#tag/shareOfBrandInSales/operation/getV1AnalyticsBrandShare), you will need:
-    1. [Brand names](./reports#tag/shareOfBrandInSales/operation/getV1AnalyticsBrandShareBrands).
-    2. [ID and names of categories](./reports#tag/shareOfBrandInSales/operation/getV1AnalyticsBrandShareParentSubjects).
-
-    You can get a report for a maximum of one year
+    You can get a report for a maximum of 365 days
 - name: Blocked Items
   x-displayName: Blocked Items
   description: ''

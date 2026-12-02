@@ -1,6 +1,6 @@
 /*
  * Тарифы
- * Узнать больше о тарифах можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/material/fees-site-section)  В разделе описаны методы получения: 1. [Комиссий](https://dev.wildberries.ru/openapi/rates#tag/fees) 2. [Тарифов на поставку](https://dev.wildberries.ru/openapi/rates#tag/supplyRates) 3. [Тарифов на остаток](https://dev.wildberries.ru/openapi/rates#tag/stockRates) 4. [Тарифов на возврат товаров продавцу](https://dev.wildberries.ru/openapi/rates#tag/returnCostToSeller)
+ * Узнать больше о тарифах можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/material/fees-site-section)  С помощью методов этого раздела вы можете получить: - [комиссии](https://dev.wildberries.ru/openapi/rates#tag/fees) - [тарифы на поставку](https://dev.wildberries.ru/openapi/rates#tag/supplyRates) - [тарифы на остаток](https://dev.wildberries.ru/openapi/rates#tag/stockRates) - [тарифы на возврат товаров продавцу](https://dev.wildberries.ru/openapi/rates#tag/returnCostToSeller)
  *
  * The version of the OpenAPI document: rates
  *
@@ -16,7 +16,7 @@ package io.github.valeryverkhoturov.wbapi.rates;
     value = "org.openapitools.codegen.languages.JavaClientCodegen",
     comments = "Generator version: 7.10.0")
 public class Configuration {
-  public static final String VERSION = "5.0.0";
+  public static final String VERSION = "6.0.0";
 
   private static ApiClient defaultApiClient = new ApiClient();
 

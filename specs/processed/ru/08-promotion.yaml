@@ -5,13 +5,14 @@ info:
   description: |-
     Узнать больше о маркетинге и продвижении можно в [справочном центре](https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e)
 
-    Методы маркетинга и продвижения позволяют:
-    1. Получать информацию о кампаниях [продвижения](https://dev.wildberries.ru/openapi/promotion#tag/campaigns) и [медиакампаниях](https://dev.wildberries.ru/openapi/promotion#tag/media)
-    2. [Создавать](https://dev.wildberries.ru/openapi/promotion#tag/creatingCampaigns) и [управлять](https://dev.wildberries.ru/openapi/promotion#tag/campaignManagement) кампаниями
-    3. Управлять [финансами](https://dev.wildberries.ru/openapi/promotion#tag/finances) кампаний
-    4. Выгружать [статистику](https://dev.wildberries.ru/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний
-    5. Работать с [календарём акций](https://dev.wildberries.ru/openapi/promotion#tag/promoCalendar)
-    Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.
+    С помощью методов этого раздела вы можете:
+    - получать информацию о кампаниях [продвижения](https://dev.wildberries.ru/openapi/promotion#tag/campaigns) и [медиакампаниях](https://dev.wildberries.ru/openapi/promotion#tag/media)
+    - [создавать](https://dev.wildberries.ru/openapi/promotion#tag/creatingCampaigns) кампании
+    - [управлять](https://dev.wildberries.ru/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](https://dev.wildberries.ru/openapi/promotion#tag/finances) кампаний
+    - настраивать [поисковые кластеры](https://dev.wildberries.ru/openapi/promotion#tag/searchClusters) кампаний
+    - выгружать [статистику](https://dev.wildberries.ru/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний
+    - работать с [календарём акций](https://dev.wildberries.ru/openapi/promotion#tag/promoCalendar)
+    Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.
   x-file-name: promotion
 security:
 - BearerAuth: []
@@ -25,9 +26,9 @@ tags:
       Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Продвижение</strong>
     </div>
 
-    Методы получения:
-      - [списков рекламных кампаний](./promotion#tag/campaigns/operation/getV1PromotionCount)
-      - [информации о кампаниях](./promotion#tag/campaigns/operation/getV3Adverts)
+    С помощью методов этого подраздела вы можете получить:
+      - [списки рекламных кампаний](./promotion#tag/campaigns/operation/getV1PromotionCount)
+      - [информацию о кампаниях](./promotion#tag/campaigns/operation/getV3Adverts)
 - name: Создание кампаний
   x-displayName: Создание кампаний
   description: ''
@@ -37,10 +38,10 @@ tags:
       Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Продвижение</strong>
     </div>
 
-    Метод создания кампаний с [единой или ручной](./promotion#tag/creatingCampaigns/operation/postV2SeacatSaveAd) ставкой, а также получения:
-      1. [Минимальных ставок для карточек товаров](./promotion#tag/creatingCampaigns/operation/postV1BidsMin)
-      2. [Предметов для кампаний](./promotion#tag/creatingCampaigns/operation/getV1SupplierSubjects)
-      3. [Карточек товаров для кампаний](./promotion#tag/creatingCampaigns/operation/postV2SupplierNms)
+    С помощью методов этого подраздела, вы можете [создать кампанию](./promotion#tag/creatingCampaigns/operation/postV2SeacatSaveAd) и получить:
+      - [минимальные ставки для карточек товаров](./promotion#tag/creatingCampaigns/operation/postV1BidsMin)
+      - [предметы для кампаний](./promotion#tag/creatingCampaigns/operation/getV1SupplierSubjects)
+      - [карточки товаров для кампаний](./promotion#tag/creatingCampaigns/operation/postV2SupplierNms)
 - name: Управление кампаниями
   x-displayName: Управление кампаниями
   description: ''
@@ -51,16 +52,18 @@ tags:
     </div>
 
     С помощью методов управления кампаниями вы можете:
-      1. [Удалить](./promotion#tag/campaignManagement/operation/getV0Delete) кампанию
-      2. [Переименовать](./promotion#tag/campaignManagement/operation/getV0Delete) кампанию
-      3. [Запустить](./promotion#tag/campaignManagement/operation/getV0Start) кампанию
-      4. [Поставить кампанию на паузу](./promotion#tag/campaignManagement/operation/getV0Pause)
-      5. [Завершить](./promotion#tag/campaignManagement/operation/getV0Stop) кампанию
-      6. Получить [список рекомендуемых ставок](./promotion#tag/campaignManagement/operation/getV0BidsRecommendations)
-      7. Получить [конфигурационные значения продвижения](./promotion#tag/campaignManagement/operation/getV1Config)
-      8. Изменить [ставки в кампаниях](./promotion#tag/campaignManagement/operation/patchV1Bids)
-      9. Изменить [список карточек товаров в кампаниях](./promotion#tag/campaignManagement/operation/patchV0AuctionNms)
-      10. Изменить [места размещения в кампаниях с ручной ставкой](./promotion#tag/campaignManagement/operation/putV0AuctionPlacements)
+      - [удалять](./promotion#tag/campaignManagement/operation/getV0Delete) кампанию
+      - [изменять название](./promotion#tag/campaignManagement/operation/getV0Delete) кампании
+      - [запускать](./promotion#tag/campaignManagement/operation/getV0Start) кампанию
+      - [ставить кампанию на паузу](./promotion#tag/campaignManagement/operation/getV0Pause)
+      - [завершать](./promotion#tag/campaignManagement/operation/getV0Stop) кампанию
+      - изменять [список карточек товаров в кампаниях](./promotion#tag/campaignManagement/operation/patchV0AuctionNms)
+      - получать [конфигурационные значения продвижения](./promotion#tag/campaignManagement/operation/getV1Config)
+      - получать [список рекомендуемых ставок](./promotion#tag/campaignManagement/operation/getV0BidsRecommendations)
+      - менять [ставки в кампаниях](./promotion#tag/campaignManagement/operation/patchV1Bids)
+      - настраивать [места размещения в кампаниях с ручной ставкой](./promotion#tag/campaignManagement/operation/putV0AuctionPlacements)
+      - получать [настройки дневных лимитов](./promotion#tag/campaignManagement/operation/getV0DailyLimits) кампаний
+      - настраивать [дневные лимиты](./promotion#tag/campaignManagement/operation/putV0DailyLimits) кампаний
 - name: Поисковые кластеры
   x-displayName: Поисковые кластеры
   description: ''
@@ -70,9 +73,7 @@ tags:
       Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Продвижение</strong>
     </div>
 
-    **Поисковые кластеры**<br><br>
-
-    **Кластер запросов** — это сгруппированный список запросов, по которым покупатели ищут товары на WB. В кластер входят:
+    **Поисковый кластер** — это сгруппированный список запросов, по которым покупатели ищут товары на WB. В кластер входят:
       - синонимы
       - запросы в разном роде: мужской, женский, средний
       - запросы с опечатками
@@ -81,13 +82,18 @@ tags:
 
     Например, в кластер `футболка мужская` войдут также запросы `футболка мужкая`, `футболки мужские с рукавом`, `футболки мужские` и другие похожие словосочетания.<br><br>
 
-    Чтобы получить кластеры, по которым уже были показы, используйте метод [статистики поисковых запросов](./promotion#tag/statistics/operation/postV0NormqueryStats).<br><br>
+    С помощью методов этого подраздела вы можете:
+      - получить [статистику поисковых запросов](./promotion#tag/statistics/operation/postV0NormqueryStats), по которым уже были показы
+      - проверить [списки активных и неактивных поисковых кластеров](./promotion#tag/searchClusters/operation/postV0NormqueryList)
+      - установить [ставки](./promotion#tag/searchClusters/operation/postV1NormqueryBids) для кампаний с ручной ставкой
+      - установить [ставки в валюте профиля продавца](./promotion#tag/searchClusters/operation/postV1NormqueryBids) для кампаний с ручной ставкой
+      - [удалить](./promotion#tag/searchClusters/operation/deleteV0NormqueryBids) ставки для кампаний
 
-    Для кампаний с ручной ставкой можно [установить](./promotion#tag/searchClusters/operation/postV1NormqueryBids) или [удалить](./promotion#tag/searchClusters/operation/deleteV0NormqueryBids) ставки в валюте [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Валюту профиля продавца и шаги ставок можно уточнить в ответе метода получения [конфигурационных значений продвижения](./promotion#tag/campaignManagement/operation/getV1Config). Ставки индивидуальны для каждого поискового кластера.<br><br>
+    Чтобы проверить валюту профиля продавца и шаги ставок, используйте метод [конфигурационных значений продвижения](./promotion#tag/campaignManagement/operation/getV1Config). Для каждого поискового кластера можно установить одну ставку.
 
-    **Исключения**<br><br>
-
-    [Установите минус-фразы](./promotion#tag/searchClusters/operation/postV0NormquerySetMinus), чтобы исключить кластеры запросов из кампаний. Товар не будет продвигаться по минус-фразам.
+    <div class="description_important">
+      <a href="./promotion#tag/searchClusters/operation/postV0NormquerySetMinus">Установите минус-фразы</a>, чтобы исключить кластеры запросов из кампаний. Товар не будет продвигаться по минус-фразам. Вы можете <a href="./promotion#tag/searchClusters/operation/postV0NormqueryGetMinus">проверять</a> установленные минус-фразы.
+    </div>
 - name: Финансы
   x-displayName: Финансы
   description: ''
@@ -97,7 +103,7 @@ tags:
       Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Продвижение</strong>
     </div>
 
-    С помощью методов этого раздела вы можете:
+    С помощью методов этого подраздела вы можете:
       - получить информацию о [балансе и счёте](./promotion#tag/finances/operation/getV1Balance)
       - получить информацию об [остатках бюджетов кампаний](./promotion#tag/finances/operation/postV2Budget)
       - получить историю ваших [затрат](./promotion#tag/finances/operation/getV1Upd)
@@ -116,10 +122,10 @@ tags:
       Узнать больше о WB Медиа можно в <a href="https://seller.wildberries.ru/instructions/ru/ru/subcategory/wb-media">справочном центре</a>
     </div>
 
-    Методы для получения данных кампаний [WB Медиа](https://cmp.wildberries.ru/cmpf/list):
-      1. [Количество медиакампаний](./promotion#tag/media/operation/getV1Count)
-      2. [Список медиакампаний](./promotion#tag/media/operation/getV1Adverts)
-      3. [Информация о медиакампании](./promotion#tag/media/operation/getV1Advert)
+    С помощью методов этого подраздела вы можете получить данные кампаний [WB Медиа](https://cmp.wildberries.ru/cmpf/list):
+      - [количество медиакампаний](./promotion#tag/media/operation/getV1Count)
+      - [список медиакампаний](./promotion#tag/media/operation/getV1Adverts)
+      - [информация о медиакампании](./promotion#tag/media/operation/getV1Advert)
 - name: Статистика
   x-displayName: Статистика
   description: ''
@@ -129,11 +135,13 @@ tags:
       Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Продвижение</strong>
     </div>
 
-    Методы получения статистики, в частности:
-      1. [Поисковых кластеров](./promotion#tag/statistics/operation/postV0NormqueryStats)
-      2. [Кампаний WB Продвижение](./promotion#tag/statistics/operation/getV3Fullstats)
-      3. [Кампаний WB Медиа](./promotion#tag/statistics/operation/postV1Stats)
-      4. [Поисковых кластеров с детализацией по дням](./promotion#tag/statistics/operation/postV1NormqueryStats)
+    С помощью методов этого подраздела вы можете получить статистику:
+      - [поисковых кластеров](./promotion#tag/statistics/operation/postV0NormqueryStats)
+      - [кампаний WB Продвижение](./promotion#tag/statistics/operation/getV3Fullstats)
+      - [кампаний WB Медиа](./promotion#tag/statistics/operation/postV1Stats)
+      - [поисковых кластеров с детализацией по дням](./promotion#tag/statistics/operation/postV1NormqueryStats)
+      - [плоскую статистику кампаний](./promotion#tag/statistics/operation/getV4Fullstats)
+      - [позиций карточек товаров в поисковой выдаче](./promotion#tag/statistics/operation/getV0Positions)
 - name: Календарь акций
   x-displayName: Календарь акций
   description: ''
@@ -147,10 +155,10 @@ tags:
       Узнать больше о календаре акций можно в <a href="https://seller.wildberries.ru/instructions/material/A-259?goBackOption=prevRoute&categoryId=cddf8f00-821e-4a42-8d6d-80f2601bb7b3">справочном центре</a>
     </div>
 
-    С помощью этих методов можно получить:
-      1. [Список акций](./promotion#tag/promoCalendar/operation/getV1CalendarPromotions)
-      2. [Детальную информацию об акциях](./promotion#tag/promoCalendar/operation/getV1CalendarPromotionsDetails)
-      3. [Список товаров для участия в акциях](./promotion#tag/promoCalendar/operation/getV1CalendarPromotionsNomenclatures)
+    С помощью методов этого подраздела вы можете получить:
+      - [список акций](./promotion#tag/promoCalendar/operation/getV1CalendarPromotions)
+      - [детальную информацию об акциях](./promotion#tag/promoCalendar/operation/getV1CalendarPromotionsDetails)
+      - [список товаров для участия в акциях](./promotion#tag/promoCalendar/operation/getV1CalendarPromotionsNomenclatures)
 
     Также можно [добавить товар для участия в акции](./promotion#tag/promoCalendar/operation/postV1CalendarPromotionsUpload).
 paths:
@@ -533,9 +541,8 @@ paths:
       - BearerAuth: []
       summary: Создать кампанию
       description: |-
-        Метод создаёт кампанию:
-        - с ручной ставкой для продвижения товаров в поиске и/или рекомендациях
-        - с единой ставкой для продвижения товаров одновременно в поиске и рекомендациях
+        Метод создаёт кампанию с оплатой за клики — `cpc`.
+        Можно выбрать места размещения — поиск, рекомендации или оба.
 
         [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -1104,7 +1111,7 @@ paths:
       - BearerAuth: []
       summary: Изменение мест размещения в кампаниях с ручной ставкой
       description: |-
-        Метод меняет места размещения в кампаниях с ручной ставкой и моделью оплаты за показы — `cpm`.
+        Метод меняет места размещения в кампаниях с ручной ставкой и моделями оплаты за показы — `cpm` и за клики — `cpc`.
 
         Для кампаний в статусах `4`, `9` и `11`.
 
@@ -1975,6 +1982,8 @@ paths:
                     norm_query: Фраза 1
                     orders: 19
                     views: 1949
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 68
                     avg_pos: 3.6
@@ -1985,6 +1994,8 @@ paths:
                     norm_query: Фраза 2
                     orders: 19
                     views: 1949
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 68
                     avg_pos: 3.6
@@ -1995,6 +2006,8 @@ paths:
                     norm_query: Фраза 3
                     orders: 19
                     views: 1949
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 36
                     avg_pos: 3.9
@@ -2005,6 +2018,8 @@ paths:
                     norm_query: Фраза 4
                     orders: 28
                     views: 1916
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 36
                     avg_pos: 3.9
@@ -2015,6 +2030,8 @@ paths:
                     norm_query: Фраза 5
                     orders: 28
                     views: 1916
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 79
                     avg_pos: 2.2
@@ -2025,6 +2042,8 @@ paths:
                     norm_query: Фраза 6
                     orders: 14
                     views: 1702
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 79
                     avg_pos: 2.2
@@ -2035,6 +2054,8 @@ paths:
                     norm_query: Фраза 7
                     orders: 14
                     views: 1702
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 67
                     avg_pos: 9.9
@@ -2045,6 +2066,8 @@ paths:
                     norm_query: Фраза 8
                     orders: 26
                     views: 1658
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 67
                     avg_pos: 9.9
@@ -2055,6 +2078,8 @@ paths:
                     norm_query: Фраза 9
                     orders: 26
                     views: 1658
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 46
                     avg_pos: 2
@@ -2065,6 +2090,8 @@ paths:
                     norm_query: Фраза 10
                     orders: 23
                     views: 1570
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 46
                     avg_pos: 2
@@ -2075,6 +2102,8 @@ paths:
                     norm_query: Фраза 11
                     orders: 23
                     views: 1570
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 79
                     avg_pos: 7.1
@@ -2085,6 +2114,8 @@ paths:
                     norm_query: Фраза 12
                     orders: 13
                     views: 1493
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 79
                     avg_pos: 7.1
@@ -2095,6 +2126,8 @@ paths:
                     norm_query: Фраза 13
                     orders: 13
                     views: 1493
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 61
                     avg_pos: 6
@@ -2105,6 +2138,8 @@ paths:
                     norm_query: Фраза 14
                     orders: 27
                     views: 1401
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 61
                     avg_pos: 6
@@ -2115,6 +2150,8 @@ paths:
                     norm_query: Фраза 15
                     orders: 27
                     views: 1401
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 26
                     avg_pos: 6.9
@@ -2125,6 +2162,9 @@ paths:
                     norm_query: Фраза 16
                     orders: 3
                     views: 1329
+                    shks: 2
+                    spend: 245.28
+                    currency: RUB
                   - atbs: 26
                     avg_pos: 6.9
                     clicks: 1029
@@ -2134,6 +2174,8 @@ paths:
                     norm_query: Фраза 17
                     orders: 3
                     views: 1329
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 67
                     avg_pos: 3.8
@@ -2144,6 +2186,8 @@ paths:
                     norm_query: Фраза 18
                     orders: 3
                     views: 1316
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 67
                     avg_pos: 3.8
@@ -2154,6 +2198,8 @@ paths:
                     norm_query: Фраза 19
                     orders: 3
                     views: 1316
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 18
                     avg_pos: 10
@@ -2164,6 +2210,8 @@ paths:
                     norm_query: Фраза 20
                     orders: 4
                     views: 1150
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
                   - atbs: 18
                     avg_pos: 10
@@ -2174,6 +2222,8 @@ paths:
                     norm_query: Фраза 21
                     orders: 4
                     views: 1150
+                    shks: 2
+                    spend: 245.28
                     currency: RUB
         '400':
           description: Неправильный запрос
@@ -5020,14 +5070,14 @@ components:
           nullable: true
         excluded:
           type: array
-          nullable: true
+          nullable: false
           items:
             type: string
           description: Неактивные поисковые кластеры
         archived:
           type: array
           description: Архивные поисковые кластеры
-          nullable: true
+          nullable: false
           items:
             type: string
     V1GetNormQueryStatsRequest:
@@ -6653,6 +6703,7 @@ components:
             format: ISO 4217
     PatchV0AuctionNmsResponse200:
       type: object
+      nullable: true
       properties:
         nms:
           description: Результат отработки запроса

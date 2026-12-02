@@ -14,7 +14,7 @@ info:
       - [rate limits](/openapi/api-information#tag/introduction/Rate-Limits)
       - how to contact [support](/openapi/api-information#tag/introduction/Support)
 
-    Use the methods in this section to:
+    Using the methods from this section, you can:
       - check the [WB API connection](/openapi/api-information#tag/connectionCheck)
       - get seller portal [news](/openapi/api-information#tag/newsApi/operation/getV2News) and [notifications](/openapi/api-information#tag/newsApi/operation/getV1Notifications)
       - get [seller information](/openapi/api-information#tag/sellerInformation)
@@ -367,7 +367,7 @@ tags:
     description: ''
     x-tagKey: sellerInformation
     x-description: |
-      Using these methods, you can get:
+      Using methods from this subsection, you can get:
         - [seller information](./api-information#tag/sellerInformation/operation/getV1SellerInfo)
         - [seller rating](./api-information#tag/sellerInformation/operation/getV1Rating)
         - [Jam subscription information](./api-information#tag/sellerInformation/operation/getV1Subscriptions)
@@ -381,7 +381,7 @@ tags:
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Users</strong> category
       </div>
 
-      With these methods, you can:
+      Using methods from this subsection, you can:
         - [Create an invitation for a user](./api-information#tag/sellerUserManagement/operation/postV1Invite) with access to the seller account
         - [Get a list of the seller active or invited users](./api-information#tag/sellerUserManagement/operation/getV1Users)
         - [Update user's access permissions](./api-information#tag/sellerUserManagement/operation/putV1UsersAccess) for the seller account
@@ -1530,7 +1530,7 @@ paths:
                 <strong>Personal</strong> token
         </div>
 
-        The method removes a user from [the seller users list](/openapi/api-information#tag/sellerUserManagement/operation/getV1Users). This user will no longer have access to the seller account.
+        The method removes a user from the [seller users list](/openapi/api-information#tag/sellerUserManagement/operation/getV1Users). This user will no longer have access to the seller account.
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Rate-Limits">Request limit</a> per one seller account:

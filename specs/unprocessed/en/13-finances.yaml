@@ -5,7 +5,10 @@ info:
   description: |
     <div class="api-block">
 
-    View seller [balance](/openapi/documents-and-accounting#tag/balance), [financial reports](/openapi/documents-and-accounting#tag/financialReports), and [documents](/openapi/documents-and-accounting#tag/documents).
+    Using the methods in this section, you can:
+      - view the seller [balance](/openapi/documents-and-accounting#tag/balance)
+      - get [financial reports](/openapi/documents-and-accounting#tag/financialReports)
+      - work with the seller [documents](/openapi/documents-and-accounting#tag/documents)
 
     </div>
   x-file-name: finances
@@ -20,8 +23,6 @@ tags:
       <div class="description_auth">
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Finance</strong> category
       </div>
-
-      To view your [current balance](https://seller.wildberries.ru), use the [seller balance method](./documents-and-accounting#tag/balance/operation/getV1AccountBalance).
   - name: Financial Reports
     x-displayName: Financial Reports
     description: ''
@@ -31,9 +32,9 @@ tags:
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Finance</strong> category
       </div>
 
-      Methods for getting:
-        1. Sales reports [list](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsList) and details for the reports by [IDs](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailedReportId) and [period](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailed)
-        2. Acquiring expenses reports [list](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringList) and details for the reports by [IDs](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailedReportId) and [period](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed). The methods are available only for sellers from Russia
+      Using methods from this subsection, you can get:
+        - sales reports [list](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsList) and details for the reports by [IDs](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailedReportId) and [period](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailed)
+        - acquiring expenses reports [list](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringList) and details for the reports by [IDs](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailedReportId) and [period](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed). The methods are available only for sellers from Russia
 
 
       <div class="description_important">
@@ -49,13 +50,12 @@ tags:
         To access the methods, use a <a href="./api-information#tag/authorization/How-to-create-a-personal-access-base-or-test-token">token</a> for the <strong>Documents</strong> category
       </div>
 
-      Using these methods, you can get [seller documents](https://seller.wildberries.ru/supplementary-agreements) of various categories: acts, accounting reports, offers, letters, product lists, CCDs (Correction Calculation Documents), UPDs (Universal Transfer Documents), notifications, and so on.
+      Using methods from this subsection, you can get [seller documents](https://seller.wildberries.ru/supplementary-agreements) of various categories: acts, accounting reports, offers, letters, product lists, CCDs (Correction Calculation Documents), UPDs (Universal Transfer Documents), notifications.
       <br><br>
-      To work with documents, first get the lists:
-      1. Of [document categories](./documents-and-accounting#tag/documents/operation/getV1DocumentsCategories)
-      2. Of [seller documents](./documents-and-accounting#tag/documents/operation/getV1DocumentsList) available for download
-
-      Then you can download [a single document](./documents-and-accounting#tag/documents/operation/getV1DocumentsDownload) or [multiple documents](./documents-and-accounting#tag/documents/operation/postV1DocumentsDownloadAll) from the list.
+      Using methods from this subsection, you can:
+        - get [document categories](./documents-and-accounting#tag/documents/operation/getV1DocumentsCategories)
+        - get the [list of seller documents](./documents-and-accounting#tag/documents/operation/getV1DocumentsList) available for download
+        - download a [single document](./documents-and-accounting#tag/documents/operation/getV1DocumentsDownload) or [multiple documents](./documents-and-accounting#tag/documents/operation/postV1DocumentsDownloadAll) from the list
 paths:
   /api/v1/account/balance:
     servers:
@@ -68,7 +68,7 @@ paths:
         - HeaderApiKey: []
       summary: Get Seller Balance
       description: |
-        Balance widget data on [the main page](https://seller.wildberries.ru) of the sellers portal.
+        The method returns balance widget data on the [main page](https://seller.wildberries.ru) of the sellers portal.
         <br><br>
 
         <div class="description_limit">
@@ -348,7 +348,7 @@ paths:
                 <strong>Service</strong> token
         </div>
 
-        The method returns acquiring expenses reports list in the [the report table](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) format.
+        The method returns acquiring expenses reports list in the [report table](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) format.
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Rate-Limits">Request limit</a> per one seller account:
