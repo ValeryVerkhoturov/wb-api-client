@@ -129,18 +129,21 @@ public class GetUsersResponseUsersInner {
 
   public static final String SERIALIZED_NAME_FIRST_NAME = "firstName";
 
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_FIRST_NAME)
   @jakarta.annotation.Nullable
   private String firstName;
 
   public static final String SERIALIZED_NAME_SECOND_NAME = "secondName";
 
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_SECOND_NAME)
   @jakarta.annotation.Nullable
   private String secondName;
 
   public static final String SERIALIZED_NAME_PATRONYMIC = "patronymic";
 
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_PATRONYMIC)
   @jakarta.annotation.Nullable
   private String patronymic;
@@ -286,59 +289,74 @@ public class GetUsersResponseUsersInner {
     this.isOwner = isOwner;
   }
 
+  @Deprecated
   public GetUsersResponseUsersInner firstName(@jakarta.annotation.Nullable String firstName) {
     this.firstName = firstName;
     return this;
   }
 
   /**
-   * Имя пользователя
+   * Имя пользователя. Поле будет отключено [21
+   * декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)
    *
    * @return firstName
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   public String getFirstName() {
     return firstName;
   }
 
+  @Deprecated
   public void setFirstName(@jakarta.annotation.Nullable String firstName) {
     this.firstName = firstName;
   }
 
+  @Deprecated
   public GetUsersResponseUsersInner secondName(@jakarta.annotation.Nullable String secondName) {
     this.secondName = secondName;
     return this;
   }
 
   /**
-   * Фамилия пользователя
+   * Фамилия пользователя. Поле будет отключено [21
+   * декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)
    *
    * @return secondName
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   public String getSecondName() {
     return secondName;
   }
 
+  @Deprecated
   public void setSecondName(@jakarta.annotation.Nullable String secondName) {
     this.secondName = secondName;
   }
 
+  @Deprecated
   public GetUsersResponseUsersInner patronymic(@jakarta.annotation.Nullable String patronymic) {
     this.patronymic = patronymic;
     return this;
   }
 
   /**
-   * Отчество пользователя
+   * Отчество пользователя. Поле будет отключено [21
+   * декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)
    *
    * @return patronymic
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   public String getPatronymic() {
     return patronymic;
   }
 
+  @Deprecated
   public void setPatronymic(@jakarta.annotation.Nullable String patronymic) {
     this.patronymic = patronymic;
   }

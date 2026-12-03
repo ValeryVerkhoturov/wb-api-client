@@ -397,21 +397,24 @@ export interface GetUsersResponseUsersInner {
    */
   isOwner?: boolean;
   /**
-   * Имя пользователя
+   * Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
    * @type {string}
    * @memberof GetUsersResponseUsersInner
+   * @deprecated
    */
   firstName?: string;
   /**
-   * Фамилия пользователя
+   * Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
    * @type {string}
    * @memberof GetUsersResponseUsersInner
+   * @deprecated
    */
   secondName?: string;
   /**
-   * Отчество пользователя
+   * Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
    * @type {string}
    * @memberof GetUsersResponseUsersInner
+   * @deprecated
    */
   patronymic?: string;
   /**

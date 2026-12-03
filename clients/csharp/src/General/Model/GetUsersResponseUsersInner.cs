@@ -67,9 +67,9 @@ namespace ValeryVerkhoturov.WbApiClient.General.Model
         /// <param name="phone">Номер телефона пользователя.</param>
         /// <param name="email">Email пользователя.</param>
         /// <param name="isOwner">Является ли пользователь владельцем профиля продавца.</param>
-        /// <param name="firstName">Имя пользователя.</param>
-        /// <param name="secondName">Фамилия пользователя.</param>
-        /// <param name="patronymic">Отчество пользователя.</param>
+        /// <param name="firstName">Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619).</param>
+        /// <param name="secondName">Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619).</param>
+        /// <param name="patronymic">Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619).</param>
         /// <param name="goodsReturn">Может ли пользователь одобрять возвраты товаров.</param>
         /// <param name="isInvitee">Приглашён ли пользователь.</param>
         /// <param name="inviteeInfo">inviteeInfo.</param>
@@ -127,24 +127,27 @@ namespace ValeryVerkhoturov.WbApiClient.General.Model
         public bool IsOwner { get; set; }
 
         /// <summary>
-        /// Имя пользователя
+        /// Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)
         /// </summary>
-        /// <value>Имя пользователя</value>
+        /// <value>Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)</value>
         [DataMember(Name = "firstName", EmitDefaultValue = false)]
+        [Obsolete]
         public string FirstName { get; set; }
 
         /// <summary>
-        /// Фамилия пользователя
+        /// Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)
         /// </summary>
-        /// <value>Фамилия пользователя</value>
+        /// <value>Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)</value>
         [DataMember(Name = "secondName", EmitDefaultValue = false)]
+        [Obsolete]
         public string SecondName { get; set; }
 
         /// <summary>
-        /// Отчество пользователя
+        /// Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)
         /// </summary>
-        /// <value>Отчество пользователя</value>
+        /// <value>Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)</value>
         [DataMember(Name = "patronymic", EmitDefaultValue = false)]
+        [Obsolete]
         public string Patronymic { get; set; }
 
         /// <summary>

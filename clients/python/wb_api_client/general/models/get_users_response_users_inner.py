@@ -60,13 +60,18 @@ class GetUsersResponseUsersInner(BaseModel):
         alias="isOwner",
     )
     first_name: Optional[StrictStr] = Field(
-        default=None, description="Имя пользователя", alias="firstName"
+        default=None,
+        description="Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)",
+        alias="firstName",
     )
     second_name: Optional[StrictStr] = Field(
-        default=None, description="Фамилия пользователя", alias="secondName"
+        default=None,
+        description="Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)",
+        alias="secondName",
     )
     patronymic: Optional[StrictStr] = Field(
-        default=None, description="Отчество пользователя"
+        default=None,
+        description="Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)",
     )
     goods_return: Optional[StrictBool] = Field(
         default=None,

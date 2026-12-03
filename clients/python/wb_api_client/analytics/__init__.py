@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "6.0.0"
+__version__ = "6.1.0"
 
 # import apis into sdk package
 from wb_api_client.analytics.api.analytics_api import AnalyticsApi

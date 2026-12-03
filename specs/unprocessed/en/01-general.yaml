@@ -1709,14 +1709,17 @@ components:
                 type: boolean
                 description: Is the user the seller account's owner
               firstName:
+                deprecated: true
                 type: string
-                description: User's first name
+                description: User's first name. The field will be deprecated on [December 21](/en/release-notes?id=619)
               secondName:
+                deprecated: true
                 type: string
-                description: User's last name
+                description: User's last name. The field will be deprecated on [December 21](/en/release-notes?id=619)
               patronymic:
+                deprecated: true
                 type: string
-                description: User's patronymic
+                description: User's patronymic. The field will be deprecated on [December 21](/en/release-notes?id=619)
               goodsReturn:
                 type: boolean
                 description: Can user approve item returns
