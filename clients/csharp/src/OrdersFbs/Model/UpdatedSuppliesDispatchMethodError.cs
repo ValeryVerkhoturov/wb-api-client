@@ -26,7 +26,7 @@ using OpenAPIDateConverter = ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.Open
 namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
 {
     /// <summary>
-    /// Ошибка обработки запроса для поставки. Возможные варианты ошибок:   - &#x60;400 IncorrectRequestBody&#x60;:     - некорректный ID поставки     - место отгрузки не найдено     - склад назначения находится не в РФ     - неизвестный &#x60;shippingType&#x60;     - дата не соответствует формату &#x60;YYYY-MM-DD&#x60;   - &#x60;400 FulfillmentRequired&#x60; — в месте отгрузки недоступна услуга **Фулфилмент в СЦ**   - &#x60;404 NotFound&#x60; — поставка не найдена   - &#x60;409 SupplyAlreadyScanned&#x60; — поставка или её короба уже отсканированы в пункте отгрузки   - &#x60;409 InvalidShippingDt&#x60; — некорректная дата отгрузки поставки 
+    /// Ошибка обработки запроса для поставки. Возможные варианты ошибок:   - &#x60;400 IncorrectRequestBody&#x60;:     - некорректный ID поставки     - место отгрузки не найдено     - склад назначения находится не в РФ     - неизвестный &#x60;shippingType&#x60;     - дата не соответствует формату &#x60;YYYY-MM-DD&#x60;   - &#x60;400 FulfillmentRequired&#x60; — в месте отгрузки недоступна услуга **Фулфилмент в СЦ**   - &#x60;404 NotFound&#x60; — поставка не найдена   - &#x60;409 SupplyAlreadyScanned&#x60; — поставка или её грузоместа уже отсканированы в пункте отгрузки   - &#x60;409 InvalidShippingDt&#x60; — некорректная дата отгрузки поставки 
     /// </summary>
     [DataContract(Name = "UpdatedSuppliesDispatchMethod_error")]
     public partial class UpdatedSuppliesDispatchMethodError : IValidatableObject

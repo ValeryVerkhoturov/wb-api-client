@@ -277,6 +277,12 @@ export const operationServerMap: ServerMap = {
       description: "**Prod** ",
     },
   ],
+  "OrdersFbsApi.patchV3FbsSuppliesWaybill": [
+    {
+      url: "https://marketplace-api.wildberries.ru",
+      description: "No description provided",
+    },
+  ],
   "OrdersFbsApi.patchV3OrdersOrderIdCancel": [
     {
       url: "https://marketplace-api.wildberries.ru",
@@ -311,6 +317,12 @@ export const operationServerMap: ServerMap = {
     {
       url: "https://marketplace-api.wildberries.ru",
       description: "**Prod** ",
+    },
+  ],
+  "OrdersFbsApi.postV3FbsSuppliesWaybillStatus": [
+    {
+      url: "https://marketplace-api.wildberries.ru",
+      description: "No description provided",
     },
   ],
   "OrdersFbsApi.postV3OrdersClient": [

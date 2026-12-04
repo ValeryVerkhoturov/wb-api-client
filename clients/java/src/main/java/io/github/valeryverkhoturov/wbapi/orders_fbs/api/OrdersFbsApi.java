@@ -21,6 +21,8 @@ import io.github.valeryverkhoturov.wbapi.orders_fbs.Configuration;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.Pair;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.CrossborderTurkeyClientInfoResp;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.DeleteV3SuppliesSupplyIdTrbxRequest;
+import io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetSuppliesWaybillStatusRequest;
+import io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetSuppliesWaybillStatusResponse;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3FbsSettingsAutoreturnsResponse200;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3FbsSettingsAutoreturnsSubcategoriesRestrictedResponse200;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3OrdersNewResponse200;
@@ -37,6 +39,7 @@ import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PatchV3FbsSettingsAuto
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PatchV3FbsSettingsAutoreturnsRequest;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PatchV3FbsSuppliesShippingMethodRequest;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PatchV3FbsSuppliesSupplyIdOrdersTransferRequest;
+import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PatchV3FbsSuppliesWaybillRequest;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PatchV3SuppliesSupplyIdOrdersRequest;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PostV3FbsSettingsAutoreturnsItemsRequest;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PostV3FbsSettingsAutoreturnsItemsResponse200;
@@ -66,6 +69,7 @@ import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PutV3PassesPassIdReque
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.Supply;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.SupplyDispatchPointsResponse;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.UpdateSuppliesDispatchMethodResponse;
+import io.github.valeryverkhoturov.wbapi.orders_fbs.model.UpdateSuppliesWaybillResponse;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.V3ArchiveOrders;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.V3GetMetaMultiRequest;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.V3OrdersMetaAPI;
@@ -648,7 +652,9 @@ public class OrdersFbsApi {
    * [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId),
    * если она активна и за ней не закреплено ни одно [сборочное
    * задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).
-   * [Лимит
+   * Добавленная к поставке
+   * [ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill)
+   * удаляется вместе с поставкой [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
    * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
@@ -683,7 +689,9 @@ public class OrdersFbsApi {
    * [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId),
    * если она активна и за ней не закреплено ни одно [сборочное
    * задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).
-   * [Лимит
+   * Добавленная к поставке
+   * [ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill)
+   * удаляется вместе с поставкой [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
    * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
@@ -721,7 +729,9 @@ public class OrdersFbsApi {
    * [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId),
    * если она активна и за ней не закреплено ни одно [сборочное
    * задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).
-   * [Лимит
+   * Добавленная к поставке
+   * [ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill)
+   * удаляется вместе с поставкой [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
    * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
@@ -4507,11 +4517,21 @@ public class OrdersFbsApi {
 
   /**
    * Установить параметры отгрузки поставок Метод устанавливает способ доставки, дату и пункт
-   * отгрузки у поставок. Параметры отгрузки нужно указать до передачи поставки в доставку. Вы
-   * можете обновлять параметры отгрузки до сканирования поставки и её коробов в пункте отгрузки.
-   * Когда поставка будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. В запросе
-   * можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки
-   * отдельно. Доступно только для продавцов из РФ. [Лимит
+   * отгрузки у поставок. Для доставки транспортной компанией
+   * &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60; укажите ID ЭТрН —
+   * электронной транспортной накладной — с помощью метода установки [ID ЭТрН
+   * поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
+   * Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки
+   * &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60; на
+   * &#x60;selfShipping&#x60;. Если вы хотите изменить способ доставки обратно на
+   * &#x60;transportCompany&#x60;, [добавьте
+   * ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill)
+   * заново. Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять
+   * параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка
+   * будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. ЭТрН обрабатывается
+   * [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
+   * В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой
+   * поставки отдельно. Доступно только для продавцов из РФ. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
    * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
@@ -4546,11 +4566,21 @@ public class OrdersFbsApi {
 
   /**
    * Установить параметры отгрузки поставок Метод устанавливает способ доставки, дату и пункт
-   * отгрузки у поставок. Параметры отгрузки нужно указать до передачи поставки в доставку. Вы
-   * можете обновлять параметры отгрузки до сканирования поставки и её коробов в пункте отгрузки.
-   * Когда поставка будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. В запросе
-   * можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки
-   * отдельно. Доступно только для продавцов из РФ. [Лимит
+   * отгрузки у поставок. Для доставки транспортной компанией
+   * &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60; укажите ID ЭТрН —
+   * электронной транспортной накладной — с помощью метода установки [ID ЭТрН
+   * поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
+   * Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки
+   * &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60; на
+   * &#x60;selfShipping&#x60;. Если вы хотите изменить способ доставки обратно на
+   * &#x60;transportCompany&#x60;, [добавьте
+   * ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill)
+   * заново. Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять
+   * параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка
+   * будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. ЭТрН обрабатывается
+   * [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
+   * В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой
+   * поставки отдельно. Доступно только для продавцов из РФ. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
    * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
@@ -4588,10 +4618,20 @@ public class OrdersFbsApi {
 
   /**
    * Установить параметры отгрузки поставок (asynchronously) Метод устанавливает способ доставки,
-   * дату и пункт отгрузки у поставок. Параметры отгрузки нужно указать до передачи поставки в
-   * доставку. Вы можете обновлять параметры отгрузки до сканирования поставки и её коробов в пункте
-   * отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. В
-   * запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой
+   * дату и пункт отгрузки у поставок. Для доставки транспортной компанией
+   * &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60; укажите ID ЭТрН —
+   * электронной транспортной накладной — с помощью метода установки [ID ЭТрН
+   * поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
+   * Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки
+   * &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60; на
+   * &#x60;selfShipping&#x60;. Если вы хотите изменить способ доставки обратно на
+   * &#x60;transportCompany&#x60;, [добавьте
+   * ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill)
+   * заново. Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять
+   * параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка
+   * будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. ЭТрН обрабатывается
+   * [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
+   * В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой
    * поставки отдельно. Доступно только для продавцов из РФ. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
@@ -4868,6 +4908,233 @@ public class OrdersFbsApi {
         patchV3FbsSuppliesSupplyIdOrdersTransferValidateBeforeCall(
             supplyId, patchV3FbsSuppliesSupplyIdOrdersTransferRequest, _callback);
     Type localVarReturnType = new TypeToken<V3TransferOrdersToAssemblyResponse>() {}.getType();
+    localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    return localVarCall;
+  }
+
+  /**
+   * Build call for patchV3FbsSuppliesWaybill
+   *
+   * @param patchV3FbsSuppliesWaybillRequest (required)
+   * @param _callback Callback for upload/download progress
+   * @return Call to execute
+   * @throws ApiException If fail to serialize the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call patchV3FbsSuppliesWaybillCall(
+      PatchV3FbsSuppliesWaybillRequest patchV3FbsSuppliesWaybillRequest,
+      final ApiCallback _callback)
+      throws ApiException {
+    String basePath = null;
+    // Operation Servers
+    String[] localBasePaths = new String[] {"https://marketplace-api.wildberries.ru"};
+
+    // Determine Base Path to Use
+    if (localCustomBaseUrl != null) {
+      basePath = localCustomBaseUrl;
+    } else if (localBasePaths.length > 0) {
+      basePath = localBasePaths[localHostIndex];
+    } else {
+      basePath = null;
+    }
+
+    Object localVarPostBody = patchV3FbsSuppliesWaybillRequest;
+
+    // create path and map variables
+    String localVarPath = "/api/marketplace/v3/fbs/supplies/waybill";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    final String[] localVarAccepts = {"application/json", "application/problem+json"};
+    final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+    if (localVarAccept != null) {
+      localVarHeaderParams.put("Accept", localVarAccept);
+    }
+
+    final String[] localVarContentTypes = {"application/json"};
+    final String localVarContentType =
+        localVarApiClient.selectHeaderContentType(localVarContentTypes);
+    if (localVarContentType != null) {
+      localVarHeaderParams.put("Content-Type", localVarContentType);
+    }
+
+    String[] localVarAuthNames = new String[] {"BearerAuth"};
+    return localVarApiClient.buildCall(
+        basePath,
+        localVarPath,
+        "PATCH",
+        localVarQueryParams,
+        localVarCollectionQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAuthNames,
+        _callback);
+  }
+
+  @SuppressWarnings("rawtypes")
+  private okhttp3.Call patchV3FbsSuppliesWaybillValidateBeforeCall(
+      PatchV3FbsSuppliesWaybillRequest patchV3FbsSuppliesWaybillRequest,
+      final ApiCallback _callback)
+      throws ApiException {
+    // verify the required parameter 'patchV3FbsSuppliesWaybillRequest' is set
+    if (patchV3FbsSuppliesWaybillRequest == null) {
+      throw new ApiException(
+          "Missing the required parameter 'patchV3FbsSuppliesWaybillRequest' when calling patchV3FbsSuppliesWaybill(Async)");
+    }
+
+    return patchV3FbsSuppliesWaybillCall(patchV3FbsSuppliesWaybillRequest, _callback);
+  }
+
+  /**
+   * Установить ID ЭТрН поставок Метод устанавливает ID ЭТрН — электронной транспортной накладной.
+   * Чтобы использовать метод, укажите [место отгрузки
+   * поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod)
+   * со способом доставки &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60;. ID
+   * ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка
+   * будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. Вы можете изменить ЭТрН: -
+   * при ошибке обработки или подписания - до подписания,
+   * [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
+   * &#x60;processing&#x60; - до сканирования поставки или её грузомест в пункте отгрузки Проверяйте
+   * [статус обработки
+   * ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
+   * после установки В запросе можно указать максимум 100 поставок. Результат обработки возвращается
+   * для каждой поставки отдельно. Доступно только для продавцов из РФ. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
+   * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
+   * 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается
+   * как 10 запросов Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill
+   *
+   * @param patchV3FbsSuppliesWaybillRequest (required)
+   * @return UpdateSuppliesWaybillResponse
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public UpdateSuppliesWaybillResponse patchV3FbsSuppliesWaybill(
+      PatchV3FbsSuppliesWaybillRequest patchV3FbsSuppliesWaybillRequest) throws ApiException {
+    ApiResponse<UpdateSuppliesWaybillResponse> localVarResp =
+        patchV3FbsSuppliesWaybillWithHttpInfo(patchV3FbsSuppliesWaybillRequest);
+    return localVarResp.getData();
+  }
+
+  /**
+   * Установить ID ЭТрН поставок Метод устанавливает ID ЭТрН — электронной транспортной накладной.
+   * Чтобы использовать метод, укажите [место отгрузки
+   * поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod)
+   * со способом доставки &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60;. ID
+   * ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка
+   * будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. Вы можете изменить ЭТрН: -
+   * при ошибке обработки или подписания - до подписания,
+   * [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
+   * &#x60;processing&#x60; - до сканирования поставки или её грузомест в пункте отгрузки Проверяйте
+   * [статус обработки
+   * ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
+   * после установки В запросе можно указать максимум 100 поставок. Результат обработки возвращается
+   * для каждой поставки отдельно. Доступно только для продавцов из РФ. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
+   * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
+   * 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается
+   * как 10 запросов Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill
+   *
+   * @param patchV3FbsSuppliesWaybillRequest (required)
+   * @return ApiResponse&lt;UpdateSuppliesWaybillResponse&gt;
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<UpdateSuppliesWaybillResponse> patchV3FbsSuppliesWaybillWithHttpInfo(
+      PatchV3FbsSuppliesWaybillRequest patchV3FbsSuppliesWaybillRequest) throws ApiException {
+    okhttp3.Call localVarCall =
+        patchV3FbsSuppliesWaybillValidateBeforeCall(patchV3FbsSuppliesWaybillRequest, null);
+    Type localVarReturnType = new TypeToken<UpdateSuppliesWaybillResponse>() {}.getType();
+    return localVarApiClient.execute(localVarCall, localVarReturnType);
+  }
+
+  /**
+   * Установить ID ЭТрН поставок (asynchronously) Метод устанавливает ID ЭТрН — электронной
+   * транспортной накладной. Чтобы использовать метод, укажите [место отгрузки
+   * поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod)
+   * со способом доставки &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60;. ID
+   * ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка
+   * будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. Вы можете изменить ЭТрН: -
+   * при ошибке обработки или подписания - до подписания,
+   * [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
+   * &#x60;processing&#x60; - до сканирования поставки или её грузомест в пункте отгрузки Проверяйте
+   * [статус обработки
+   * ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
+   * после установки В запросе можно указать максимум 100 поставок. Результат обработки возвращается
+   * для каждой поставки отдельно. Доступно только для продавцов из РФ. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
+   * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
+   * 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается
+   * как 10 запросов Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill
+   *
+   * @param patchV3FbsSuppliesWaybillRequest (required)
+   * @param _callback The callback to be executed when the API call finishes
+   * @return The request call
+   * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call patchV3FbsSuppliesWaybillAsync(
+      PatchV3FbsSuppliesWaybillRequest patchV3FbsSuppliesWaybillRequest,
+      final ApiCallback<UpdateSuppliesWaybillResponse> _callback)
+      throws ApiException {
+
+    okhttp3.Call localVarCall =
+        patchV3FbsSuppliesWaybillValidateBeforeCall(patchV3FbsSuppliesWaybillRequest, _callback);
+    Type localVarReturnType = new TypeToken<UpdateSuppliesWaybillResponse>() {}.getType();
     localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     return localVarCall;
   }
@@ -5782,6 +6049,207 @@ public class OrdersFbsApi {
             postV3FbsSettingsAutoreturnsItemsRequest, _callback);
     Type localVarReturnType =
         new TypeToken<PostV3FbsSettingsAutoreturnsItemsResponse200>() {}.getType();
+    localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    return localVarCall;
+  }
+
+  /**
+   * Build call for postV3FbsSuppliesWaybillStatus
+   *
+   * @param getSuppliesWaybillStatusRequest (required)
+   * @param _callback Callback for upload/download progress
+   * @return Call to execute
+   * @throws ApiException If fail to serialize the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call postV3FbsSuppliesWaybillStatusCall(
+      GetSuppliesWaybillStatusRequest getSuppliesWaybillStatusRequest, final ApiCallback _callback)
+      throws ApiException {
+    String basePath = null;
+    // Operation Servers
+    String[] localBasePaths = new String[] {"https://marketplace-api.wildberries.ru"};
+
+    // Determine Base Path to Use
+    if (localCustomBaseUrl != null) {
+      basePath = localCustomBaseUrl;
+    } else if (localBasePaths.length > 0) {
+      basePath = localBasePaths[localHostIndex];
+    } else {
+      basePath = null;
+    }
+
+    Object localVarPostBody = getSuppliesWaybillStatusRequest;
+
+    // create path and map variables
+    String localVarPath = "/api/marketplace/v3/fbs/supplies/waybill/status";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    final String[] localVarAccepts = {"application/json", "application/problem+json"};
+    final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+    if (localVarAccept != null) {
+      localVarHeaderParams.put("Accept", localVarAccept);
+    }
+
+    final String[] localVarContentTypes = {"application/json"};
+    final String localVarContentType =
+        localVarApiClient.selectHeaderContentType(localVarContentTypes);
+    if (localVarContentType != null) {
+      localVarHeaderParams.put("Content-Type", localVarContentType);
+    }
+
+    String[] localVarAuthNames = new String[] {"BearerAuth"};
+    return localVarApiClient.buildCall(
+        basePath,
+        localVarPath,
+        "POST",
+        localVarQueryParams,
+        localVarCollectionQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAuthNames,
+        _callback);
+  }
+
+  @SuppressWarnings("rawtypes")
+  private okhttp3.Call postV3FbsSuppliesWaybillStatusValidateBeforeCall(
+      GetSuppliesWaybillStatusRequest getSuppliesWaybillStatusRequest, final ApiCallback _callback)
+      throws ApiException {
+    // verify the required parameter 'getSuppliesWaybillStatusRequest' is set
+    if (getSuppliesWaybillStatusRequest == null) {
+      throw new ApiException(
+          "Missing the required parameter 'getSuppliesWaybillStatusRequest' when calling postV3FbsSuppliesWaybillStatus(Async)");
+    }
+
+    return postV3FbsSuppliesWaybillStatusCall(getSuppliesWaybillStatusRequest, _callback);
+  }
+
+  /**
+   * Получить статусы обработки ЭТрН поставок Метод возвращает статусы обработки ЭТрН — электронной
+   * транспортной накладной. Чтобы использовать метод, установите [ID ЭТрН
+   * поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
+   * В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой
+   * поставки отдельно. Доступно только для продавцов из РФ. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
+   * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
+   * 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается
+   * как 10 запросов. --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в
+   * секунду суммарно для всех методов **Маркетплейса**. Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status
+   *
+   * @param getSuppliesWaybillStatusRequest (required)
+   * @return GetSuppliesWaybillStatusResponse
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public GetSuppliesWaybillStatusResponse postV3FbsSuppliesWaybillStatus(
+      GetSuppliesWaybillStatusRequest getSuppliesWaybillStatusRequest) throws ApiException {
+    ApiResponse<GetSuppliesWaybillStatusResponse> localVarResp =
+        postV3FbsSuppliesWaybillStatusWithHttpInfo(getSuppliesWaybillStatusRequest);
+    return localVarResp.getData();
+  }
+
+  /**
+   * Получить статусы обработки ЭТрН поставок Метод возвращает статусы обработки ЭТрН — электронной
+   * транспортной накладной. Чтобы использовать метод, установите [ID ЭТрН
+   * поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
+   * В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой
+   * поставки отдельно. Доступно только для продавцов из РФ. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
+   * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
+   * 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается
+   * как 10 запросов. --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в
+   * секунду суммарно для всех методов **Маркетплейса**. Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status
+   *
+   * @param getSuppliesWaybillStatusRequest (required)
+   * @return ApiResponse&lt;GetSuppliesWaybillStatusResponse&gt;
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<GetSuppliesWaybillStatusResponse> postV3FbsSuppliesWaybillStatusWithHttpInfo(
+      GetSuppliesWaybillStatusRequest getSuppliesWaybillStatusRequest) throws ApiException {
+    okhttp3.Call localVarCall =
+        postV3FbsSuppliesWaybillStatusValidateBeforeCall(getSuppliesWaybillStatusRequest, null);
+    Type localVarReturnType = new TypeToken<GetSuppliesWaybillStatusResponse>() {}.getType();
+    return localVarApiClient.execute(localVarCall, localVarReturnType);
+  }
+
+  /**
+   * Получить статусы обработки ЭТрН поставок (asynchronously) Метод возвращает статусы обработки
+   * ЭТрН — электронной транспортной накладной. Чтобы использовать метод, установите [ID ЭТрН
+   * поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
+   * В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой
+   * поставки отдельно. Доступно только для продавцов из РФ. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
+   * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
+   * 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается
+   * как 10 запросов. --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в
+   * секунду суммарно для всех методов **Маркетплейса**. Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status
+   *
+   * @param getSuppliesWaybillStatusRequest (required)
+   * @param _callback The callback to be executed when the API call finishes
+   * @return The request call
+   * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call postV3FbsSuppliesWaybillStatusAsync(
+      GetSuppliesWaybillStatusRequest getSuppliesWaybillStatusRequest,
+      final ApiCallback<GetSuppliesWaybillStatusResponse> _callback)
+      throws ApiException {
+
+    okhttp3.Call localVarCall =
+        postV3FbsSuppliesWaybillStatusValidateBeforeCall(
+            getSuppliesWaybillStatusRequest, _callback);
+    Type localVarReturnType = new TypeToken<GetSuppliesWaybillStatusResponse>() {}.getType();
     localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     return localVarCall;
   }

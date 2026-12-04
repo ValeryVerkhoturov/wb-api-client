@@ -78,7 +78,7 @@ tags:
         1. [Create a new supply](./orders-fbs#tag/fbsSupplies/operation/postV3Supplies). The ID of the created supply will be returned in the format `WB-GI-1234567`.
         1. In the current new supply, [add assembly orders](./orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdOrders) that you will transport to the warehouse or pickup point. When adding assembly orders to the supply, they will be moved to the `confirm` status — in assembly.
         1. [Set the supply dispatch method](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod). To do this, get the [list of supply dispatch points](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints). Available only for sellers from the Russian Federation.<br>
-        
+        For delivery by a transport company, make sure to [specify the electronic transport waybill ID](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill). Check the [waybill processing status](./orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
         1. [Create a shipping unit in the supply](./orders-fbs#tag/fbsSupplies/operation/postV3SuppliesSupplyIdTrbx).
         1. [Check the list of shipping units](./orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx).
         1. [Get the shipping unit stickers](./orders-fbs#tag/fbsSupplies/operation/postV3SuppliesSupplyIdTrbxStickers), print them out and affix the stickers to the shipping units.
@@ -3111,6 +3111,12 @@ paths:
       description: |
         Deleted the supply if it is active and does not contain any assembly orders.
 
+
+        <div class="description_important">
+          The <a href="/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill">waybill</a> added to the supply is deleted together with the supply
+        </div>
+
+
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Rate-Limits">Request limit</a> per one seller account for <strong>FBS assembly orders, supplies, passes and auto-return settings</strong> methods:
 
@@ -3377,9 +3383,13 @@ paths:
       description: |
         The method sets dispatch method, dispatch date, and dispatch point for the supplies. <br><br>
 
+        For dispatch by a transport company `"shippingType":"transportCompany"`, specify the ID of the electronic waybill using the method for setting [supply waybill ID](/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).<br><br>
 
+        <div class="description_important">
+          The waybill added to a supply is reset if the dispatch type is changed from <code>"shippingType":"transportCompany"</code> to <code>selfShipping</code>. If you want to change the dispatch type back to <code>transportCompany</code>, <a href="/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill">re-add the waybill</a>.
+        </div>
 
-        The dispatch method must be specified before transferring supply to delivery. You can update the dispatch method until the supply and its boxes are scanned at the dispatch point. Once the supply has been scanned, this method will start returning a `409` error.<br><br>
+        The dispatch method must be specified before transferring supply to delivery. You can update the dispatch method until the supply or its shipping units are scanned at the dispatch point. Once the supply has been scanned, this method will start returning a `409` error. The waybill is processed [separately](/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).<br><br>
 
         You can specify a maximum of 100 supplies per request. The processing result is returned for each supply separately.<br><br>
 
@@ -3456,9 +3466,172 @@ paths:
   /api/marketplace/v3/fbs/supplies/waybill:
     servers:
       - url: https://marketplace-api.wildberries.ru
+    patch:
+      operationId: patchV3FbsSuppliesWaybill
+      x-readonly-method: false
+      x-category: marketplace
+      security:
+        - HeaderApiKey: []
+      tags:
+        - FBS Supplies
+      summary: Set Supply Waybill ID
+      description: |
+        This method sets the ID of the electronic waybill. To use this method, ensure that the supply's dispatch method is set to `"shippingType": "transportCompany"` by updating the [supply dispatch method](/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod).
+
+        The waybill ID must be specified before the supply or its shipping units are scanned at the dispatch point. Once the supply is scanned, the method will start returning a `409` error.
+
+        You can change the waybill:
+          - if there is an error during processing or signing
+          - before signing, the `processing` <a href="/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus">status</a>
+          - before the supply or its shipping units are scanned at the dispatch point
+
+
+        <div class="description_important">
+          Check <a href="/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus">the waybill processing status</a> after setup
+        </div>
+
+
+        You can specify a maximum of 100 supplies in the request. The processing result is returned separately for each supply.<br><br>
+
+        Available only for sellers from the Russian Federation.
+
+        <div class="description_limit">
+        <a href="/openapi/api-information#tag/introduction/Rate-Limits">Request limit</a> per one seller account for <strong>FBS assembly orders, supplies, passes and auto-return settings</strong> methods:
+
+        | Period | Limit | Interval | Burst |
+        | --- | --- | --- | --- |
+        | 1 min | 300 requests | 200 ms | 20 requests |
+
+        One request with <code>4XX</code> response codes is counted as 10 requests
+
+        </div>
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/UpdateSuppliesWaybill'
+                - description: Waybill data
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateSuppliesWaybillResponse'
+              examples:
+                UpdatedSuppliesWaybill:
+                  $ref: '#/components/examples/UpdatedSuppliesWaybill'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                IncorrectParameter:
+                  $ref: '#/components/examples/IncorrectParameter'
+        '401':
+          $ref: '#/components/responses/401'
+        '402':
+          $ref: '#/components/responses/402'
+        '403':
+          description: Access denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                AccessDenied:
+                  $ref: '#/components/examples/AccessDenied'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Response4XX'
+              examples:
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: fbsSupplies
   /api/marketplace/v3/fbs/supplies/waybill/status:
     servers:
       - url: https://marketplace-api.wildberries.ru
+    post:
+      operationId: postV3FbsSuppliesWaybillStatus
+      x-readonly-method: true
+      x-category: marketplace
+      security:
+        - HeaderApiKey: []
+      tags:
+        - FBS Supplies
+      summary: Get Supply Waybill Processing Statuses
+      description: |
+        This method returns the electronic waybill processing statuses. To use this method, first set the [supply waybill ID](/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
+
+        You can specify a maximum of 100 supplies in the request. The processing result is returned separately for each supply.<br><br>
+
+        Available only for sellers from the Russian Federation.
+
+        <div class="description_limit">
+        <a href="/openapi/api-information#tag/introduction/Rate-Limits">Request limit</a> per one seller account for <strong>FBS assembly orders, supplies, passes and auto-return settings</strong> methods:
+
+        | Period | Limit | Interval | Burst |
+        | --- | --- | --- | --- |
+        | 1 min | 300 requests | 200 ms | 20 requests |
+
+        One request with <code>4XX</code> response codes is counted as 10 requests.
+
+        <hr>
+
+        In <a href='/en/sandbox'>Sandbox</a> — maximum of 1 request per second for all <strong>Marketplace</strong> methods in total.
+
+        </div>
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetSuppliesWaybillStatusRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetSuppliesWaybillStatusResponse'
+              examples:
+                GetSuppliesWaybillStatus:
+                  $ref: '#/components/examples/GetSuppliesWaybillStatus'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                IncorrectParameter:
+                  $ref: '#/components/examples/IncorrectParameter'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          description: Access denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                AccessDenied:
+                  $ref: '#/components/examples/AccessDenied'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Response4XX'
+              examples:
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: fbsSupplies
   /api/v3/supplies/{supplyId}/deliver:
     servers:
       - url: https://marketplace-api.wildberries.ru
@@ -4766,6 +4939,35 @@ components:
         requestId: a0b5907c-2978-4db6-9a59-00666e8b8d54
         status: 403
         title: AccessDenied
+    UpdatedSuppliesWaybill:
+      value:
+        results:
+          - supplyId: WB-GI-100
+            success: true
+          - supplyId: ax12
+            error:
+              code: 400
+              detail: IncorrectRequestBody
+          - supplyId: WB-GI-99999999
+            error:
+              code: 404
+              detail: NotFound
+          - supplyId: WB-GI-300
+            error:
+              code: 409
+              detail: SupplyShippingRequired
+          - supplyId: WB-GI-400
+            error:
+              code: 409
+              detail: UnsuitableShippingType
+          - supplyId: WB-GI-500
+            error:
+              code: 409
+              detail: WaybillUUIDIsProcessing
+          - supplyId: WB-GI-600
+            error:
+              code: 409
+              detail: SupplyAlreadyScanned
     UpdatedSuppliesDispatchMethod:
       value:
         results:
@@ -4791,6 +4993,29 @@ components:
             error:
               code: 409
               detail: SupplyAlreadyScanned
+    GetSuppliesWaybillStatus:
+      value:
+        results:
+          - supplyId: WB-GI-100
+            waybillUuid: 550e8400-e29b-41d4-a716-446655440000
+            status: processing
+            success: true
+          - supplyId: WB-GI-500
+            waybillUuid: 550e8400-e29b-41d4-a716-435835204523
+            status: error
+            success: true
+          - supplyId: WB-GI-600
+            error:
+              code: 400
+              detail: IncorrectRequestBody
+          - supplyId: WB-GI-99999999
+            error:
+              code: 404
+              detail: NotFound
+          - supplyId: WB-GI-99999999
+            error:
+              code: 409
+              detail: WaybillUUIDNotSpecified
     WaybillUUIDConflict:
       value:
         code: WaybillUUIDConflict
@@ -5866,7 +6091,7 @@ components:
           description: |
             Type of dispatch to the dispatch point:
               - `selfShipping` — dispatch at the seller's expense
-              - `transportCompany` — delivery via a transport company
+              - `transportCompany` — delivery via a transport company. For this dispatch type, specify the electronic waybill ID in the `waybillUuid` field
           type: string
           example: selfShipping
           enum:
@@ -5874,7 +6099,7 @@ components:
             - transportCompany
         waybillUuid:
           nullable: true
-          description: Electronic waybill ID
+          description: Electronic waybill ID. Required when `"shippingType":"transportCompany"`
           type: string
           example: 550e8400-e29b-41d4-a716-384579387429
         spotAvailable:
@@ -6464,6 +6689,17 @@ components:
           maxItems: 100
           items:
             $ref: '#/components/schemas/UpdateSupplyShippingMethod'
+    UpdateSuppliesWaybill:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/UpdateSupplyWaybill'
     UpdateSuppliesDispatchMethodResponse:
       type: object
       required:
@@ -6473,6 +6709,30 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/UpdatedSuppliesDispatchMethod'
+    UpdateSuppliesWaybillResponse:
+      type: object
+      required:
+        - results
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/UpdatedSuppliesWaybill'
+    UpdateSupplyWaybill:
+      type: object
+      required:
+        - supplyId
+        - waybillUuid
+      properties:
+        supplyId:
+          example: WB-GI-100
+          type: string
+          description: Supply ID
+        waybillUuid:
+          type: string
+          description: Electronic waybill ID
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-445676543567
     UpdateSupplyShippingMethod:
       type: object
       required:
@@ -6493,7 +6753,7 @@ components:
           description: |
             Type of dispatch to the dispatch point:
               - `selfShipping` — dispatch at the seller's expense
-              - `transportCompany` — delivery via a transport company
+              - `transportCompany` — delivery via a transport company. For this dispatch type, specify the [electronic waybill ID](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) in the `waybillUuid` field
           type: string
           example: selfShipping
           enum:
@@ -6520,8 +6780,50 @@ components:
                 - date does not match the `YYYY-MM-DD` format
               - `400 FulfillmentRequired` — the **Fulfillment at SC** service is not available at the dispatch point
               - `404 NotFound` — supply not found
-              - `409 SupplyAlreadyScanned` — the supply or its boxes have already been scanned at the dispatch point
+              - `409 SupplyAlreadyScanned` — the supply or its shipping units have already been scanned at the dispatch point
               - `409 InvalidShippingDt` — invalid supply dispatch date
+          type: object
+          required:
+            - code
+            - detail
+          properties:
+            code:
+              type: integer
+              description: Error code
+            detail:
+              type: string
+              description: |
+                Additional error data
+        success:
+          type: boolean
+          description: Whether the request was processed successfully for this supply. Can only be `true`
+        supplyId:
+          type: string
+          description: Supply ID
+    UpdatedSuppliesWaybill:
+      description: Результат обработки запроса для одной поставки
+      type: object
+      required:
+        - supplyId
+      properties:
+        error:
+          description: |
+            Error processing the request for the supply. Possible errors:
+              - `400 IncorrectRequestBody`:
+                - incorrect supply ID
+                - destination warehouse is not located in the Russian Federation
+              - `404 NotFound` — supply not found
+              - `404 LogisticsWaybillNotFound` — waybill not found
+              - `409 SupplyAlreadyScanned` — the supply or its shipping units have already been scanned at the dispatch point
+              - `409 SupplyShippingRequired` — the supply dispatch point is not specified
+              - `409 UnsuitableShippingType` — the dispatch method is not specified or the dispatch method is not `transportCompany`
+              - `409 WaybillUUIDIsProcessing` — the electronic waybill is currently being processed
+              - `409 WaybillUUIDNotSpecified` — supply waybill is not specified
+              - `409 WaybillUUIDAlreadyUsedInSupply` — this waybill is already used in the supply
+              - `409 WaybillUUIDAlreadyUsed` — this waybill is used by another seller
+              - `409 LogisticsConsignorTitleNotFound` — the waybill Title 1 not found
+              - `409 LogisticsCargoNotFound` — shipping unit information was not found in the waybill Title 1
+              - `409 LogisticsMixedPackageTareTypes` — multiple cargo location types are specified in the waybill Title 1
           type: object
           required:
             - code
@@ -6613,6 +6915,79 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/SupplyDispatchPoint'
+    GetSuppliesWaybillStatusRequest:
+      type: object
+      required:
+        - supplyIds
+      properties:
+        supplyIds:
+          example:
+            - WB-GI-100
+            - WB-GI-200
+            - WB-GI-300
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            type: string
+          description: Supply IDs
+    GetSuppliesWaybillStatusResponse:
+      type: object
+      required:
+        - results
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SupplyWaybillStatus'
+    SupplyWaybillStatus:
+      type: object
+      required:
+        - supplyId
+      properties:
+        error:
+          description: |
+            Error processing the request for the supply. Possible errors:
+              - `400 IncorrectRequestBody` — incorrect supply ID
+              - `404 NotFound` — supply not found
+              - `409 WaybillUUIDNotSpecified` — supply waybill is not specified
+          type: object
+          required:
+            - code
+            - detail
+          properties:
+            code:
+              type: integer
+              description: Error code
+            detail:
+              type: string
+              description: |
+                Additional error data
+        status:
+          enum:
+            - processing
+            - complete
+            - error
+            - inconsistentTareType
+          description: |
+            Waybill processing status:
+              - `processing` — in processing
+              - `complete` — processing completed
+              - `error` — processing or signing error
+              - `inconsistentTareType` — the declared shipping unit type does not match the actual type at the acceptance
+          type: string
+          example: processing
+        success:
+          type: boolean
+          description: Whether the request was processed successfully for this supply. Can only be `true`
+        supplyId:
+          type: string
+          description: Supply ID
+        waybillUuid:
+          type: string
+          description: Electronic waybill ID
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-445676543567
     Response4XX:
       type: object
       required:

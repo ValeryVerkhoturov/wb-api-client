@@ -231,7 +231,9 @@ public class Supply {
 
   /**
    * Способ доставки до пункта отгрузки: - &#x60;selfShipping&#x60; — доставка силами продавца -
-   * &#x60;transportCompany&#x60; — доставка через транспортную компанию
+   * &#x60;transportCompany&#x60; — доставка через транспортную компанию. Для этого способа
+   * обязательно укажите ID ЭТрН — электронной транспортной накладной — в поле
+   * &#x60;waybillUuid&#x60;
    */
   @JsonAdapter(ShippingTypeEnum.Adapter.class)
   public enum ShippingTypeEnum {
@@ -586,7 +588,9 @@ public class Supply {
 
   /**
    * Способ доставки до пункта отгрузки: - &#x60;selfShipping&#x60; — доставка силами продавца -
-   * &#x60;transportCompany&#x60; — доставка через транспортную компанию
+   * &#x60;transportCompany&#x60; — доставка через транспортную компанию. Для этого способа
+   * обязательно укажите ID ЭТрН — электронной транспортной накладной — в поле
+   * &#x60;waybillUuid&#x60;
    *
    * @return shippingType
    */
@@ -605,7 +609,8 @@ public class Supply {
   }
 
   /**
-   * ID ЭТрН — электронной транспортной накладной
+   * ID ЭТрН — электронной транспортной накладной. Обязателен при
+   * &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60;
    *
    * @return waybillUuid
    */

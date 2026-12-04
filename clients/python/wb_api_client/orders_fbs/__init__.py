@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "6.1.0"
+__version__ = "6.2.0"
 
 # import apis into sdk package
 from wb_api_client.orders_fbs.api.orders_fbs_api import OrdersFbsApi
@@ -46,6 +46,12 @@ from wb_api_client.orders_fbs.models.delete_v3_supplies_supply_id_trbx_request i
     DeleteV3SuppliesSupplyIdTrbxRequest,
 )
 from wb_api_client.orders_fbs.models.error import Error
+from wb_api_client.orders_fbs.models.get_supplies_waybill_status_request import (
+    GetSuppliesWaybillStatusRequest,
+)
+from wb_api_client.orders_fbs.models.get_supplies_waybill_status_response import (
+    GetSuppliesWaybillStatusResponse,
+)
 from wb_api_client.orders_fbs.models.get_v3_fbs_orders_archive403_response import (
     GetV3FbsOrdersArchive403Response,
 )
@@ -128,6 +134,9 @@ from wb_api_client.orders_fbs.models.patch_v3_fbs_supplies_shipping_method_reque
 )
 from wb_api_client.orders_fbs.models.patch_v3_fbs_supplies_supply_id_orders_transfer_request import (
     PatchV3FbsSuppliesSupplyIdOrdersTransferRequest,
+)
+from wb_api_client.orders_fbs.models.patch_v3_fbs_supplies_waybill_request import (
+    PatchV3FbsSuppliesWaybillRequest,
 )
 from wb_api_client.orders_fbs.models.patch_v3_supplies_supply_id_orders_request import (
     PatchV3SuppliesSupplyIdOrdersRequest,
@@ -233,6 +242,10 @@ from wb_api_client.orders_fbs.models.supply_dispatch_points_response import (
     SupplyDispatchPointsResponse,
 )
 from wb_api_client.orders_fbs.models.supply_trbx import SupplyTrbx
+from wb_api_client.orders_fbs.models.supply_waybill_status import SupplyWaybillStatus
+from wb_api_client.orders_fbs.models.supply_waybill_status_error import (
+    SupplyWaybillStatusError,
+)
 from wb_api_client.orders_fbs.models.trbx_stickers import TrbxStickers
 from wb_api_client.orders_fbs.models.update_supplies_dispatch_method_request import (
     UpdateSuppliesDispatchMethodRequest,
@@ -240,14 +253,27 @@ from wb_api_client.orders_fbs.models.update_supplies_dispatch_method_request imp
 from wb_api_client.orders_fbs.models.update_supplies_dispatch_method_response import (
     UpdateSuppliesDispatchMethodResponse,
 )
+from wb_api_client.orders_fbs.models.update_supplies_waybill import (
+    UpdateSuppliesWaybill,
+)
+from wb_api_client.orders_fbs.models.update_supplies_waybill_response import (
+    UpdateSuppliesWaybillResponse,
+)
 from wb_api_client.orders_fbs.models.update_supply_shipping_method import (
     UpdateSupplyShippingMethod,
 )
+from wb_api_client.orders_fbs.models.update_supply_waybill import UpdateSupplyWaybill
 from wb_api_client.orders_fbs.models.updated_supplies_dispatch_method import (
     UpdatedSuppliesDispatchMethod,
 )
 from wb_api_client.orders_fbs.models.updated_supplies_dispatch_method_error import (
     UpdatedSuppliesDispatchMethodError,
+)
+from wb_api_client.orders_fbs.models.updated_supplies_waybill import (
+    UpdatedSuppliesWaybill,
+)
+from wb_api_client.orders_fbs.models.updated_supplies_waybill_error import (
+    UpdatedSuppliesWaybillError,
 )
 from wb_api_client.orders_fbs.models.v3_api_error import V3APIError
 from wb_api_client.orders_fbs.models.v3_archive_order import V3ArchiveOrder

@@ -198,6 +198,32 @@ export interface DeleteV3SuppliesSupplyIdTrbxRequest {
 /**
  *
  * @export
+ * @interface GetSuppliesWaybillStatusRequest
+ */
+export interface GetSuppliesWaybillStatusRequest {
+  /**
+   * ID поставок
+   * @type {Array<string>}
+   * @memberof GetSuppliesWaybillStatusRequest
+   */
+  supplyIds: Array<string>;
+}
+/**
+ *
+ * @export
+ * @interface GetSuppliesWaybillStatusResponse
+ */
+export interface GetSuppliesWaybillStatusResponse {
+  /**
+   *
+   * @type {Array<SupplyWaybillStatus>}
+   * @memberof GetSuppliesWaybillStatusResponse
+   */
+  results?: Array<SupplyWaybillStatus>;
+}
+/**
+ *
+ * @export
  * @interface GetV3FbsOrdersArchive403Response
  */
 export interface GetV3FbsOrdersArchive403Response {
@@ -1375,6 +1401,19 @@ export interface PatchV3FbsSuppliesSupplyIdOrdersTransferRequest {
 /**
  *
  * @export
+ * @interface PatchV3FbsSuppliesWaybillRequest
+ */
+export interface PatchV3FbsSuppliesWaybillRequest {
+  /**
+   *
+   * @type {Array<UpdateSupplyWaybill>}
+   * @memberof PatchV3FbsSuppliesWaybillRequest
+   */
+  data: Array<UpdateSupplyWaybill>;
+}
+/**
+ *
+ * @export
  * @interface PatchV3SuppliesSupplyIdOrdersRequest
  */
 export interface PatchV3SuppliesSupplyIdOrdersRequest {
@@ -2177,13 +2216,13 @@ export interface Supply {
    */
   shippingPointId?: number | null;
   /**
-   * Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию
+   * Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно укажите ID ЭТрН — электронной транспортной накладной — в поле `waybillUuid`
    * @type {string}
    * @memberof Supply
    */
   shippingType?: SupplyShippingTypeEnum | null;
   /**
-   * ID ЭТрН — электронной транспортной накладной
+   * ID ЭТрН — электронной транспортной накладной. Обязателен при `\"shippingType\":\"transportCompany\"`
    * @type {string}
    * @memberof Supply
    */
@@ -2309,6 +2348,73 @@ export interface SupplyTrbx {
 /**
  *
  * @export
+ * @interface SupplyWaybillStatus
+ */
+export interface SupplyWaybillStatus {
+  /**
+   *
+   * @type {SupplyWaybillStatusError}
+   * @memberof SupplyWaybillStatus
+   */
+  error?: SupplyWaybillStatusError;
+  /**
+   * Статус обработки ЭТрН:   - `processing` — в обработке   - `complete` — обработка завершена   - `error` — ошибка обработки или подписи   - `inconsistentTareType` — заявленный тип грузомест не соответствует фактическому на приёмке
+   * @type {string}
+   * @memberof SupplyWaybillStatus
+   */
+  status?: SupplyWaybillStatusStatusEnum;
+  /**
+   * Успешна ли обработка запроса для данной поставки. Может быть только `true`
+   * @type {boolean}
+   * @memberof SupplyWaybillStatus
+   */
+  success?: boolean;
+  /**
+   * ID поставки
+   * @type {string}
+   * @memberof SupplyWaybillStatus
+   */
+  supplyId?: string;
+  /**
+   * ID ЭТрН
+   * @type {string}
+   * @memberof SupplyWaybillStatus
+   */
+  waybillUuid?: string;
+}
+
+export const SupplyWaybillStatusStatusEnum = {
+  Processing: "processing",
+  Complete: "complete",
+  Error: "error",
+  InconsistentTareType: "inconsistentTareType",
+} as const;
+
+export type SupplyWaybillStatusStatusEnum =
+  (typeof SupplyWaybillStatusStatusEnum)[keyof typeof SupplyWaybillStatusStatusEnum];
+
+/**
+ * Ошибка обработки запроса для поставки. Возможные варианты ошибок:   - `400 IncorrectRequestBody` — некорректный ID поставки   - `404 NotFound` — поставка не найдена   - `409 WaybillUUIDNotSpecified` — не указан ЭТрН поставки
+ * @export
+ * @interface SupplyWaybillStatusError
+ */
+export interface SupplyWaybillStatusError {
+  /**
+   * Код ошибки
+   * @type {number}
+   * @memberof SupplyWaybillStatusError
+   */
+  code?: number;
+  /**
+   * Дополнительная информация об ошибке
+   * @type {string}
+   * @memberof SupplyWaybillStatusError
+   */
+  detail?: string;
+}
+/**
+ *
+ * @export
  * @interface TrbxStickers
  */
 export interface TrbxStickers {
@@ -2354,6 +2460,32 @@ export interface UpdateSuppliesDispatchMethodResponse {
 /**
  *
  * @export
+ * @interface UpdateSuppliesWaybill
+ */
+export interface UpdateSuppliesWaybill {
+  /**
+   *
+   * @type {Array<UpdateSupplyWaybill>}
+   * @memberof UpdateSuppliesWaybill
+   */
+  data: Array<UpdateSupplyWaybill>;
+}
+/**
+ *
+ * @export
+ * @interface UpdateSuppliesWaybillResponse
+ */
+export interface UpdateSuppliesWaybillResponse {
+  /**
+   *
+   * @type {Array<UpdatedSuppliesWaybill>}
+   * @memberof UpdateSuppliesWaybillResponse
+   */
+  results?: Array<UpdatedSuppliesWaybill>;
+}
+/**
+ *
+ * @export
  * @interface UpdateSupplyShippingMethod
  */
 export interface UpdateSupplyShippingMethod {
@@ -2370,7 +2502,7 @@ export interface UpdateSupplyShippingMethod {
    */
   shippingPointId: number;
   /**
-   * Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию
+   * Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно [укажите ID ЭТрН](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) — электронной транспортной накладной — в поле `waybillUuid`
    * @type {string}
    * @memberof UpdateSupplyShippingMethod
    */
@@ -2391,6 +2523,25 @@ export const UpdateSupplyShippingMethodShippingTypeEnum = {
 export type UpdateSupplyShippingMethodShippingTypeEnum =
   (typeof UpdateSupplyShippingMethodShippingTypeEnum)[keyof typeof UpdateSupplyShippingMethodShippingTypeEnum];
 
+/**
+ *
+ * @export
+ * @interface UpdateSupplyWaybill
+ */
+export interface UpdateSupplyWaybill {
+  /**
+   * ID поставки
+   * @type {string}
+   * @memberof UpdateSupplyWaybill
+   */
+  supplyId: string;
+  /**
+   * ID ЭТрН
+   * @type {string}
+   * @memberof UpdateSupplyWaybill
+   */
+  waybillUuid: string;
+}
 /**
  * Результат обработки запроса для одной поставки
  * @export
@@ -2417,7 +2568,7 @@ export interface UpdatedSuppliesDispatchMethod {
   supplyId?: string;
 }
 /**
- * Ошибка обработки запроса для поставки. Возможные варианты ошибок:   - `400 IncorrectRequestBody`:     - некорректный ID поставки     - место отгрузки не найдено     - склад назначения находится не в РФ     - неизвестный `shippingType`     - дата не соответствует формату `YYYY-MM-DD`   - `400 FulfillmentRequired` — в месте отгрузки недоступна услуга **Фулфилмент в СЦ**   - `404 NotFound` — поставка не найдена   - `409 SupplyAlreadyScanned` — поставка или её короба уже отсканированы в пункте отгрузки   - `409 InvalidShippingDt` — некорректная дата отгрузки поставки
+ * Ошибка обработки запроса для поставки. Возможные варианты ошибок:   - `400 IncorrectRequestBody`:     - некорректный ID поставки     - место отгрузки не найдено     - склад назначения находится не в РФ     - неизвестный `shippingType`     - дата не соответствует формату `YYYY-MM-DD`   - `400 FulfillmentRequired` — в месте отгрузки недоступна услуга **Фулфилмент в СЦ**   - `404 NotFound` — поставка не найдена   - `409 SupplyAlreadyScanned` — поставка или её грузоместа уже отсканированы в пункте отгрузки   - `409 InvalidShippingDt` — некорректная дата отгрузки поставки
  * @export
  * @interface UpdatedSuppliesDispatchMethodError
  */
@@ -2432,6 +2583,50 @@ export interface UpdatedSuppliesDispatchMethodError {
    * Дополнительная информация об ошибке
    * @type {string}
    * @memberof UpdatedSuppliesDispatchMethodError
+   */
+  detail?: string;
+}
+/**
+ * Результат обработки запроса для одной поставки
+ * @export
+ * @interface UpdatedSuppliesWaybill
+ */
+export interface UpdatedSuppliesWaybill {
+  /**
+   *
+   * @type {UpdatedSuppliesWaybillError}
+   * @memberof UpdatedSuppliesWaybill
+   */
+  error?: UpdatedSuppliesWaybillError;
+  /**
+   * Успешна ли обработка запроса для данной поставки. Может быть только `true`
+   * @type {boolean}
+   * @memberof UpdatedSuppliesWaybill
+   */
+  success?: boolean;
+  /**
+   * ID поставки
+   * @type {string}
+   * @memberof UpdatedSuppliesWaybill
+   */
+  supplyId?: string;
+}
+/**
+ * Ошибка обработки запроса для поставки. Возможные варианты ошибок:   - `400 IncorrectRequestBody`:     - некорректный ID поставки     - склад назначения находится не в РФ   - `404 NotFound` — поставка не найдена   - `404 LogisticsWaybillNotFound` — ЭТрН не найдена   - `409 SupplyAlreadyScanned` — поставка или её грузоместа уже отсканированы в пункте отгрузки   - `409 SupplyShippingRequired` — не указан пункт отгрузки поставки   - `409 UnsuitableShippingType` — не указан способ доставки либо способ доставки не `transportCompany`   - `409 WaybillUUIDIsProcessing` — ЭТрН находится в обработке   - `409 WaybillUUIDNotSpecified` — не указана ЭТрН поставки   - `409 WaybillUUIDAlreadyUsedInSupply` — эта ЭТрН уже используется в поставке   - `409 WaybillUUIDAlreadyUsed` — эта ЭТрН используется другим продавцом   - `409 LogisticsConsignorTitleNotFound` — не найден титул 1 ЭТрН   - `409 LogisticsCargoNotFound` — не найдена информация о грузоместах в титуле 1 ЭТрН   - `409 LogisticsMixedPackageTareTypes` — в титуле 1 ЭТрН указано несколько типов грузомест
+ * @export
+ * @interface UpdatedSuppliesWaybillError
+ */
+export interface UpdatedSuppliesWaybillError {
+  /**
+   * Код ошибки
+   * @type {number}
+   * @memberof UpdatedSuppliesWaybillError
+   */
+  code?: number;
+  /**
+   * Дополнительная информация об ошибке
+   * @type {string}
+   * @memberof UpdatedSuppliesWaybillError
    */
   detail?: string;
 }
@@ -2971,7 +3166,7 @@ export const OrdersFbsApiAxiosParamCreator = function (
       };
     },
     /**
-     * Метод удаляет [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/delete-api-v3-supplies-supplyid
+     * Метод удаляет [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).  Добавленная к поставке [ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) удаляется вместе с поставкой  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/delete-api-v3-supplies-supplyid
      * @summary Удалить поставку
      * @param {string} supplyId ID поставки
      * @param {*} [options] Override http request option.
@@ -3961,7 +4156,7 @@ export const OrdersFbsApiAxiosParamCreator = function (
       };
     },
     /**
-     * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.  Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки и её коробов в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method
+     * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.  Для доставки транспортной компанией `\"shippingType\":\"transportCompany\"` укажите ID ЭТрН — электронной транспортной накладной — с помощью метода установки [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).  Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки `\"shippingType\":\"transportCompany\"` на `selfShipping`. Если вы хотите изменить способ доставки обратно на `transportCompany`, [добавьте ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) заново.  Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`. ЭТрН обрабатывается [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method
      * @summary Установить параметры отгрузки поставок
      * @param {PatchV3FbsSuppliesShippingMethodRequest} patchV3FbsSuppliesShippingMethodRequest
      * @param {*} [options] Override http request option.
@@ -4079,6 +4274,64 @@ export const OrdersFbsApiAxiosParamCreator = function (
       };
       localVarRequestOptions.data = serializeDataIfNeeded(
         patchV3FbsSuppliesSupplyIdOrdersTransferRequest,
+        localVarRequestOptions,
+        configuration,
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Метод устанавливает ID ЭТрН — электронной транспортной накладной. Чтобы использовать метод, укажите [место отгрузки поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod) со способом доставки `\"shippingType\":\"transportCompany\"`.  ID ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.  Вы можете изменить ЭТрН: - при ошибке обработки или подписания - до подписания, [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) `processing` - до сканирования поставки или её грузомест в пункте отгрузки  Проверяйте [статус обработки ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) после установки  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill
+     * @summary Установить ID ЭТрН поставок
+     * @param {PatchV3FbsSuppliesWaybillRequest} patchV3FbsSuppliesWaybillRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    patchV3FbsSuppliesWaybill: async (
+      patchV3FbsSuppliesWaybillRequest: PatchV3FbsSuppliesWaybillRequest,
+      options: RawAxiosRequestConfig = {},
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'patchV3FbsSuppliesWaybillRequest' is not null or undefined
+      assertParamExists(
+        "patchV3FbsSuppliesWaybill",
+        "patchV3FbsSuppliesWaybillRequest",
+        patchV3FbsSuppliesWaybillRequest,
+      );
+      const localVarPath = `/api/marketplace/v3/fbs/supplies/waybill`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: "PATCH",
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication BearerAuth required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration);
+
+      localVarHeaderParameter["Content-Type"] = "application/json";
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions =
+        baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        patchV3FbsSuppliesWaybillRequest,
         localVarRequestOptions,
         configuration,
       );
@@ -4297,6 +4550,64 @@ export const OrdersFbsApiAxiosParamCreator = function (
       };
       localVarRequestOptions.data = serializeDataIfNeeded(
         postV3FbsSettingsAutoreturnsItemsRequest,
+        localVarRequestOptions,
+        configuration,
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Метод возвращает статусы обработки ЭТрН — электронной транспортной накладной. Чтобы использовать метод, установите [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status
+     * @summary Получить статусы обработки ЭТрН поставок
+     * @param {GetSuppliesWaybillStatusRequest} getSuppliesWaybillStatusRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postV3FbsSuppliesWaybillStatus: async (
+      getSuppliesWaybillStatusRequest: GetSuppliesWaybillStatusRequest,
+      options: RawAxiosRequestConfig = {},
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'getSuppliesWaybillStatusRequest' is not null or undefined
+      assertParamExists(
+        "postV3FbsSuppliesWaybillStatus",
+        "getSuppliesWaybillStatusRequest",
+        getSuppliesWaybillStatusRequest,
+      );
+      const localVarPath = `/api/marketplace/v3/fbs/supplies/waybill/status`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: "POST",
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication BearerAuth required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration);
+
+      localVarHeaderParameter["Content-Type"] = "application/json";
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions =
+        baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        getSuppliesWaybillStatusRequest,
         localVarRequestOptions,
         configuration,
       );
@@ -5440,7 +5751,7 @@ export const OrdersFbsApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
-     * Метод удаляет [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/delete-api-v3-supplies-supplyid
+     * Метод удаляет [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).  Добавленная к поставке [ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) удаляется вместе с поставкой  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/delete-api-v3-supplies-supplyid
      * @summary Удалить поставку
      * @param {string} supplyId ID поставки
      * @param {*} [options] Override http request option.
@@ -6049,7 +6360,7 @@ export const OrdersFbsApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
-     * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.  Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки и её коробов в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method
+     * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.  Для доставки транспортной компанией `\"shippingType\":\"transportCompany\"` укажите ID ЭТрН — электронной транспортной накладной — с помощью метода установки [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).  Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки `\"shippingType\":\"transportCompany\"` на `selfShipping`. Если вы хотите изменить способ доставки обратно на `transportCompany`, [добавьте ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) заново.  Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`. ЭТрН обрабатывается [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method
      * @summary Установить параметры отгрузки поставок
      * @param {PatchV3FbsSuppliesShippingMethodRequest} patchV3FbsSuppliesShippingMethodRequest
      * @param {*} [options] Override http request option.
@@ -6111,6 +6422,40 @@ export const OrdersFbsApiFp = function (configuration?: Configuration) {
         operationServerMap[
           "OrdersFbsApi.patchV3FbsSuppliesSupplyIdOrdersTransfer"
         ]?.[localVarOperationServerIndex]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     * Метод устанавливает ID ЭТрН — электронной транспортной накладной. Чтобы использовать метод, укажите [место отгрузки поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod) со способом доставки `\"shippingType\":\"transportCompany\"`.  ID ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.  Вы можете изменить ЭТрН: - при ошибке обработки или подписания - до подписания, [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) `processing` - до сканирования поставки или её грузомест в пункте отгрузки  Проверяйте [статус обработки ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) после установки  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill
+     * @summary Установить ID ЭТрН поставок
+     * @param {PatchV3FbsSuppliesWaybillRequest} patchV3FbsSuppliesWaybillRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async patchV3FbsSuppliesWaybill(
+      patchV3FbsSuppliesWaybillRequest: PatchV3FbsSuppliesWaybillRequest,
+      options?: RawAxiosRequestConfig,
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string,
+      ) => AxiosPromise<UpdateSuppliesWaybillResponse>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.patchV3FbsSuppliesWaybill(
+          patchV3FbsSuppliesWaybillRequest,
+          options,
+        );
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["OrdersFbsApi.patchV3FbsSuppliesWaybill"]?.[
+          localVarOperationServerIndex
+        ]?.url;
       return (axios, basePath) =>
         createRequestFunction(
           localVarAxiosArgs,
@@ -6239,6 +6584,40 @@ export const OrdersFbsApiFp = function (configuration?: Configuration) {
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["OrdersFbsApi.postV3FbsSettingsAutoreturnsItems"]?.[
+          localVarOperationServerIndex
+        ]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     * Метод возвращает статусы обработки ЭТрН — электронной транспортной накладной. Чтобы использовать метод, установите [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status
+     * @summary Получить статусы обработки ЭТрН поставок
+     * @param {GetSuppliesWaybillStatusRequest} getSuppliesWaybillStatusRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async postV3FbsSuppliesWaybillStatus(
+      getSuppliesWaybillStatusRequest: GetSuppliesWaybillStatusRequest,
+      options?: RawAxiosRequestConfig,
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string,
+      ) => AxiosPromise<GetSuppliesWaybillStatusResponse>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.postV3FbsSuppliesWaybillStatus(
+          getSuppliesWaybillStatusRequest,
+          options,
+        );
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["OrdersFbsApi.postV3FbsSuppliesWaybillStatus"]?.[
           localVarOperationServerIndex
         ]?.url;
       return (axios, basePath) =>
@@ -6890,7 +7269,7 @@ export const OrdersFbsApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
-     * Метод удаляет [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/delete-api-v3-supplies-supplyid
+     * Метод удаляет [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).  Добавленная к поставке [ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) удаляется вместе с поставкой  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/delete-api-v3-supplies-supplyid
      * @summary Удалить поставку
      * @param {string} supplyId ID поставки
      * @param {*} [options] Override http request option.
@@ -7194,7 +7573,7 @@ export const OrdersFbsApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
-     * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.  Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки и её коробов в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method
+     * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.  Для доставки транспортной компанией `\"shippingType\":\"transportCompany\"` укажите ID ЭТрН — электронной транспортной накладной — с помощью метода установки [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).  Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки `\"shippingType\":\"transportCompany\"` на `selfShipping`. Если вы хотите изменить способ доставки обратно на `transportCompany`, [добавьте ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) заново.  Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`. ЭТрН обрабатывается [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method
      * @summary Установить параметры отгрузки поставок
      * @param {PatchV3FbsSuppliesShippingMethodRequest} patchV3FbsSuppliesShippingMethodRequest
      * @param {*} [options] Override http request option.
@@ -7230,6 +7609,21 @@ export const OrdersFbsApiFactory = function (
           patchV3FbsSuppliesSupplyIdOrdersTransferRequest,
           options,
         )
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Метод устанавливает ID ЭТрН — электронной транспортной накладной. Чтобы использовать метод, укажите [место отгрузки поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod) со способом доставки `\"shippingType\":\"transportCompany\"`.  ID ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.  Вы можете изменить ЭТрН: - при ошибке обработки или подписания - до подписания, [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) `processing` - до сканирования поставки или её грузомест в пункте отгрузки  Проверяйте [статус обработки ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) после установки  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill
+     * @summary Установить ID ЭТрН поставок
+     * @param {PatchV3FbsSuppliesWaybillRequest} patchV3FbsSuppliesWaybillRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    patchV3FbsSuppliesWaybill(
+      patchV3FbsSuppliesWaybillRequest: PatchV3FbsSuppliesWaybillRequest,
+      options?: RawAxiosRequestConfig,
+    ): AxiosPromise<UpdateSuppliesWaybillResponse> {
+      return localVarFp
+        .patchV3FbsSuppliesWaybill(patchV3FbsSuppliesWaybillRequest, options)
         .then((request) => request(axios, basePath));
     },
     /**
@@ -7297,6 +7691,24 @@ export const OrdersFbsApiFactory = function (
       return localVarFp
         .postV3FbsSettingsAutoreturnsItems(
           postV3FbsSettingsAutoreturnsItemsRequest,
+          options,
+        )
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Метод возвращает статусы обработки ЭТрН — электронной транспортной накладной. Чтобы использовать метод, установите [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status
+     * @summary Получить статусы обработки ЭТрН поставок
+     * @param {GetSuppliesWaybillStatusRequest} getSuppliesWaybillStatusRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postV3FbsSuppliesWaybillStatus(
+      getSuppliesWaybillStatusRequest: GetSuppliesWaybillStatusRequest,
+      options?: RawAxiosRequestConfig,
+    ): AxiosPromise<GetSuppliesWaybillStatusResponse> {
+      return localVarFp
+        .postV3FbsSuppliesWaybillStatus(
+          getSuppliesWaybillStatusRequest,
           options,
         )
         .then((request) => request(axios, basePath));
@@ -7662,7 +8074,7 @@ export interface OrdersFbsApiInterface {
   ): AxiosPromise<void>;
 
   /**
-   * Метод удаляет [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/delete-api-v3-supplies-supplyid
+   * Метод удаляет [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).  Добавленная к поставке [ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) удаляется вместе с поставкой  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/delete-api-v3-supplies-supplyid
    * @summary Удалить поставку
    * @param {string} supplyId ID поставки
    * @param {*} [options] Override http request option.
@@ -7910,7 +8322,7 @@ export interface OrdersFbsApiInterface {
   ): AxiosPromise<PatchV3FbsSettingsAutoreturnsItemsResponse200>;
 
   /**
-   * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.  Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки и её коробов в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method
+   * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.  Для доставки транспортной компанией `\"shippingType\":\"transportCompany\"` укажите ID ЭТрН — электронной транспортной накладной — с помощью метода установки [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).  Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки `\"shippingType\":\"transportCompany\"` на `selfShipping`. Если вы хотите изменить способ доставки обратно на `transportCompany`, [добавьте ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) заново.  Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`. ЭТрН обрабатывается [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method
    * @summary Установить параметры отгрузки поставок
    * @param {PatchV3FbsSuppliesShippingMethodRequest} patchV3FbsSuppliesShippingMethodRequest
    * @param {*} [options] Override http request option.
@@ -7936,6 +8348,19 @@ export interface OrdersFbsApiInterface {
     patchV3FbsSuppliesSupplyIdOrdersTransferRequest: PatchV3FbsSuppliesSupplyIdOrdersTransferRequest,
     options?: RawAxiosRequestConfig,
   ): AxiosPromise<V3TransferOrdersToAssemblyResponse>;
+
+  /**
+   * Метод устанавливает ID ЭТрН — электронной транспортной накладной. Чтобы использовать метод, укажите [место отгрузки поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod) со способом доставки `\"shippingType\":\"transportCompany\"`.  ID ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.  Вы можете изменить ЭТрН: - при ошибке обработки или подписания - до подписания, [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) `processing` - до сканирования поставки или её грузомест в пункте отгрузки  Проверяйте [статус обработки ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) после установки  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill
+   * @summary Установить ID ЭТрН поставок
+   * @param {PatchV3FbsSuppliesWaybillRequest} patchV3FbsSuppliesWaybillRequest
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof OrdersFbsApiInterface
+   */
+  patchV3FbsSuppliesWaybill(
+    patchV3FbsSuppliesWaybillRequest: PatchV3FbsSuppliesWaybillRequest,
+    options?: RawAxiosRequestConfig,
+  ): AxiosPromise<UpdateSuppliesWaybillResponse>;
 
   /**
    * Метод отменяет [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders) и переводит в [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus) `cancel` — отменено продавцом.  Сборочное задание можно отменить до его передачи Wildberries. Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения [статусов сборочных заданий](./orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus), поле `isCancellable`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 100 запросов | 600 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-v3-orders-orderid-cancel
@@ -7990,6 +8415,19 @@ export interface OrdersFbsApiInterface {
     postV3FbsSettingsAutoreturnsItemsRequest?: PostV3FbsSettingsAutoreturnsItemsRequest,
     options?: RawAxiosRequestConfig,
   ): AxiosPromise<PostV3FbsSettingsAutoreturnsItemsResponse200>;
+
+  /**
+   * Метод возвращает статусы обработки ЭТрН — электронной транспортной накладной. Чтобы использовать метод, установите [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status
+   * @summary Получить статусы обработки ЭТрН поставок
+   * @param {GetSuppliesWaybillStatusRequest} getSuppliesWaybillStatusRequest
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof OrdersFbsApiInterface
+   */
+  postV3FbsSuppliesWaybillStatus(
+    getSuppliesWaybillStatusRequest: GetSuppliesWaybillStatusRequest,
+    options?: RawAxiosRequestConfig,
+  ): AxiosPromise<GetSuppliesWaybillStatusResponse>;
 
   /**
    * Метод позволяет получать информацию о покупателе по ID сборочного задания. Только для трансграничных поставок из \\*\\*Турции\\*\\*.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-v3-orders-client
@@ -8280,7 +8718,7 @@ export class OrdersFbsApi extends BaseAPI implements OrdersFbsApiInterface {
   }
 
   /**
-   * Метод удаляет [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/delete-api-v3-supplies-supplyid
+   * Метод удаляет [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).  Добавленная к поставке [ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) удаляется вместе с поставкой  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/delete-api-v3-supplies-supplyid
    * @summary Удалить поставку
    * @param {string} supplyId ID поставки
    * @param {*} [options] Override http request option.
@@ -8608,7 +9046,7 @@ export class OrdersFbsApi extends BaseAPI implements OrdersFbsApiInterface {
   }
 
   /**
-   * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.  Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки и её коробов в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method
+   * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.  Для доставки транспортной компанией `\"shippingType\":\"transportCompany\"` укажите ID ЭТрН — электронной транспортной накладной — с помощью метода установки [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).  Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки `\"shippingType\":\"transportCompany\"` на `selfShipping`. Если вы хотите изменить способ доставки обратно на `transportCompany`, [добавьте ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) заново.  Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`. ЭТрН обрабатывается [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method
    * @summary Установить параметры отгрузки поставок
    * @param {PatchV3FbsSuppliesShippingMethodRequest} patchV3FbsSuppliesShippingMethodRequest
    * @param {*} [options] Override http request option.
@@ -8647,6 +9085,23 @@ export class OrdersFbsApi extends BaseAPI implements OrdersFbsApiInterface {
         patchV3FbsSuppliesSupplyIdOrdersTransferRequest,
         options,
       )
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Метод устанавливает ID ЭТрН — электронной транспортной накладной. Чтобы использовать метод, укажите [место отгрузки поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod) со способом доставки `\"shippingType\":\"transportCompany\"`.  ID ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.  Вы можете изменить ЭТрН: - при ошибке обработки или подписания - до подписания, [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) `processing` - до сканирования поставки или её грузомест в пункте отгрузки  Проверяйте [статус обработки ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) после установки  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill
+   * @summary Установить ID ЭТрН поставок
+   * @param {PatchV3FbsSuppliesWaybillRequest} patchV3FbsSuppliesWaybillRequest
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof OrdersFbsApi
+   */
+  public patchV3FbsSuppliesWaybill(
+    patchV3FbsSuppliesWaybillRequest: PatchV3FbsSuppliesWaybillRequest,
+    options?: RawAxiosRequestConfig,
+  ) {
+    return OrdersFbsApiFp(this.configuration)
+      .patchV3FbsSuppliesWaybill(patchV3FbsSuppliesWaybillRequest, options)
       .then((request) => request(this.axios, this.basePath));
   }
 
@@ -8724,6 +9179,23 @@ export class OrdersFbsApi extends BaseAPI implements OrdersFbsApiInterface {
         postV3FbsSettingsAutoreturnsItemsRequest,
         options,
       )
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Метод возвращает статусы обработки ЭТрН — электронной транспортной накладной. Чтобы использовать метод, установите [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.  Доступно только для продавцов из РФ.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status
+   * @summary Получить статусы обработки ЭТрН поставок
+   * @param {GetSuppliesWaybillStatusRequest} getSuppliesWaybillStatusRequest
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof OrdersFbsApi
+   */
+  public postV3FbsSuppliesWaybillStatus(
+    getSuppliesWaybillStatusRequest: GetSuppliesWaybillStatusRequest,
+    options?: RawAxiosRequestConfig,
+  ) {
+    return OrdersFbsApiFp(this.configuration)
+      .postV3FbsSuppliesWaybillStatus(getSuppliesWaybillStatusRequest, options)
       .then((request) => request(this.axios, this.basePath));
   }
 
