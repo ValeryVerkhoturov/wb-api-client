@@ -122,6 +122,7 @@ paths:
       x-token-types:
         - personal
         - service
+        - base-with-secret
       security:
         - HeaderApiKey: []
       tags:
@@ -133,7 +134,8 @@ paths:
         <div class="description_token">
             Method is <a href="/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens">available</a> by
                 <strong>Personal</strong> token, 
-                <strong>Service</strong> token
+                <strong>Service</strong> token, 
+                <strong>Base</strong> token <strong>with secret</strong>
         </div>
 
         The method returns sales reports list in the [report table](https://seller.wildberries.ru/suppliers-mutual-settlements) format.
@@ -191,6 +193,7 @@ paths:
       x-token-types:
         - personal
         - service
+        - base-with-secret
       security:
         - HeaderApiKey: []
       tags:
@@ -202,7 +205,8 @@ paths:
         <div class="description_token">
             Method is <a href="/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens">available</a> by
                 <strong>Personal</strong> token, 
-                <strong>Service</strong> token
+                <strong>Service</strong> token, 
+                <strong>Base</strong> token <strong>with secret</strong>
         </div>
 
         The method returns details for the [sales reports](https://seller.wildberries.ru/suppliers-mutual-settlements) by report IDs.
@@ -334,6 +338,7 @@ paths:
       x-token-types:
         - personal
         - service
+        - base-with-secret
       security:
         - HeaderApiKey: []
       tags:
@@ -345,7 +350,8 @@ paths:
         <div class="description_token">
             Method is <a href="/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens">available</a> by
                 <strong>Personal</strong> token, 
-                <strong>Service</strong> token
+                <strong>Service</strong> token, 
+                <strong>Base</strong> token <strong>with secret</strong>
         </div>
 
         The method returns acquiring expenses reports list in the [report table](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) format.
@@ -401,6 +407,7 @@ paths:
       x-token-types:
         - personal
         - service
+        - base-with-secret
       security:
         - HeaderApiKey: []
       tags:
@@ -412,7 +419,8 @@ paths:
         <div class="description_token">
             Method is <a href="/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens">available</a> by
                 <strong>Personal</strong> token, 
-                <strong>Service</strong> token
+                <strong>Service</strong> token, 
+                <strong>Base</strong> token <strong>with secret</strong>
         </div>
 
         The method returns details for the [acquiring expenses reports](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) by report IDs.
@@ -480,6 +488,7 @@ paths:
       x-token-types:
         - personal
         - service
+        - base-with-secret
       security:
         - HeaderApiKey: []
       tags:
@@ -491,7 +500,8 @@ paths:
         <div class="description_token">
             Method is <a href="/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens">available</a> by
                 <strong>Personal</strong> token, 
-                <strong>Service</strong> token
+                <strong>Service</strong> token, 
+                <strong>Base</strong> token <strong>with secret</strong>
         </div>
 
         The method returns details for the [acquiring expenses reports](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) by specified period.

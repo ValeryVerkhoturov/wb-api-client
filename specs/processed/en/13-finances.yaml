@@ -104,6 +104,7 @@ paths:
       x-token-types:
       - personal
       - service
+      - base-with-secret
       security:
       - BearerAuth: []
       tags:
@@ -113,7 +114,8 @@ paths:
       description: |-
         Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens) by
         **Personal** token,
-        **Service** token
+        **Service** token,
+        **Base** token **with secret**
 
         The method returns sales reports list in the [report table](https://seller.wildberries.ru/suppliers-mutual-settlements) format.
 
@@ -169,6 +171,7 @@ paths:
       x-token-types:
       - personal
       - service
+      - base-with-secret
       security:
       - BearerAuth: []
       tags:
@@ -178,7 +181,8 @@ paths:
       description: |-
         Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens) by
         **Personal** token,
-        **Service** token
+        **Service** token,
+        **Base** token **with secret**
 
         The method returns details for the [sales reports](https://seller.wildberries.ru/suppliers-mutual-settlements) by report IDs.
 
@@ -302,6 +306,7 @@ paths:
       x-token-types:
       - personal
       - service
+      - base-with-secret
       security:
       - BearerAuth: []
       tags:
@@ -311,7 +316,8 @@ paths:
       description: |-
         Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens) by
         **Personal** token,
-        **Service** token
+        **Service** token,
+        **Base** token **with secret**
 
         The method returns acquiring expenses reports list in the [report table](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) format.
 
@@ -365,6 +371,7 @@ paths:
       x-token-types:
       - personal
       - service
+      - base-with-secret
       security:
       - BearerAuth: []
       tags:
@@ -374,7 +381,8 @@ paths:
       description: |-
         Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens) by
         **Personal** token,
-        **Service** token
+        **Service** token,
+        **Base** token **with secret**
 
         The method returns details for the [acquiring expenses reports](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) by report IDs.
 
@@ -440,6 +448,7 @@ paths:
       x-token-types:
       - personal
       - service
+      - base-with-secret
       security:
       - BearerAuth: []
       tags:
@@ -449,7 +458,8 @@ paths:
       description: |-
         Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens) by
         **Personal** token,
-        **Service** token
+        **Service** token,
+        **Base** token **with secret**
 
         The method returns details for the [acquiring expenses reports](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) by specified period.
 

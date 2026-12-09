@@ -1076,8 +1076,8 @@ public class FinancesApi {
   /**
    * Детализации к отчётам об издержках на приём платежей за период Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает детализации к [отчётам об
-   * издержках на приём
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает детализации к [отчётам об издержках на приём
    * платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports)
    * за указанный период. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -1112,8 +1112,8 @@ public class FinancesApi {
   /**
    * Детализации к отчётам об издержках на приём платежей за период Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает детализации к [отчётам об
-   * издержках на приём
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает детализации к [отчётам об издержках на приём
    * платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports)
    * за указанный период. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -1149,8 +1149,8 @@ public class FinancesApi {
   /**
    * Детализации к отчётам об издержках на приём платежей за период (asynchronously) Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает детализации к [отчётам об
-   * издержках на приём
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает детализации к [отчётам об издержках на приём
    * платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports)
    * за указанный период. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -1293,8 +1293,8 @@ public class FinancesApi {
   /**
    * Детализации к отчётам об издержках на приём платежей по ID отчётов Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает детализации к [отчётам об
-   * издержках на приём
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает детализации к [отчётам об издержках на приём
    * платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports)
    * по ID отчётов. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -1332,8 +1332,8 @@ public class FinancesApi {
   /**
    * Детализации к отчётам об издержках на приём платежей по ID отчётов Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает детализации к [отчётам об
-   * издержках на приём
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает детализации к [отчётам об издержках на приём
    * платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports)
    * по ID отчётов. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -1373,8 +1373,8 @@ public class FinancesApi {
   /**
    * Детализации к отчётам об издержках на приём платежей по ID отчётов (asynchronously) Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает детализации к [отчётам об
-   * издержках на приём
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает детализации к [отчётам об издержках на приём
    * платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports)
    * по ID отчётов. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -1505,8 +1505,8 @@ public class FinancesApi {
   /**
    * Список отчётов об издержках на приём платежей Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает список отчётов об издержках
-   * на приём платежей по формату [таблицы
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает список отчётов об издержках на приём платежей по формату [таблицы
    * отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports).
    * [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -1540,8 +1540,8 @@ public class FinancesApi {
   /**
    * Список отчётов об издержках на приём платежей Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает список отчётов об издержках
-   * на приём платежей по формату [таблицы
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает список отчётов об издержках на приём платежей по формату [таблицы
    * отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports).
    * [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -1575,8 +1575,8 @@ public class FinancesApi {
   /**
    * Список отчётов об издержках на приём платежей (asynchronously) Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает список отчётов об издержках
-   * на приём платежей по формату [таблицы
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает список отчётов об издержках на приём платежей по формату [таблицы
    * отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports).
    * [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -2107,7 +2107,8 @@ public class FinancesApi {
   /**
    * Детализации к отчётам реализации по ID отчётов Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает детализации к [отчётам
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает детализации к [отчётам
    * реализации](https://seller.wildberries.ru/suppliers-mutual-settlements) по ID отчётов. Данные
    * доступны с 29 января 2024 года. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -2148,7 +2149,8 @@ public class FinancesApi {
   /**
    * Детализации к отчётам реализации по ID отчётов Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает детализации к [отчётам
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает детализации к [отчётам
    * реализации](https://seller.wildberries.ru/suppliers-mutual-settlements) по ID отчётов. Данные
    * доступны с 29 января 2024 года. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -2190,7 +2192,8 @@ public class FinancesApi {
   /**
    * Детализации к отчётам реализации по ID отчётов (asynchronously) Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает детализации к [отчётам
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает детализации к [отчётам
    * реализации](https://seller.wildberries.ru/suppliers-mutual-settlements) по ID отчётов. Данные
    * доступны с 29 января 2024 года. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -2321,9 +2324,10 @@ public class FinancesApi {
   /**
    * Список отчётов реализации Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает список отчётов релизации по
-   * формату [таблицы отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements). Данные
-   * доступны с 29 января 2024 года. [Лимит
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает список отчётов релизации по формату [таблицы
+   * отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements). Данные доступны с 29
+   * января 2024 года. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
    * мин | 1 запрос | 1 мин | 1 запрос | Library doc:
@@ -2355,9 +2359,10 @@ public class FinancesApi {
   /**
    * Список отчётов реализации Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает список отчётов релизации по
-   * формату [таблицы отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements). Данные
-   * доступны с 29 января 2024 года. [Лимит
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает список отчётов релизации по формату [таблицы
+   * отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements). Данные доступны с 29
+   * января 2024 года. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
    * мин | 1 запрос | 1 мин | 1 запрос | Library doc:
@@ -2389,9 +2394,10 @@ public class FinancesApi {
   /**
    * Список отчётов реализации (asynchronously) Метод
    * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
-   * по **Персональному** токену, **Сервисному** токену Метод возвращает список отчётов релизации по
-   * формату [таблицы отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements). Данные
-   * доступны с 29 января 2024 года. [Лимит
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает список отчётов релизации по формату [таблицы
+   * отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements). Данные доступны с 29
+   * января 2024 года. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
    * мин | 1 запрос | 1 мин | 1 запрос | Library doc:
