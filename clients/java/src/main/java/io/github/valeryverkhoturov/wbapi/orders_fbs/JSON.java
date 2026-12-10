@@ -159,6 +159,9 @@ public class JSON {
         new io.github.valeryverkhoturov.wbapi.orders_fbs.model
             .GetV3SuppliesSupplyIdBarcodeResponse200.CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
+        new io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3SuppliesSupplyIdResponse200
+            .CustomTypeAdapterFactory());
+    gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3SuppliesSupplyIdTrbxResponse200
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(

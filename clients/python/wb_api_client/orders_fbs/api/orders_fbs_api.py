@@ -52,6 +52,9 @@ from wb_api_client.orders_fbs.models.get_v3_supplies_response200 import (
 from wb_api_client.orders_fbs.models.get_v3_supplies_supply_id_barcode_response200 import (
     GetV3SuppliesSupplyIdBarcodeResponse200,
 )
+from wb_api_client.orders_fbs.models.get_v3_supplies_supply_id_response200 import (
+    GetV3SuppliesSupplyIdResponse200,
+)
 from wb_api_client.orders_fbs.models.get_v3_supplies_supply_id_trbx_response200 import (
     GetV3SuppliesSupplyIdTrbxResponse200,
 )
@@ -152,7 +155,6 @@ from wb_api_client.orders_fbs.models.put_v3_orders_order_id_meta_uin_request imp
 from wb_api_client.orders_fbs.models.put_v3_passes_pass_id_request import (
     PutV3PassesPassIdRequest,
 )
-from wb_api_client.orders_fbs.models.supply import Supply
 from wb_api_client.orders_fbs.models.supply_dispatch_points_response import (
     SupplyDispatchPointsResponse,
 )
@@ -4272,7 +4274,7 @@ class OrdersFbsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=2)] = 0,
-    ) -> Supply:
+    ) -> GetV3SuppliesSupplyIdResponse200:
         """Получить информацию о поставке
 
         Метод возвращает подробную информацию о поставке.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/get-api-v3-supplies-supplyid
@@ -4310,7 +4312,7 @@ class OrdersFbsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            "200": "Supply",
+            "200": "GetV3SuppliesSupplyIdResponse200",
             "400": "Error",
             "401": "GetV3PassesOffices401Response",
             "402": "GetV3PassesOffices402Response",
@@ -4342,7 +4344,7 @@ class OrdersFbsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=2)] = 0,
-    ) -> ApiResponse[Supply]:
+    ) -> ApiResponse[GetV3SuppliesSupplyIdResponse200]:
         """Получить информацию о поставке
 
         Метод возвращает подробную информацию о поставке.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/get-api-v3-supplies-supplyid
@@ -4380,7 +4382,7 @@ class OrdersFbsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            "200": "Supply",
+            "200": "GetV3SuppliesSupplyIdResponse200",
             "400": "Error",
             "401": "GetV3PassesOffices401Response",
             "402": "GetV3PassesOffices402Response",
@@ -4450,7 +4452,7 @@ class OrdersFbsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            "200": "Supply",
+            "200": "GetV3SuppliesSupplyIdResponse200",
             "400": "Error",
             "401": "GetV3PassesOffices401Response",
             "402": "GetV3PassesOffices402Response",

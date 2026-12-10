@@ -137,6 +137,11 @@ class Order(BaseModel):
         description="Трек-номер для трансграничной поставки ",
         alias="trackNumber",
     )
+    is_pickup_point_shipment_allowed: Optional[StrictBool] = Field(
+        default=None,
+        description="Не используется ",
+        alias="isPickupPointShipmentAllowed",
+    )
     options: Optional[OrderOptions] = None
     __properties: ClassVar[List[str]] = [
         "address",
@@ -164,6 +169,7 @@ class Order(BaseModel):
         "comment",
         "isZeroOrder",
         "trackNumber",
+        "isPickupPointShipmentAllowed",
         "options",
     ]
 
@@ -297,6 +303,7 @@ class Order(BaseModel):
                 "comment": obj.get("comment"),
                 "isZeroOrder": obj.get("isZeroOrder"),
                 "trackNumber": obj.get("trackNumber"),
+                "isPickupPointShipmentAllowed": obj.get("isPickupPointShipmentAllowed"),
                 "options": (
                     OrderOptions.from_dict(obj["options"])
                     if obj.get("options") is not None

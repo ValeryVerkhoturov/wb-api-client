@@ -74,6 +74,9 @@ from wb_api_client.orders_fbs.models.get_v3_supplies_response200 import (
 from wb_api_client.orders_fbs.models.get_v3_supplies_supply_id_barcode_response200 import (
     GetV3SuppliesSupplyIdBarcodeResponse200,
 )
+from wb_api_client.orders_fbs.models.get_v3_supplies_supply_id_response200 import (
+    GetV3SuppliesSupplyIdResponse200,
+)
 from wb_api_client.orders_fbs.models.get_v3_supplies_supply_id_trbx_response200 import (
     GetV3SuppliesSupplyIdTrbxResponse200,
 )

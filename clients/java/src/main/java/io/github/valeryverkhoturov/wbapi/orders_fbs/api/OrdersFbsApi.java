@@ -30,6 +30,7 @@ import io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3OrdersResponse200
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3SuppliesOrdersReshipmentResponse200;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3SuppliesResponse200;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3SuppliesSupplyIdBarcodeResponse200;
+import io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3SuppliesSupplyIdResponse200;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3SuppliesSupplyIdTrbxResponse200;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.OrdersRequestAPI;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.Pass;
@@ -66,7 +67,6 @@ import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PutV3OrdersOrderIdMeta
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PutV3OrdersOrderIdMetaSgtinRequest;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PutV3OrdersOrderIdMetaUinRequest;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.PutV3PassesPassIdRequest;
-import io.github.valeryverkhoturov.wbapi.orders_fbs.model.Supply;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.SupplyDispatchPointsResponse;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.UpdateSuppliesDispatchMethodResponse;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.model.UpdateSuppliesWaybillResponse;
@@ -3305,7 +3305,7 @@ public class OrdersFbsApi {
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/get-api-v3-supplies-supplyid
    *
    * @param supplyId ID поставки (required)
-   * @return Supply
+   * @return GetV3SuppliesSupplyIdResponse200
    * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
    *     response body
    * @http.response.details
@@ -3321,8 +3321,10 @@ public class OrdersFbsApi {
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
-  public Supply getV3SuppliesSupplyId(String supplyId) throws ApiException {
-    ApiResponse<Supply> localVarResp = getV3SuppliesSupplyIdWithHttpInfo(supplyId);
+  public GetV3SuppliesSupplyIdResponse200 getV3SuppliesSupplyId(String supplyId)
+      throws ApiException {
+    ApiResponse<GetV3SuppliesSupplyIdResponse200> localVarResp =
+        getV3SuppliesSupplyIdWithHttpInfo(supplyId);
     return localVarResp.getData();
   }
 
@@ -3337,7 +3339,7 @@ public class OrdersFbsApi {
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/get-api-v3-supplies-supplyid
    *
    * @param supplyId ID поставки (required)
-   * @return ApiResponse&lt;Supply&gt;
+   * @return ApiResponse&lt;GetV3SuppliesSupplyIdResponse200&gt;
    * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
    *     response body
    * @http.response.details
@@ -3353,10 +3355,10 @@ public class OrdersFbsApi {
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
-  public ApiResponse<Supply> getV3SuppliesSupplyIdWithHttpInfo(String supplyId)
-      throws ApiException {
+  public ApiResponse<GetV3SuppliesSupplyIdResponse200> getV3SuppliesSupplyIdWithHttpInfo(
+      String supplyId) throws ApiException {
     okhttp3.Call localVarCall = getV3SuppliesSupplyIdValidateBeforeCall(supplyId, null);
-    Type localVarReturnType = new TypeToken<Supply>() {}.getType();
+    Type localVarReturnType = new TypeToken<GetV3SuppliesSupplyIdResponse200>() {}.getType();
     return localVarApiClient.execute(localVarCall, localVarReturnType);
   }
 
@@ -3389,10 +3391,11 @@ public class OrdersFbsApi {
    * </table>
    */
   public okhttp3.Call getV3SuppliesSupplyIdAsync(
-      String supplyId, final ApiCallback<Supply> _callback) throws ApiException {
+      String supplyId, final ApiCallback<GetV3SuppliesSupplyIdResponse200> _callback)
+      throws ApiException {
 
     okhttp3.Call localVarCall = getV3SuppliesSupplyIdValidateBeforeCall(supplyId, _callback);
-    Type localVarReturnType = new TypeToken<Supply>() {}.getType();
+    Type localVarReturnType = new TypeToken<GetV3SuppliesSupplyIdResponse200>() {}.getType();
     localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     return localVarCall;
   }

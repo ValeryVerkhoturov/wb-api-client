@@ -136,8 +136,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// <param name="comment">Комментарий покупателя.</param>
         /// <param name="isZeroOrder">Признак заказа товара с нулевым остатком:   - &#x60;false&#x60; — заказ сделан на товар с ненулевым остатком   - &#x60;true&#x60; — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену .</param>
         /// <param name="trackNumber">Трек-номер для трансграничной поставки .</param>
+        /// <param name="isPickupPointShipmentAllowed">Не используется .</param>
         /// <param name="options">options.</param>
-        public Order(OrderAddress address = default(OrderAddress), decimal? scanPrice = default(decimal?), DeliveryTypeEnum? deliveryType = default(DeliveryTypeEnum?), string supplyId = default(string), string orderUid = default(string), string article = default(string), string colorCode = default(string), string rid = default(string), string createdAt = default(string), List<string> offices = default(List<string>), List<string> skus = default(List<string>), long id = default(long), long warehouseId = default(long), long officeId = default(long), long nmId = default(long), long chrtId = default(long), long price = default(long), long convertedPrice = default(long), int currencyCode = default(int), int convertedCurrencyCode = default(int), CargoTypeEnum? cargoType = default(CargoTypeEnum?), CrossBorderTypeEnum? crossBorderType = default(CrossBorderTypeEnum?), string comment = default(string), bool isZeroOrder = default(bool), string trackNumber = default(string), OrderOptions options = default(OrderOptions))
+        public Order(OrderAddress address = default(OrderAddress), decimal? scanPrice = default(decimal?), DeliveryTypeEnum? deliveryType = default(DeliveryTypeEnum?), string supplyId = default(string), string orderUid = default(string), string article = default(string), string colorCode = default(string), string rid = default(string), string createdAt = default(string), List<string> offices = default(List<string>), List<string> skus = default(List<string>), long id = default(long), long warehouseId = default(long), long officeId = default(long), long nmId = default(long), long chrtId = default(long), long price = default(long), long convertedPrice = default(long), int currencyCode = default(int), int convertedCurrencyCode = default(int), CargoTypeEnum? cargoType = default(CargoTypeEnum?), CrossBorderTypeEnum? crossBorderType = default(CrossBorderTypeEnum?), string comment = default(string), bool isZeroOrder = default(bool), string trackNumber = default(string), bool isPickupPointShipmentAllowed = default(bool), OrderOptions options = default(OrderOptions))
         {
             this.Address = address;
             this.ScanPrice = scanPrice;
@@ -164,6 +165,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
             this.Comment = comment;
             this.IsZeroOrder = isZeroOrder;
             this.TrackNumber = trackNumber;
+            this.IsPickupPointShipmentAllowed = isPickupPointShipmentAllowed;
             this.Options = options;
         }
 
@@ -378,6 +380,16 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         public string TrackNumber { get; set; }
 
         /// <summary>
+        /// Не используется 
+        /// </summary>
+        /// <value>Не используется </value>
+        /*
+        <example>false</example>
+        */
+        [DataMember(Name = "isPickupPointShipmentAllowed", EmitDefaultValue = true)]
+        public bool IsPickupPointShipmentAllowed { get; set; }
+
+        /// <summary>
         /// Gets or Sets Options
         /// </summary>
         [DataMember(Name = "options", EmitDefaultValue = false)]
@@ -416,6 +428,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
             sb.Append("  Comment: ").Append(Comment).Append("\n");
             sb.Append("  IsZeroOrder: ").Append(IsZeroOrder).Append("\n");
             sb.Append("  TrackNumber: ").Append(TrackNumber).Append("\n");
+            sb.Append("  IsPickupPointShipmentAllowed: ").Append(IsPickupPointShipmentAllowed).Append("\n");
             sb.Append("  Options: ").Append(Options).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

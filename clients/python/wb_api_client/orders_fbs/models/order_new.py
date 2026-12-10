@@ -119,6 +119,11 @@ class OrderNew(BaseModel):
     chrt_id: Optional[StrictInt] = Field(
         default=None, description="ID размера товара в системе WB", alias="chrtId"
     )
+    user_id: Optional[StrictInt] = Field(
+        default=None,
+        description="ID для группировки заказов одного покупателя в одну посылку. Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)",
+        alias="userId",
+    )
     price: Optional[StrictInt] = Field(
         default=None,
         description="Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях ",
@@ -189,6 +194,7 @@ class OrderNew(BaseModel):
         "officeId",
         "nmId",
         "chrtId",
+        "userId",
         "price",
         "finalPrice",
         "convertedPrice",
@@ -310,6 +316,11 @@ class OrderNew(BaseModel):
         if self.offices is None and "offices" in self.model_fields_set:
             _dict["offices"] = None
 
+        # set to None if user_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.user_id is None and "user_id" in self.model_fields_set:
+            _dict["userId"] = None
+
         return _dict
 
     @classmethod
@@ -348,6 +359,7 @@ class OrderNew(BaseModel):
                 "officeId": obj.get("officeId"),
                 "nmId": obj.get("nmId"),
                 "chrtId": obj.get("chrtId"),
+                "userId": obj.get("userId"),
                 "price": obj.get("price"),
                 "finalPrice": obj.get("finalPrice"),
                 "convertedPrice": obj.get("convertedPrice"),

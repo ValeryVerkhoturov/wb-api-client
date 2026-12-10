@@ -35,9 +35,11 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// Initializes a new instance of the <see cref="SupplyTrbx" /> class.
         /// </summary>
         /// <param name="id">ID грузоместа.</param>
-        public SupplyTrbx(string id = default(string))
+        /// <param name="orders">ID сборочных заданий грузоместа.</param>
+        public SupplyTrbx(string id = default(string), List<long> orders = default(List<long>))
         {
             this.Id = id;
+            this.Orders = orders;
         }
 
         /// <summary>
@@ -51,6 +53,16 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         public string Id { get; set; }
 
         /// <summary>
+        /// ID сборочных заданий грузоместа
+        /// </summary>
+        /// <value>ID сборочных заданий грузоместа</value>
+        /*
+        <example>[1234567,2345678]</example>
+        */
+        [DataMember(Name = "orders", EmitDefaultValue = false)]
+        public List<long> Orders { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -59,6 +71,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class SupplyTrbx {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  Orders: ").Append(Orders).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

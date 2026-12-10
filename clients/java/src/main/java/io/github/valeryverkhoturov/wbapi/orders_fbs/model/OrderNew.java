@@ -212,6 +212,12 @@ public class OrderNew {
   @jakarta.annotation.Nullable
   private Long chrtId;
 
+  public static final String SERIALIZED_NAME_USER_ID = "userId";
+
+  @SerializedName(SERIALIZED_NAME_USER_ID)
+  @jakarta.annotation.Nullable
+  private Long userId;
+
   public static final String SERIALIZED_NAME_PRICE = "price";
 
   @SerializedName(SERIALIZED_NAME_PRICE)
@@ -848,6 +854,26 @@ public class OrderNew {
     this.chrtId = chrtId;
   }
 
+  public OrderNew userId(@jakarta.annotation.Nullable Long userId) {
+    this.userId = userId;
+    return this;
+  }
+
+  /**
+   * ID для группировки заказов одного покупателя в одну посылку. Возвращается при подключенной
+   * [тарифной опции](https://seller.wildberries.ru/tariff-constructor)
+   *
+   * @return userId
+   */
+  @jakarta.annotation.Nullable
+  public Long getUserId() {
+    return userId;
+  }
+
+  public void setUserId(@jakarta.annotation.Nullable Long userId) {
+    this.userId = userId;
+  }
+
   public OrderNew price(@jakarta.annotation.Nullable Long price) {
     this.price = price;
     return this;
@@ -1099,6 +1125,7 @@ public class OrderNew {
         && Objects.equals(this.officeId, orderNew.officeId)
         && Objects.equals(this.nmId, orderNew.nmId)
         && Objects.equals(this.chrtId, orderNew.chrtId)
+        && Objects.equals(this.userId, orderNew.userId)
         && Objects.equals(this.price, orderNew.price)
         && Objects.equals(this.finalPrice, orderNew.finalPrice)
         && Objects.equals(this.convertedPrice, orderNew.convertedPrice)
@@ -1136,6 +1163,7 @@ public class OrderNew {
         officeId,
         nmId,
         chrtId,
+        userId,
         price,
         finalPrice,
         convertedPrice,
@@ -1174,6 +1202,7 @@ public class OrderNew {
     sb.append("    officeId: ").append(toIndentedString(officeId)).append("\n");
     sb.append("    nmId: ").append(toIndentedString(nmId)).append("\n");
     sb.append("    chrtId: ").append(toIndentedString(chrtId)).append("\n");
+    sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    price: ").append(toIndentedString(price)).append("\n");
     sb.append("    finalPrice: ").append(toIndentedString(finalPrice)).append("\n");
     sb.append("    convertedPrice: ").append(toIndentedString(convertedPrice)).append("\n");
@@ -1232,6 +1261,7 @@ public class OrderNew {
     openapiFields.add("officeId");
     openapiFields.add("nmId");
     openapiFields.add("chrtId");
+    openapiFields.add("userId");
     openapiFields.add("price");
     openapiFields.add("finalPrice");
     openapiFields.add("convertedPrice");

@@ -132,6 +132,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// <param name="officeId">ID склада WB, к которому привязан склад продавца.</param>
         /// <param name="nmId">Артикул WB.</param>
         /// <param name="chrtId">ID размера товара в системе WB.</param>
+        /// <param name="userId">ID для группировки заказов одного покупателя в одну посылку. Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor).</param>
         /// <param name="price">Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле &#x60;currencyCode&#x60;. Предоставляется в информационных целях .</param>
         /// <param name="finalPrice">Сумма к оплате покупателем в валюте продажи с учетом всех скидок, умноженная на 100. Код валюты продажи указан в поле &#x60;currencyCode&#x60;. Предоставляется в информационных целях.</param>
         /// <param name="convertedPrice">Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Предоставляется в информационных целях.</param>
@@ -143,7 +144,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// <param name="isZeroOrder">Признак заказа товара с нулевым остатком:   - &#x60;false&#x60; — заказ сделан на товар с ненулевым остатком   - &#x60;true&#x60; — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену .</param>
         /// <param name="isPickupPointShipmentAllowed">Можно ли отгрузить заказ на ПВЗ:   - &#x60;false&#x60; — нет   - &#x60;true&#x60; — да .</param>
         /// <param name="options">options.</param>
-        public OrderNew(OrderNewAddress address = default(OrderNewAddress), string ddate = default(string), string sellerDate = default(string), long? salePrice = default(long?), List<string> requiredMeta = default(List<string>), List<string> optionalMeta = default(List<string>), DeliveryTypeEnum? deliveryType = default(DeliveryTypeEnum?), string comment = default(string), decimal? scanPrice = default(decimal?), string orderUid = default(string), string article = default(string), string colorCode = default(string), string rid = default(string), string createdAt = default(string), List<string> offices = default(List<string>), List<string> skus = default(List<string>), long id = default(long), long warehouseId = default(long), long officeId = default(long), long nmId = default(long), long chrtId = default(long), long price = default(long), long finalPrice = default(long), long convertedPrice = default(long), long convertedFinalPrice = default(long), int currencyCode = default(int), int convertedCurrencyCode = default(int), CargoTypeEnum? cargoType = default(CargoTypeEnum?), CrossBorderTypeEnum? crossBorderType = default(CrossBorderTypeEnum?), bool isZeroOrder = default(bool), bool isPickupPointShipmentAllowed = default(bool), OrderOptions options = default(OrderOptions))
+        public OrderNew(OrderNewAddress address = default(OrderNewAddress), string ddate = default(string), string sellerDate = default(string), long? salePrice = default(long?), List<string> requiredMeta = default(List<string>), List<string> optionalMeta = default(List<string>), DeliveryTypeEnum? deliveryType = default(DeliveryTypeEnum?), string comment = default(string), decimal? scanPrice = default(decimal?), string orderUid = default(string), string article = default(string), string colorCode = default(string), string rid = default(string), string createdAt = default(string), List<string> offices = default(List<string>), List<string> skus = default(List<string>), long id = default(long), long warehouseId = default(long), long officeId = default(long), long nmId = default(long), long chrtId = default(long), long? userId = default(long?), long price = default(long), long finalPrice = default(long), long convertedPrice = default(long), long convertedFinalPrice = default(long), int currencyCode = default(int), int convertedCurrencyCode = default(int), CargoTypeEnum? cargoType = default(CargoTypeEnum?), CrossBorderTypeEnum? crossBorderType = default(CrossBorderTypeEnum?), bool isZeroOrder = default(bool), bool isPickupPointShipmentAllowed = default(bool), OrderOptions options = default(OrderOptions))
         {
             this.Address = address;
             this.Ddate = ddate;
@@ -166,6 +167,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
             this.OfficeId = officeId;
             this.NmId = nmId;
             this.ChrtId = chrtId;
+            this.UserId = userId;
             this.Price = price;
             this.FinalPrice = finalPrice;
             this.ConvertedPrice = convertedPrice;
@@ -367,6 +369,16 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         public long ChrtId { get; set; }
 
         /// <summary>
+        /// ID для группировки заказов одного покупателя в одну посылку. Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)
+        /// </summary>
+        /// <value>ID для группировки заказов одного покупателя в одну посылку. Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)</value>
+        /*
+        <example>1598765</example>
+        */
+        [DataMember(Name = "userId", EmitDefaultValue = true)]
+        public long? UserId { get; set; }
+
+        /// <summary>
         /// Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле &#x60;currencyCode&#x60;. Предоставляется в информационных целях 
         /// </summary>
         /// <value>Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле &#x60;currencyCode&#x60;. Предоставляется в информационных целях </value>
@@ -481,6 +493,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
             sb.Append("  OfficeId: ").Append(OfficeId).Append("\n");
             sb.Append("  NmId: ").Append(NmId).Append("\n");
             sb.Append("  ChrtId: ").Append(ChrtId).Append("\n");
+            sb.Append("  UserId: ").Append(UserId).Append("\n");
             sb.Append("  Price: ").Append(Price).Append("\n");
             sb.Append("  FinalPrice: ").Append(FinalPrice).Append("\n");
             sb.Append("  ConvertedPrice: ").Append(ConvertedPrice).Append("\n");

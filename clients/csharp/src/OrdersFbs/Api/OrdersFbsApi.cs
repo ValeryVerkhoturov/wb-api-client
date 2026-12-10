@@ -373,8 +373,8 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Api
         /// <exception cref="ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="supplyId">ID поставки</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <returns>Supply</returns>
-        Supply GetV3SuppliesSupplyId(string supplyId, int operationIndex = 0);
+        /// <returns>GetV3SuppliesSupplyIdResponse200</returns>
+        GetV3SuppliesSupplyIdResponse200 GetV3SuppliesSupplyId(string supplyId, int operationIndex = 0);
 
         /// <summary>
         /// Получить информацию о поставке
@@ -385,8 +385,8 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Api
         /// <exception cref="ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="supplyId">ID поставки</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <returns>ApiResponse of Supply</returns>
-        ApiResponse<Supply> GetV3SuppliesSupplyIdWithHttpInfo(string supplyId, int operationIndex = 0);
+        /// <returns>ApiResponse of GetV3SuppliesSupplyIdResponse200</returns>
+        ApiResponse<GetV3SuppliesSupplyIdResponse200> GetV3SuppliesSupplyIdWithHttpInfo(string supplyId, int operationIndex = 0);
         /// <summary>
         /// Получить QR-код поставки
         /// </summary>
@@ -1494,8 +1494,8 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Api
         /// <param name="supplyId">ID поставки</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Supply</returns>
-        System.Threading.Tasks.Task<Supply> GetV3SuppliesSupplyIdAsync(string supplyId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <returns>Task of GetV3SuppliesSupplyIdResponse200</returns>
+        System.Threading.Tasks.Task<GetV3SuppliesSupplyIdResponse200> GetV3SuppliesSupplyIdAsync(string supplyId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Получить информацию о поставке
@@ -1507,8 +1507,8 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Api
         /// <param name="supplyId">ID поставки</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Supply)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Supply>> GetV3SuppliesSupplyIdWithHttpInfoAsync(string supplyId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <returns>Task of ApiResponse (GetV3SuppliesSupplyIdResponse200)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GetV3SuppliesSupplyIdResponse200>> GetV3SuppliesSupplyIdWithHttpInfoAsync(string supplyId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Получить QR-код поставки
         /// </summary>
@@ -4593,10 +4593,10 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Api
         /// <exception cref="ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="supplyId">ID поставки</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <returns>Supply</returns>
-        public Supply GetV3SuppliesSupplyId(string supplyId, int operationIndex = 0)
+        /// <returns>GetV3SuppliesSupplyIdResponse200</returns>
+        public GetV3SuppliesSupplyIdResponse200 GetV3SuppliesSupplyId(string supplyId, int operationIndex = 0)
         {
-            ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.ApiResponse<Supply> localVarResponse = GetV3SuppliesSupplyIdWithHttpInfo(supplyId);
+            ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.ApiResponse<GetV3SuppliesSupplyIdResponse200> localVarResponse = GetV3SuppliesSupplyIdWithHttpInfo(supplyId);
             return localVarResponse.Data;
         }
 
@@ -4606,8 +4606,8 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Api
         /// <exception cref="ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="supplyId">ID поставки</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <returns>ApiResponse of Supply</returns>
-        public ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.ApiResponse<Supply> GetV3SuppliesSupplyIdWithHttpInfo(string supplyId, int operationIndex = 0)
+        /// <returns>ApiResponse of GetV3SuppliesSupplyIdResponse200</returns>
+        public ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.ApiResponse<GetV3SuppliesSupplyIdResponse200> GetV3SuppliesSupplyIdWithHttpInfo(string supplyId, int operationIndex = 0)
         {
             // verify the required parameter 'supplyId' is set
             if (supplyId == null)
@@ -4651,7 +4651,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Get<Supply>("/api/v3/supplies/{supplyId}", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Get<GetV3SuppliesSupplyIdResponse200>("/api/v3/supplies/{supplyId}", localVarRequestOptions, this.Configuration);
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetV3SuppliesSupplyId", localVarResponse);
@@ -4671,10 +4671,10 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Api
         /// <param name="supplyId">ID поставки</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Supply</returns>
-        public async System.Threading.Tasks.Task<Supply> GetV3SuppliesSupplyIdAsync(string supplyId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        /// <returns>Task of GetV3SuppliesSupplyIdResponse200</returns>
+        public async System.Threading.Tasks.Task<GetV3SuppliesSupplyIdResponse200> GetV3SuppliesSupplyIdAsync(string supplyId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.ApiResponse<Supply> localVarResponse = await GetV3SuppliesSupplyIdWithHttpInfoAsync(supplyId, operationIndex, cancellationToken).ConfigureAwait(false);
+            ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.ApiResponse<GetV3SuppliesSupplyIdResponse200> localVarResponse = await GetV3SuppliesSupplyIdWithHttpInfoAsync(supplyId, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4685,8 +4685,8 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Api
         /// <param name="supplyId">ID поставки</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Supply)</returns>
-        public async System.Threading.Tasks.Task<ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.ApiResponse<Supply>> GetV3SuppliesSupplyIdWithHttpInfoAsync(string supplyId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        /// <returns>Task of ApiResponse (GetV3SuppliesSupplyIdResponse200)</returns>
+        public async System.Threading.Tasks.Task<ValeryVerkhoturov.WbApiClient.OrdersFbs.Client.ApiResponse<GetV3SuppliesSupplyIdResponse200>> GetV3SuppliesSupplyIdWithHttpInfoAsync(string supplyId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'supplyId' is set
             if (supplyId == null)
@@ -4731,7 +4731,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Api
             }
 
             // make the HTTP request
-            var localVarResponse = await this.AsynchronousClient.GetAsync<Supply>("/api/v3/supplies/{supplyId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.GetAsync<GetV3SuppliesSupplyIdResponse200>("/api/v3/supplies/{supplyId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

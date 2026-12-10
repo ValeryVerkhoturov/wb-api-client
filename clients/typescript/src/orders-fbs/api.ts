@@ -571,6 +571,151 @@ export interface GetV3SuppliesSupplyIdBarcodeResponse200 {
 /**
  *
  * @export
+ * @interface GetV3SuppliesSupplyIdResponse200
+ */
+export interface GetV3SuppliesSupplyIdResponse200 {
+  /**
+   * ID поставки
+   * @type {string}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  id?: string;
+  /**
+   * Признак B2B-продажи:   - `true` — B2B-продажа   - `false` — не B2B-продажа   - `null` — признак отсутствует, сборочные задания не добавлены к поставке
+   * @type {boolean}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  isB2b?: boolean | null;
+  /**
+   * Можно ли отгрузить заказ на ПВЗ:   - `false` — нет   - `true` — да
+   * @type {boolean}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  isPickupPointShipmentAllowed?: boolean;
+  /**
+   * Флаг закрытия поставки:   - `true` — закрыта   - `false` — открыта
+   * @type {boolean}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  done?: boolean;
+  /**
+   * Дата создания поставки (RFC3339)
+   * @type {string}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  createdAt?: string;
+  /**
+   * Дата закрытия поставки (RFC3339)
+   * @type {string}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  closedAt?: string | null;
+  /**
+   * Дата сканирования поставки (RFC3339). Если `\"scanDt\":null`, поставка не сканировалась
+   * @type {string}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  scanDt?: string | null;
+  /**
+   * Наименование поставки
+   * @type {string}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  name?: string;
+  /**
+   * Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+)
+   * @type {number}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  cargoType?: GetV3SuppliesSupplyIdResponse200CargoTypeEnum;
+  /**
+   * Тип поставки:   - `0` — внутренняя поставка   - `1` — трансграничная поставка   - `null` — значение отсутствует
+   * @type {number}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  crossBorderType?: GetV3SuppliesSupplyIdResponse200CrossBorderTypeEnum | null;
+  /**
+   * ID склада хранения сборочных заданий в поставке. Если `null`, склад не указан
+   * @type {number}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  destinationOfficeId?: number | null;
+  /**
+   * ID рекомендуемого склада для приёмки поставки для Москвы и МО. Рекомендуется ближайший к покупателям склад, который определяется автоматически при передаче поставки в доставку с учётом параметров всех сборочных заданий в поставке. Если `0`, рекомендуемый склад не определён
+   * @type {number}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  recommendedWhId?: number;
+  /**
+   * Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
+   * @type {string}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  shippingDt?: string | null;
+  /**
+   * ID пункта отгрузки. Можно получить в методе получения [пунктов отгрузки поставок](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
+   * @type {number}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  shippingPointId?: number | null;
+  /**
+   * Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно укажите ID ЭТрН — электронной транспортной накладной — в поле `waybillUuid`
+   * @type {string}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  shippingType?: GetV3SuppliesSupplyIdResponse200ShippingTypeEnum | null;
+  /**
+   * ID ЭТрН — электронной транспортной накладной. Обязателен при `\"shippingType\":\"transportCompany\"`
+   * @type {string}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  waybillUuid?: string | null;
+  /**
+   * Доступен ли СПОТ для этой поставки:   - `true` — да   - `false` — нет
+   * @type {boolean}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  spotAvailable?: boolean;
+  /**
+   * Дата и время отклонения поставки на складе в формате RFC3339
+   * @type {string}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  rejectDt?: string;
+  /**
+   * Причина отклонения поставки на складе
+   * @type {string}
+   * @memberof GetV3SuppliesSupplyIdResponse200
+   */
+  rejectReason?: string;
+}
+
+export const GetV3SuppliesSupplyIdResponse200CargoTypeEnum = {
+  NUMBER_1: 1,
+  NUMBER_2: 2,
+  NUMBER_3: 3,
+} as const;
+
+export type GetV3SuppliesSupplyIdResponse200CargoTypeEnum =
+  (typeof GetV3SuppliesSupplyIdResponse200CargoTypeEnum)[keyof typeof GetV3SuppliesSupplyIdResponse200CargoTypeEnum];
+export const GetV3SuppliesSupplyIdResponse200CrossBorderTypeEnum = {
+  NUMBER_0: 0,
+  NUMBER_1: 1,
+} as const;
+
+export type GetV3SuppliesSupplyIdResponse200CrossBorderTypeEnum =
+  (typeof GetV3SuppliesSupplyIdResponse200CrossBorderTypeEnum)[keyof typeof GetV3SuppliesSupplyIdResponse200CrossBorderTypeEnum];
+export const GetV3SuppliesSupplyIdResponse200ShippingTypeEnum = {
+  SelfShipping: "selfShipping",
+  TransportCompany: "transportCompany",
+} as const;
+
+export type GetV3SuppliesSupplyIdResponse200ShippingTypeEnum =
+  (typeof GetV3SuppliesSupplyIdResponse200ShippingTypeEnum)[keyof typeof GetV3SuppliesSupplyIdResponse200ShippingTypeEnum];
+
+/**
+ *
+ * @export
  * @interface GetV3SuppliesSupplyIdTrbxResponse200
  */
 export interface GetV3SuppliesSupplyIdTrbxResponse200 {
@@ -845,6 +990,12 @@ export interface Order {
    */
   trackNumber?: string;
   /**
+   * Не используется
+   * @type {boolean}
+   * @memberof Order
+   */
+  isPickupPointShipmentAllowed?: boolean;
+  /**
    *
    * @type {OrderOptions}
    * @memberof Order
@@ -1031,6 +1182,12 @@ export interface OrderNew {
    * @memberof OrderNew
    */
   chrtId?: number;
+  /**
+   * ID для группировки заказов одного покупателя в одну посылку. Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)
+   * @type {number}
+   * @memberof OrderNew
+   */
+  userId?: number | null;
   /**
    * Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях
    * @type {number}
@@ -2344,6 +2501,12 @@ export interface SupplyTrbx {
    * @memberof SupplyTrbx
    */
   id?: string;
+  /**
+   * ID сборочных заданий грузоместа
+   * @type {Array<number>}
+   * @memberof SupplyTrbx
+   */
+  orders?: Array<number>;
 }
 /**
  *
@@ -6169,7 +6332,10 @@ export const OrdersFbsApiFp = function (configuration?: Configuration) {
       supplyId: string,
       options?: RawAxiosRequestConfig,
     ): Promise<
-      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<Supply>
+      (
+        axios?: AxiosInstance,
+        basePath?: string,
+      ) => AxiosPromise<GetV3SuppliesSupplyIdResponse200>
     > {
       const localVarAxiosArgs =
         await localVarAxiosParamCreator.getV3SuppliesSupplyId(
@@ -7484,7 +7650,7 @@ export const OrdersFbsApiFactory = function (
     getV3SuppliesSupplyId(
       supplyId: string,
       options?: RawAxiosRequestConfig,
-    ): AxiosPromise<Supply> {
+    ): AxiosPromise<GetV3SuppliesSupplyIdResponse200> {
       return localVarFp
         .getV3SuppliesSupplyId(supplyId, options)
         .then((request) => request(axios, basePath));
@@ -8252,7 +8418,7 @@ export interface OrdersFbsApiInterface {
   getV3SuppliesSupplyId(
     supplyId: string,
     options?: RawAxiosRequestConfig,
-  ): AxiosPromise<Supply>;
+  ): AxiosPromise<GetV3SuppliesSupplyIdResponse200>;
 
   /**
    * Метод возвращает QR-код [поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId) в форматах: - SVG - ZPLV (вертикальный) - ZPLH (горизонтальный) - PNG QR-код поставки можно получить, только если поставка [передана в доставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver).  Размер — 580x400 px.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-fbs/get-api-v3-supplies-supplyid-barcode

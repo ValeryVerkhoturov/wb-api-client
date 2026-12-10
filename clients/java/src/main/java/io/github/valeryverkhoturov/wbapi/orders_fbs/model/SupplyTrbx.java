@@ -23,7 +23,9 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.github.valeryverkhoturov.wbapi.orders_fbs.JSON;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -38,6 +40,12 @@ public class SupplyTrbx {
   @SerializedName(SERIALIZED_NAME_ID)
   @jakarta.annotation.Nullable
   private String id;
+
+  public static final String SERIALIZED_NAME_ORDERS = "orders";
+
+  @SerializedName(SERIALIZED_NAME_ORDERS)
+  @jakarta.annotation.Nullable
+  private List<Long> orders = new ArrayList<>();
 
   public SupplyTrbx() {}
 
@@ -60,6 +68,33 @@ public class SupplyTrbx {
     this.id = id;
   }
 
+  public SupplyTrbx orders(@jakarta.annotation.Nullable List<Long> orders) {
+    this.orders = orders;
+    return this;
+  }
+
+  public SupplyTrbx addOrdersItem(Long ordersItem) {
+    if (this.orders == null) {
+      this.orders = new ArrayList<>();
+    }
+    this.orders.add(ordersItem);
+    return this;
+  }
+
+  /**
+   * ID сборочных заданий грузоместа
+   *
+   * @return orders
+   */
+  @jakarta.annotation.Nullable
+  public List<Long> getOrders() {
+    return orders;
+  }
+
+  public void setOrders(@jakarta.annotation.Nullable List<Long> orders) {
+    this.orders = orders;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -69,12 +104,12 @@ public class SupplyTrbx {
       return false;
     }
     SupplyTrbx supplyTrbx = (SupplyTrbx) o;
-    return Objects.equals(this.id, supplyTrbx.id);
+    return Objects.equals(this.id, supplyTrbx.id) && Objects.equals(this.orders, supplyTrbx.orders);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    return Objects.hash(id, orders);
   }
 
   @Override
@@ -82,6 +117,7 @@ public class SupplyTrbx {
     StringBuilder sb = new StringBuilder();
     sb.append("class SupplyTrbx {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    orders: ").append(toIndentedString(orders)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -103,6 +139,7 @@ public class SupplyTrbx {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("id");
+    openapiFields.add("orders");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -142,6 +179,15 @@ public class SupplyTrbx {
           String.format(
               "Expected the field `id` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("id").toString()));
+    }
+    // ensure the optional json data is an array if present
+    if (jsonObj.get("orders") != null
+        && !jsonObj.get("orders").isJsonNull()
+        && !jsonObj.get("orders").isJsonArray()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `orders` to be an array in the JSON string but got `%s`",
+              jsonObj.get("orders").toString()));
     }
   }
 

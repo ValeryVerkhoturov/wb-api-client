@@ -346,6 +346,13 @@ public class Order {
   @jakarta.annotation.Nullable
   private String trackNumber;
 
+  public static final String SERIALIZED_NAME_IS_PICKUP_POINT_SHIPMENT_ALLOWED =
+      "isPickupPointShipmentAllowed";
+
+  @SerializedName(SERIALIZED_NAME_IS_PICKUP_POINT_SHIPMENT_ALLOWED)
+  @jakarta.annotation.Nullable
+  private Boolean isPickupPointShipmentAllowed;
+
   public static final String SERIALIZED_NAME_OPTIONS = "options";
 
   @SerializedName(SERIALIZED_NAME_OPTIONS)
@@ -866,6 +873,27 @@ public class Order {
     this.trackNumber = trackNumber;
   }
 
+  public Order isPickupPointShipmentAllowed(
+      @jakarta.annotation.Nullable Boolean isPickupPointShipmentAllowed) {
+    this.isPickupPointShipmentAllowed = isPickupPointShipmentAllowed;
+    return this;
+  }
+
+  /**
+   * Не используется
+   *
+   * @return isPickupPointShipmentAllowed
+   */
+  @jakarta.annotation.Nullable
+  public Boolean getIsPickupPointShipmentAllowed() {
+    return isPickupPointShipmentAllowed;
+  }
+
+  public void setIsPickupPointShipmentAllowed(
+      @jakarta.annotation.Nullable Boolean isPickupPointShipmentAllowed) {
+    this.isPickupPointShipmentAllowed = isPickupPointShipmentAllowed;
+  }
+
   public Order options(@jakarta.annotation.Nullable OrderOptions options) {
     this.options = options;
     return this;
@@ -919,6 +947,7 @@ public class Order {
         && Objects.equals(this.comment, order.comment)
         && Objects.equals(this.isZeroOrder, order.isZeroOrder)
         && Objects.equals(this.trackNumber, order.trackNumber)
+        && Objects.equals(this.isPickupPointShipmentAllowed, order.isPickupPointShipmentAllowed)
         && Objects.equals(this.options, order.options);
   }
 
@@ -950,6 +979,7 @@ public class Order {
         comment,
         isZeroOrder,
         trackNumber,
+        isPickupPointShipmentAllowed,
         options);
   }
 
@@ -984,6 +1014,9 @@ public class Order {
     sb.append("    comment: ").append(toIndentedString(comment)).append("\n");
     sb.append("    isZeroOrder: ").append(toIndentedString(isZeroOrder)).append("\n");
     sb.append("    trackNumber: ").append(toIndentedString(trackNumber)).append("\n");
+    sb.append("    isPickupPointShipmentAllowed: ")
+        .append(toIndentedString(isPickupPointShipmentAllowed))
+        .append("\n");
     sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -1030,6 +1063,7 @@ public class Order {
     openapiFields.add("comment");
     openapiFields.add("isZeroOrder");
     openapiFields.add("trackNumber");
+    openapiFields.add("isPickupPointShipmentAllowed");
     openapiFields.add("options");
 
     // a set of required properties/fields (JSON key names)

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,7 +29,10 @@ class SupplyTrbx(BaseModel):
     """  # noqa: E501
 
     id: Optional[StrictStr] = Field(default=None, description="ID грузоместа")
-    __properties: ClassVar[List[str]] = ["id"]
+    orders: Optional[List[StrictInt]] = Field(
+        default=None, description="ID сборочных заданий грузоместа"
+    )
+    __properties: ClassVar[List[str]] = ["id", "orders"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -79,5 +82,5 @@ class SupplyTrbx(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate({"id": obj.get("id")})
+        _obj = cls.model_validate({"id": obj.get("id"), "orders": obj.get("orders")})
         return _obj

@@ -2702,7 +2702,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Supply'
+                $ref: '#/components/schemas/GetV3SuppliesSupplyIdResponse200'
         '400':
           description: Bad request
           content:
@@ -5232,6 +5232,11 @@ components:
           description: |
             Track number for Cross-Border
           example: NRU56565656
+        isPickupPointShipmentAllowed:
+          type: boolean
+          example: false
+          description: |
+            Not used
         options:
           type: object
           description: Order options
@@ -5530,6 +5535,14 @@ components:
           nullable: false
           description: Item size ID in WB systems
           example: 987654321
+        userId:
+          type: integer
+          format: int64
+          nullable: true
+          description: |-
+            ID for grouping orders from one buyer in one package.
+            Returns for enabled [tariff option](https://seller.wildberries.ru/tariff-constructor)
+          example: 1598765
         price:
           type: integer
           nullable: false
@@ -5622,6 +5635,15 @@ components:
           description: Shipping unit ID
           type: string
           example: WB-TRBX-1234567
+        orders:
+          description: Assembly order IDs for the shipping unit
+          type: array
+          items:
+            type: integer
+            format: int64
+          example:
+          - 1234567
+          - 2345678
     TrbxStickers:
       type: object
       properties:
@@ -6487,6 +6509,18 @@ components:
           description: Supplies list
           items:
             $ref: '#/components/schemas/Supply'
+    GetV3SuppliesSupplyIdResponse200:
+      allOf:
+      - $ref: '#/components/schemas/Supply'
+      - type: object
+        properties:
+          rejectDt:
+            type: string
+            description: Date and time of the supply rejection in the warehouse in RFC3339 format
+          rejectReason:
+            type: string
+            description: Reason of the supply rejection in the warehouse
+            example: Вес короба более 25 кг
     GetV3SuppliesSupplyIdBarcodeResponse200:
       type: object
       nullable: false

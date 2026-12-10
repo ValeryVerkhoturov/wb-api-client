@@ -2719,7 +2719,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Supply'
+                $ref: '#/components/schemas/GetV3SuppliesSupplyIdResponse200'
         '400':
           description: Неправильный запрос
           content:
@@ -5304,6 +5304,11 @@ components:
           description: |
             Трек-номер для трансграничной поставки
           example: NRU56565656
+        isPickupPointShipmentAllowed:
+          type: boolean
+          example: false
+          description: |
+            Не используется
         options:
           type: object
           description: Опции заказа
@@ -5602,6 +5607,14 @@ components:
           nullable: false
           description: ID размера товара в системе WB
           example: 987654321
+        userId:
+          type: integer
+          format: int64
+          nullable: true
+          description: |-
+            ID для группировки заказов одного покупателя в одну посылку.
+            Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)
+          example: 1598765
         price:
           type: integer
           nullable: false
@@ -5694,6 +5707,15 @@ components:
           description: ID грузоместа
           type: string
           example: WB-TRBX-1234567
+        orders:
+          description: ID сборочных заданий грузоместа
+          type: array
+          items:
+            type: integer
+            format: int64
+          example:
+          - 1234567
+          - 2345678
     TrbxStickers:
       type: object
       properties:
@@ -6559,6 +6581,18 @@ components:
           description: Список поставок
           items:
             $ref: '#/components/schemas/Supply'
+    GetV3SuppliesSupplyIdResponse200:
+      allOf:
+      - $ref: '#/components/schemas/Supply'
+      - type: object
+        properties:
+          rejectDt:
+            type: string
+            description: Дата и время отклонения поставки на складе в формате RFC3339
+          rejectReason:
+            type: string
+            description: Причина отклонения поставки на складе
+            example: Вес короба более 25 кг
     GetV3SuppliesSupplyIdBarcodeResponse200:
       type: object
       nullable: false
