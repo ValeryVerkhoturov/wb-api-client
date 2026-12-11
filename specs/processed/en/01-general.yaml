@@ -307,6 +307,7 @@ tags:
     | **s**    | uint   | Token properties bitmask |
     | **sid**  | UUIDv4 | Wildberries seller ID|
     | **exp**  | uint   | Token lifetime, complies with [RFC 7519: JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519#section-4.1.4) |
+    | **c**    | string | Seller registration country in [ISO 3166-1 Alpha-2](https://www.iban.com/country-codes) format. The value is passed in lowercase — `cn` |
 
     The remaining `payload` fields are for internal use and may be removed.<br><br>
 
@@ -682,8 +683,8 @@ paths:
                   $ref: '#/components/examples/SellerNotifications403NotOwner'
                 SellerNotifications403Country:
                   $ref: '#/components/examples/SellerNotifications403Country'
-                Response403TokenCategory:
-                  $ref: '#/components/examples/Response403TokenCategory'
+                Response403TokenType:
+                  $ref: '#/components/examples/Response403TokenType'
         '429':
           $ref: '#/components/responses/429'
       x-tagKey: newsApi
@@ -2418,16 +2419,6 @@ components:
         origin: notifications-public
         code: countryError
         requestId: 0582f92d-abb5-4e41-8f7a-c8cd447ba551
-    Response403TokenCategory:
-      value:
-        status: 403
-        statusText: Forbidden
-        title: Forbidden
-        detail: scope is not allowed for this resource
-        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
-        origin: ag-marketplace
-        timestamp: '2026-09-03T13:55:15Z'
-      description: Invalid token category
     Response403TokenType:
       value:
         title: forbidden
@@ -2439,6 +2430,16 @@ components:
         statusText: Forbidden
         timestamp: '2026-05-25T02:47:09Z'
       description: Invalid token type
+    Response403TokenCategory:
+      value:
+        status: 403
+        statusText: Forbidden
+        title: Forbidden
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
+        timestamp: '2026-09-03T13:55:15Z'
+      description: Invalid token category
   responses:
     '401':
       description: Unauthorized
