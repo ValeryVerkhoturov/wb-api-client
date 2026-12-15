@@ -1,6 +1,6 @@
 /*
  * Заказы DBW
- * С помощью методов Заказы DBW (Деливери WB) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания - получать, добавлять, редактировать и удалять [метаданные](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw) по работе с **заказами DBW**
+ * С помощью методов Заказы DBW (Деливери WB) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания - получать, добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw) по работе с **заказами DBW**
  *
  * The version of the OpenAPI document: ordersdbw
  *
@@ -13,7 +13,6 @@
 package io.github.valeryverkhoturov.wbapi.orders_dbw.model;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
@@ -24,9 +23,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.github.valeryverkhoturov.wbapi.orders_dbw.JSON;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -47,12 +44,6 @@ public class ApiBatchErrorResponse {
   @SerializedName(SERIALIZED_NAME_DETAIL)
   @jakarta.annotation.Nullable
   private String detail;
-
-  public static final String SERIALIZED_NAME_META_DETAILS = "metaDetails";
-
-  @SerializedName(SERIALIZED_NAME_META_DETAILS)
-  @jakarta.annotation.Nullable
-  private List<ApiBatchErrorResponseMetaDetailsInner> metaDetails = new ArrayList<>();
 
   public ApiBatchErrorResponse() {}
 
@@ -82,8 +73,9 @@ public class ApiBatchErrorResponse {
 
   /**
    * - &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция
-   * невозможна для этого статуса сборочного задания - &#x60;ImeiIsNotFilled&#x60; — не заполнен
-   * IMEI - &#x60;MetaValidationFail&#x60; — ошибки валидации идентификаторов маркировки
+   * невозможна для этого
+   * [статуса](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) сборочного
+   * задания
    *
    * @return detail
    */
@@ -96,36 +88,6 @@ public class ApiBatchErrorResponse {
     this.detail = detail;
   }
 
-  public ApiBatchErrorResponse metaDetails(
-      @jakarta.annotation.Nullable List<ApiBatchErrorResponseMetaDetailsInner> metaDetails) {
-    this.metaDetails = metaDetails;
-    return this;
-  }
-
-  public ApiBatchErrorResponse addMetaDetailsItem(
-      ApiBatchErrorResponseMetaDetailsInner metaDetailsItem) {
-    if (this.metaDetails == null) {
-      this.metaDetails = new ArrayList<>();
-    }
-    this.metaDetails.add(metaDetailsItem);
-    return this;
-  }
-
-  /**
-   * Детали ошибки валидации идентификаторов маркировки
-   *
-   * @return metaDetails
-   */
-  @jakarta.annotation.Nullable
-  public List<ApiBatchErrorResponseMetaDetailsInner> getMetaDetails() {
-    return metaDetails;
-  }
-
-  public void setMetaDetails(
-      @jakarta.annotation.Nullable List<ApiBatchErrorResponseMetaDetailsInner> metaDetails) {
-    this.metaDetails = metaDetails;
-  }
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -136,13 +98,12 @@ public class ApiBatchErrorResponse {
     }
     ApiBatchErrorResponse apiBatchErrorResponse = (ApiBatchErrorResponse) o;
     return Objects.equals(this.code, apiBatchErrorResponse.code)
-        && Objects.equals(this.detail, apiBatchErrorResponse.detail)
-        && Objects.equals(this.metaDetails, apiBatchErrorResponse.metaDetails);
+        && Objects.equals(this.detail, apiBatchErrorResponse.detail);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, detail, metaDetails);
+    return Objects.hash(code, detail);
   }
 
   @Override
@@ -151,7 +112,6 @@ public class ApiBatchErrorResponse {
     sb.append("class ApiBatchErrorResponse {\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
-    sb.append("    metaDetails: ").append(toIndentedString(metaDetails)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -174,7 +134,6 @@ public class ApiBatchErrorResponse {
     openapiFields = new HashSet<String>();
     openapiFields.add("code");
     openapiFields.add("detail");
-    openapiFields.add("metaDetails");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -214,24 +173,6 @@ public class ApiBatchErrorResponse {
           String.format(
               "Expected the field `detail` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("detail").toString()));
-    }
-    if (jsonObj.get("metaDetails") != null && !jsonObj.get("metaDetails").isJsonNull()) {
-      JsonArray jsonArraymetaDetails = jsonObj.getAsJsonArray("metaDetails");
-      if (jsonArraymetaDetails != null) {
-        // ensure the json data is an array
-        if (!jsonObj.get("metaDetails").isJsonArray()) {
-          throw new IllegalArgumentException(
-              String.format(
-                  "Expected the field `metaDetails` to be an array in the JSON string but got `%s`",
-                  jsonObj.get("metaDetails").toString()));
-        }
-
-        // validate the optional field `metaDetails` (array)
-        for (int i = 0; i < jsonArraymetaDetails.size(); i++) {
-          ApiBatchErrorResponseMetaDetailsInner.validateJsonElement(jsonArraymetaDetails.get(i));
-        }
-        ;
-      }
     }
   }
 

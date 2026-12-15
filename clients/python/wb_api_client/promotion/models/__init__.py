@@ -21,6 +21,12 @@ from wb_api_client.promotion.models.advert_settings_placements import (
     AdvertSettingsPlacements,
 )
 from wb_api_client.promotion.models.advert_subcategory import AdvertSubcategory
+from wb_api_client.promotion.models.attribution import Attribution
+from wb_api_client.promotion.models.attribution_metrics import AttributionMetrics
+from wb_api_client.promotion.models.campaign_attribution import CampaignAttribution
+from wb_api_client.promotion.models.campaign_attribution_metrics import (
+    CampaignAttributionMetrics,
+)
 from wb_api_client.promotion.models.full_stats_error import FullStatsError
 from wb_api_client.promotion.models.full_stats_error_errors_inner import (
     FullStatsErrorErrorsInner,
@@ -139,6 +145,11 @@ from wb_api_client.promotion.models.get_v1_upd_response200_inner import (
     GetV1UpdResponse200Inner,
 )
 from wb_api_client.promotion.models.http400_response import Http400Response
+from wb_api_client.promotion.models.media_creatives_stats import MediaCreativesStats
+from wb_api_client.promotion.models.media_group_stats import MediaGroupStats
+from wb_api_client.promotion.models.media_stats_base_request import (
+    MediaStatsBaseRequest,
+)
 from wb_api_client.promotion.models.norm_query_bid_fail_response_item import (
     NormQueryBidFailResponseItem,
 )
@@ -209,6 +220,33 @@ from wb_api_client.promotion.models.post_v1_calendar_promotions_upload_request i
 from wb_api_client.promotion.models.post_v1_calendar_promotions_upload_request_data import (
     PostV1CalendarPromotionsUploadRequestData,
 )
+from wb_api_client.promotion.models.post_v1_media_campaigns_stats403_response import (
+    PostV1MediaCampaignsStats403Response,
+)
+from wb_api_client.promotion.models.post_v1_media_campaigns_stats_response200 import (
+    PostV1MediaCampaignsStatsResponse200,
+)
+from wb_api_client.promotion.models.post_v1_media_campaigns_stats_response200_data_inner import (
+    PostV1MediaCampaignsStatsResponse200DataInner,
+)
+from wb_api_client.promotion.models.post_v1_media_creatives_stats_request import (
+    PostV1MediaCreativesStatsRequest,
+)
+from wb_api_client.promotion.models.post_v1_media_creatives_stats_response200 import (
+    PostV1MediaCreativesStatsResponse200,
+)
+from wb_api_client.promotion.models.post_v1_media_creatives_stats_response200_data_inner import (
+    PostV1MediaCreativesStatsResponse200DataInner,
+)
+from wb_api_client.promotion.models.post_v1_media_groups_stats_request import (
+    PostV1MediaGroupsStatsRequest,
+)
+from wb_api_client.promotion.models.post_v1_media_groups_stats_response200 import (
+    PostV1MediaGroupsStatsResponse200,
+)
+from wb_api_client.promotion.models.post_v1_media_groups_stats_response200_data_inner import (
+    PostV1MediaGroupsStatsResponse200DataInner,
+)
 from wb_api_client.promotion.models.post_v1_stats_request_inner import (
     PostV1StatsRequestInner,
 )
@@ -270,6 +308,10 @@ from wb_api_client.promotion.models.stats_blok2_daily_stats_inner_app_type_stats
 )
 from wb_api_client.promotion.models.stats_blok2_daily_stats_inner_app_type_stats_inner_stats_inner import (
     StatsBlok2DailyStatsInnerAppTypeStatsInnerStatsInner,
+)
+from wb_api_client.promotion.models.stats_error import StatsError
+from wb_api_client.promotion.models.stats_error_errors_inner import (
+    StatsErrorErrorsInner,
 )
 from wb_api_client.promotion.models.timestamps import Timestamps
 from wb_api_client.promotion.models.timestamps_v2 import TimestampsV2
@@ -444,3 +486,4 @@ from wb_api_client.promotion.models.v4_full_stats_conversion_type import (
 from wb_api_client.promotion.models.v4_full_stats_placement import V4FullStatsPlacement
 from wb_api_client.promotion.models.v4_full_stats_response import V4FullStatsResponse
 from wb_api_client.promotion.models.v4_full_stats_row import V4FullStatsRow
+from wb_api_client.promotion.models.video_stats import VideoStats

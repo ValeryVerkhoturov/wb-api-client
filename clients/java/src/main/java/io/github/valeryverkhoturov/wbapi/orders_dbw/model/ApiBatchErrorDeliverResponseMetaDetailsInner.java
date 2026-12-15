@@ -1,6 +1,6 @@
 /*
  * Заказы DBW
- * С помощью методов Заказы DBW (Деливери WB) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания - получать, добавлять, редактировать и удалять [метаданные](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw) по работе с **заказами DBW**
+ * С помощью методов Заказы DBW (Деливери WB) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания - получать, добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw) по работе с **заказами DBW**
  *
  * The version of the OpenAPI document: ordersdbw
  *
@@ -28,11 +28,11 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/** ApiBatchErrorResponseMetaDetailsInner */
+/** ApiBatchErrorDeliverResponseMetaDetailsInner */
 @jakarta.annotation.Generated(
     value = "org.openapitools.codegen.languages.JavaClientCodegen",
     comments = "Generator version: 7.10.0")
-public class ApiBatchErrorResponseMetaDetailsInner {
+public class ApiBatchErrorDeliverResponseMetaDetailsInner {
   public static final String SERIALIZED_NAME_KEY = "key";
 
   @SerializedName(SERIALIZED_NAME_KEY)
@@ -51,9 +51,9 @@ public class ApiBatchErrorResponseMetaDetailsInner {
   @jakarta.annotation.Nullable
   private String decision;
 
-  public ApiBatchErrorResponseMetaDetailsInner() {}
+  public ApiBatchErrorDeliverResponseMetaDetailsInner() {}
 
-  public ApiBatchErrorResponseMetaDetailsInner key(@jakarta.annotation.Nullable String key) {
+  public ApiBatchErrorDeliverResponseMetaDetailsInner key(@jakarta.annotation.Nullable String key) {
     this.key = key;
     return this;
   }
@@ -72,7 +72,8 @@ public class ApiBatchErrorResponseMetaDetailsInner {
     this.key = key;
   }
 
-  public ApiBatchErrorResponseMetaDetailsInner value(@jakarta.annotation.Nullable String value) {
+  public ApiBatchErrorDeliverResponseMetaDetailsInner value(
+      @jakarta.annotation.Nullable String value) {
     this.value = value;
     return this;
   }
@@ -91,7 +92,7 @@ public class ApiBatchErrorResponseMetaDetailsInner {
     this.value = value;
   }
 
-  public ApiBatchErrorResponseMetaDetailsInner decision(
+  public ApiBatchErrorDeliverResponseMetaDetailsInner decision(
       @jakarta.annotation.Nullable String decision) {
     this.decision = decision;
     return this;
@@ -126,11 +127,11 @@ public class ApiBatchErrorResponseMetaDetailsInner {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    ApiBatchErrorResponseMetaDetailsInner apiBatchErrorResponseMetaDetailsInner =
-        (ApiBatchErrorResponseMetaDetailsInner) o;
-    return Objects.equals(this.key, apiBatchErrorResponseMetaDetailsInner.key)
-        && Objects.equals(this.value, apiBatchErrorResponseMetaDetailsInner.value)
-        && Objects.equals(this.decision, apiBatchErrorResponseMetaDetailsInner.decision);
+    ApiBatchErrorDeliverResponseMetaDetailsInner apiBatchErrorDeliverResponseMetaDetailsInner =
+        (ApiBatchErrorDeliverResponseMetaDetailsInner) o;
+    return Objects.equals(this.key, apiBatchErrorDeliverResponseMetaDetailsInner.key)
+        && Objects.equals(this.value, apiBatchErrorDeliverResponseMetaDetailsInner.value)
+        && Objects.equals(this.decision, apiBatchErrorDeliverResponseMetaDetailsInner.decision);
   }
 
   @Override
@@ -141,7 +142,7 @@ public class ApiBatchErrorResponseMetaDetailsInner {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class ApiBatchErrorResponseMetaDetailsInner {\n");
+    sb.append("class ApiBatchErrorDeliverResponseMetaDetailsInner {\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("    decision: ").append(toIndentedString(decision)).append("\n");
@@ -178,26 +179,26 @@ public class ApiBatchErrorResponseMetaDetailsInner {
    *
    * @param jsonElement JSON Element
    * @throws IOException if the JSON Element is invalid with respect to
-   *     ApiBatchErrorResponseMetaDetailsInner
+   *     ApiBatchErrorDeliverResponseMetaDetailsInner
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
     if (jsonElement == null) {
-      if (!ApiBatchErrorResponseMetaDetailsInner.openapiRequiredFields
+      if (!ApiBatchErrorDeliverResponseMetaDetailsInner.openapiRequiredFields
           .isEmpty()) { // has required fields but JSON element is null
         throw new IllegalArgumentException(
             String.format(
-                "The required field(s) %s in ApiBatchErrorResponseMetaDetailsInner is not found in the empty JSON string",
-                ApiBatchErrorResponseMetaDetailsInner.openapiRequiredFields.toString()));
+                "The required field(s) %s in ApiBatchErrorDeliverResponseMetaDetailsInner is not found in the empty JSON string",
+                ApiBatchErrorDeliverResponseMetaDetailsInner.openapiRequiredFields.toString()));
       }
     }
 
     Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
     // check to see if the JSON string contains additional fields
     for (Map.Entry<String, JsonElement> entry : entries) {
-      if (!ApiBatchErrorResponseMetaDetailsInner.openapiFields.contains(entry.getKey())) {
+      if (!ApiBatchErrorDeliverResponseMetaDetailsInner.openapiFields.contains(entry.getKey())) {
         throw new IllegalArgumentException(
             String.format(
-                "The field `%s` in the JSON string is not defined in the `ApiBatchErrorResponseMetaDetailsInner` properties. JSON: %s",
+                "The field `%s` in the JSON string is not defined in the `ApiBatchErrorDeliverResponseMetaDetailsInner` properties. JSON: %s",
                 entry.getKey(), jsonElement.toString()));
       }
     }
@@ -229,25 +230,27 @@ public class ApiBatchErrorResponseMetaDetailsInner {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-      if (!ApiBatchErrorResponseMetaDetailsInner.class.isAssignableFrom(type.getRawType())) {
-        return null; // this class only serializes 'ApiBatchErrorResponseMetaDetailsInner' and its
-        // subtypes
+      if (!ApiBatchErrorDeliverResponseMetaDetailsInner.class.isAssignableFrom(type.getRawType())) {
+        return null; // this class only serializes 'ApiBatchErrorDeliverResponseMetaDetailsInner'
+        // and its subtypes
       }
       final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-      final TypeAdapter<ApiBatchErrorResponseMetaDetailsInner> thisAdapter =
-          gson.getDelegateAdapter(this, TypeToken.get(ApiBatchErrorResponseMetaDetailsInner.class));
+      final TypeAdapter<ApiBatchErrorDeliverResponseMetaDetailsInner> thisAdapter =
+          gson.getDelegateAdapter(
+              this, TypeToken.get(ApiBatchErrorDeliverResponseMetaDetailsInner.class));
 
       return (TypeAdapter<T>)
-          new TypeAdapter<ApiBatchErrorResponseMetaDetailsInner>() {
+          new TypeAdapter<ApiBatchErrorDeliverResponseMetaDetailsInner>() {
             @Override
-            public void write(JsonWriter out, ApiBatchErrorResponseMetaDetailsInner value)
+            public void write(JsonWriter out, ApiBatchErrorDeliverResponseMetaDetailsInner value)
                 throws IOException {
               JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
               elementAdapter.write(out, obj);
             }
 
             @Override
-            public ApiBatchErrorResponseMetaDetailsInner read(JsonReader in) throws IOException {
+            public ApiBatchErrorDeliverResponseMetaDetailsInner read(JsonReader in)
+                throws IOException {
               JsonElement jsonElement = elementAdapter.read(in);
               validateJsonElement(jsonElement);
               return thisAdapter.fromJsonTree(jsonElement);
@@ -257,20 +260,20 @@ public class ApiBatchErrorResponseMetaDetailsInner {
   }
 
   /**
-   * Create an instance of ApiBatchErrorResponseMetaDetailsInner given an JSON string
+   * Create an instance of ApiBatchErrorDeliverResponseMetaDetailsInner given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of ApiBatchErrorResponseMetaDetailsInner
+   * @return An instance of ApiBatchErrorDeliverResponseMetaDetailsInner
    * @throws IOException if the JSON string is invalid with respect to
-   *     ApiBatchErrorResponseMetaDetailsInner
+   *     ApiBatchErrorDeliverResponseMetaDetailsInner
    */
-  public static ApiBatchErrorResponseMetaDetailsInner fromJson(String jsonString)
+  public static ApiBatchErrorDeliverResponseMetaDetailsInner fromJson(String jsonString)
       throws IOException {
-    return JSON.getGson().fromJson(jsonString, ApiBatchErrorResponseMetaDetailsInner.class);
+    return JSON.getGson().fromJson(jsonString, ApiBatchErrorDeliverResponseMetaDetailsInner.class);
   }
 
   /**
-   * Convert an instance of ApiBatchErrorResponseMetaDetailsInner to an JSON string
+   * Convert an instance of ApiBatchErrorDeliverResponseMetaDetailsInner to an JSON string
    *
    * @return JSON string
    */

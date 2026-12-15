@@ -132,10 +132,10 @@ tags:
     Using methods from this subsection, you can get statistics:
       - [search clusters](./promotion#tag/statistics/operation/postV0NormqueryStats)
       - [WB Promotion campaigns](./promotion#tag/statistics/operation/getV3Fullstats)
-      - [WB Media campaigns](./promotion#tag/statistics/operation/postV1Stats)
       - [search clusters with a breakdown by day](./promotion#tag/statistics/operation/postV1NormqueryStats)
       - [flat campaign statistics](./promotion#tag/statistics/operation/getV4Fullstats)
       - [listing positions in search results](./promotion#tag/statistics/operation/getV0Positions)
+      - [campaigns](./promotion#tag/statistics/operation/postV1MediaCampaignsStats), [advertisement groups](./promotion#tag/statistics/operation/postV1MediaGroupsStats) и [creatives](./promotion#tag/statistics/operation/postV1MediaCreativesStats) сервиса [WB Медиа](https://cmp.wildberries.ru/media)
 - name: Promo Calendar
   x-displayName: Promo Calendar
   description: ''
@@ -3417,11 +3417,12 @@ paths:
       operationId: postV1Stats
       x-readonly-method: true
       x-category: advert
+      deprecated: true
       security:
       - BearerAuth: []
       summary: Media Campaign Statistics
       description: |-
-        The method allows to get statistics of [WB Media](https://cmp.wildberries.ru/cmpf/statistics) campaigns
+        The deprecated method will be disabled on [February 15](https://dev.wildberries.ru/en/release-notes?id=621).
 
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
         | Type | Period | Limit | Interval | Burst |
@@ -4193,6 +4194,328 @@ paths:
           $ref: '#/components/responses/401'
         '403':
           $ref: '#/components/responses/403'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: statistics
+      x-original-tags:
+      - Statistics
+  /advert/v1/media/campaigns/stats:
+    servers:
+    - url: https://advert-media-api.wildberries.ru
+    post:
+      operationId: postV1MediaCampaignsStats
+      x-readonly-method: true
+      x-category: advert
+      x-token-types:
+      - personal
+      - service
+      - base-with-secret
+      security:
+      - BearerAuth: []
+      summary: Media Campaign Statistics
+      description: |-
+        The method allows to get statistics of [WB Media](https://cmp.wildberries.ru/media) campaigns.
+
+        [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
+        | Period | Limit | Interval | Burst |
+        | --- | --- | --- | --- |
+        | 1 min | 10 requests | 6 s | 10 requests |
+
+        Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+      tags:
+      - Promotion
+      parameters:
+      - $ref: '#/components/parameters/nextStats'
+      - $ref: '#/components/parameters/limitStats'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MediaStatsBaseRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostV1MediaCampaignsStatsResponse200'
+              example:
+                data:
+                - campaignId: 1001
+                  views: 10000
+                  clicks: 200
+                  ctr: 2
+                  reach: 8000
+                  cpc: '25.00'
+                  cpm: '500.00'
+                  sum: '5000.00'
+                  currency: RUB
+                  paymentType: cpm
+                  campaignType: video
+                  attribution:
+                    postClick:
+                      orders: 10
+                      atbs: 30
+                      drr: 12.5
+                    postView:
+                      orders: 0
+                      atbs: 0
+                      drr: 0
+                  video:
+                    videoStarted: 8000
+                    vp25: 6000
+                    vp50: 4000
+                    vp75: 3000
+                    vp100: 2000
+                    completionRate: 0.25
+                next: ''
+        '400':
+          description: Bad request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/StatsError'
+              examples:
+                invalidBody:
+                  $ref: '#/components/examples/InvalidBody'
+                missingDates:
+                  $ref: '#/components/examples/MissingDates'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          description: Access denied
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/StatsError'
+                - $ref: '#/components/schemas/Response4XX'
+              examples:
+                supplierAccess:
+                  $ref: '#/components/examples/SupplierAccess'
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+        '422':
+          description: Неправильный запрос
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/StatsError'
+              examples:
+                multipleFields:
+                  $ref: '#/components/examples/MultipleFields'
+                invalidDates:
+                  $ref: '#/components/examples/InvalidDates'
+                invalidCursor:
+                  $ref: '#/components/examples/InvalidCursor'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: statistics
+      x-original-tags:
+      - Statistics
+  /advert/v1/media/groups/stats:
+    servers:
+    - url: https://advert-media-api.wildberries.ru
+    post:
+      operationId: postV1MediaGroupsStats
+      x-readonly-method: true
+      x-category: advert
+      x-token-types:
+      - personal
+      - service
+      - base-with-secret
+      security:
+      - BearerAuth: []
+      summary: Advertisement Groups Statistics
+      description: |-
+        The method allows to get advertisement group statistics of [WB Media](https://cmp.wildberries.ru/media) campaigns.
+
+        [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
+        | Period | Limit | Interval | Burst |
+        | --- | --- | --- | --- |
+        | 1 min | 10 requests | 6 s | 10 requests |
+
+        Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+      tags:
+      - Promotion
+      parameters:
+      - $ref: '#/components/parameters/nextStats'
+      - $ref: '#/components/parameters/limitStats'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+              - $ref: '#/components/schemas/MediaStatsBaseRequest'
+              - $ref: '#/components/schemas/MediaGroupStats'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostV1MediaGroupsStatsResponse200'
+              example:
+                data:
+                - groupId: 2001
+                  campaignId: 1002
+                  views: 5000
+                  clicks: 100
+                  ctr: 2
+                  reach: 4000
+                  attribution:
+                    postClick:
+                      orders: 5
+                      atbs: 15
+                    postView:
+                      orders: 2
+                      atbs: 7
+                next: ''
+        '400':
+          description: Bad request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/StatsError'
+              examples:
+                invalidBody:
+                  $ref: '#/components/examples/InvalidBody'
+                missingDates:
+                  $ref: '#/components/examples/MissingDates'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          description: Access denied
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/StatsError'
+                - $ref: '#/components/schemas/Response4XX'
+              examples:
+                supplierAccess:
+                  $ref: '#/components/examples/SupplierAccess'
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+        '422':
+          description: Неправильный запрос
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/StatsError'
+              examples:
+                multipleFields:
+                  $ref: '#/components/examples/MultipleFields'
+                invalidDates:
+                  $ref: '#/components/examples/InvalidDates'
+                invalidCursor:
+                  $ref: '#/components/examples/InvalidCursor'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: statistics
+      x-original-tags:
+      - Statistics
+  /advert/v1/media/creatives/stats:
+    servers:
+    - url: https://advert-media-api.wildberries.ru
+    post:
+      operationId: postV1MediaCreativesStats
+      x-readonly-method: true
+      x-category: advert
+      x-token-types:
+      - personal
+      - service
+      - base-with-secret
+      security:
+      - BearerAuth: []
+      summary: Creative Statistics
+      description: |-
+        The method allows to get statistics of creatives of [WB Media](https://cmp.wildberries.ru/media) campaigns.
+
+        [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
+        | Period | Limit | Interval | Burst |
+        | --- | --- | --- | --- |
+        | 1 min | 10 requests | 6 s | 10 requests |
+
+        Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+      tags:
+      - Promotion
+      parameters:
+      - $ref: '#/components/parameters/nextStats'
+      - $ref: '#/components/parameters/limitStats'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+              - $ref: '#/components/schemas/MediaStatsBaseRequest'
+              - $ref: '#/components/schemas/MediaCreativesStats'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostV1MediaCreativesStatsResponse200'
+              example:
+                data:
+                - creativeId: 1001
+                  views: 10000
+                  clicks: 200
+                  ctr: 2
+                  reach: 8000
+                  campaignId: 123456
+                  attribution:
+                    postClick:
+                      orders: 10
+                      atbs: 30
+                    postView:
+                      orders: 0
+                      atbs: 0
+                  groupId: 12345678
+                next: ''
+        '400':
+          description: Bad request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/StatsError'
+              examples:
+                invalidBody:
+                  $ref: '#/components/examples/InvalidBody'
+                missingDates:
+                  $ref: '#/components/examples/MissingDates'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          description: Access denied
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/StatsError'
+                - $ref: '#/components/schemas/Response4XX'
+              examples:
+                supplierAccess:
+                  $ref: '#/components/examples/SupplierAccess'
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+        '422':
+          description: Неправильный запрос
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/StatsError'
+              examples:
+                multipleFields:
+                  $ref: '#/components/examples/MultipleFields'
+                invalidDates:
+                  $ref: '#/components/examples/InvalidDates'
+                invalidCursor:
+                  $ref: '#/components/examples/InvalidCursor'
         '429':
           $ref: '#/components/responses/429'
       x-tagKey: statistics
@@ -6353,6 +6676,166 @@ components:
         type:
           type: string
           description: Error type
+    StatsError:
+      type: object
+      description: Bad request
+      properties:
+        title:
+          type: string
+          description: Error title
+        status:
+          type: integer
+          description: HTTP status code
+          format: int64
+        detail:
+          type: string
+          description: Error details
+        origin:
+          type: string
+          description: WB internal service ID
+        requestId:
+          type: string
+          description: Request ID
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              location:
+                type: string
+                description: Parameter where the error occurred
+              message:
+                type: string
+                description: Error text
+              value:
+                description: Value of the parameter where the error occurred
+    VideoStats:
+      type: object
+      description: Video metrics
+      properties:
+        videoStarted:
+          type: integer
+          format: int64
+          description: Number of video playback starts
+        vp25:
+          type: integer
+          format: int64
+          description: Number of views that reached at least 25% of the video duration
+        vp50:
+          type: integer
+          format: int64
+          description: Number of views that reached at least 50% of the video duration
+        vp75:
+          type: integer
+          format: int64
+          description: Number of views that reached at least 75% of the video duration
+        vp100:
+          type: integer
+          format: int64
+          description: Number of views that reached the end of the video
+        completionRate:
+          type: number
+          format: double
+          description: |-
+            Video completion rate: the ratio of `vp100` to `videoStarted.
+            If there were no video starts, `0` is returned
+    MediaStatsBaseRequest:
+      type: object
+      required:
+      - dateFrom
+      - dateTo
+      properties:
+        campaignIds:
+          type: array
+          description: Campaign IDs
+          items:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 100
+        dateFrom:
+          type: string
+          description: |-
+            The start date of the period, inclusive.
+            In paginated requests, specify the same value that was passed in the first request
+        dateTo:
+          type: string
+          description: |-
+            The end date of the period, inclusive.
+            In paginated requests, specify the same value that was passed in the first request
+    MediaGroupStats:
+      type: object
+      properties:
+        groupIds:
+          description: Advertisement group IDs
+          type: array
+          items:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 100
+    MediaCreativesStats:
+      type: object
+      properties:
+        creativeIds:
+          description: Creative IDs
+          type: array
+          items:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 100
+    Attribution:
+      type: object
+      description: Campaign metrics
+      properties:
+        postClick:
+          description: Click metrics
+          allOf:
+          - $ref: '#/components/schemas/AttributionMetrics'
+        postView:
+          description: View metrics
+          allOf:
+          - $ref: '#/components/schemas/AttributionMetrics'
+    AttributionMetrics:
+      type: object
+      properties:
+        orders:
+          type: integer
+          format: int64
+          description: Number of orders
+        atbs:
+          type: integer
+          format: int64
+          description: Number of item added to the cart
+    CampaignAttribution:
+      type: object
+      description: Campaign metrics
+      properties:
+        postClick:
+          description: Click metrics
+          allOf:
+          - $ref: '#/components/schemas/CampaignAttributionMetrics'
+        postView:
+          description: View metrics
+          allOf:
+          - $ref: '#/components/schemas/CampaignAttributionMetrics'
+    CampaignAttributionMetrics:
+      type: object
+      description: Campaign data
+      properties:
+        orders:
+          type: integer
+          format: int64
+          description: Number of orders
+        atbs:
+          type: integer
+          format: int64
+          description: Number of item added to the cart
+        drr:
+          type: number
+          format: double
+          description: Advertising cost ratio, %
     Response4XX:
       type: object
       properties:
@@ -7042,6 +7525,171 @@ components:
         - $ref: '#/components/schemas/StatDate'
         - $ref: '#/components/schemas/Stat'
         - $ref: '#/components/schemas/StatCampaignNotFound'
+    PostV1MediaCampaignsStatsResponse200:
+      type: object
+      properties:
+        data:
+          type: array
+          description: Campaign statistics for the specified period
+          items:
+            type: object
+            properties:
+              campaignId:
+                type: integer
+                format: int64
+                description: Media campaign ID
+              views:
+                type: integer
+                format: int64
+                description: Number of views
+              clicks:
+                type: integer
+                format: int64
+                description: Number of clicks
+              ctr:
+                type: number
+                format: double
+                description: Click-through rate — the ratio of clicks to displays, %
+              reach:
+                type: integer
+                format: int64
+                description: Number of unique users who saw the ad
+              sum:
+                type: string
+                description: Expenses, ₽
+              currency:
+                type: string
+                description: Currency
+                format: ISO 4217
+              cpc:
+                type: string
+                description: Cost per click, ₽
+              cpm:
+                type: string
+                description: |-
+                  Cost per 1000 impressions, ₽.
+                  Returns for CPM campaigns
+              paymentType:
+                type: string
+                description: |
+                  Payment type:
+                    - `cpm` — cost per mille
+                    - `cpc` — cost per click
+              campaignType:
+                type: string
+                description: |
+                  The format of the campaign creative:
+                    - `video` — video
+                    - `banner` — banner
+                    - `context_banner` — contextual banner
+                    - `push` — push notifications
+                    - `brand_shelf` — brand shelf
+                    - `pvz_banner` — pickup point ads
+                    - `product_banner` — product banner
+              attribution:
+                $ref: '#/components/schemas/CampaignAttribution'
+              video:
+                $ref: '#/components/schemas/VideoStats'
+        next:
+          type: string
+          maxLength: 512
+          description: |-
+            Pagination parameter.
+            Specify the received value in the next request to get the next data batch. An empty string `""` means that all the data is received
+    PostV1MediaGroupsStatsResponse200:
+      type: object
+      properties:
+        data:
+          type: array
+          description: Advertisement group statistics for the specified period
+          items:
+            type: object
+            properties:
+              groupId:
+                type: integer
+                format: int64
+                description: Advertisement group ID
+              views:
+                type: integer
+                format: int64
+                description: |-
+                  Number of views.
+                  Returns for CPM campaigns
+              clicks:
+                type: integer
+                format: int64
+                description: Number of clicks
+              ctr:
+                type: number
+                format: double
+                description: Click-through rate — the ratio of clicks to displays, %
+              reach:
+                type: integer
+                format: int64
+                description: Number of unique users who saw the ad
+              campaignId:
+                type: integer
+                format: int64
+                description: Media campaign ID
+              attribution:
+                $ref: '#/components/schemas/Attribution'
+              video:
+                $ref: '#/components/schemas/VideoStats'
+        next:
+          type: string
+          maxLength: 512
+          description: |-
+            Pagination parameter.
+            Specify the received value in the next request to get the next data batch. An empty string `""` means that all the data is received
+    PostV1MediaCreativesStatsResponse200:
+      type: object
+      properties:
+        data:
+          type: array
+          description: Creative statistics for the specified period
+          items:
+            type: object
+            properties:
+              creativeId:
+                type: integer
+                format: int64
+                description: Creative ID
+              views:
+                type: integer
+                format: int64
+                description: |-
+                  Number of views.
+                  Returns for CPM campaigns
+              clicks:
+                type: integer
+                format: int64
+                description: Number of clicks
+              ctr:
+                type: number
+                format: double
+                description: Click-through rate — the ratio of clicks to displays, %
+              reach:
+                type: integer
+                format: int64
+                description: Number of unique users who saw the ad
+              campaignId:
+                type: integer
+                format: int64
+                description: Media campaign ID
+              attribution:
+                $ref: '#/components/schemas/Attribution'
+              groupId:
+                type: integer
+                format: int64
+                description: Advertisement group ID
+              video:
+                $ref: '#/components/schemas/VideoStats'
+        next:
+          type: string
+          maxLength: 512
+          description: |-
+            Pagination parameter.
+            Specify the received value in the next request to get the next data batch. An empty string `""` means that all the data is received
   parameters:
     inAction:
       in: query
@@ -7137,6 +7785,30 @@ components:
         minimum: 1
         maximum: 1000
         example: 10
+    nextStats:
+      name: next
+      in: query
+      description: |-
+        Pagination parameter.
+        Sets the value from which to get the next batch.
+        Do not specify the parameter or pass `""` in the first request to get the full list of data.
+        In each following request, pass the value from the `next` field of the response and other request parameters unchanged. At the same time, you can change the value of the `limit` parameter in each request
+      schema:
+        type: string
+        default: ''
+        maxLength: 512
+    limitStats:
+      name: limit
+      in: query
+      description: |-
+        Pagination parameter.
+        Sets the number of batches in the response. You can pass a new value in each request
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 50
+        default: 20
   requestBodies:
     PromoSupplierTaskRequest:
       required: true
@@ -8107,6 +8779,80 @@ components:
         request_id: 60aaf2bc6164e84a9399fae9565b568a
         status: 403
         title: request forbidden
+    InvalidBody:
+      summary: InvalidBody
+      description: Invalid request body format
+      value:
+        title: Bad Request
+        status: 400
+        detail: Invalid request body
+        origin: self-service-public-api
+        requestId: 60aaf2bc6164e84a9399fae9565b568a
+    MissingDates:
+      summary: MissingDates
+      description: The period dates are not specified
+      value:
+        title: Bad Request
+        status: 400
+        detail: Required parameters are missing
+        errors:
+        - location: body.dateFrom
+          message: is required
+        - location: body.dateTo
+          message: is required
+        origin: self-service-public-api
+        requestId: 60aaf2bc6164e84a9399fae9565b568a
+    SupplierAccess:
+      summary: SupplierAccess
+      description: Seller access is not confirmed
+      value:
+        title: Forbidden
+        status: 403
+        detail: Supplier access could not be verified
+        origin: self-service-public-api
+        requestId: 0582f92d-abb5-4e41-8f7a-c8cd447ba551
+    MultipleFields:
+      summary: MultipleFields
+      description: Multiple value errors in a single query
+      value:
+        title: Unprocessable Entity
+        status: 422
+        detail: Validation failed
+        errors:
+        - location: body.campaignIds[1]
+          message: must be positive
+          value: -1
+        - location: query.limit
+          message: must be at most 50
+          value: 51
+        origin: self-service-public-api
+        requestId: 0582f92d-abb5-4e41-8f7a-c8cd447ba551
+    InvalidDates:
+      summary: InvalidDates
+      description: The start date of the period is later than the end date
+      value:
+        title: Unprocessable Entity
+        status: 422
+        detail: Validation failed
+        errors:
+        - location: body.dateFrom
+          message: must not be after dateTo
+          value: '2026-11-02'
+        origin: self-service-public-api
+        requestId: 60aaf2bc6164e84a9399fae9565b568a
+    InvalidCursor:
+      summary: InvalidCursor
+      description: Incorrect pagination parameter
+      value:
+        title: Unprocessable Entity
+        status: 422
+        detail: Validation failed
+        errors:
+        - location: query.next
+          message: invalid next cursor
+          value: invalid-cursor
+        origin: self-service-public-api
+        requestId: 60aaf2bc6164e84a9399fae9565b568a
     Response403TokenCategory:
       value:
         status: 403

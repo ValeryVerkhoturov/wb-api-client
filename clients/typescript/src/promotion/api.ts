@@ -147,6 +147,88 @@ export interface AdvertSubcategory {
   name?: string;
 }
 /**
+ * Метрики кампании
+ * @export
+ * @interface Attribution
+ */
+export interface Attribution {
+  /**
+   * Метрики по кликам
+   * @type {AttributionMetrics}
+   * @memberof Attribution
+   */
+  postClick?: AttributionMetrics;
+  /**
+   * Метрики по показам
+   * @type {AttributionMetrics}
+   * @memberof Attribution
+   */
+  postView?: AttributionMetrics;
+}
+/**
+ *
+ * @export
+ * @interface AttributionMetrics
+ */
+export interface AttributionMetrics {
+  /**
+   * Количество заказов
+   * @type {number}
+   * @memberof AttributionMetrics
+   */
+  orders?: number;
+  /**
+   * Сколько раз товар добавили в корзину
+   * @type {number}
+   * @memberof AttributionMetrics
+   */
+  atbs?: number;
+}
+/**
+ * Метрики кампании
+ * @export
+ * @interface CampaignAttribution
+ */
+export interface CampaignAttribution {
+  /**
+   * Метрики кампании по кликам
+   * @type {CampaignAttributionMetrics}
+   * @memberof CampaignAttribution
+   */
+  postClick?: CampaignAttributionMetrics;
+  /**
+   * Метрики кампании по показам
+   * @type {CampaignAttributionMetrics}
+   * @memberof CampaignAttribution
+   */
+  postView?: CampaignAttributionMetrics;
+}
+/**
+ * Данные по кампании
+ * @export
+ * @interface CampaignAttributionMetrics
+ */
+export interface CampaignAttributionMetrics {
+  /**
+   * Количество заказов
+   * @type {number}
+   * @memberof CampaignAttributionMetrics
+   */
+  orders?: number;
+  /**
+   * Сколько раз товар добавили в корзину
+   * @type {number}
+   * @memberof CampaignAttributionMetrics
+   */
+  atbs?: number;
+  /**
+   * Доля рекламных расходов, %
+   * @type {number}
+   * @memberof CampaignAttributionMetrics
+   */
+  drr?: number;
+}
+/**
  * Ошибка
  * @export
  * @interface FullStatsError
@@ -1825,6 +1907,57 @@ export interface Http400Response {
 /**
  *
  * @export
+ * @interface MediaCreativesStats
+ */
+export interface MediaCreativesStats {
+  /**
+   * ID креативов
+   * @type {Array<number>}
+   * @memberof MediaCreativesStats
+   */
+  creativeIds?: Array<number>;
+}
+/**
+ *
+ * @export
+ * @interface MediaGroupStats
+ */
+export interface MediaGroupStats {
+  /**
+   * ID групп объявлений
+   * @type {Array<number>}
+   * @memberof MediaGroupStats
+   */
+  groupIds?: Array<number>;
+}
+/**
+ *
+ * @export
+ * @interface MediaStatsBaseRequest
+ */
+export interface MediaStatsBaseRequest {
+  /**
+   * ID кампаний
+   * @type {Array<number>}
+   * @memberof MediaStatsBaseRequest
+   */
+  campaignIds?: Array<number>;
+  /**
+   * Дата начала периода, включительно. В запросах с пагинацией указывайте то же значение, которое передано в первом запросе
+   * @type {string}
+   * @memberof MediaStatsBaseRequest
+   */
+  dateFrom: string;
+  /**
+   * Дата окончания периода, включительно. В запросах с пагинацией указывайте то же значение, которое передано в первом запросе
+   * @type {string}
+   * @memberof MediaStatsBaseRequest
+   */
+  dateTo: string;
+}
+/**
+ *
+ * @export
  * @interface NormQueryBidFailResponseItem
  */
 export interface NormQueryBidFailResponseItem {
@@ -2356,6 +2489,332 @@ export interface PostV1CalendarPromotionsUploadRequestData {
    * @memberof PostV1CalendarPromotionsUploadRequestData
    */
   nomenclatures?: Set<number>;
+}
+/**
+ * @type PostV1MediaCampaignsStats403Response
+ * @export
+ */
+export type PostV1MediaCampaignsStats403Response = Response4XX | StatsError;
+
+/**
+ *
+ * @export
+ * @interface PostV1MediaCampaignsStatsResponse200
+ */
+export interface PostV1MediaCampaignsStatsResponse200 {
+  /**
+   * Статистика кампаний за указанный период
+   * @type {Array<PostV1MediaCampaignsStatsResponse200DataInner>}
+   * @memberof PostV1MediaCampaignsStatsResponse200
+   */
+  data?: Array<PostV1MediaCampaignsStatsResponse200DataInner>;
+  /**
+   * Параметр пагинации. Укажите полученное значение в следующем запросе, чтобы получить следующий пакет данных. Пустая строка `\"\"` означает, что все данные получены
+   * @type {string}
+   * @memberof PostV1MediaCampaignsStatsResponse200
+   */
+  next?: string;
+}
+/**
+ *
+ * @export
+ * @interface PostV1MediaCampaignsStatsResponse200DataInner
+ */
+export interface PostV1MediaCampaignsStatsResponse200DataInner {
+  /**
+   * ID медиакампании
+   * @type {number}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  campaignId?: number;
+  /**
+   * Количество показов
+   * @type {number}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  views?: number;
+  /**
+   * Количество кликов
+   * @type {number}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  clicks?: number;
+  /**
+   * Кликабельность — отношение числа кликов к количеству показов, %
+   * @type {number}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  ctr?: number;
+  /**
+   * Количество уникальных пользователей, увидевших рекламу
+   * @type {number}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  reach?: number;
+  /**
+   * Затраты, ₽
+   * @type {string}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  sum?: string;
+  /**
+   * Валюта
+   * @type {string}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  currency?: string;
+  /**
+   * Стоимость клика, ₽
+   * @type {string}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  cpc?: string;
+  /**
+   * Стоимость за 1000 показов, ₽. Возвращается для кампаний с оплатой CPM
+   * @type {string}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  cpm?: string;
+  /**
+   * Тип оплаты:   - `cpm` — за показы   - `cpc` — за клик
+   * @type {string}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  paymentType?: string;
+  /**
+   * Формат креатива кампании:   - `banner` — баннер   - `context_banner` — контекстный баннер   - `push` — пуш-уведомление   - `video` — видео   - `brand_shelf` — брендовая полка   - `pvz_banner` — баннер в пункте выдачи заказов (ПВЗ)   - `product_banner` — товарный баннер
+   * @type {string}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  campaignType?: string;
+  /**
+   *
+   * @type {CampaignAttribution}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  attribution?: CampaignAttribution;
+  /**
+   *
+   * @type {VideoStats}
+   * @memberof PostV1MediaCampaignsStatsResponse200DataInner
+   */
+  video?: VideoStats;
+}
+/**
+ *
+ * @export
+ * @interface PostV1MediaCreativesStatsRequest
+ */
+export interface PostV1MediaCreativesStatsRequest {
+  /**
+   * ID кампаний
+   * @type {Array<number>}
+   * @memberof PostV1MediaCreativesStatsRequest
+   */
+  campaignIds?: Array<number>;
+  /**
+   * Дата начала периода, включительно. В запросах с пагинацией указывайте то же значение, которое передано в первом запросе
+   * @type {string}
+   * @memberof PostV1MediaCreativesStatsRequest
+   */
+  dateFrom: string;
+  /**
+   * Дата окончания периода, включительно. В запросах с пагинацией указывайте то же значение, которое передано в первом запросе
+   * @type {string}
+   * @memberof PostV1MediaCreativesStatsRequest
+   */
+  dateTo: string;
+  /**
+   * ID креативов
+   * @type {Array<number>}
+   * @memberof PostV1MediaCreativesStatsRequest
+   */
+  creativeIds?: Array<number>;
+}
+/**
+ *
+ * @export
+ * @interface PostV1MediaCreativesStatsResponse200
+ */
+export interface PostV1MediaCreativesStatsResponse200 {
+  /**
+   * Статистика креативов за указанный период
+   * @type {Array<PostV1MediaCreativesStatsResponse200DataInner>}
+   * @memberof PostV1MediaCreativesStatsResponse200
+   */
+  data?: Array<PostV1MediaCreativesStatsResponse200DataInner>;
+  /**
+   * Параметр пагинации. Укажите полученное значение в следующем запросе, чтобы получить следующий пакет данных. Пустая строка `\"\"` означает, что все данные получены
+   * @type {string}
+   * @memberof PostV1MediaCreativesStatsResponse200
+   */
+  next?: string;
+}
+/**
+ *
+ * @export
+ * @interface PostV1MediaCreativesStatsResponse200DataInner
+ */
+export interface PostV1MediaCreativesStatsResponse200DataInner {
+  /**
+   * ID креатива
+   * @type {number}
+   * @memberof PostV1MediaCreativesStatsResponse200DataInner
+   */
+  creativeId?: number;
+  /**
+   * Количество показов. Возвращается для кампаний с оплатой CPM
+   * @type {number}
+   * @memberof PostV1MediaCreativesStatsResponse200DataInner
+   */
+  views?: number;
+  /**
+   * Количество кликов
+   * @type {number}
+   * @memberof PostV1MediaCreativesStatsResponse200DataInner
+   */
+  clicks?: number;
+  /**
+   * Кликабельность — отношение числа кликов к количеству показов, %
+   * @type {number}
+   * @memberof PostV1MediaCreativesStatsResponse200DataInner
+   */
+  ctr?: number;
+  /**
+   * Количество уникальных пользователей, увидевших рекламу
+   * @type {number}
+   * @memberof PostV1MediaCreativesStatsResponse200DataInner
+   */
+  reach?: number;
+  /**
+   * ID медиакампании
+   * @type {number}
+   * @memberof PostV1MediaCreativesStatsResponse200DataInner
+   */
+  campaignId?: number;
+  /**
+   *
+   * @type {Attribution}
+   * @memberof PostV1MediaCreativesStatsResponse200DataInner
+   */
+  attribution?: Attribution;
+  /**
+   * ID группы объявлений
+   * @type {number}
+   * @memberof PostV1MediaCreativesStatsResponse200DataInner
+   */
+  groupId?: number;
+  /**
+   *
+   * @type {VideoStats}
+   * @memberof PostV1MediaCreativesStatsResponse200DataInner
+   */
+  video?: VideoStats;
+}
+/**
+ *
+ * @export
+ * @interface PostV1MediaGroupsStatsRequest
+ */
+export interface PostV1MediaGroupsStatsRequest {
+  /**
+   * ID кампаний
+   * @type {Array<number>}
+   * @memberof PostV1MediaGroupsStatsRequest
+   */
+  campaignIds?: Array<number>;
+  /**
+   * Дата начала периода, включительно. В запросах с пагинацией указывайте то же значение, которое передано в первом запросе
+   * @type {string}
+   * @memberof PostV1MediaGroupsStatsRequest
+   */
+  dateFrom: string;
+  /**
+   * Дата окончания периода, включительно. В запросах с пагинацией указывайте то же значение, которое передано в первом запросе
+   * @type {string}
+   * @memberof PostV1MediaGroupsStatsRequest
+   */
+  dateTo: string;
+  /**
+   * ID групп объявлений
+   * @type {Array<number>}
+   * @memberof PostV1MediaGroupsStatsRequest
+   */
+  groupIds?: Array<number>;
+}
+/**
+ *
+ * @export
+ * @interface PostV1MediaGroupsStatsResponse200
+ */
+export interface PostV1MediaGroupsStatsResponse200 {
+  /**
+   * Статистика групп объявлений за указанный период
+   * @type {Array<PostV1MediaGroupsStatsResponse200DataInner>}
+   * @memberof PostV1MediaGroupsStatsResponse200
+   */
+  data?: Array<PostV1MediaGroupsStatsResponse200DataInner>;
+  /**
+   * Параметр пагинации. Укажите полученное значение в следующем запросе, чтобы получить следующий пакет данных. Пустая строка `\"\"` означает, что все данные получены
+   * @type {string}
+   * @memberof PostV1MediaGroupsStatsResponse200
+   */
+  next?: string;
+}
+/**
+ *
+ * @export
+ * @interface PostV1MediaGroupsStatsResponse200DataInner
+ */
+export interface PostV1MediaGroupsStatsResponse200DataInner {
+  /**
+   * ID группы объявлений
+   * @type {number}
+   * @memberof PostV1MediaGroupsStatsResponse200DataInner
+   */
+  groupId?: number;
+  /**
+   * Количество показов. Возвращается для кампаний с оплатой CPM
+   * @type {number}
+   * @memberof PostV1MediaGroupsStatsResponse200DataInner
+   */
+  views?: number;
+  /**
+   * Количество кликов
+   * @type {number}
+   * @memberof PostV1MediaGroupsStatsResponse200DataInner
+   */
+  clicks?: number;
+  /**
+   * Кликабельность — отношение числа кликов к количеству показов, %
+   * @type {number}
+   * @memberof PostV1MediaGroupsStatsResponse200DataInner
+   */
+  ctr?: number;
+  /**
+   * Количество уникальных пользователей, увидевших рекламу
+   * @type {number}
+   * @memberof PostV1MediaGroupsStatsResponse200DataInner
+   */
+  reach?: number;
+  /**
+   * ID медиакампании
+   * @type {number}
+   * @memberof PostV1MediaGroupsStatsResponse200DataInner
+   */
+  campaignId?: number;
+  /**
+   *
+   * @type {Attribution}
+   * @memberof PostV1MediaGroupsStatsResponse200DataInner
+   */
+  attribution?: Attribution;
+  /**
+   *
+   * @type {VideoStats}
+   * @memberof PostV1MediaGroupsStatsResponse200DataInner
+   */
+  video?: VideoStats;
 }
 /**
  * @type PostV1StatsRequestInner
@@ -3296,6 +3755,74 @@ export interface StatsBlok2DailyStatsInnerAppTypeStatsInnerStatsInner {
    * @memberof StatsBlok2DailyStatsInnerAppTypeStatsInnerStatsInner
    */
   ctr?: number;
+}
+/**
+ * Неправильный запрос
+ * @export
+ * @interface StatsError
+ */
+export interface StatsError {
+  /**
+   * Заголовок ошибки
+   * @type {string}
+   * @memberof StatsError
+   */
+  title?: string;
+  /**
+   * HTTP статус-код
+   * @type {number}
+   * @memberof StatsError
+   */
+  status?: number;
+  /**
+   * Детали ошибки
+   * @type {string}
+   * @memberof StatsError
+   */
+  detail?: string;
+  /**
+   * ID внутреннего сервиса WB
+   * @type {string}
+   * @memberof StatsError
+   */
+  origin?: string;
+  /**
+   * ID запроса
+   * @type {string}
+   * @memberof StatsError
+   */
+  requestId?: string;
+  /**
+   *
+   * @type {Array<StatsErrorErrorsInner>}
+   * @memberof StatsError
+   */
+  errors?: Array<StatsErrorErrorsInner>;
+}
+/**
+ *
+ * @export
+ * @interface StatsErrorErrorsInner
+ */
+export interface StatsErrorErrorsInner {
+  /**
+   * Параметр, где произошла ошибка
+   * @type {string}
+   * @memberof StatsErrorErrorsInner
+   */
+  location?: string;
+  /**
+   * Текст ошибки
+   * @type {string}
+   * @memberof StatsErrorErrorsInner
+   */
+  message?: string;
+  /**
+   * Значение параметра, где произошла ошибка
+   * @type {any}
+   * @memberof StatsErrorErrorsInner
+   */
+  value?: any;
 }
 /**
  * Временные отметки
@@ -5123,6 +5650,50 @@ export interface V4FullStatsRow {
    * @memberof V4FullStatsRow
    */
   avgPos?: number;
+}
+
+/**
+ * Метрики видео
+ * @export
+ * @interface VideoStats
+ */
+export interface VideoStats {
+  /**
+   * Количество стартов воспроизведения видео
+   * @type {number}
+   * @memberof VideoStats
+   */
+  videoStarted?: number;
+  /**
+   * Количество досмотров до 25% длительности видео
+   * @type {number}
+   * @memberof VideoStats
+   */
+  vp25?: number;
+  /**
+   * Количество досмотров до 50% длительности видео
+   * @type {number}
+   * @memberof VideoStats
+   */
+  vp50?: number;
+  /**
+   * Количество досмотров до 75% длительности видео
+   * @type {number}
+   * @memberof VideoStats
+   */
+  vp75?: number;
+  /**
+   * Количество досмотров видео до конца
+   * @type {number}
+   * @memberof VideoStats
+   */
+  vp100?: number;
+  /**
+   * Доля просмотров видео: отношение `vp100` к `videoStarted`. Если запусков видео не было, возвращается `0`
+   * @type {number}
+   * @memberof VideoStats
+   */
+  completionRate?: number;
 }
 
 /**
@@ -7232,6 +7803,216 @@ export const PromotionApiAxiosParamCreator = function (
       };
     },
     /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+     * @summary Статистика медиакампаний
+     * @param {MediaStatsBaseRequest} mediaStatsBaseRequest
+     * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+     * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postV1MediaCampaignsStats: async (
+      mediaStatsBaseRequest: MediaStatsBaseRequest,
+      next?: string,
+      limit?: number,
+      options: RawAxiosRequestConfig = {},
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'mediaStatsBaseRequest' is not null or undefined
+      assertParamExists(
+        "postV1MediaCampaignsStats",
+        "mediaStatsBaseRequest",
+        mediaStatsBaseRequest,
+      );
+      const localVarPath = `/advert/v1/media/campaigns/stats`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: "POST",
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication BearerAuth required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration);
+
+      if (next !== undefined) {
+        localVarQueryParameter["next"] = next;
+      }
+
+      if (limit !== undefined) {
+        localVarQueryParameter["limit"] = limit;
+      }
+
+      localVarHeaderParameter["Content-Type"] = "application/json";
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions =
+        baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        mediaStatsBaseRequest,
+        localVarRequestOptions,
+        configuration,
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+     * @summary Статистика креативов медиакампаний
+     * @param {PostV1MediaCreativesStatsRequest} postV1MediaCreativesStatsRequest
+     * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+     * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postV1MediaCreativesStats: async (
+      postV1MediaCreativesStatsRequest: PostV1MediaCreativesStatsRequest,
+      next?: string,
+      limit?: number,
+      options: RawAxiosRequestConfig = {},
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'postV1MediaCreativesStatsRequest' is not null or undefined
+      assertParamExists(
+        "postV1MediaCreativesStats",
+        "postV1MediaCreativesStatsRequest",
+        postV1MediaCreativesStatsRequest,
+      );
+      const localVarPath = `/advert/v1/media/creatives/stats`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: "POST",
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication BearerAuth required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration);
+
+      if (next !== undefined) {
+        localVarQueryParameter["next"] = next;
+      }
+
+      if (limit !== undefined) {
+        localVarQueryParameter["limit"] = limit;
+      }
+
+      localVarHeaderParameter["Content-Type"] = "application/json";
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions =
+        baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        postV1MediaCreativesStatsRequest,
+        localVarRequestOptions,
+        configuration,
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+     * @summary Статистика групп объявлений
+     * @param {PostV1MediaGroupsStatsRequest} postV1MediaGroupsStatsRequest
+     * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+     * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postV1MediaGroupsStats: async (
+      postV1MediaGroupsStatsRequest: PostV1MediaGroupsStatsRequest,
+      next?: string,
+      limit?: number,
+      options: RawAxiosRequestConfig = {},
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'postV1MediaGroupsStatsRequest' is not null or undefined
+      assertParamExists(
+        "postV1MediaGroupsStats",
+        "postV1MediaGroupsStatsRequest",
+        postV1MediaGroupsStatsRequest,
+      );
+      const localVarPath = `/advert/v1/media/groups/stats`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: "POST",
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication BearerAuth required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration);
+
+      if (next !== undefined) {
+        localVarQueryParameter["next"] = next;
+      }
+
+      if (limit !== undefined) {
+        localVarQueryParameter["limit"] = limit;
+      }
+
+      localVarHeaderParameter["Content-Type"] = "application/json";
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions =
+        baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        postV1MediaGroupsStatsRequest,
+        localVarRequestOptions,
+        configuration,
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
      * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену  Метод устанавливает ставки на поисковые кластеры в валюте [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Можно использовать только для кампаний c ручной ставкой и моделью оплаты `cpm` — за показы.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 2 запроса | 500 мс | 4 запроса | | Сервисный | 1 сек | 2 запроса | 500 мс | 4 запроса |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-api-advert-v1-normquery-bids
      * @summary Установить ставки для поисковых кластеров в валюте профиля продавца
      * @param {V1SetNormQueryBidsRequest} v1SetNormQueryBidsRequest
@@ -7348,10 +8129,11 @@ export const PromotionApiAxiosParamCreator = function (
       };
     },
     /**
-     * Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+     * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
      * @summary Статистика медиакампаний
      * @param {Array<PostV1StatsRequestInner>} postV1StatsRequestInner
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     postV1Stats: async (
@@ -8937,6 +9719,126 @@ export const PromotionApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+     * @summary Статистика медиакампаний
+     * @param {MediaStatsBaseRequest} mediaStatsBaseRequest
+     * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+     * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async postV1MediaCampaignsStats(
+      mediaStatsBaseRequest: MediaStatsBaseRequest,
+      next?: string,
+      limit?: number,
+      options?: RawAxiosRequestConfig,
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string,
+      ) => AxiosPromise<PostV1MediaCampaignsStatsResponse200>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.postV1MediaCampaignsStats(
+          mediaStatsBaseRequest,
+          next,
+          limit,
+          options,
+        );
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["PromotionApi.postV1MediaCampaignsStats"]?.[
+          localVarOperationServerIndex
+        ]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+     * @summary Статистика креативов медиакампаний
+     * @param {PostV1MediaCreativesStatsRequest} postV1MediaCreativesStatsRequest
+     * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+     * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async postV1MediaCreativesStats(
+      postV1MediaCreativesStatsRequest: PostV1MediaCreativesStatsRequest,
+      next?: string,
+      limit?: number,
+      options?: RawAxiosRequestConfig,
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string,
+      ) => AxiosPromise<PostV1MediaCreativesStatsResponse200>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.postV1MediaCreativesStats(
+          postV1MediaCreativesStatsRequest,
+          next,
+          limit,
+          options,
+        );
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["PromotionApi.postV1MediaCreativesStats"]?.[
+          localVarOperationServerIndex
+        ]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+     * @summary Статистика групп объявлений
+     * @param {PostV1MediaGroupsStatsRequest} postV1MediaGroupsStatsRequest
+     * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+     * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async postV1MediaGroupsStats(
+      postV1MediaGroupsStatsRequest: PostV1MediaGroupsStatsRequest,
+      next?: string,
+      limit?: number,
+      options?: RawAxiosRequestConfig,
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string,
+      ) => AxiosPromise<PostV1MediaGroupsStatsResponse200>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.postV1MediaGroupsStats(
+          postV1MediaGroupsStatsRequest,
+          next,
+          limit,
+          options,
+        );
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["PromotionApi.postV1MediaGroupsStats"]?.[
+          localVarOperationServerIndex
+        ]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
      * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену  Метод устанавливает ставки на поисковые кластеры в валюте [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Можно использовать только для кампаний c ручной ставкой и моделью оплаты `cpm` — за показы.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 2 запроса | 500 мс | 4 запроса | | Сервисный | 1 сек | 2 запроса | 500 мс | 4 запроса |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-api-advert-v1-normquery-bids
      * @summary Установить ставки для поисковых кластеров в валюте профиля продавца
      * @param {V1SetNormQueryBidsRequest} v1SetNormQueryBidsRequest
@@ -9005,10 +9907,11 @@ export const PromotionApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
-     * Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+     * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
      * @summary Статистика медиакампаний
      * @param {Array<PostV1StatsRequestInner>} postV1StatsRequestInner
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     async postV1Stats(
@@ -9816,6 +10719,73 @@ export const PromotionApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+     * @summary Статистика медиакампаний
+     * @param {MediaStatsBaseRequest} mediaStatsBaseRequest
+     * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+     * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postV1MediaCampaignsStats(
+      mediaStatsBaseRequest: MediaStatsBaseRequest,
+      next?: string,
+      limit?: number,
+      options?: RawAxiosRequestConfig,
+    ): AxiosPromise<PostV1MediaCampaignsStatsResponse200> {
+      return localVarFp
+        .postV1MediaCampaignsStats(mediaStatsBaseRequest, next, limit, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+     * @summary Статистика креативов медиакампаний
+     * @param {PostV1MediaCreativesStatsRequest} postV1MediaCreativesStatsRequest
+     * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+     * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postV1MediaCreativesStats(
+      postV1MediaCreativesStatsRequest: PostV1MediaCreativesStatsRequest,
+      next?: string,
+      limit?: number,
+      options?: RawAxiosRequestConfig,
+    ): AxiosPromise<PostV1MediaCreativesStatsResponse200> {
+      return localVarFp
+        .postV1MediaCreativesStats(
+          postV1MediaCreativesStatsRequest,
+          next,
+          limit,
+          options,
+        )
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+     * @summary Статистика групп объявлений
+     * @param {PostV1MediaGroupsStatsRequest} postV1MediaGroupsStatsRequest
+     * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+     * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    postV1MediaGroupsStats(
+      postV1MediaGroupsStatsRequest: PostV1MediaGroupsStatsRequest,
+      next?: string,
+      limit?: number,
+      options?: RawAxiosRequestConfig,
+    ): AxiosPromise<PostV1MediaGroupsStatsResponse200> {
+      return localVarFp
+        .postV1MediaGroupsStats(
+          postV1MediaGroupsStatsRequest,
+          next,
+          limit,
+          options,
+        )
+        .then((request) => request(axios, basePath));
+    },
+    /**
      * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену  Метод устанавливает ставки на поисковые кластеры в валюте [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Можно использовать только для кампаний c ручной ставкой и моделью оплаты `cpm` — за показы.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 2 запроса | 500 мс | 4 запроса | | Сервисный | 1 сек | 2 запроса | 500 мс | 4 запроса |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-api-advert-v1-normquery-bids
      * @summary Установить ставки для поисковых кластеров в валюте профиля продавца
      * @param {V1SetNormQueryBidsRequest} v1SetNormQueryBidsRequest
@@ -9846,10 +10816,11 @@ export const PromotionApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
-     * Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+     * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
      * @summary Статистика медиакампаний
      * @param {Array<PostV1StatsRequestInner>} postV1StatsRequestInner
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     postV1Stats(
@@ -10452,6 +11423,57 @@ export interface PromotionApiInterface {
   ): AxiosPromise<PostV1CalendarPromotionsUpload200Response>;
 
   /**
+   * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+   * @summary Статистика медиакампаний
+   * @param {MediaStatsBaseRequest} mediaStatsBaseRequest
+   * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+   * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof PromotionApiInterface
+   */
+  postV1MediaCampaignsStats(
+    mediaStatsBaseRequest: MediaStatsBaseRequest,
+    next?: string,
+    limit?: number,
+    options?: RawAxiosRequestConfig,
+  ): AxiosPromise<PostV1MediaCampaignsStatsResponse200>;
+
+  /**
+   * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+   * @summary Статистика креативов медиакампаний
+   * @param {PostV1MediaCreativesStatsRequest} postV1MediaCreativesStatsRequest
+   * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+   * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof PromotionApiInterface
+   */
+  postV1MediaCreativesStats(
+    postV1MediaCreativesStatsRequest: PostV1MediaCreativesStatsRequest,
+    next?: string,
+    limit?: number,
+    options?: RawAxiosRequestConfig,
+  ): AxiosPromise<PostV1MediaCreativesStatsResponse200>;
+
+  /**
+   * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+   * @summary Статистика групп объявлений
+   * @param {PostV1MediaGroupsStatsRequest} postV1MediaGroupsStatsRequest
+   * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+   * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof PromotionApiInterface
+   */
+  postV1MediaGroupsStats(
+    postV1MediaGroupsStatsRequest: PostV1MediaGroupsStatsRequest,
+    next?: string,
+    limit?: number,
+    options?: RawAxiosRequestConfig,
+  ): AxiosPromise<PostV1MediaGroupsStatsResponse200>;
+
+  /**
    * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену  Метод устанавливает ставки на поисковые кластеры в валюте [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Можно использовать только для кампаний c ручной ставкой и моделью оплаты `cpm` — за показы.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 2 запроса | 500 мс | 4 запроса | | Сервисный | 1 сек | 2 запроса | 500 мс | 4 запроса |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-api-advert-v1-normquery-bids
    * @summary Установить ставки для поисковых кластеров в валюте профиля продавца
    * @param {V1SetNormQueryBidsRequest} v1SetNormQueryBidsRequest
@@ -10478,10 +11500,11 @@ export interface PromotionApiInterface {
   ): AxiosPromise<V1GetNormQueryStatsResponse>;
 
   /**
-   * Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+   * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
    * @summary Статистика медиакампаний
    * @param {Array<PostV1StatsRequestInner>} postV1StatsRequestInner
    * @param {*} [options] Override http request option.
+   * @deprecated
    * @throws {RequiredError}
    * @memberof PromotionApiInterface
    */
@@ -11213,6 +12236,79 @@ export class PromotionApi extends BaseAPI implements PromotionApiInterface {
   }
 
   /**
+   * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+   * @summary Статистика медиакампаний
+   * @param {MediaStatsBaseRequest} mediaStatsBaseRequest
+   * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+   * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof PromotionApi
+   */
+  public postV1MediaCampaignsStats(
+    mediaStatsBaseRequest: MediaStatsBaseRequest,
+    next?: string,
+    limit?: number,
+    options?: RawAxiosRequestConfig,
+  ) {
+    return PromotionApiFp(this.configuration)
+      .postV1MediaCampaignsStats(mediaStatsBaseRequest, next, limit, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+   * @summary Статистика креативов медиакампаний
+   * @param {PostV1MediaCreativesStatsRequest} postV1MediaCreativesStatsRequest
+   * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+   * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof PromotionApi
+   */
+  public postV1MediaCreativesStats(
+    postV1MediaCreativesStatsRequest: PostV1MediaCreativesStatsRequest,
+    next?: string,
+    limit?: number,
+    options?: RawAxiosRequestConfig,
+  ) {
+    return PromotionApiFp(this.configuration)
+      .postV1MediaCreativesStats(
+        postV1MediaCreativesStatsRequest,
+        next,
+        limit,
+        options,
+      )
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+   * @summary Статистика групп объявлений
+   * @param {PostV1MediaGroupsStatsRequest} postV1MediaGroupsStatsRequest
+   * @param {string} [next] Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+   * @param {number} [limit] Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof PromotionApi
+   */
+  public postV1MediaGroupsStats(
+    postV1MediaGroupsStatsRequest: PostV1MediaGroupsStatsRequest,
+    next?: string,
+    limit?: number,
+    options?: RawAxiosRequestConfig,
+  ) {
+    return PromotionApiFp(this.configuration)
+      .postV1MediaGroupsStats(
+        postV1MediaGroupsStatsRequest,
+        next,
+        limit,
+        options,
+      )
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
    * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену  Метод устанавливает ставки на поисковые кластеры в валюте [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Можно использовать только для кампаний c ручной ставкой и моделью оплаты `cpm` — за показы.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 2 запроса | 500 мс | 4 запроса | | Сервисный | 1 сек | 2 запроса | 500 мс | 4 запроса |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-api-advert-v1-normquery-bids
    * @summary Установить ставки для поисковых кластеров в валюте профиля продавца
    * @param {V1SetNormQueryBidsRequest} v1SetNormQueryBidsRequest
@@ -11247,10 +12343,11 @@ export class PromotionApi extends BaseAPI implements PromotionApiInterface {
   }
 
   /**
-   * Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+   * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
    * @summary Статистика медиакампаний
    * @param {Array<PostV1StatsRequestInner>} postV1StatsRequestInner
    * @param {*} [options] Override http request option.
+   * @deprecated
    * @throws {RequiredError}
    * @memberof PromotionApi
    */

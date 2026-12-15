@@ -305,6 +305,24 @@ export const operationServerMap: ServerMap = {
       description: "No description provided",
     },
   ],
+  "PromotionApi.postV1MediaCampaignsStats": [
+    {
+      url: "https://advert-media-api.wildberries.ru",
+      description: "No description provided",
+    },
+  ],
+  "PromotionApi.postV1MediaCreativesStats": [
+    {
+      url: "https://advert-media-api.wildberries.ru",
+      description: "No description provided",
+    },
+  ],
+  "PromotionApi.postV1MediaGroupsStats": [
+    {
+      url: "https://advert-media-api.wildberries.ru",
+      description: "No description provided",
+    },
+  ],
   "PromotionApi.postV1NormqueryBids": [
     {
       url: "https://advert-api.wildberries.ru",

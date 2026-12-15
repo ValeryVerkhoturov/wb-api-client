@@ -22,8 +22,8 @@ tags:
     </div>
 
     How to work with DBW assembly orders:
-    1. Get a [new] assembly order(./orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrdersNew).
-    2. Transfer it [to assembly](./orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm).
+    1. Get a [new assembly order](./orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrdersNew).
+    2. Transfer it [to assembly](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusConfirm).
     3. Get the [courier information](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersCourier) (phone, vehicle number). To allow the courier to contact you, [link](./item-management#tag/sellerWarehouses/operation/putV3DbwWarehousesWarehouseIdContacts) your contacts to the warehouse. You can also [get](./item-management#tag/sellerWarehouses/operation/getV3DbwWarehousesWarehouseIdContacts) the current list of your contacts.
     4. [Get](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStickers), print, and attach the stickers.
     5. Transfer the assembly order [to delivery](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver).
@@ -362,14 +362,14 @@ paths:
         | Status | Description | How to move an order to this status |
         | ------- | --------- | --------------------------------------|
         | `new` | \*\*New order\*\* | |
-        | `confirm` | \*\*Order on assembly\*\* | [Transfer to assembly](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm)
+        | `confirm` | \*\*Order on assembly\*\* | [Transfer to assembly](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusConfirm)
         | `complete` | \*\*Order on delivery\*\*
          | [Transfer to delivery](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver)
         | `receive` | \*\*Received by the buyer\*\*
          | Changed by the courier
         | `reject` | \*\*Declined upon receipt\*\*
          | Changed by the courier
-        | `cancel` | \*\*Canceled by the seller\*\* | [Cancel the order](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdCancel)
+        | `cancel` | \*\*Canceled by the seller\*\* | [Cancel orders](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusCancel)
         | `cancel\_missed\_call` | \*\*Cancellation due to unreachable buyer\*\* | The status changes automatically |
         `wbStatus` is a status of an order on the Wildberries side.
         Possible values for this field are:
@@ -456,6 +456,80 @@ paths:
       x-tagKey: dbwAssemblyOrders
       x-original-tags:
       - DBW Assembly Orders
+  /api/marketplace/v3/dbw/orders/status/confirm:
+    servers:
+    - url: https://marketplace-api.wildberries.ru
+    post:
+      operationId: postV3DbwOrdersStatusConfirm
+      x-readonly-method: false
+      x-category: marketplace
+      tags:
+      - OrdersDbw
+      summary: Transfer Assembly Orders to Assembly
+      description: |-
+        The method transfers [assembly orders](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) with the `new` [status](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) to the `confirm` status — on assembly.
+
+        Check the method response. Assembly orders that have been successfully transferred to assembly will be returned with the flag `"isError": false`.
+        For all other assembly orders, see the error reason in the `errors` array.
+
+        [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for DBW methods:
+
+        * for getting and updating contact lists
+        * for getting and deleting label identifiers
+        * assembly orders
+
+        | Period | Limit | Interval | Burst |
+        | --- | --- | --- | --- |
+        | 1 min | 300 requests | 200 ms | 20 requests |
+        One request with `4XX` response codes is counted as 10 requests
+
+        Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-confirm
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.OrdersRequestV2'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.StatusSetResponses'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.BatchError'
+              examples:
+                IncorrectRequestBatch:
+                  $ref: '#/components/examples/IncorrectRequestBatch'
+        '401':
+          $ref: '#/components/responses/401'
+        '402':
+          $ref: '#/components/responses/402'
+        '403':
+          description: Access denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.BatchError'
+              examples:
+                AccessDeniedBatch:
+                  $ref: '#/components/examples/AccessDeniedBatch'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Response4XX'
+              examples:
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: dbwAssemblyOrders
+      x-original-tags:
+      - DBW Assembly Orders
   /api/v3/dbw/orders/{orderId}/confirm:
     servers:
     - url: https://marketplace-api.wildberries.ru
@@ -463,13 +537,14 @@ paths:
       operationId: patchV3DbwOrdersOrderIdConfirm
       x-readonly-method: false
       x-category: marketplace
+      deprecated: true
       security:
       - BearerAuth: []
       tags:
       - OrdersDbw
       summary: Transfer to Assembly
       description: |-
-        Transfers the assembly order to the `confirm` status — on assembly.
+        The deprecated method will be disabled on [February 8](https://dev.wildberries.ru/en/release-notes?id=623).
 
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for DBW methods:
 
@@ -674,8 +749,8 @@ paths:
       description: |-
         The method transfers [assembly orders](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) with the `confirm` [status](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) to the `complete` status — in delivery.
 
-        Check the method response. Assembly orders that have been successfully transferred to delivery will be returned with the flag "isError": false.
-        For all other assembly orders, see the error reason in the errors array.
+        Check the method response. Assembly orders that have been successfully transferred to delivery will be returned with the flag `"isError": false`.
+        For all other assembly orders, see the error reason in the `errors` array.
 
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for DBW methods:
 
@@ -701,7 +776,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/api.StatusSetResponses'
+                $ref: '#/components/schemas/api.StatusSetDeliverResponses'
               example:
                 requestId: 03615778-eb9e-4f55-b4Of-fd3ac0fad2сc
                 results:
@@ -721,14 +796,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/api.BatchError'
               examples:
-                IncorrectParameter:
-                  $ref: '#/components/examples/IncorrectParameter'
-                IncorrectRequestBody:
-                  $ref: '#/components/examples/IncorrectRequestBody'
-                IncorrectRequest:
-                  $ref: '#/components/examples/IncorrectRequest'
+                IncorrectRequestBatch:
+                  $ref: '#/components/examples/IncorrectRequestBatch'
         '401':
           $ref: '#/components/responses/401'
         '402':
@@ -738,10 +809,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/api.BatchError'
               examples:
-                AccessDenied:
-                  $ref: '#/components/examples/AccessDenied'
+                AccessDeniedBatch:
+                  $ref: '#/components/examples/AccessDeniedBatch'
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Response4XX'
@@ -828,6 +899,78 @@ paths:
       x-tagKey: dbwAssemblyOrders
       x-original-tags:
       - DBW Assembly Orders
+  /api/marketplace/v3/dbw/orders/status/cancel:
+    servers:
+    - url: https://marketplace-api.wildberries.ru
+    post:
+      operationId: postV3DbwOrdersStatusCancel
+      x-readonly-method: false
+      x-category: marketplace
+      tags:
+      - OrdersDbw
+      summary: Cancel Assembly Orders
+      description: |-
+        The method transfers [assembly orders](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) with the `new` and `confirm` [statuses](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) to the `cancel` status — canceled by the seller.
+        You can not cancel assembly orders with the `complete` status.
+
+        [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for DBW methods:
+
+        * for getting and updating contact lists
+        * for getting and deleting label identifiers
+        * assembly orders
+
+        | Period | Limit | Interval | Burst |
+        | --- | --- | --- | --- |
+        | 1 min | 300 requests | 200 ms | 20 requests |
+        One request with `4XX` response codes is counted as 10 requests
+
+        Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-cancel
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.OrdersRequestV2'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.StatusSetResponses'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.BatchError'
+              examples:
+                IncorrectRequestBatch:
+                  $ref: '#/components/examples/IncorrectRequestBatch'
+        '401':
+          $ref: '#/components/responses/401'
+        '402':
+          $ref: '#/components/responses/402'
+        '403':
+          description: Access denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.BatchError'
+              examples:
+                AccessDeniedBatch:
+                  $ref: '#/components/examples/AccessDeniedBatch'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Response4XX'
+              examples:
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: dbwAssemblyOrders
+      x-original-tags:
+      - DBW Assembly Orders
   /api/v3/dbw/orders/{orderId}/cancel:
     servers:
     - url: https://marketplace-api.wildberries.ru
@@ -835,13 +978,14 @@ paths:
       operationId: patchV3DbwOrdersOrderIdCancel
       x-readonly-method: false
       x-category: marketplace
+      deprecated: true
       security:
       - BearerAuth: []
       tags:
       - OrdersDbw
       summary: Cancel the Order
       description: |-
-        Moves the assembly order to `cancel` status — canceled by the seller.
+        The deprecated method will be disabled on [February 8](https://dev.wildberries.ru/en/release-notes?id=623).
 
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for the DBW methods:
 
@@ -962,7 +1106,7 @@ paths:
                 $ref: '#/components/schemas/api.BatchError'
               example:
                 detail:
-                origin: dbs-public-api
+                origin: dbw-public-api
                 requestId: f1787bd2d1fdс35d6f537316514у4a05
                 title: IncorrectRequest
         '401':
@@ -977,7 +1121,7 @@ paths:
                 $ref: '#/components/schemas/api.BatchError'
               example:
                 detail:
-                origin: dbs-public-api
+                origin: dbw-public-api
                 requestId: f1787bd2d1fdс35d6f537316514у4a05
                 title: AccessDenied
             application/problem+json:
@@ -1480,7 +1624,7 @@ components:
     UploadDataLimit:
       description: The number of order IDs in the request exceeds the limit
       value:
-        origin: dbs-public-api
+        origin: dbw-public-api
         title: UploadDataLimit
         detail: Upload limit exceeded
         requestId: fd48ee9a-6ff6-446f-b238-5793a9189f1a
@@ -1493,6 +1637,18 @@ components:
       value:
         code: IncorrectRequest
         message: ''
+    AccessDeniedBatch:
+      value:
+        detail: {}
+        origin: dbw-public-api
+        requestId: f1787bd2d1fdс35d6f537316514у4a05
+        title: AccessDenied
+    IncorrectRequestBatch:
+      value:
+        detail: {}
+        origin: dbw-public-api
+        requestId: f1787bd2d1fdс35d6f537316514у4a05
+        title: IncorrectRequest
     IncorrectParameter:
       value:
         code: IncorrectParameter
@@ -1673,7 +1829,8 @@ components:
       properties:
         requestId:
           type: string
-          description: Unique ID of the request with errors.
+          description: Unique request ID
+          example: f1787bd2d1fdс35d6f537316514у4a05
         results:
           type: array
           items:
@@ -1692,10 +1849,64 @@ components:
           example: true
         orderId:
           type: integer
-          description: Assembly order ID with successfully set data
+          description: Assembly order ID
+          example: 123456
+          format: int64
+    api.StatusSetDeliverResponses:
+      type: object
+      example:
+        requestId: 03615778-eb9e-4f55-b4Of-fd3ac0fad2сc
+        results:
+        - orderId: 4299281547
+          isError: true
+          errors:
+          - code: 404
+            detail: NotFound
+        - orderId: 4279781545
+          isError: false
+      properties:
+        requestId:
+          type: string
+          description: Unique ID of the request
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.StatusSetDeliverResponse'
+    api.StatusSetDeliverResponse:
+      type: object
+      properties:
+        errors:
+          items:
+            $ref: '#/components/schemas/api.BatchErrorDeliverResponse'
+          type: array
+          description: Error details
+        isError:
+          type: boolean
+          description: Are there any errors
+          example: true
+        orderId:
+          type: integer
+          description: Assembly order ID
           example: 123456
           format: int64
     api.BatchErrorResponse:
+      properties:
+        code:
+          type: integer
+          description: |
+            Error code:
+              - `404`
+              - `409`
+          example: 404
+          format: int64
+        detail:
+          type: string
+          description: |
+            - `NotFound` —  assembly order is not found
+            - `StatusMismatch` — operation is not possible for this assembly order [status](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
+          example: NotFound
+      type: object
+    api.BatchErrorDeliverResponse:
       properties:
         code:
           type: integer
@@ -1790,6 +2001,7 @@ components:
       properties:
         ordersIds:
           type: array
+          minItems: 1
           maxItems: 1000
           example:
           - 1234678898
@@ -2065,7 +2277,7 @@ components:
         origin:
           type: string
           description: WB internal service ID
-          example: dbs-public-api
+          example: dbw-public-api
         requestId:
           type: string
           description: Unique request ID

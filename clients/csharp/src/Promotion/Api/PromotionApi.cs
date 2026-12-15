@@ -907,6 +907,87 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <returns>ApiResponse of PostV1CalendarPromotionsUpload200Response</returns>
         ApiResponse<PostV1CalendarPromotionsUpload200Response> PostV1CalendarPromotionsUploadWithHttpInfo(PostV1CalendarPromotionsUploadRequest postV1CalendarPromotionsUploadRequest, int operationIndex = 0);
         /// <summary>
+        /// Статистика медиакампаний
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaStatsBaseRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>PostV1MediaCampaignsStatsResponse200</returns>
+        PostV1MediaCampaignsStatsResponse200 PostV1MediaCampaignsStats(MediaStatsBaseRequest mediaStatsBaseRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0);
+
+        /// <summary>
+        /// Статистика медиакампаний
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaStatsBaseRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of PostV1MediaCampaignsStatsResponse200</returns>
+        ApiResponse<PostV1MediaCampaignsStatsResponse200> PostV1MediaCampaignsStatsWithHttpInfo(MediaStatsBaseRequest mediaStatsBaseRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0);
+        /// <summary>
+        /// Статистика креативов медиакампаний
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaCreativesStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>PostV1MediaCreativesStatsResponse200</returns>
+        PostV1MediaCreativesStatsResponse200 PostV1MediaCreativesStats(PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0);
+
+        /// <summary>
+        /// Статистика креативов медиакампаний
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaCreativesStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of PostV1MediaCreativesStatsResponse200</returns>
+        ApiResponse<PostV1MediaCreativesStatsResponse200> PostV1MediaCreativesStatsWithHttpInfo(PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0);
+        /// <summary>
+        /// Статистика групп объявлений
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaGroupsStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>PostV1MediaGroupsStatsResponse200</returns>
+        PostV1MediaGroupsStatsResponse200 PostV1MediaGroupsStats(PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0);
+
+        /// <summary>
+        /// Статистика групп объявлений
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaGroupsStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of PostV1MediaGroupsStatsResponse200</returns>
+        ApiResponse<PostV1MediaGroupsStatsResponse200> PostV1MediaGroupsStatsWithHttpInfo(PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0);
+        /// <summary>
         /// Установить ставки для поисковых кластеров в валюте профиля продавца
         /// </summary>
         /// <remarks>
@@ -956,24 +1037,26 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// Статистика медиакампаний
         /// </summary>
         /// <remarks>
-        /// Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+        /// Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
         /// </remarks>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postV1StatsRequestInner"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;PostV1StatsResponse200Inner&gt;</returns>
+        [Obsolete]
         List<PostV1StatsResponse200Inner> PostV1Stats(List<PostV1StatsRequestInner> postV1StatsRequestInner, int operationIndex = 0);
 
         /// <summary>
         /// Статистика медиакампаний
         /// </summary>
         /// <remarks>
-        /// Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+        /// Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
         /// </remarks>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postV1StatsRequestInner"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;PostV1StatsResponse200Inner&gt;</returns>
+        [Obsolete]
         ApiResponse<List<PostV1StatsResponse200Inner>> PostV1StatsWithHttpInfo(List<PostV1StatsRequestInner> postV1StatsRequestInner, int operationIndex = 0);
         /// <summary>
         /// Остатки бюджетов кампаний
@@ -2052,6 +2135,93 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <returns>Task of ApiResponse (PostV1CalendarPromotionsUpload200Response)</returns>
         System.Threading.Tasks.Task<ApiResponse<PostV1CalendarPromotionsUpload200Response>> PostV1CalendarPromotionsUploadWithHttpInfoAsync(PostV1CalendarPromotionsUploadRequest postV1CalendarPromotionsUploadRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
+        /// Статистика медиакампаний
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaStatsBaseRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PostV1MediaCampaignsStatsResponse200</returns>
+        System.Threading.Tasks.Task<PostV1MediaCampaignsStatsResponse200> PostV1MediaCampaignsStatsAsync(MediaStatsBaseRequest mediaStatsBaseRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Статистика медиакампаний
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaStatsBaseRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PostV1MediaCampaignsStatsResponse200)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PostV1MediaCampaignsStatsResponse200>> PostV1MediaCampaignsStatsWithHttpInfoAsync(MediaStatsBaseRequest mediaStatsBaseRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// Статистика креативов медиакампаний
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaCreativesStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PostV1MediaCreativesStatsResponse200</returns>
+        System.Threading.Tasks.Task<PostV1MediaCreativesStatsResponse200> PostV1MediaCreativesStatsAsync(PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Статистика креативов медиакампаний
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaCreativesStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PostV1MediaCreativesStatsResponse200)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PostV1MediaCreativesStatsResponse200>> PostV1MediaCreativesStatsWithHttpInfoAsync(PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// Статистика групп объявлений
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaGroupsStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PostV1MediaGroupsStatsResponse200</returns>
+        System.Threading.Tasks.Task<PostV1MediaGroupsStatsResponse200> PostV1MediaGroupsStatsAsync(PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Статистика групп объявлений
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaGroupsStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PostV1MediaGroupsStatsResponse200)</returns>
+        System.Threading.Tasks.Task<ApiResponse<PostV1MediaGroupsStatsResponse200>> PostV1MediaGroupsStatsWithHttpInfoAsync(PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
         /// Установить ставки для поисковых кластеров в валюте профиля продавца
         /// </summary>
         /// <remarks>
@@ -2105,26 +2275,28 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// Статистика медиакампаний
         /// </summary>
         /// <remarks>
-        /// Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+        /// Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
         /// </remarks>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postV1StatsRequestInner"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;PostV1StatsResponse200Inner&gt;</returns>
+        [Obsolete]
         System.Threading.Tasks.Task<List<PostV1StatsResponse200Inner>> PostV1StatsAsync(List<PostV1StatsRequestInner> postV1StatsRequestInner, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Статистика медиакампаний
         /// </summary>
         /// <remarks>
-        /// Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+        /// Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
         /// </remarks>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postV1StatsRequestInner"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;PostV1StatsResponse200Inner&gt;)</returns>
+        [Obsolete]
         System.Threading.Tasks.Task<ApiResponse<List<PostV1StatsResponse200Inner>>> PostV1StatsWithHttpInfoAsync(List<PostV1StatsRequestInner> postV1StatsRequestInner, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Остатки бюджетов кампаний
@@ -8260,6 +8432,558 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         }
 
         /// <summary>
+        /// Статистика медиакампаний Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaStatsBaseRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>PostV1MediaCampaignsStatsResponse200</returns>
+        public PostV1MediaCampaignsStatsResponse200 PostV1MediaCampaignsStats(MediaStatsBaseRequest mediaStatsBaseRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0)
+        {
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<PostV1MediaCampaignsStatsResponse200> localVarResponse = PostV1MediaCampaignsStatsWithHttpInfo(mediaStatsBaseRequest, next, limit);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Статистика медиакампаний Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaStatsBaseRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of PostV1MediaCampaignsStatsResponse200</returns>
+        public ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<PostV1MediaCampaignsStatsResponse200> PostV1MediaCampaignsStatsWithHttpInfo(MediaStatsBaseRequest mediaStatsBaseRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0)
+        {
+            // verify the required parameter 'mediaStatsBaseRequest' is set
+            if (mediaStatsBaseRequest == null)
+            {
+                throw new ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException(400, "Missing required parameter 'mediaStatsBaseRequest' when calling PromotionApi->PostV1MediaCampaignsStats");
+            }
+
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions localVarRequestOptions = new ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            if (next != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "next", next));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            localVarRequestOptions.Data = mediaStatsBaseRequest;
+
+            localVarRequestOptions.Operation = "PromotionApi.PostV1MediaCampaignsStats";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<PostV1MediaCampaignsStatsResponse200>("/advert/v1/media/campaigns/stats", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PostV1MediaCampaignsStats", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Статистика медиакампаний Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaStatsBaseRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PostV1MediaCampaignsStatsResponse200</returns>
+        public async System.Threading.Tasks.Task<PostV1MediaCampaignsStatsResponse200> PostV1MediaCampaignsStatsAsync(MediaStatsBaseRequest mediaStatsBaseRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<PostV1MediaCampaignsStatsResponse200> localVarResponse = await PostV1MediaCampaignsStatsWithHttpInfoAsync(mediaStatsBaseRequest, next, limit, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Статистика медиакампаний Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaStatsBaseRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PostV1MediaCampaignsStatsResponse200)</returns>
+        public async System.Threading.Tasks.Task<ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<PostV1MediaCampaignsStatsResponse200>> PostV1MediaCampaignsStatsWithHttpInfoAsync(MediaStatsBaseRequest mediaStatsBaseRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'mediaStatsBaseRequest' is set
+            if (mediaStatsBaseRequest == null)
+            {
+                throw new ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException(400, "Missing required parameter 'mediaStatsBaseRequest' when calling PromotionApi->PostV1MediaCampaignsStats");
+            }
+
+
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions localVarRequestOptions = new ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            if (next != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "next", next));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            localVarRequestOptions.Data = mediaStatsBaseRequest;
+
+            localVarRequestOptions.Operation = "PromotionApi.PostV1MediaCampaignsStats";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PostAsync<PostV1MediaCampaignsStatsResponse200>("/advert/v1/media/campaigns/stats", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PostV1MediaCampaignsStats", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Статистика креативов медиакампаний Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaCreativesStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>PostV1MediaCreativesStatsResponse200</returns>
+        public PostV1MediaCreativesStatsResponse200 PostV1MediaCreativesStats(PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0)
+        {
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<PostV1MediaCreativesStatsResponse200> localVarResponse = PostV1MediaCreativesStatsWithHttpInfo(postV1MediaCreativesStatsRequest, next, limit);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Статистика креативов медиакампаний Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaCreativesStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of PostV1MediaCreativesStatsResponse200</returns>
+        public ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<PostV1MediaCreativesStatsResponse200> PostV1MediaCreativesStatsWithHttpInfo(PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0)
+        {
+            // verify the required parameter 'postV1MediaCreativesStatsRequest' is set
+            if (postV1MediaCreativesStatsRequest == null)
+            {
+                throw new ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException(400, "Missing required parameter 'postV1MediaCreativesStatsRequest' when calling PromotionApi->PostV1MediaCreativesStats");
+            }
+
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions localVarRequestOptions = new ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            if (next != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "next", next));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            localVarRequestOptions.Data = postV1MediaCreativesStatsRequest;
+
+            localVarRequestOptions.Operation = "PromotionApi.PostV1MediaCreativesStats";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<PostV1MediaCreativesStatsResponse200>("/advert/v1/media/creatives/stats", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PostV1MediaCreativesStats", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Статистика креативов медиакампаний Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaCreativesStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PostV1MediaCreativesStatsResponse200</returns>
+        public async System.Threading.Tasks.Task<PostV1MediaCreativesStatsResponse200> PostV1MediaCreativesStatsAsync(PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<PostV1MediaCreativesStatsResponse200> localVarResponse = await PostV1MediaCreativesStatsWithHttpInfoAsync(postV1MediaCreativesStatsRequest, next, limit, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Статистика креативов медиакампаний Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaCreativesStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PostV1MediaCreativesStatsResponse200)</returns>
+        public async System.Threading.Tasks.Task<ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<PostV1MediaCreativesStatsResponse200>> PostV1MediaCreativesStatsWithHttpInfoAsync(PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'postV1MediaCreativesStatsRequest' is set
+            if (postV1MediaCreativesStatsRequest == null)
+            {
+                throw new ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException(400, "Missing required parameter 'postV1MediaCreativesStatsRequest' when calling PromotionApi->PostV1MediaCreativesStats");
+            }
+
+
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions localVarRequestOptions = new ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            if (next != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "next", next));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            localVarRequestOptions.Data = postV1MediaCreativesStatsRequest;
+
+            localVarRequestOptions.Operation = "PromotionApi.PostV1MediaCreativesStats";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PostAsync<PostV1MediaCreativesStatsResponse200>("/advert/v1/media/creatives/stats", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PostV1MediaCreativesStats", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Статистика групп объявлений Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaGroupsStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>PostV1MediaGroupsStatsResponse200</returns>
+        public PostV1MediaGroupsStatsResponse200 PostV1MediaGroupsStats(PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0)
+        {
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<PostV1MediaGroupsStatsResponse200> localVarResponse = PostV1MediaGroupsStatsWithHttpInfo(postV1MediaGroupsStatsRequest, next, limit);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Статистика групп объявлений Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaGroupsStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of PostV1MediaGroupsStatsResponse200</returns>
+        public ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<PostV1MediaGroupsStatsResponse200> PostV1MediaGroupsStatsWithHttpInfo(PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0)
+        {
+            // verify the required parameter 'postV1MediaGroupsStatsRequest' is set
+            if (postV1MediaGroupsStatsRequest == null)
+            {
+                throw new ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException(400, "Missing required parameter 'postV1MediaGroupsStatsRequest' when calling PromotionApi->PostV1MediaGroupsStats");
+            }
+
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions localVarRequestOptions = new ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            if (next != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "next", next));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            localVarRequestOptions.Data = postV1MediaGroupsStatsRequest;
+
+            localVarRequestOptions.Operation = "PromotionApi.PostV1MediaGroupsStats";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<PostV1MediaGroupsStatsResponse200>("/advert/v1/media/groups/stats", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PostV1MediaGroupsStats", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Статистика групп объявлений Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaGroupsStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of PostV1MediaGroupsStatsResponse200</returns>
+        public async System.Threading.Tasks.Task<PostV1MediaGroupsStatsResponse200> PostV1MediaGroupsStatsAsync(PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<PostV1MediaGroupsStatsResponse200> localVarResponse = await PostV1MediaGroupsStatsWithHttpInfoAsync(postV1MediaGroupsStatsRequest, next, limit, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Статистика групп объявлений Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 мин | 10 запросов | 6 сек | 10 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postV1MediaGroupsStatsRequest"></param>
+        /// <param name="next">Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to &quot;&quot;)</param>
+        /// <param name="limit">Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (PostV1MediaGroupsStatsResponse200)</returns>
+        public async System.Threading.Tasks.Task<ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<PostV1MediaGroupsStatsResponse200>> PostV1MediaGroupsStatsWithHttpInfoAsync(PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest, string? next = default(string?), int? limit = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'postV1MediaGroupsStatsRequest' is set
+            if (postV1MediaGroupsStatsRequest == null)
+            {
+                throw new ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException(400, "Missing required parameter 'postV1MediaGroupsStatsRequest' when calling PromotionApi->PostV1MediaGroupsStats");
+            }
+
+
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions localVarRequestOptions = new ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            if (next != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "next", next));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            localVarRequestOptions.Data = postV1MediaGroupsStatsRequest;
+
+            localVarRequestOptions.Operation = "PromotionApi.PostV1MediaGroupsStats";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PostAsync<PostV1MediaGroupsStatsResponse200>("/advert/v1/media/groups/stats", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PostV1MediaGroupsStats", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Установить ставки для поисковых кластеров в валюте профиля продавца Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену  Метод устанавливает ставки на поисковые кластеры в валюте [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Можно использовать только для кампаний c ручной ставкой и моделью оплаты &#x60;cpm&#x60; — за показы.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 2 запроса | 500 мс | 4 запроса | | Сервисный | 1 сек | 2 запроса | 500 мс | 4 запроса |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-api-advert-v1-normquery-bids
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
@@ -8580,12 +9304,13 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         }
 
         /// <summary>
-        /// Статистика медиакампаний Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+        /// Статистика медиакампаний Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postV1StatsRequestInner"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;PostV1StatsResponse200Inner&gt;</returns>
+        [Obsolete]
         public List<PostV1StatsResponse200Inner> PostV1Stats(List<PostV1StatsRequestInner> postV1StatsRequestInner, int operationIndex = 0)
         {
             ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<List<PostV1StatsResponse200Inner>> localVarResponse = PostV1StatsWithHttpInfo(postV1StatsRequestInner);
@@ -8593,12 +9318,13 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         }
 
         /// <summary>
-        /// Статистика медиакампаний Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+        /// Статистика медиакампаний Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postV1StatsRequestInner"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;PostV1StatsResponse200Inner&gt;</returns>
+        [Obsolete]
         public ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<List<PostV1StatsResponse200Inner>> PostV1StatsWithHttpInfo(List<PostV1StatsRequestInner> postV1StatsRequestInner, int operationIndex = 0)
         {
             // verify the required parameter 'postV1StatsRequestInner' is set
@@ -8658,13 +9384,14 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         }
 
         /// <summary>
-        /// Статистика медиакампаний Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+        /// Статистика медиакампаний Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postV1StatsRequestInner"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;PostV1StatsResponse200Inner&gt;</returns>
+        [Obsolete]
         public async System.Threading.Tasks.Task<List<PostV1StatsResponse200Inner>> PostV1StatsAsync(List<PostV1StatsRequestInner> postV1StatsRequestInner, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<List<PostV1StatsResponse200Inner>> localVarResponse = await PostV1StatsWithHttpInfoAsync(postV1StatsRequestInner, operationIndex, cancellationToken).ConfigureAwait(false);
@@ -8672,13 +9399,14 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         }
 
         /// <summary>
-        /// Статистика медиакампаний Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
+        /// Статистика медиакампаний Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-adv-v1-stats
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="postV1StatsRequestInner"></param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;PostV1StatsResponse200Inner&gt;)</returns>
+        [Obsolete]
         public async System.Threading.Tasks.Task<ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<List<PostV1StatsResponse200Inner>>> PostV1StatsWithHttpInfoAsync(List<PostV1StatsRequestInner> postV1StatsRequestInner, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'postV1StatsRequestInner' is set

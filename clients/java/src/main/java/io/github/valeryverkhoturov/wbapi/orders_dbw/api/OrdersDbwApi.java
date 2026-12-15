@@ -1,6 +1,6 @@
 /*
  * Заказы DBW
- * С помощью методов Заказы DBW (Деливери WB) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания - получать, добавлять, редактировать и удалять [метаданные](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw) по работе с **заказами DBW**
+ * С помощью методов Заказы DBW (Деливери WB) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания - получать, добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw) по работе с **заказами DBW**
  *
  * The version of the OpenAPI document: ordersdbw
  *
@@ -23,6 +23,7 @@ import io.github.valeryverkhoturov.wbapi.orders_dbw.model.ApiOrdersMetaDetailsRe
 import io.github.valeryverkhoturov.wbapi.orders_dbw.model.ApiOrdersMetaDleteRequestV2;
 import io.github.valeryverkhoturov.wbapi.orders_dbw.model.ApiOrdersRequestV2;
 import io.github.valeryverkhoturov.wbapi.orders_dbw.model.ApiOrdersSGTINsSetRequest;
+import io.github.valeryverkhoturov.wbapi.orders_dbw.model.ApiStatusSetDeliverResponses;
 import io.github.valeryverkhoturov.wbapi.orders_dbw.model.ApiStatusSetResponses;
 import io.github.valeryverkhoturov.wbapi.orders_dbw.model.ClientInfoResp;
 import io.github.valeryverkhoturov.wbapi.orders_dbw.model.DeliveryDatesInfoResp;
@@ -535,7 +536,10 @@ public class OrdersDbwApi {
    * <tr><td> 409 </td><td> Ошибка обновления статуса </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public okhttp3.Call patchV3DbwOrdersOrderIdCancelCall(Long orderId, final ApiCallback _callback)
       throws ApiException {
     String basePath = null;
@@ -592,6 +596,7 @@ public class OrdersDbwApi {
         _callback);
   }
 
+  @Deprecated
   @SuppressWarnings("rawtypes")
   private okhttp3.Call patchV3DbwOrdersOrderIdCancelValidateBeforeCall(
       Long orderId, final ApiCallback _callback) throws ApiException {
@@ -605,10 +610,8 @@ public class OrdersDbwApi {
   }
 
   /**
-   * Отменить сборочное задание Метод отменяет [сборочное
-   * задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders) и переводит в
-   * [статус](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
-   * &#x60;cancel&#x60; — отменено продавцом. [Лимит
+   * Отменить сборочное задание Метод будет отключен [8
+   * февраля](https://dev.wildberries.ru/release-notes?id&#x3D;623). [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для методов DBW: * получение и обновление списка контактов * получение
    * и удаление идентификаторов маркировки * управление сборочными заданиями | Тип | Период | Лимит
@@ -635,16 +638,17 @@ public class OrdersDbwApi {
    * <tr><td> 409 </td><td> Ошибка обновления статуса </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public void patchV3DbwOrdersOrderIdCancel(Long orderId) throws ApiException {
     patchV3DbwOrdersOrderIdCancelWithHttpInfo(orderId);
   }
 
   /**
-   * Отменить сборочное задание Метод отменяет [сборочное
-   * задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders) и переводит в
-   * [статус](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
-   * &#x60;cancel&#x60; — отменено продавцом. [Лимит
+   * Отменить сборочное задание Метод будет отключен [8
+   * февраля](https://dev.wildberries.ru/release-notes?id&#x3D;623). [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для методов DBW: * получение и обновление списка контактов * получение
    * и удаление идентификаторов маркировки * управление сборочными заданиями | Тип | Период | Лимит
@@ -672,7 +676,10 @@ public class OrdersDbwApi {
    * <tr><td> 409 </td><td> Ошибка обновления статуса </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public ApiResponse<Void> patchV3DbwOrdersOrderIdCancelWithHttpInfo(Long orderId)
       throws ApiException {
     okhttp3.Call localVarCall = patchV3DbwOrdersOrderIdCancelValidateBeforeCall(orderId, null);
@@ -680,10 +687,8 @@ public class OrdersDbwApi {
   }
 
   /**
-   * Отменить сборочное задание (asynchronously) Метод отменяет [сборочное
-   * задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders) и переводит в
-   * [статус](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
-   * &#x60;cancel&#x60; — отменено продавцом. [Лимит
+   * Отменить сборочное задание (asynchronously) Метод будет отключен [8
+   * февраля](https://dev.wildberries.ru/release-notes?id&#x3D;623). [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для методов DBW: * получение и обновление списка контактов * получение
    * и удаление идентификаторов маркировки * управление сборочными заданиями | Тип | Период | Лимит
@@ -711,7 +716,10 @@ public class OrdersDbwApi {
    * <tr><td> 409 </td><td> Ошибка обновления статуса </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public okhttp3.Call patchV3DbwOrdersOrderIdCancelAsync(
       Long orderId, final ApiCallback<Void> _callback) throws ApiException {
 
@@ -740,7 +748,10 @@ public class OrdersDbwApi {
    * <tr><td> 409 </td><td> Ошибка обновления статуса </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public okhttp3.Call patchV3DbwOrdersOrderIdConfirmCall(Long orderId, final ApiCallback _callback)
       throws ApiException {
     String basePath = null;
@@ -797,6 +808,7 @@ public class OrdersDbwApi {
         _callback);
   }
 
+  @Deprecated
   @SuppressWarnings("rawtypes")
   private okhttp3.Call patchV3DbwOrdersOrderIdConfirmValidateBeforeCall(
       Long orderId, final ApiCallback _callback) throws ApiException {
@@ -810,10 +822,8 @@ public class OrdersDbwApi {
   }
 
   /**
-   * Перевести на сборку Метод переводит [сборочное
-   * задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders) в
-   * [статус](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
-   * &#x60;confirm&#x60; — на сборке. [Лимит
+   * Перевести на сборку Метод будет отключен [8
+   * февраля](https://dev.wildberries.ru/release-notes?id&#x3D;623). [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для следующих методов DBW: * получение и обновление списка контактов *
    * получение и удаление идентификаторов маркировки * методы сборочных заданий | Период | Лимит |
@@ -837,16 +847,17 @@ public class OrdersDbwApi {
    * <tr><td> 409 </td><td> Ошибка обновления статуса </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public void patchV3DbwOrdersOrderIdConfirm(Long orderId) throws ApiException {
     patchV3DbwOrdersOrderIdConfirmWithHttpInfo(orderId);
   }
 
   /**
-   * Перевести на сборку Метод переводит [сборочное
-   * задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders) в
-   * [статус](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
-   * &#x60;confirm&#x60; — на сборке. [Лимит
+   * Перевести на сборку Метод будет отключен [8
+   * февраля](https://dev.wildberries.ru/release-notes?id&#x3D;623). [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для следующих методов DBW: * получение и обновление списка контактов *
    * получение и удаление идентификаторов маркировки * методы сборочных заданий | Период | Лимит |
@@ -871,7 +882,10 @@ public class OrdersDbwApi {
    * <tr><td> 409 </td><td> Ошибка обновления статуса </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public ApiResponse<Void> patchV3DbwOrdersOrderIdConfirmWithHttpInfo(Long orderId)
       throws ApiException {
     okhttp3.Call localVarCall = patchV3DbwOrdersOrderIdConfirmValidateBeforeCall(orderId, null);
@@ -879,10 +893,8 @@ public class OrdersDbwApi {
   }
 
   /**
-   * Перевести на сборку (asynchronously) Метод переводит [сборочное
-   * задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders) в
-   * [статус](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
-   * &#x60;confirm&#x60; — на сборке. [Лимит
+   * Перевести на сборку (asynchronously) Метод будет отключен [8
+   * февраля](https://dev.wildberries.ru/release-notes?id&#x3D;623). [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для следующих методов DBW: * получение и обновление списка контактов *
    * получение и удаление идентификаторов маркировки * методы сборочных заданий | Период | Лимит |
@@ -907,7 +919,10 @@ public class OrdersDbwApi {
    * <tr><td> 409 </td><td> Ошибка обновления статуса </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public okhttp3.Call patchV3DbwOrdersOrderIdConfirmAsync(
       Long orderId, final ApiCallback<Void> _callback) throws ApiException {
 
@@ -2251,14 +2266,14 @@ public class OrdersDbwApi {
    * продавца. Возможные значения &#x60;supplierStatus&#x60;: | Статус | Описание | Как перевести
    * сборочное задание в данный статус | | ------- | --------- |
    * --------------------------------------| | &#x60;new&#x60; | \\*\\*Новое сборочное задание\\*\\*
-   * | | | &#x60;confirm&#x60; | \\*\\*На сборке\\*\\* | [Перевести сборочное задание на
-   * сборку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm)
+   * | | | &#x60;confirm&#x60; | \\*\\*На сборке\\*\\* | [Перевести сборочные задания на
+   * сборку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusConfirm)
    * | &#x60;complete&#x60; | \\*\\*В доставке\\*\\* | [Перевести сборочное задание в
    * доставку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver)
    * | | &#x60;receive&#x60; | \\*\\*Получено покупателем\\*\\*| Переводится курьером |
    * &#x60;reject&#x60; | \\*\\*Отказ покупателя при получении\\*\\*| Переводится курьером |
-   * &#x60;cancel&#x60; | \\*\\*Отменено продавцом\\*\\* | [Отменить сборочное
-   * задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdCancel)
+   * &#x60;cancel&#x60; | \\*\\*Отменено продавцом\\*\\* | [Отменить сборочные
+   * задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusCancel)
    * | &#x60;cancel\\_missed\\_call&#x60; | \\*\\*Отмена по причине недозвона\\*\\* | Статус
    * меняется автоматически | &#x60;wbStatus&#x60; — статус системы Wildberries. Возможные значения
    * &#x60;wbStatus&#x60;: - &#x60;waiting&#x60; — сборочное задание в работе - &#x60;sold&#x60; —
@@ -2305,14 +2320,14 @@ public class OrdersDbwApi {
    * продавца. Возможные значения &#x60;supplierStatus&#x60;: | Статус | Описание | Как перевести
    * сборочное задание в данный статус | | ------- | --------- |
    * --------------------------------------| | &#x60;new&#x60; | \\*\\*Новое сборочное задание\\*\\*
-   * | | | &#x60;confirm&#x60; | \\*\\*На сборке\\*\\* | [Перевести сборочное задание на
-   * сборку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm)
+   * | | | &#x60;confirm&#x60; | \\*\\*На сборке\\*\\* | [Перевести сборочные задания на
+   * сборку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusConfirm)
    * | &#x60;complete&#x60; | \\*\\*В доставке\\*\\* | [Перевести сборочное задание в
    * доставку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver)
    * | | &#x60;receive&#x60; | \\*\\*Получено покупателем\\*\\*| Переводится курьером |
    * &#x60;reject&#x60; | \\*\\*Отказ покупателя при получении\\*\\*| Переводится курьером |
-   * &#x60;cancel&#x60; | \\*\\*Отменено продавцом\\*\\* | [Отменить сборочное
-   * задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdCancel)
+   * &#x60;cancel&#x60; | \\*\\*Отменено продавцом\\*\\* | [Отменить сборочные
+   * задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusCancel)
    * | &#x60;cancel\\_missed\\_call&#x60; | \\*\\*Отмена по причине недозвона\\*\\* | Статус
    * меняется автоматически | &#x60;wbStatus&#x60; — статус системы Wildberries. Возможные значения
    * &#x60;wbStatus&#x60;: - &#x60;waiting&#x60; — сборочное задание в работе - &#x60;sold&#x60; —
@@ -2360,14 +2375,14 @@ public class OrdersDbwApi {
    * действие самого продавца. Возможные значения &#x60;supplierStatus&#x60;: | Статус | Описание |
    * Как перевести сборочное задание в данный статус | | ------- | --------- |
    * --------------------------------------| | &#x60;new&#x60; | \\*\\*Новое сборочное задание\\*\\*
-   * | | | &#x60;confirm&#x60; | \\*\\*На сборке\\*\\* | [Перевести сборочное задание на
-   * сборку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm)
+   * | | | &#x60;confirm&#x60; | \\*\\*На сборке\\*\\* | [Перевести сборочные задания на
+   * сборку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusConfirm)
    * | &#x60;complete&#x60; | \\*\\*В доставке\\*\\* | [Перевести сборочное задание в
    * доставку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver)
    * | | &#x60;receive&#x60; | \\*\\*Получено покупателем\\*\\*| Переводится курьером |
    * &#x60;reject&#x60; | \\*\\*Отказ покупателя при получении\\*\\*| Переводится курьером |
-   * &#x60;cancel&#x60; | \\*\\*Отменено продавцом\\*\\* | [Отменить сборочное
-   * задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdCancel)
+   * &#x60;cancel&#x60; | \\*\\*Отменено продавцом\\*\\* | [Отменить сборочные
+   * задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusCancel)
    * | &#x60;cancel\\_missed\\_call&#x60; | \\*\\*Отмена по причине недозвона\\*\\* | Статус
    * меняется автоматически | &#x60;wbStatus&#x60; — статус системы Wildberries. Возможные значения
    * &#x60;wbStatus&#x60;: - &#x60;waiting&#x60; — сборочное задание в работе - &#x60;sold&#x60; —
@@ -2409,6 +2424,414 @@ public class OrdersDbwApi {
     okhttp3.Call localVarCall =
         postV3DbwOrdersStatusValidateBeforeCall(postV3DbwOrdersStatusRequest, _callback);
     Type localVarReturnType = new TypeToken<PostV3DbwOrdersStatusResponse200>() {}.getType();
+    localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    return localVarCall;
+  }
+
+  /**
+   * Build call for postV3DbwOrdersStatusCancel
+   *
+   * @param apiOrdersRequestV2 (required)
+   * @param _callback Callback for upload/download progress
+   * @return Call to execute
+   * @throws ApiException If fail to serialize the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call postV3DbwOrdersStatusCancelCall(
+      ApiOrdersRequestV2 apiOrdersRequestV2, final ApiCallback _callback) throws ApiException {
+    String basePath = null;
+    // Operation Servers
+    String[] localBasePaths = new String[] {"https://marketplace-api.wildberries.ru"};
+
+    // Determine Base Path to Use
+    if (localCustomBaseUrl != null) {
+      basePath = localCustomBaseUrl;
+    } else if (localBasePaths.length > 0) {
+      basePath = localBasePaths[localHostIndex];
+    } else {
+      basePath = null;
+    }
+
+    Object localVarPostBody = apiOrdersRequestV2;
+
+    // create path and map variables
+    String localVarPath = "/api/marketplace/v3/dbw/orders/status/cancel";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    final String[] localVarAccepts = {"application/json", "application/problem+json"};
+    final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+    if (localVarAccept != null) {
+      localVarHeaderParams.put("Accept", localVarAccept);
+    }
+
+    final String[] localVarContentTypes = {"application/json"};
+    final String localVarContentType =
+        localVarApiClient.selectHeaderContentType(localVarContentTypes);
+    if (localVarContentType != null) {
+      localVarHeaderParams.put("Content-Type", localVarContentType);
+    }
+
+    String[] localVarAuthNames = new String[] {"BearerAuth"};
+    return localVarApiClient.buildCall(
+        basePath,
+        localVarPath,
+        "POST",
+        localVarQueryParams,
+        localVarCollectionQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAuthNames,
+        _callback);
+  }
+
+  @SuppressWarnings("rawtypes")
+  private okhttp3.Call postV3DbwOrdersStatusCancelValidateBeforeCall(
+      ApiOrdersRequestV2 apiOrdersRequestV2, final ApiCallback _callback) throws ApiException {
+    // verify the required parameter 'apiOrdersRequestV2' is set
+    if (apiOrdersRequestV2 == null) {
+      throw new ApiException(
+          "Missing the required parameter 'apiOrdersRequestV2' when calling postV3DbwOrdersStatusCancel(Async)");
+    }
+
+    return postV3DbwOrdersStatusCancelCall(apiOrdersRequestV2, _callback);
+  }
+
+  /**
+   * Отменить сборочные задания Метод переводит [сборочные
+   * задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders)
+   * из
+   * [статусов](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
+   * &#x60;new&#x60; и &#x60;confirm&#x60; в статус &#x60;cancel&#x60; — отменено продавцом.
+   * Отменить сборочные задания в статусе &#x60;complete&#x60; невозможно. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца для следующих методов DBW: * получение и обновление списка контактов *
+   * получение и удаление идентификаторов маркировки * методы сборочных заданий | Период | Лимит |
+   * Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |
+   * Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-cancel
+   *
+   * @param apiOrdersRequestV2 (required)
+   * @return ApiStatusSetResponses
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiStatusSetResponses postV3DbwOrdersStatusCancel(ApiOrdersRequestV2 apiOrdersRequestV2)
+      throws ApiException {
+    ApiResponse<ApiStatusSetResponses> localVarResp =
+        postV3DbwOrdersStatusCancelWithHttpInfo(apiOrdersRequestV2);
+    return localVarResp.getData();
+  }
+
+  /**
+   * Отменить сборочные задания Метод переводит [сборочные
+   * задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders)
+   * из
+   * [статусов](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
+   * &#x60;new&#x60; и &#x60;confirm&#x60; в статус &#x60;cancel&#x60; — отменено продавцом.
+   * Отменить сборочные задания в статусе &#x60;complete&#x60; невозможно. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца для следующих методов DBW: * получение и обновление списка контактов *
+   * получение и удаление идентификаторов маркировки * методы сборочных заданий | Период | Лимит |
+   * Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |
+   * Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-cancel
+   *
+   * @param apiOrdersRequestV2 (required)
+   * @return ApiResponse&lt;ApiStatusSetResponses&gt;
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<ApiStatusSetResponses> postV3DbwOrdersStatusCancelWithHttpInfo(
+      ApiOrdersRequestV2 apiOrdersRequestV2) throws ApiException {
+    okhttp3.Call localVarCall =
+        postV3DbwOrdersStatusCancelValidateBeforeCall(apiOrdersRequestV2, null);
+    Type localVarReturnType = new TypeToken<ApiStatusSetResponses>() {}.getType();
+    return localVarApiClient.execute(localVarCall, localVarReturnType);
+  }
+
+  /**
+   * Отменить сборочные задания (asynchronously) Метод переводит [сборочные
+   * задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders)
+   * из
+   * [статусов](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
+   * &#x60;new&#x60; и &#x60;confirm&#x60; в статус &#x60;cancel&#x60; — отменено продавцом.
+   * Отменить сборочные задания в статусе &#x60;complete&#x60; невозможно. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца для следующих методов DBW: * получение и обновление списка контактов *
+   * получение и удаление идентификаторов маркировки * методы сборочных заданий | Период | Лимит |
+   * Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |
+   * Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-cancel
+   *
+   * @param apiOrdersRequestV2 (required)
+   * @param _callback The callback to be executed when the API call finishes
+   * @return The request call
+   * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call postV3DbwOrdersStatusCancelAsync(
+      ApiOrdersRequestV2 apiOrdersRequestV2, final ApiCallback<ApiStatusSetResponses> _callback)
+      throws ApiException {
+
+    okhttp3.Call localVarCall =
+        postV3DbwOrdersStatusCancelValidateBeforeCall(apiOrdersRequestV2, _callback);
+    Type localVarReturnType = new TypeToken<ApiStatusSetResponses>() {}.getType();
+    localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    return localVarCall;
+  }
+
+  /**
+   * Build call for postV3DbwOrdersStatusConfirm
+   *
+   * @param apiOrdersRequestV2 (required)
+   * @param _callback Callback for upload/download progress
+   * @return Call to execute
+   * @throws ApiException If fail to serialize the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call postV3DbwOrdersStatusConfirmCall(
+      ApiOrdersRequestV2 apiOrdersRequestV2, final ApiCallback _callback) throws ApiException {
+    String basePath = null;
+    // Operation Servers
+    String[] localBasePaths = new String[] {"https://marketplace-api.wildberries.ru"};
+
+    // Determine Base Path to Use
+    if (localCustomBaseUrl != null) {
+      basePath = localCustomBaseUrl;
+    } else if (localBasePaths.length > 0) {
+      basePath = localBasePaths[localHostIndex];
+    } else {
+      basePath = null;
+    }
+
+    Object localVarPostBody = apiOrdersRequestV2;
+
+    // create path and map variables
+    String localVarPath = "/api/marketplace/v3/dbw/orders/status/confirm";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    final String[] localVarAccepts = {"application/json", "application/problem+json"};
+    final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+    if (localVarAccept != null) {
+      localVarHeaderParams.put("Accept", localVarAccept);
+    }
+
+    final String[] localVarContentTypes = {"application/json"};
+    final String localVarContentType =
+        localVarApiClient.selectHeaderContentType(localVarContentTypes);
+    if (localVarContentType != null) {
+      localVarHeaderParams.put("Content-Type", localVarContentType);
+    }
+
+    String[] localVarAuthNames = new String[] {"BearerAuth"};
+    return localVarApiClient.buildCall(
+        basePath,
+        localVarPath,
+        "POST",
+        localVarQueryParams,
+        localVarCollectionQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAuthNames,
+        _callback);
+  }
+
+  @SuppressWarnings("rawtypes")
+  private okhttp3.Call postV3DbwOrdersStatusConfirmValidateBeforeCall(
+      ApiOrdersRequestV2 apiOrdersRequestV2, final ApiCallback _callback) throws ApiException {
+    // verify the required parameter 'apiOrdersRequestV2' is set
+    if (apiOrdersRequestV2 == null) {
+      throw new ApiException(
+          "Missing the required parameter 'apiOrdersRequestV2' when calling postV3DbwOrdersStatusConfirm(Async)");
+    }
+
+    return postV3DbwOrdersStatusConfirmCall(apiOrdersRequestV2, _callback);
+  }
+
+  /**
+   * Перевести сборочные задания на сборку Метод переводит [сборочные
+   * задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders)
+   * из
+   * [статуса](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
+   * &#x60;new&#x60; в статус &#x60;confirm&#x60; — на сборке. Проверяйте ответ метода. Сборочные
+   * задания, переведённые на сборку, вернутся с признаком &#x60;\&quot;isError\&quot;:false&#x60;.
+   * Для остальных сборочных заданий смотрите причину ошибки в массиве &#x60;&#x60;
+   * &#x60;errors&#x60; &#x60;&#x60;. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца для следующих методов DBW: * получение и обновление списка контактов *
+   * получение и удаление идентификаторов маркировки * методы сборочных заданий | Период | Лимит |
+   * Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |
+   * Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-confirm
+   *
+   * @param apiOrdersRequestV2 (required)
+   * @return ApiStatusSetResponses
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiStatusSetResponses postV3DbwOrdersStatusConfirm(ApiOrdersRequestV2 apiOrdersRequestV2)
+      throws ApiException {
+    ApiResponse<ApiStatusSetResponses> localVarResp =
+        postV3DbwOrdersStatusConfirmWithHttpInfo(apiOrdersRequestV2);
+    return localVarResp.getData();
+  }
+
+  /**
+   * Перевести сборочные задания на сборку Метод переводит [сборочные
+   * задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders)
+   * из
+   * [статуса](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
+   * &#x60;new&#x60; в статус &#x60;confirm&#x60; — на сборке. Проверяйте ответ метода. Сборочные
+   * задания, переведённые на сборку, вернутся с признаком &#x60;\&quot;isError\&quot;:false&#x60;.
+   * Для остальных сборочных заданий смотрите причину ошибки в массиве &#x60;&#x60;
+   * &#x60;errors&#x60; &#x60;&#x60;. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца для следующих методов DBW: * получение и обновление списка контактов *
+   * получение и удаление идентификаторов маркировки * методы сборочных заданий | Период | Лимит |
+   * Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |
+   * Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-confirm
+   *
+   * @param apiOrdersRequestV2 (required)
+   * @return ApiResponse&lt;ApiStatusSetResponses&gt;
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<ApiStatusSetResponses> postV3DbwOrdersStatusConfirmWithHttpInfo(
+      ApiOrdersRequestV2 apiOrdersRequestV2) throws ApiException {
+    okhttp3.Call localVarCall =
+        postV3DbwOrdersStatusConfirmValidateBeforeCall(apiOrdersRequestV2, null);
+    Type localVarReturnType = new TypeToken<ApiStatusSetResponses>() {}.getType();
+    return localVarApiClient.execute(localVarCall, localVarReturnType);
+  }
+
+  /**
+   * Перевести сборочные задания на сборку (asynchronously) Метод переводит [сборочные
+   * задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders)
+   * из
+   * [статуса](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
+   * &#x60;new&#x60; в статус &#x60;confirm&#x60; — на сборке. Проверяйте ответ метода. Сборочные
+   * задания, переведённые на сборку, вернутся с признаком &#x60;\&quot;isError\&quot;:false&#x60;.
+   * Для остальных сборочных заданий смотрите причину ошибки в массиве &#x60;&#x60;
+   * &#x60;errors&#x60; &#x60;&#x60;. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца для следующих методов DBW: * получение и обновление списка контактов *
+   * получение и удаление идентификаторов маркировки * методы сборочных заданий | Период | Лимит |
+   * Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |
+   * Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-confirm
+   *
+   * @param apiOrdersRequestV2 (required)
+   * @param _callback The callback to be executed when the API call finishes
+   * @return The request call
+   * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call postV3DbwOrdersStatusConfirmAsync(
+      ApiOrdersRequestV2 apiOrdersRequestV2, final ApiCallback<ApiStatusSetResponses> _callback)
+      throws ApiException {
+
+    okhttp3.Call localVarCall =
+        postV3DbwOrdersStatusConfirmValidateBeforeCall(apiOrdersRequestV2, _callback);
+    Type localVarReturnType = new TypeToken<ApiStatusSetResponses>() {}.getType();
     localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     return localVarCall;
   }
@@ -2506,7 +2929,7 @@ public class OrdersDbwApi {
    * &#x60;confirm&#x60; в статус &#x60;complete&#x60; — в доставке. Проверяйте ответ метода.
    * Сборочные задания, переведённые в доставку, вернутся с признаком
    * &#x60;\&quot;isError\&quot;:false&#x60;. Для остальных сборочных заданий смотрите причину
-   * ошибки в массиве &#x60;errors&#x60; [Лимит
+   * ошибки в массиве &#x60;errors&#x60;. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для следующих методов DBW: * получение и обновление списка контактов *
    * получение и удаление идентификаторов маркировки * методы сборочных заданий | Период | Лимит |
@@ -2515,7 +2938,7 @@ public class OrdersDbwApi {
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-deliver
    *
    * @param apiOrdersRequestV2 (required)
-   * @return ApiStatusSetResponses
+   * @return ApiStatusSetDeliverResponses
    * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
    *     response body
    * @http.response.details
@@ -2530,9 +2953,9 @@ public class OrdersDbwApi {
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
-  public ApiStatusSetResponses postV3DbwOrdersStatusDeliver(ApiOrdersRequestV2 apiOrdersRequestV2)
-      throws ApiException {
-    ApiResponse<ApiStatusSetResponses> localVarResp =
+  public ApiStatusSetDeliverResponses postV3DbwOrdersStatusDeliver(
+      ApiOrdersRequestV2 apiOrdersRequestV2) throws ApiException {
+    ApiResponse<ApiStatusSetDeliverResponses> localVarResp =
         postV3DbwOrdersStatusDeliverWithHttpInfo(apiOrdersRequestV2);
     return localVarResp.getData();
   }
@@ -2545,7 +2968,7 @@ public class OrdersDbwApi {
    * &#x60;confirm&#x60; в статус &#x60;complete&#x60; — в доставке. Проверяйте ответ метода.
    * Сборочные задания, переведённые в доставку, вернутся с признаком
    * &#x60;\&quot;isError\&quot;:false&#x60;. Для остальных сборочных заданий смотрите причину
-   * ошибки в массиве &#x60;errors&#x60; [Лимит
+   * ошибки в массиве &#x60;errors&#x60;. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для следующих методов DBW: * получение и обновление списка контактов *
    * получение и удаление идентификаторов маркировки * методы сборочных заданий | Период | Лимит |
@@ -2554,7 +2977,7 @@ public class OrdersDbwApi {
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-deliver
    *
    * @param apiOrdersRequestV2 (required)
-   * @return ApiResponse&lt;ApiStatusSetResponses&gt;
+   * @return ApiResponse&lt;ApiStatusSetDeliverResponses&gt;
    * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
    *     response body
    * @http.response.details
@@ -2569,11 +2992,11 @@ public class OrdersDbwApi {
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
-  public ApiResponse<ApiStatusSetResponses> postV3DbwOrdersStatusDeliverWithHttpInfo(
+  public ApiResponse<ApiStatusSetDeliverResponses> postV3DbwOrdersStatusDeliverWithHttpInfo(
       ApiOrdersRequestV2 apiOrdersRequestV2) throws ApiException {
     okhttp3.Call localVarCall =
         postV3DbwOrdersStatusDeliverValidateBeforeCall(apiOrdersRequestV2, null);
-    Type localVarReturnType = new TypeToken<ApiStatusSetResponses>() {}.getType();
+    Type localVarReturnType = new TypeToken<ApiStatusSetDeliverResponses>() {}.getType();
     return localVarApiClient.execute(localVarCall, localVarReturnType);
   }
 
@@ -2585,7 +3008,7 @@ public class OrdersDbwApi {
    * &#x60;confirm&#x60; в статус &#x60;complete&#x60; — в доставке. Проверяйте ответ метода.
    * Сборочные задания, переведённые в доставку, вернутся с признаком
    * &#x60;\&quot;isError\&quot;:false&#x60;. Для остальных сборочных заданий смотрите причину
-   * ошибки в массиве &#x60;errors&#x60; [Лимит
+   * ошибки в массиве &#x60;errors&#x60;. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для следующих методов DBW: * получение и обновление списка контактов *
    * получение и удаление идентификаторов маркировки * методы сборочных заданий | Период | Лимит |
@@ -2610,12 +3033,13 @@ public class OrdersDbwApi {
    * </table>
    */
   public okhttp3.Call postV3DbwOrdersStatusDeliverAsync(
-      ApiOrdersRequestV2 apiOrdersRequestV2, final ApiCallback<ApiStatusSetResponses> _callback)
+      ApiOrdersRequestV2 apiOrdersRequestV2,
+      final ApiCallback<ApiStatusSetDeliverResponses> _callback)
       throws ApiException {
 
     okhttp3.Call localVarCall =
         postV3DbwOrdersStatusDeliverValidateBeforeCall(apiOrdersRequestV2, _callback);
-    Type localVarReturnType = new TypeToken<ApiStatusSetResponses>() {}.getType();
+    Type localVarReturnType = new TypeToken<ApiStatusSetDeliverResponses>() {}.getType();
     localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     return localVarCall;
   }

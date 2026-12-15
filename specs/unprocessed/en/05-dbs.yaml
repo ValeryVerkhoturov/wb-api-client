@@ -732,7 +732,7 @@ paths:
         - DBS Assembly Orders
       summary: Cancel Assembly Orders
       description: |
-        The method transfers [assembly orders](/openapi/dbs#tag/dbsAssemblyOrders) with the `new` and `confirm` [statuses](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) to the `cancel` status  — canceled by the seller.
+        The method transfers [assembly orders](/openapi/dbs#tag/dbsAssemblyOrders) with the `new` and `confirm` [statuses](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) to the `cancel` status — canceled by the seller.
         You can not cancel assembly orders with the `deliver` status.
 
         <div class="description_limit">

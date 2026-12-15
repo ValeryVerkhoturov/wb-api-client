@@ -33,6 +33,7 @@ import io.github.valeryverkhoturov.wbapi.promotion.model.GetV1PaymentsResponse20
 import io.github.valeryverkhoturov.wbapi.promotion.model.GetV1PromotionCountResponse200;
 import io.github.valeryverkhoturov.wbapi.promotion.model.GetV1SupplierSubjectsResponse200Inner;
 import io.github.valeryverkhoturov.wbapi.promotion.model.GetV1UpdResponse200Inner;
+import io.github.valeryverkhoturov.wbapi.promotion.model.MediaStatsBaseRequest;
 import io.github.valeryverkhoturov.wbapi.promotion.model.PatchV0AuctionNmsRequest;
 import io.github.valeryverkhoturov.wbapi.promotion.model.PatchV0AuctionNmsResponse200;
 import io.github.valeryverkhoturov.wbapi.promotion.model.PatchV1BidsRequest;
@@ -43,6 +44,11 @@ import io.github.valeryverkhoturov.wbapi.promotion.model.PostV1BidsMinResponse20
 import io.github.valeryverkhoturov.wbapi.promotion.model.PostV1BudgetDepositRequest;
 import io.github.valeryverkhoturov.wbapi.promotion.model.PostV1CalendarPromotionsUpload200Response;
 import io.github.valeryverkhoturov.wbapi.promotion.model.PostV1CalendarPromotionsUploadRequest;
+import io.github.valeryverkhoturov.wbapi.promotion.model.PostV1MediaCampaignsStatsResponse200;
+import io.github.valeryverkhoturov.wbapi.promotion.model.PostV1MediaCreativesStatsRequest;
+import io.github.valeryverkhoturov.wbapi.promotion.model.PostV1MediaCreativesStatsResponse200;
+import io.github.valeryverkhoturov.wbapi.promotion.model.PostV1MediaGroupsStatsRequest;
+import io.github.valeryverkhoturov.wbapi.promotion.model.PostV1MediaGroupsStatsResponse200;
 import io.github.valeryverkhoturov.wbapi.promotion.model.PostV1StatsRequestInner;
 import io.github.valeryverkhoturov.wbapi.promotion.model.PostV1StatsResponse200Inner;
 import io.github.valeryverkhoturov.wbapi.promotion.model.PostV2SeacatSaveAdRequest;
@@ -7393,6 +7399,739 @@ public class PromotionApi {
   }
 
   /**
+   * Build call for postV1MediaCampaignsStats
+   *
+   * @param mediaStatsBaseRequest (required)
+   * @param next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий
+   *     пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте
+   *     &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из
+   *     поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в
+   *     каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to
+   *     )
+   * @param limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно
+   *     передавать новое значение в каждом запросе (optional, default to 20)
+   * @param _callback Callback for upload/download progress
+   * @return Call to execute
+   * @throws ApiException If fail to serialize the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call postV1MediaCampaignsStatsCall(
+      MediaStatsBaseRequest mediaStatsBaseRequest,
+      String next,
+      Integer limit,
+      final ApiCallback _callback)
+      throws ApiException {
+    String basePath = null;
+    // Operation Servers
+    String[] localBasePaths = new String[] {"https://advert-media-api.wildberries.ru"};
+
+    // Determine Base Path to Use
+    if (localCustomBaseUrl != null) {
+      basePath = localCustomBaseUrl;
+    } else if (localBasePaths.length > 0) {
+      basePath = localBasePaths[localHostIndex];
+    } else {
+      basePath = null;
+    }
+
+    Object localVarPostBody = mediaStatsBaseRequest;
+
+    // create path and map variables
+    String localVarPath = "/advert/v1/media/campaigns/stats";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    if (next != null) {
+      localVarQueryParams.addAll(localVarApiClient.parameterToPair("next", next));
+    }
+
+    if (limit != null) {
+      localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+    }
+
+    final String[] localVarAccepts = {"application/json", "application/problem+json"};
+    final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+    if (localVarAccept != null) {
+      localVarHeaderParams.put("Accept", localVarAccept);
+    }
+
+    final String[] localVarContentTypes = {"application/json"};
+    final String localVarContentType =
+        localVarApiClient.selectHeaderContentType(localVarContentTypes);
+    if (localVarContentType != null) {
+      localVarHeaderParams.put("Content-Type", localVarContentType);
+    }
+
+    String[] localVarAuthNames = new String[] {"BearerAuth"};
+    return localVarApiClient.buildCall(
+        basePath,
+        localVarPath,
+        "POST",
+        localVarQueryParams,
+        localVarCollectionQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAuthNames,
+        _callback);
+  }
+
+  @SuppressWarnings("rawtypes")
+  private okhttp3.Call postV1MediaCampaignsStatsValidateBeforeCall(
+      MediaStatsBaseRequest mediaStatsBaseRequest,
+      String next,
+      Integer limit,
+      final ApiCallback _callback)
+      throws ApiException {
+    // verify the required parameter 'mediaStatsBaseRequest' is set
+    if (mediaStatsBaseRequest == null) {
+      throw new ApiException(
+          "Missing the required parameter 'mediaStatsBaseRequest' when calling postV1MediaCampaignsStats(Async)");
+    }
+
+    return postV1MediaCampaignsStatsCall(mediaStatsBaseRequest, next, limit, _callback);
+  }
+
+  /**
+   * Статистика медиакампаний Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media). [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * мин | 10 запросов | 6 сек | 10 запросов | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+   *
+   * @param mediaStatsBaseRequest (required)
+   * @param next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий
+   *     пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте
+   *     &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из
+   *     поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в
+   *     каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to
+   *     )
+   * @param limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно
+   *     передавать новое значение в каждом запросе (optional, default to 20)
+   * @return PostV1MediaCampaignsStatsResponse200
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public PostV1MediaCampaignsStatsResponse200 postV1MediaCampaignsStats(
+      MediaStatsBaseRequest mediaStatsBaseRequest, String next, Integer limit) throws ApiException {
+    ApiResponse<PostV1MediaCampaignsStatsResponse200> localVarResp =
+        postV1MediaCampaignsStatsWithHttpInfo(mediaStatsBaseRequest, next, limit);
+    return localVarResp.getData();
+  }
+
+  /**
+   * Статистика медиакампаний Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media). [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * мин | 10 запросов | 6 сек | 10 запросов | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+   *
+   * @param mediaStatsBaseRequest (required)
+   * @param next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий
+   *     пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте
+   *     &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из
+   *     поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в
+   *     каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to
+   *     )
+   * @param limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно
+   *     передавать новое значение в каждом запросе (optional, default to 20)
+   * @return ApiResponse&lt;PostV1MediaCampaignsStatsResponse200&gt;
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<PostV1MediaCampaignsStatsResponse200> postV1MediaCampaignsStatsWithHttpInfo(
+      MediaStatsBaseRequest mediaStatsBaseRequest, String next, Integer limit) throws ApiException {
+    okhttp3.Call localVarCall =
+        postV1MediaCampaignsStatsValidateBeforeCall(mediaStatsBaseRequest, next, limit, null);
+    Type localVarReturnType = new TypeToken<PostV1MediaCampaignsStatsResponse200>() {}.getType();
+    return localVarApiClient.execute(localVarCall, localVarReturnType);
+  }
+
+  /**
+   * Статистика медиакампаний (asynchronously) Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media). [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * мин | 10 запросов | 6 сек | 10 запросов | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+   *
+   * @param mediaStatsBaseRequest (required)
+   * @param next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий
+   *     пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте
+   *     &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из
+   *     поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в
+   *     каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to
+   *     )
+   * @param limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно
+   *     передавать новое значение в каждом запросе (optional, default to 20)
+   * @param _callback The callback to be executed when the API call finishes
+   * @return The request call
+   * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call postV1MediaCampaignsStatsAsync(
+      MediaStatsBaseRequest mediaStatsBaseRequest,
+      String next,
+      Integer limit,
+      final ApiCallback<PostV1MediaCampaignsStatsResponse200> _callback)
+      throws ApiException {
+
+    okhttp3.Call localVarCall =
+        postV1MediaCampaignsStatsValidateBeforeCall(mediaStatsBaseRequest, next, limit, _callback);
+    Type localVarReturnType = new TypeToken<PostV1MediaCampaignsStatsResponse200>() {}.getType();
+    localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    return localVarCall;
+  }
+
+  /**
+   * Build call for postV1MediaCreativesStats
+   *
+   * @param postV1MediaCreativesStatsRequest (required)
+   * @param next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий
+   *     пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте
+   *     &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из
+   *     поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в
+   *     каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to
+   *     )
+   * @param limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно
+   *     передавать новое значение в каждом запросе (optional, default to 20)
+   * @param _callback Callback for upload/download progress
+   * @return Call to execute
+   * @throws ApiException If fail to serialize the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call postV1MediaCreativesStatsCall(
+      PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest,
+      String next,
+      Integer limit,
+      final ApiCallback _callback)
+      throws ApiException {
+    String basePath = null;
+    // Operation Servers
+    String[] localBasePaths = new String[] {"https://advert-media-api.wildberries.ru"};
+
+    // Determine Base Path to Use
+    if (localCustomBaseUrl != null) {
+      basePath = localCustomBaseUrl;
+    } else if (localBasePaths.length > 0) {
+      basePath = localBasePaths[localHostIndex];
+    } else {
+      basePath = null;
+    }
+
+    Object localVarPostBody = postV1MediaCreativesStatsRequest;
+
+    // create path and map variables
+    String localVarPath = "/advert/v1/media/creatives/stats";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    if (next != null) {
+      localVarQueryParams.addAll(localVarApiClient.parameterToPair("next", next));
+    }
+
+    if (limit != null) {
+      localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+    }
+
+    final String[] localVarAccepts = {"application/json", "application/problem+json"};
+    final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+    if (localVarAccept != null) {
+      localVarHeaderParams.put("Accept", localVarAccept);
+    }
+
+    final String[] localVarContentTypes = {"application/json"};
+    final String localVarContentType =
+        localVarApiClient.selectHeaderContentType(localVarContentTypes);
+    if (localVarContentType != null) {
+      localVarHeaderParams.put("Content-Type", localVarContentType);
+    }
+
+    String[] localVarAuthNames = new String[] {"BearerAuth"};
+    return localVarApiClient.buildCall(
+        basePath,
+        localVarPath,
+        "POST",
+        localVarQueryParams,
+        localVarCollectionQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAuthNames,
+        _callback);
+  }
+
+  @SuppressWarnings("rawtypes")
+  private okhttp3.Call postV1MediaCreativesStatsValidateBeforeCall(
+      PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest,
+      String next,
+      Integer limit,
+      final ApiCallback _callback)
+      throws ApiException {
+    // verify the required parameter 'postV1MediaCreativesStatsRequest' is set
+    if (postV1MediaCreativesStatsRequest == null) {
+      throw new ApiException(
+          "Missing the required parameter 'postV1MediaCreativesStatsRequest' when calling postV1MediaCreativesStats(Async)");
+    }
+
+    return postV1MediaCreativesStatsCall(postV1MediaCreativesStatsRequest, next, limit, _callback);
+  }
+
+  /**
+   * Статистика креативов медиакампаний Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * формирует статистику по креативам кампаний сервиса [WB
+   * Медиа](https://cmp.wildberries.ru/media). [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * мин | 10 запросов | 6 сек | 10 запросов | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+   *
+   * @param postV1MediaCreativesStatsRequest (required)
+   * @param next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий
+   *     пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте
+   *     &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из
+   *     поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в
+   *     каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to
+   *     )
+   * @param limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно
+   *     передавать новое значение в каждом запросе (optional, default to 20)
+   * @return PostV1MediaCreativesStatsResponse200
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public PostV1MediaCreativesStatsResponse200 postV1MediaCreativesStats(
+      PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest, String next, Integer limit)
+      throws ApiException {
+    ApiResponse<PostV1MediaCreativesStatsResponse200> localVarResp =
+        postV1MediaCreativesStatsWithHttpInfo(postV1MediaCreativesStatsRequest, next, limit);
+    return localVarResp.getData();
+  }
+
+  /**
+   * Статистика креативов медиакампаний Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * формирует статистику по креативам кампаний сервиса [WB
+   * Медиа](https://cmp.wildberries.ru/media). [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * мин | 10 запросов | 6 сек | 10 запросов | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+   *
+   * @param postV1MediaCreativesStatsRequest (required)
+   * @param next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий
+   *     пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте
+   *     &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из
+   *     поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в
+   *     каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to
+   *     )
+   * @param limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно
+   *     передавать новое значение в каждом запросе (optional, default to 20)
+   * @return ApiResponse&lt;PostV1MediaCreativesStatsResponse200&gt;
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<PostV1MediaCreativesStatsResponse200> postV1MediaCreativesStatsWithHttpInfo(
+      PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest, String next, Integer limit)
+      throws ApiException {
+    okhttp3.Call localVarCall =
+        postV1MediaCreativesStatsValidateBeforeCall(
+            postV1MediaCreativesStatsRequest, next, limit, null);
+    Type localVarReturnType = new TypeToken<PostV1MediaCreativesStatsResponse200>() {}.getType();
+    return localVarApiClient.execute(localVarCall, localVarReturnType);
+  }
+
+  /**
+   * Статистика креативов медиакампаний (asynchronously) Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * формирует статистику по креативам кампаний сервиса [WB
+   * Медиа](https://cmp.wildberries.ru/media). [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * мин | 10 запросов | 6 сек | 10 запросов | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+   *
+   * @param postV1MediaCreativesStatsRequest (required)
+   * @param next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий
+   *     пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте
+   *     &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из
+   *     поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в
+   *     каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to
+   *     )
+   * @param limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно
+   *     передавать новое значение в каждом запросе (optional, default to 20)
+   * @param _callback The callback to be executed when the API call finishes
+   * @return The request call
+   * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call postV1MediaCreativesStatsAsync(
+      PostV1MediaCreativesStatsRequest postV1MediaCreativesStatsRequest,
+      String next,
+      Integer limit,
+      final ApiCallback<PostV1MediaCreativesStatsResponse200> _callback)
+      throws ApiException {
+
+    okhttp3.Call localVarCall =
+        postV1MediaCreativesStatsValidateBeforeCall(
+            postV1MediaCreativesStatsRequest, next, limit, _callback);
+    Type localVarReturnType = new TypeToken<PostV1MediaCreativesStatsResponse200>() {}.getType();
+    localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    return localVarCall;
+  }
+
+  /**
+   * Build call for postV1MediaGroupsStats
+   *
+   * @param postV1MediaGroupsStatsRequest (required)
+   * @param next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий
+   *     пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте
+   *     &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из
+   *     поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в
+   *     каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to
+   *     )
+   * @param limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно
+   *     передавать новое значение в каждом запросе (optional, default to 20)
+   * @param _callback Callback for upload/download progress
+   * @return Call to execute
+   * @throws ApiException If fail to serialize the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call postV1MediaGroupsStatsCall(
+      PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest,
+      String next,
+      Integer limit,
+      final ApiCallback _callback)
+      throws ApiException {
+    String basePath = null;
+    // Operation Servers
+    String[] localBasePaths = new String[] {"https://advert-media-api.wildberries.ru"};
+
+    // Determine Base Path to Use
+    if (localCustomBaseUrl != null) {
+      basePath = localCustomBaseUrl;
+    } else if (localBasePaths.length > 0) {
+      basePath = localBasePaths[localHostIndex];
+    } else {
+      basePath = null;
+    }
+
+    Object localVarPostBody = postV1MediaGroupsStatsRequest;
+
+    // create path and map variables
+    String localVarPath = "/advert/v1/media/groups/stats";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    if (next != null) {
+      localVarQueryParams.addAll(localVarApiClient.parameterToPair("next", next));
+    }
+
+    if (limit != null) {
+      localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+    }
+
+    final String[] localVarAccepts = {"application/json", "application/problem+json"};
+    final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+    if (localVarAccept != null) {
+      localVarHeaderParams.put("Accept", localVarAccept);
+    }
+
+    final String[] localVarContentTypes = {"application/json"};
+    final String localVarContentType =
+        localVarApiClient.selectHeaderContentType(localVarContentTypes);
+    if (localVarContentType != null) {
+      localVarHeaderParams.put("Content-Type", localVarContentType);
+    }
+
+    String[] localVarAuthNames = new String[] {"BearerAuth"};
+    return localVarApiClient.buildCall(
+        basePath,
+        localVarPath,
+        "POST",
+        localVarQueryParams,
+        localVarCollectionQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAuthNames,
+        _callback);
+  }
+
+  @SuppressWarnings("rawtypes")
+  private okhttp3.Call postV1MediaGroupsStatsValidateBeforeCall(
+      PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest,
+      String next,
+      Integer limit,
+      final ApiCallback _callback)
+      throws ApiException {
+    // verify the required parameter 'postV1MediaGroupsStatsRequest' is set
+    if (postV1MediaGroupsStatsRequest == null) {
+      throw new ApiException(
+          "Missing the required parameter 'postV1MediaGroupsStatsRequest' when calling postV1MediaGroupsStats(Async)");
+    }
+
+    return postV1MediaGroupsStatsCall(postV1MediaGroupsStatsRequest, next, limit, _callback);
+  }
+
+  /**
+   * Статистика групп объявлений Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * формирует статистику по группам объявлений для кампаний сервиса [WB
+   * Медиа](https://cmp.wildberries.ru/media). [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * мин | 10 запросов | 6 сек | 10 запросов | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+   *
+   * @param postV1MediaGroupsStatsRequest (required)
+   * @param next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий
+   *     пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте
+   *     &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из
+   *     поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в
+   *     каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to
+   *     )
+   * @param limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно
+   *     передавать новое значение в каждом запросе (optional, default to 20)
+   * @return PostV1MediaGroupsStatsResponse200
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public PostV1MediaGroupsStatsResponse200 postV1MediaGroupsStats(
+      PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest, String next, Integer limit)
+      throws ApiException {
+    ApiResponse<PostV1MediaGroupsStatsResponse200> localVarResp =
+        postV1MediaGroupsStatsWithHttpInfo(postV1MediaGroupsStatsRequest, next, limit);
+    return localVarResp.getData();
+  }
+
+  /**
+   * Статистика групп объявлений Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * формирует статистику по группам объявлений для кампаний сервиса [WB
+   * Медиа](https://cmp.wildberries.ru/media). [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * мин | 10 запросов | 6 сек | 10 запросов | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+   *
+   * @param postV1MediaGroupsStatsRequest (required)
+   * @param next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий
+   *     пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте
+   *     &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из
+   *     поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в
+   *     каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to
+   *     )
+   * @param limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно
+   *     передавать новое значение в каждом запросе (optional, default to 20)
+   * @return ApiResponse&lt;PostV1MediaGroupsStatsResponse200&gt;
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<PostV1MediaGroupsStatsResponse200> postV1MediaGroupsStatsWithHttpInfo(
+      PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest, String next, Integer limit)
+      throws ApiException {
+    okhttp3.Call localVarCall =
+        postV1MediaGroupsStatsValidateBeforeCall(postV1MediaGroupsStatsRequest, next, limit, null);
+    Type localVarReturnType = new TypeToken<PostV1MediaGroupsStatsResponse200>() {}.getType();
+    return localVarApiClient.execute(localVarCall, localVarReturnType);
+  }
+
+  /**
+   * Статистика групп объявлений (asynchronously) Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * формирует статистику по группам объявлений для кампаний сервиса [WB
+   * Медиа](https://cmp.wildberries.ru/media). [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * мин | 10 запросов | 6 сек | 10 запросов | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+   *
+   * @param postV1MediaGroupsStatsRequest (required)
+   * @param next Параметр пагинации. Устанавливает значение, с которого нужно получить следующий
+   *     пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте
+   *     &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из
+   *     поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в
+   *     каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to
+   *     )
+   * @param limit Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно
+   *     передавать новое значение в каждом запросе (optional, default to 20)
+   * @param _callback The callback to be executed when the API call finishes
+   * @return The request call
+   * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 422 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call postV1MediaGroupsStatsAsync(
+      PostV1MediaGroupsStatsRequest postV1MediaGroupsStatsRequest,
+      String next,
+      Integer limit,
+      final ApiCallback<PostV1MediaGroupsStatsResponse200> _callback)
+      throws ApiException {
+
+    okhttp3.Call localVarCall =
+        postV1MediaGroupsStatsValidateBeforeCall(
+            postV1MediaGroupsStatsRequest, next, limit, _callback);
+    Type localVarReturnType = new TypeToken<PostV1MediaGroupsStatsResponse200>() {}.getType();
+    localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    return localVarCall;
+  }
+
+  /**
    * Build call for postV1NormqueryBids
    *
    * @param v1SetNormQueryBidsRequest (required)
@@ -7798,7 +8537,10 @@ public class PromotionApi {
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public okhttp3.Call postV1StatsCall(
       List<PostV1StatsRequestInner> postV1StatsRequestInner, final ApiCallback _callback)
       throws ApiException {
@@ -7854,6 +8596,7 @@ public class PromotionApi {
         _callback);
   }
 
+  @Deprecated
   @SuppressWarnings("rawtypes")
   private okhttp3.Call postV1StatsValidateBeforeCall(
       List<PostV1StatsRequestInner> postV1StatsRequestInner, final ApiCallback _callback)
@@ -7868,9 +8611,8 @@ public class PromotionApi {
   }
 
   /**
-   * Статистика медиакампаний Метод формирует статистику кампаний сервиса [WB
-   * Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам
-   * и/или интервалам. [Лимит
+   * Статистика медиакампаний Метод будет отключен [15
+   * февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621). [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | ---
    * | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10
@@ -7892,7 +8634,10 @@ public class PromotionApi {
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public List<PostV1StatsResponse200Inner> postV1Stats(
       List<PostV1StatsRequestInner> postV1StatsRequestInner) throws ApiException {
     ApiResponse<List<PostV1StatsResponse200Inner>> localVarResp =
@@ -7901,9 +8646,8 @@ public class PromotionApi {
   }
 
   /**
-   * Статистика медиакампаний Метод формирует статистику кампаний сервиса [WB
-   * Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам
-   * и/или интервалам. [Лимит
+   * Статистика медиакампаний Метод будет отключен [15
+   * февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621). [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | ---
    * | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10
@@ -7925,7 +8669,10 @@ public class PromotionApi {
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public ApiResponse<List<PostV1StatsResponse200Inner>> postV1StatsWithHttpInfo(
       List<PostV1StatsRequestInner> postV1StatsRequestInner) throws ApiException {
     okhttp3.Call localVarCall = postV1StatsValidateBeforeCall(postV1StatsRequestInner, null);
@@ -7934,9 +8681,8 @@ public class PromotionApi {
   }
 
   /**
-   * Статистика медиакампаний (asynchronously) Метод формирует статистику кампаний сервиса [WB
-   * Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам
-   * и/или интервалам. [Лимит
+   * Статистика медиакампаний (asynchronously) Метод будет отключен [15
+   * февраля](https://dev.wildberries.ru/release-notes?id&#x3D;621). [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | ---
    * | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10
@@ -7958,7 +8704,10 @@ public class PromotionApi {
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public okhttp3.Call postV1StatsAsync(
       List<PostV1StatsRequestInner> postV1StatsRequestInner,
       final ApiCallback<List<PostV1StatsResponse200Inner>> _callback)
