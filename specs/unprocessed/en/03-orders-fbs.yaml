@@ -470,8 +470,12 @@ paths:
               examples:
                 IncorrectRequestBody:
                   $ref: '#/components/examples/IncorrectRequestBody'
-                WarehouseNameInvalid:
-                  $ref: '#/components/examples/WarehouseNameInvalid'
+                IncorrectRequest:
+                  $ref: '#/components/examples/IncorrectRequest'
+                IncorrectParameter:
+                  $ref: '#/components/examples/IncorrectParameter'
+                PassValidationError:
+                  $ref: '#/components/examples/PassValidationError'
         '401':
           $ref: '#/components/responses/401'
         '402':
@@ -4854,9 +4858,11 @@ components:
     IncorrectRequestBody:
       value:
         message: Incorrect request body
-    WarehouseNameInvalid:
+    PassValidationError:
+      description: The pass data failed validation. For example, the pass has expired
       value:
-        message: Incorrect warehouse name
+        code: PassValidationError
+        message: the pass is expired, incorrect pass_date_valid_to
     IncorrectRequest:
       value:
         message: Incorrect request parameters
