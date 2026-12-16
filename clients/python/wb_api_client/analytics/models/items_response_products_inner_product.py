@@ -53,7 +53,7 @@ class ItemsResponseProductsInnerProduct(BaseModel):
         default=None, description="Оценка карточки", alias="productRating"
     )
     feedback_rating: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="Оценка пользователей", alias="feedbackRating"
+        default=None, description="Оценка покупателей", alias="feedbackRating"
     )
     stocks: Optional[ItemStocks] = None
     __properties: ClassVar[List[str]] = [

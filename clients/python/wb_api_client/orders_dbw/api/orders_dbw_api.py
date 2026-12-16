@@ -3185,7 +3185,6 @@ class OrdersDbwApi:
             "200": "ApiStatusSetResponses",
             "400": "ApiBatchError",
             "401": "GetV3DbwOrdersNew401Response",
-            "402": "GetV3DbwOrdersNew402Response",
             "403": "ApiBatchError",
             "429": "GetV3DbwOrdersNew401Response",
         }
@@ -3254,7 +3253,6 @@ class OrdersDbwApi:
             "200": "ApiStatusSetResponses",
             "400": "ApiBatchError",
             "401": "GetV3DbwOrdersNew401Response",
-            "402": "GetV3DbwOrdersNew402Response",
             "403": "ApiBatchError",
             "429": "GetV3DbwOrdersNew401Response",
         }
@@ -3323,7 +3321,6 @@ class OrdersDbwApi:
             "200": "ApiStatusSetResponses",
             "400": "ApiBatchError",
             "401": "GetV3DbwOrdersNew401Response",
-            "402": "GetV3DbwOrdersNew402Response",
             "403": "ApiBatchError",
             "429": "GetV3DbwOrdersNew401Response",
         }
@@ -3453,7 +3450,6 @@ class OrdersDbwApi:
             "200": "ApiStatusSetResponses",
             "400": "ApiBatchError",
             "401": "GetV3DbwOrdersNew401Response",
-            "402": "GetV3DbwOrdersNew402Response",
             "403": "ApiBatchError",
             "429": "GetV3DbwOrdersNew401Response",
         }
@@ -3522,7 +3518,6 @@ class OrdersDbwApi:
             "200": "ApiStatusSetResponses",
             "400": "ApiBatchError",
             "401": "GetV3DbwOrdersNew401Response",
-            "402": "GetV3DbwOrdersNew402Response",
             "403": "ApiBatchError",
             "429": "GetV3DbwOrdersNew401Response",
         }
@@ -3591,7 +3586,6 @@ class OrdersDbwApi:
             "200": "ApiStatusSetResponses",
             "400": "ApiBatchError",
             "401": "GetV3DbwOrdersNew401Response",
-            "402": "GetV3DbwOrdersNew402Response",
             "403": "ApiBatchError",
             "429": "GetV3DbwOrdersNew401Response",
         }

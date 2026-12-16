@@ -1768,7 +1768,7 @@ export interface GetV1PromotionCountResponse200 {
  */
 export interface GetV1PromotionCountResponse200AdvertsInner {
   /**
-   * Тип кампании:   - `8` — кампания с единой ставкой (**устаревший тип**)   - `9` — кампания с единой или ручной ставкой. Тип ставки вы можете получить с помощью метода [Информация о кампаниях](./promotion#tag/campaigns/operation/getV3Adverts), поле `bid_type`
+   * Тип кампании:   - `8` — кампания с единой ставкой (**устаревший тип**)   - `9` — кампания с единой или ручной ставкой
    * @type {number}
    * @memberof GetV1PromotionCountResponse200AdvertsInner
    */
@@ -3881,6 +3881,87 @@ export interface TimestampsV2 {
   started?: string | null;
 }
 /**
+ * Диапазон позиций в поиске, который удерживает автобиддер. Параметр обязателен при `\"enabled\":true`. Допустимые диапазоны: - `\"from\": 1,\"to\": 2` - `\"from\": 3,\"to\": 10` - `\"from\": 11,\"to\": 34`
+ * @export
+ * @interface V0AutobidPositionRangeRequest
+ */
+export interface V0AutobidPositionRangeRequest {
+  /**
+   * Начало диапазона
+   * @type {number}
+   * @memberof V0AutobidPositionRangeRequest
+   */
+  from: number;
+  /**
+   * Конец диапазона
+   * @type {number}
+   * @memberof V0AutobidPositionRangeRequest
+   */
+  to: number;
+}
+/**
+ * Диапазон позиций в поиске, который удерживает автобиддер
+ * @export
+ * @interface V0AutobidPositionRangeResponse
+ */
+export interface V0AutobidPositionRangeResponse {
+  /**
+   * Начало диапазона
+   * @type {number}
+   * @memberof V0AutobidPositionRangeResponse
+   */
+  from?: number;
+  /**
+   * Конец диапазона
+   * @type {number}
+   * @memberof V0AutobidPositionRangeResponse
+   */
+  to?: number;
+}
+/**
+ *
+ * @export
+ * @interface V0AutobidSetting
+ */
+export interface V0AutobidSetting {
+  /**
+   * ID кампании
+   * @type {number}
+   * @memberof V0AutobidSetting
+   */
+  advertId?: number;
+  /**
+   * Артикул WB
+   * @type {number}
+   * @memberof V0AutobidSetting
+   */
+  nmId?: number;
+  /**
+   * Статус автобиддера:   - `true` — включен   - `false` — выключен
+   * @type {boolean}
+   * @memberof V0AutobidSetting
+   */
+  enabled?: boolean;
+  /**
+   *
+   * @type {V0AutobidPositionRangeResponse}
+   * @memberof V0AutobidSetting
+   */
+  positionRange?: V0AutobidPositionRangeResponse;
+  /**
+   * Максимальная ставка за клик в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+   * @type {number}
+   * @memberof V0AutobidSetting
+   */
+  maxBid?: number;
+  /**
+   * Код валюты
+   * @type {string}
+   * @memberof V0AutobidSetting
+   */
+  currency?: string;
+}
+/**
  * Рекомендуемые ставки для карточек товаров
  * @export
  * @interface V0BidRecommendationBase
@@ -4246,6 +4327,19 @@ export interface V0DeleteNormQueryBidsRequestItem {
    * @memberof V0DeleteNormQueryBidsRequestItem
    */
   norm_query: string;
+}
+/**
+ *
+ * @export
+ * @interface V0GetAutobidResponse
+ */
+export interface V0GetAutobidResponse {
+  /**
+   * Настройки автобиддера
+   * @type {Array<V0AutobidSetting>}
+   * @memberof V0GetAutobidResponse
+   */
+  settings?: Array<V0AutobidSetting>;
 }
 /**
  *
@@ -4802,6 +4896,56 @@ export interface V0PositionsRow {
 /**
  *
  * @export
+ * @interface V0PutAutobidRequest
+ */
+export interface V0PutAutobidRequest {
+  /**
+   * ID кампании
+   * @type {number}
+   * @memberof V0PutAutobidRequest
+   */
+  advertId: number;
+  /**
+   * Настройки автобиддера
+   * @type {Array<V0PutAutobidSetting>}
+   * @memberof V0PutAutobidRequest
+   */
+  settings: Array<V0PutAutobidSetting>;
+}
+/**
+ *
+ * @export
+ * @interface V0PutAutobidSetting
+ */
+export interface V0PutAutobidSetting {
+  /**
+   * Артикул WB
+   * @type {number}
+   * @memberof V0PutAutobidSetting
+   */
+  nmId: number;
+  /**
+   * Установить статус автобиддера: - `true` — включен - `false` — выключен. При выключении автобиддера его текущие настройки сохраняются и применяются при повторном запуске
+   * @type {boolean}
+   * @memberof V0PutAutobidSetting
+   */
+  enabled: boolean;
+  /**
+   *
+   * @type {V0AutobidPositionRangeRequest}
+   * @memberof V0PutAutobidSetting
+   */
+  positionRange?: V0AutobidPositionRangeRequest;
+  /**
+   * Максимальная ставка за клик в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).  Параметр обязателен при `\"enabled\":true` и должен быть кратным шагу ставки.   Чтобы получить максимально допустимое значение ставки и её шаг, используйте метод получения [конфигурационных значений продвижения](./docs/openapi/promotion#tag/campaignManagement/operation/getV1Config):  - `cpcMaxBid` — максимальная ставка  - `cpcStep` — шаг ставки   Чтобы получить минимально допустимое значение ставки, используйте метод получения [минимальных ставок для карточек товаров](./docs/openapi/promotion#tag/creatingCampaigns/operation/postV1BidsMin). В запросе укажите `\"type\":\"search\"`
+   * @type {number}
+   * @memberof V0PutAutobidSetting
+   */
+  maxBid?: number;
+}
+/**
+ *
+ * @export
  * @interface V0PutDailyLimitsAdvertResult
  */
 export interface V0PutDailyLimitsAdvertResult {
@@ -5263,6 +5407,30 @@ export interface V2BudgetResponse {
  */
 export interface V2GetConfigResponse {
   /**
+   * Максимальная ставка для кампаний CPC в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+   * @type {number}
+   * @memberof V2GetConfigResponse
+   */
+  cpcMaxBid?: number;
+  /**
+   * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
+   * @type {number}
+   * @memberof V2GetConfigResponse
+   */
+  cpcStep?: number;
+  /**
+   * Максимальная ставка для кампаний CPM в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+   * @type {number}
+   * @memberof V2GetConfigResponse
+   */
+  cpmMaxBid?: number;
+  /**
+   * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+   * @type {number}
+   * @memberof V2GetConfigResponse
+   */
+  cpmStep?: number;
+  /**
    * Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
    * @type {string}
    * @memberof V2GetConfigResponse
@@ -5275,29 +5443,17 @@ export interface V2GetConfigResponse {
    */
   currencyCode?: number;
   /**
-   * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+   * Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
    * @type {number}
    * @memberof V2GetConfigResponse
    */
-  cpmStep?: number;
-  /**
-   * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
-   * @type {number}
-   * @memberof V2GetConfigResponse
-   */
-  cpcStep?: number;
+  minDailyLimit?: number;
   /**
    * Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).  Например, минимальная сумма пополнения бюджета при `\"minTopUp\": 10000` и `\"currency\": \"UZS\"` — 100 узбекских сум
    * @type {number}
    * @memberof V2GetConfigResponse
    */
   minTopUp?: number;
-  /**
-   * Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
-   * @type {number}
-   * @memberof V2GetConfigResponse
-   */
-  minDailyLimit?: number;
 }
 /**
  *
@@ -5312,7 +5468,7 @@ export interface V3AdvertBidsKopecks {
    */
   type?: V3Placements;
   /**
-   * Ставка
+   * Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
    * @type {number}
    * @memberof V3AdvertBidsKopecks
    */
@@ -5756,6 +5912,57 @@ export const PromotionApiAxiosParamCreator = function (
         localVarRequestOptions,
         configuration,
       );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — `cpc`. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+     * @summary Получить настройки автобиддера
+     * @param {string} advertIds ID кампаний
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getV0Autobid: async (
+      advertIds: string,
+      options: RawAxiosRequestConfig = {},
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'advertIds' is not null or undefined
+      assertParamExists("getV0Autobid", "advertIds", advertIds);
+      const localVarPath = `/api/advert/v0/autobid`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: "GET",
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication BearerAuth required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration);
+
+      if (advertIds !== undefined) {
+        localVarQueryParameter["advertIds"] = advertIds;
+      }
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions =
+        baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
 
       return {
         url: toPathString(localVarUrlObj),
@@ -6969,12 +7176,13 @@ export const PromotionApiAxiosParamCreator = function (
       };
     },
     /**
-     * Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах `7`, `9` и `11`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+     * Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
      * @summary Статистика кампаний
      * @param {string} ids ID кампаний, максимум 50 значений
      * @param {string} beginDate Дата начала интервала
      * @param {string} endDate Дата окончания интервала
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     getV3Fullstats: async (
@@ -7038,7 +7246,7 @@ export const PromotionApiAxiosParamCreator = function (
     /**
      * Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах `7`, `9` и `11`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
      * @summary Плоская статистика кампаний
-     * @param {Array<number>} advertIds Список ID рекламных кампаний
+     * @param {Array<number>} advertIds Список ID кампаний
      * @param {string} beginDate Дата начала интервала
      * @param {string} endDate Дата окончания интервала
      * @param {*} [options] Override http request option.
@@ -8404,6 +8612,64 @@ export const PromotionApiAxiosParamCreator = function (
       };
     },
     /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты `cpc` — за клики.  Для кампаний в статусах `4`, `9` и `11`.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+     * @summary Управление автобиддером
+     * @param {V0PutAutobidRequest} v0PutAutobidRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    putV0Autobid: async (
+      v0PutAutobidRequest: V0PutAutobidRequest,
+      options: RawAxiosRequestConfig = {},
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'v0PutAutobidRequest' is not null or undefined
+      assertParamExists(
+        "putV0Autobid",
+        "v0PutAutobidRequest",
+        v0PutAutobidRequest,
+      );
+      const localVarPath = `/api/advert/v0/autobid`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: "PUT",
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication BearerAuth required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration);
+
+      localVarHeaderParameter["Content-Type"] = "application/json";
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions =
+        baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        v0PutAutobidRequest,
+        localVarRequestOptions,
+        configuration,
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
      * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену  Метод включает, выключает и обновляет дневной лимит кампаний.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 5 запросов | 12 сек | 5 запросов | | Сервисный | 1 мин | 5 запросов | 12 сек | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-daily-limits
      * @summary Настройка дневных лимитов кампаний
      * @param {V0PutDailyLimitsRequest} v0PutDailyLimitsRequest
@@ -8493,6 +8759,39 @@ export const PromotionApiFp = function (configuration?: Configuration) {
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["PromotionApi.deleteV0NormqueryBids"]?.[
+          localVarOperationServerIndex
+        ]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — `cpc`. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+     * @summary Получить настройки автобиддера
+     * @param {string} advertIds ID кампаний
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async getV0Autobid(
+      advertIds: string,
+      options?: RawAxiosRequestConfig,
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string,
+      ) => AxiosPromise<V0GetAutobidResponse>
+    > {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.getV0Autobid(
+        advertIds,
+        options,
+      );
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["PromotionApi.getV0Autobid"]?.[
           localVarOperationServerIndex
         ]?.url;
       return (axios, basePath) =>
@@ -9242,12 +9541,13 @@ export const PromotionApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
-     * Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах `7`, `9` и `11`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+     * Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
      * @summary Статистика кампаний
      * @param {string} ids ID кампаний, максимум 50 значений
      * @param {string} beginDate Дата начала интервала
      * @param {string} endDate Дата окончания интервала
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     async getV3Fullstats(
@@ -9283,7 +9583,7 @@ export const PromotionApiFp = function (configuration?: Configuration) {
     /**
      * Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах `7`, `9` и `11`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
      * @summary Плоская статистика кампаний
-     * @param {Array<number>} advertIds Список ID рекламных кампаний
+     * @param {Array<number>} advertIds Список ID кампаний
      * @param {string} beginDate Дата начала интервала
      * @param {string} endDate Дата окончания интервала
      * @param {*} [options] Override http request option.
@@ -10067,6 +10367,36 @@ export const PromotionApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты `cpc` — за клики.  Для кампаний в статусах `4`, `9` и `11`.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+     * @summary Управление автобиддером
+     * @param {V0PutAutobidRequest} v0PutAutobidRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async putV0Autobid(
+      v0PutAutobidRequest: V0PutAutobidRequest,
+      options?: RawAxiosRequestConfig,
+    ): Promise<
+      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>
+    > {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.putV0Autobid(
+        v0PutAutobidRequest,
+        options,
+      );
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["PromotionApi.putV0Autobid"]?.[
+          localVarOperationServerIndex
+        ]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
      * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену  Метод включает, выключает и обновляет дневной лимит кампаний.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 5 запросов | 12 сек | 5 запросов | | Сервисный | 1 мин | 5 запросов | 12 сек | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-daily-limits
      * @summary Настройка дневных лимитов кампаний
      * @param {V0PutDailyLimitsRequest} v0PutDailyLimitsRequest
@@ -10127,6 +10457,21 @@ export const PromotionApiFactory = function (
     ): AxiosPromise<void> {
       return localVarFp
         .deleteV0NormqueryBids(v0DeleteNormQueryBidsRequest, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — `cpc`. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+     * @summary Получить настройки автобиддера
+     * @param {string} advertIds ID кампаний
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getV0Autobid(
+      advertIds: string,
+      options?: RawAxiosRequestConfig,
+    ): AxiosPromise<V0GetAutobidResponse> {
+      return localVarFp
+        .getV0Autobid(advertIds, options)
         .then((request) => request(axios, basePath));
     },
     /**
@@ -10496,12 +10841,13 @@ export const PromotionApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
-     * Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах `7`, `9` и `11`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+     * Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
      * @summary Статистика кампаний
      * @param {string} ids ID кампаний, максимум 50 значений
      * @param {string} beginDate Дата начала интервала
      * @param {string} endDate Дата окончания интервала
      * @param {*} [options] Override http request option.
+     * @deprecated
      * @throws {RequiredError}
      */
     getV3Fullstats(
@@ -10517,7 +10863,7 @@ export const PromotionApiFactory = function (
     /**
      * Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах `7`, `9` и `11`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
      * @summary Плоская статистика кампаний
-     * @param {Array<number>} advertIds Список ID рекламных кампаний
+     * @param {Array<number>} advertIds Список ID кампаний
      * @param {string} beginDate Дата начала интервала
      * @param {string} endDate Дата окончания интервала
      * @param {*} [options] Override http request option.
@@ -10892,6 +11238,21 @@ export const PromotionApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты `cpc` — за клики.  Для кампаний в статусах `4`, `9` и `11`.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+     * @summary Управление автобиддером
+     * @param {V0PutAutobidRequest} v0PutAutobidRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    putV0Autobid(
+      v0PutAutobidRequest: V0PutAutobidRequest,
+      options?: RawAxiosRequestConfig,
+    ): AxiosPromise<void> {
+      return localVarFp
+        .putV0Autobid(v0PutAutobidRequest, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
      * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену  Метод включает, выключает и обновляет дневной лимит кампаний.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 5 запросов | 12 сек | 5 запросов | | Сервисный | 1 мин | 5 запросов | 12 сек | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-daily-limits
      * @summary Настройка дневных лимитов кампаний
      * @param {V0PutDailyLimitsRequest} v0PutDailyLimitsRequest
@@ -10927,6 +11288,19 @@ export interface PromotionApiInterface {
     v0DeleteNormQueryBidsRequest: V0DeleteNormQueryBidsRequest,
     options?: RawAxiosRequestConfig,
   ): AxiosPromise<void>;
+
+  /**
+   * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — `cpc`. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+   * @summary Получить настройки автобиддера
+   * @param {string} advertIds ID кампаний
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof PromotionApiInterface
+   */
+  getV0Autobid(
+    advertIds: string,
+    options?: RawAxiosRequestConfig,
+  ): AxiosPromise<V0GetAutobidResponse>;
 
   /**
    * Метод возвращает рекомендуемые ставки для карточек товаров и поисковых кластеров кампании. Можно использовать для кампаний с типами оплаты `cpm` — за показы и `cpc` — за клики.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 5 запросов | 12 сек | 5 запросов | | Сервисный | 1 мин | 5 запросов | 12 сек | 5 запросов | | Базовый с секретом | 1 мин | 5 запросов | 12 сек | 5 запросов | | Базовый | 1 ч | 20 запросов | 3 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-bids-recommendations
@@ -11231,12 +11605,13 @@ export interface PromotionApiInterface {
   ): AxiosPromise<V3GetAdvertsResponse>;
 
   /**
-   * Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах `7`, `9` и `11`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+   * Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
    * @summary Статистика кампаний
    * @param {string} ids ID кампаний, максимум 50 значений
    * @param {string} beginDate Дата начала интервала
    * @param {string} endDate Дата окончания интервала
    * @param {*} [options] Override http request option.
+   * @deprecated
    * @throws {RequiredError}
    * @memberof PromotionApiInterface
    */
@@ -11250,7 +11625,7 @@ export interface PromotionApiInterface {
   /**
    * Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах `7`, `9` и `11`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
    * @summary Плоская статистика кампаний
-   * @param {Array<number>} advertIds Список ID рекламных кампаний
+   * @param {Array<number>} advertIds Список ID кампаний
    * @param {string} beginDate Дата начала интервала
    * @param {string} endDate Дата окончания интервала
    * @param {*} [options] Override http request option.
@@ -11566,6 +11941,19 @@ export interface PromotionApiInterface {
   ): AxiosPromise<void>;
 
   /**
+   * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты `cpc` — за клики.  Для кампаний в статусах `4`, `9` и `11`.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+   * @summary Управление автобиддером
+   * @param {V0PutAutobidRequest} v0PutAutobidRequest
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof PromotionApiInterface
+   */
+  putV0Autobid(
+    v0PutAutobidRequest: V0PutAutobidRequest,
+    options?: RawAxiosRequestConfig,
+  ): AxiosPromise<void>;
+
+  /**
    * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену  Метод включает, выключает и обновляет дневной лимит кампаний.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 5 запросов | 12 сек | 5 запросов | | Сервисный | 1 мин | 5 запросов | 12 сек | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-daily-limits
    * @summary Настройка дневных лимитов кампаний
    * @param {V0PutDailyLimitsRequest} v0PutDailyLimitsRequest
@@ -11600,6 +11988,20 @@ export class PromotionApi extends BaseAPI implements PromotionApiInterface {
   ) {
     return PromotionApiFp(this.configuration)
       .deleteV0NormqueryBids(v0DeleteNormQueryBidsRequest, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — `cpc`. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+   * @summary Получить настройки автобиддера
+   * @param {string} advertIds ID кампаний
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof PromotionApi
+   */
+  public getV0Autobid(advertIds: string, options?: RawAxiosRequestConfig) {
+    return PromotionApiFp(this.configuration)
+      .getV0Autobid(advertIds, options)
       .then((request) => request(this.axios, this.basePath));
   }
 
@@ -11985,12 +12387,13 @@ export class PromotionApi extends BaseAPI implements PromotionApiInterface {
   }
 
   /**
-   * Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах `7`, `9` и `11`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+   * Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
    * @summary Статистика кампаний
    * @param {string} ids ID кампаний, максимум 50 значений
    * @param {string} beginDate Дата начала интервала
    * @param {string} endDate Дата окончания интервала
    * @param {*} [options] Override http request option.
+   * @deprecated
    * @throws {RequiredError}
    * @memberof PromotionApi
    */
@@ -12008,7 +12411,7 @@ export class PromotionApi extends BaseAPI implements PromotionApiInterface {
   /**
    * Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах `7`, `9` и `11`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
    * @summary Плоская статистика кампаний
-   * @param {Array<number>} advertIds Список ID рекламных кампаний
+   * @param {Array<number>} advertIds Список ID кампаний
    * @param {string} beginDate Дата начала интервала
    * @param {string} endDate Дата окончания интервала
    * @param {*} [options] Override http request option.
@@ -12425,6 +12828,23 @@ export class PromotionApi extends BaseAPI implements PromotionApiInterface {
   ) {
     return PromotionApiFp(this.configuration)
       .putV0AuctionPlacements(putV0AuctionPlacementsRequest, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты `cpc` — за клики.  Для кампаний в статусах `4`, `9` и `11`.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+   * @summary Управление автобиддером
+   * @param {V0PutAutobidRequest} v0PutAutobidRequest
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof PromotionApi
+   */
+  public putV0Autobid(
+    v0PutAutobidRequest: V0PutAutobidRequest,
+    options?: RawAxiosRequestConfig,
+  ) {
+    return PromotionApiFp(this.configuration)
+      .putV0Autobid(v0PutAutobidRequest, options)
       .then((request) => request(this.axios, this.basePath));
   }
 

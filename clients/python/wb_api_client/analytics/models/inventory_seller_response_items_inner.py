@@ -45,7 +45,7 @@ class InventorySellerResponseItemsInner(BaseModel):
     )
     quantity: Optional[StrictInt] = Field(
         default=None,
-        description="Количество товара на складе, доступное клиентам для добавления в корзину",
+        description="Количество товара на складе, доступное покупателям для добавления в корзину",
     )
     __properties: ClassVar[List[str]] = [
         "nmId",

@@ -37,8 +37,8 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <param name="stockCount">Остатки на текущий день, шт..</param>
         /// <param name="stockSum">Остатки на текущий день, сумма.</param>
         /// <param name="saleRate">saleRate.</param>
-        /// <param name="toClientCount">В пути к клиенту, шт..</param>
-        /// <param name="fromClientCount">В пути от клиента, шт..</param>
+        /// <param name="toClientCount">В пути к покупателю, шт..</param>
+        /// <param name="fromClientCount">В пути от покупателя, шт..</param>
         public TableDispatchOfficeMetrics(long stockCount = default(long), long stockSum = default(long), TableCommonMetricsSaleRate saleRate = default(TableCommonMetricsSaleRate), long toClientCount = default(long), long fromClientCount = default(long))
         {
             this.StockCount = stockCount;
@@ -75,9 +75,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public TableCommonMetricsSaleRate SaleRate { get; set; }
 
         /// <summary>
-        /// В пути к клиенту, шт.
+        /// В пути к покупателю, шт.
         /// </summary>
-        /// <value>В пути к клиенту, шт.</value>
+        /// <value>В пути к покупателю, шт.</value>
         /*
         <example>30</example>
         */
@@ -85,9 +85,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public long ToClientCount { get; set; }
 
         /// <summary>
-        /// В пути от клиента, шт.
+        /// В пути от покупателя, шт.
         /// </summary>
-        /// <value>В пути от клиента, шт.</value>
+        /// <value>В пути от покупателя, шт.</value>
         /*
         <example>40</example>
         */

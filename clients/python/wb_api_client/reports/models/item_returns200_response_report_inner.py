@@ -40,10 +40,6 @@ class ItemReturns200ResponseReportInner(BaseModel):
         description="Адрес ПВЗ для выдачи возврата продавцу",
         alias="dstOfficeAddress",
     )
-    kiz: Optional[StrictStr] = Field(
-        default=None,
-        description="Код маркировки [Честного знака](https://честныйзнак.рф/)",
-    )
     dst_office_id: Optional[StrictInt] = Field(
         default=None,
         description="ID ПВЗ для выдачи возврата продавцу",
@@ -53,6 +49,10 @@ class ItemReturns200ResponseReportInner(BaseModel):
         default=None,
         description="Дата и время истечения срока хранения возврата",
         alias="expiredDt",
+    )
+    kiz: Optional[StrictStr] = Field(
+        default=None,
+        description="Код маркировки [Честного знака](https://честныйзнак.рф/)",
     )
     nm_id: Optional[StrictInt] = Field(
         default=None, description="Артикул WB", alias="nmId"
@@ -92,14 +92,24 @@ class ItemReturns200ResponseReportInner(BaseModel):
     tech_size: Optional[StrictStr] = Field(
         default=None, description="Размер", alias="techSize"
     )
+    repayment_method: Optional[StrictStr] = Field(
+        default=None,
+        description="Способ возврата. Только для трансграничных возвратов",
+        alias="repaymentMethod",
+    )
+    tracking_number: Optional[StrictStr] = Field(
+        default=None,
+        description="Трек-номер. Только для трансграничных возвратов",
+        alias="trackingNumber",
+    )
     __properties: ClassVar[List[str]] = [
         "sku",
         "brand",
         "completedDt",
         "dstOfficeAddress",
-        "kiz",
         "dstOfficeId",
         "expiredDt",
+        "kiz",
         "nmId",
         "orderDt",
         "orderId",
@@ -112,6 +122,8 @@ class ItemReturns200ResponseReportInner(BaseModel):
         "stickerId",
         "subjectName",
         "techSize",
+        "repaymentMethod",
+        "trackingNumber",
     ]
 
     model_config = ConfigDict(
@@ -156,15 +168,15 @@ class ItemReturns200ResponseReportInner(BaseModel):
         if self.completed_dt is None and "completed_dt" in self.model_fields_set:
             _dict["completedDt"] = None
 
-        # set to None if kiz (nullable) is None
-        # and model_fields_set contains the field
-        if self.kiz is None and "kiz" in self.model_fields_set:
-            _dict["kiz"] = None
-
         # set to None if expired_dt (nullable) is None
         # and model_fields_set contains the field
         if self.expired_dt is None and "expired_dt" in self.model_fields_set:
             _dict["expiredDt"] = None
+
+        # set to None if kiz (nullable) is None
+        # and model_fields_set contains the field
+        if self.kiz is None and "kiz" in self.model_fields_set:
+            _dict["kiz"] = None
 
         # set to None if ready_to_return_dt (nullable) is None
         # and model_fields_set contains the field
@@ -191,9 +203,9 @@ class ItemReturns200ResponseReportInner(BaseModel):
                 "brand": obj.get("brand"),
                 "completedDt": obj.get("completedDt"),
                 "dstOfficeAddress": obj.get("dstOfficeAddress"),
-                "kiz": obj.get("kiz"),
                 "dstOfficeId": obj.get("dstOfficeId"),
                 "expiredDt": obj.get("expiredDt"),
+                "kiz": obj.get("kiz"),
                 "nmId": obj.get("nmId"),
                 "orderDt": obj.get("orderDt"),
                 "orderId": obj.get("orderId"),
@@ -206,6 +218,8 @@ class ItemReturns200ResponseReportInner(BaseModel):
                 "stickerId": obj.get("stickerId"),
                 "subjectName": obj.get("subjectName"),
                 "techSize": obj.get("techSize"),
+                "repaymentMethod": obj.get("repaymentMethod"),
+                "trackingNumber": obj.get("trackingNumber"),
             }
         )
         return _obj

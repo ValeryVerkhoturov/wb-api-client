@@ -185,7 +185,7 @@ public class InventoryWbResponseItemsInner {
   }
 
   /**
-   * Количество товара на складе, доступное клиентам для добавления в корзину
+   * Количество товара на складе, доступное покупателям для добавления в корзину
    *
    * @return quantity
    */
@@ -205,7 +205,7 @@ public class InventoryWbResponseItemsInner {
   }
 
   /**
-   * В пути к клиенту
+   * В пути к покупателю
    *
    * @return inWayToClient
    */
@@ -225,7 +225,7 @@ public class InventoryWbResponseItemsInner {
   }
 
   /**
-   * В пути от клиента
+   * В пути от покупателя
    *
    * @return inWayFromClient
    */

@@ -33,6 +33,30 @@ import java.util.Set;
     value = "org.openapitools.codegen.languages.JavaClientCodegen",
     comments = "Generator version: 7.10.0")
 public class V2GetConfigResponse {
+  public static final String SERIALIZED_NAME_CPC_MAX_BID = "cpcMaxBid";
+
+  @SerializedName(SERIALIZED_NAME_CPC_MAX_BID)
+  @jakarta.annotation.Nullable
+  private Long cpcMaxBid;
+
+  public static final String SERIALIZED_NAME_CPC_STEP = "cpcStep";
+
+  @SerializedName(SERIALIZED_NAME_CPC_STEP)
+  @jakarta.annotation.Nullable
+  private Long cpcStep;
+
+  public static final String SERIALIZED_NAME_CPM_MAX_BID = "cpmMaxBid";
+
+  @SerializedName(SERIALIZED_NAME_CPM_MAX_BID)
+  @jakarta.annotation.Nullable
+  private Long cpmMaxBid;
+
+  public static final String SERIALIZED_NAME_CPM_STEP = "cpmStep";
+
+  @SerializedName(SERIALIZED_NAME_CPM_STEP)
+  @jakarta.annotation.Nullable
+  private Long cpmStep;
+
   public static final String SERIALIZED_NAME_CURRENCY = "currency";
 
   @SerializedName(SERIALIZED_NAME_CURRENCY)
@@ -45,17 +69,11 @@ public class V2GetConfigResponse {
   @jakarta.annotation.Nullable
   private Long currencyCode;
 
-  public static final String SERIALIZED_NAME_CPM_STEP = "cpmStep";
+  public static final String SERIALIZED_NAME_MIN_DAILY_LIMIT = "minDailyLimit";
 
-  @SerializedName(SERIALIZED_NAME_CPM_STEP)
+  @SerializedName(SERIALIZED_NAME_MIN_DAILY_LIMIT)
   @jakarta.annotation.Nullable
-  private Long cpmStep;
-
-  public static final String SERIALIZED_NAME_CPC_STEP = "cpcStep";
-
-  @SerializedName(SERIALIZED_NAME_CPC_STEP)
-  @jakarta.annotation.Nullable
-  private Long cpcStep;
+  private Long minDailyLimit;
 
   public static final String SERIALIZED_NAME_MIN_TOP_UP = "minTopUp";
 
@@ -63,13 +81,87 @@ public class V2GetConfigResponse {
   @jakarta.annotation.Nullable
   private Long minTopUp;
 
-  public static final String SERIALIZED_NAME_MIN_DAILY_LIMIT = "minDailyLimit";
-
-  @SerializedName(SERIALIZED_NAME_MIN_DAILY_LIMIT)
-  @jakarta.annotation.Nullable
-  private Long minDailyLimit;
-
   public V2GetConfigResponse() {}
+
+  public V2GetConfigResponse cpcMaxBid(@jakarta.annotation.Nullable Long cpcMaxBid) {
+    this.cpcMaxBid = cpcMaxBid;
+    return this;
+  }
+
+  /**
+   * Максимальная ставка для кампаний CPC в разменных единицах — 0,01 от базовой валюты [профиля
+   * продавца](https://cmp.wildberries.ru/campaigns/finances)
+   *
+   * @return cpcMaxBid
+   */
+  @jakarta.annotation.Nullable
+  public Long getCpcMaxBid() {
+    return cpcMaxBid;
+  }
+
+  public void setCpcMaxBid(@jakarta.annotation.Nullable Long cpcMaxBid) {
+    this.cpcMaxBid = cpcMaxBid;
+  }
+
+  public V2GetConfigResponse cpcStep(@jakarta.annotation.Nullable Long cpcStep) {
+    this.cpcStep = cpcStep;
+    return this;
+  }
+
+  /**
+   * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля
+   * продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
+   *
+   * @return cpcStep
+   */
+  @jakarta.annotation.Nullable
+  public Long getCpcStep() {
+    return cpcStep;
+  }
+
+  public void setCpcStep(@jakarta.annotation.Nullable Long cpcStep) {
+    this.cpcStep = cpcStep;
+  }
+
+  public V2GetConfigResponse cpmMaxBid(@jakarta.annotation.Nullable Long cpmMaxBid) {
+    this.cpmMaxBid = cpmMaxBid;
+    return this;
+  }
+
+  /**
+   * Максимальная ставка для кампаний CPM в разменных единицах — 0,01 от базовой валюты [профиля
+   * продавца](https://cmp.wildberries.ru/campaigns/finances)
+   *
+   * @return cpmMaxBid
+   */
+  @jakarta.annotation.Nullable
+  public Long getCpmMaxBid() {
+    return cpmMaxBid;
+  }
+
+  public void setCpmMaxBid(@jakarta.annotation.Nullable Long cpmMaxBid) {
+    this.cpmMaxBid = cpmMaxBid;
+  }
+
+  public V2GetConfigResponse cpmStep(@jakarta.annotation.Nullable Long cpmStep) {
+    this.cpmStep = cpmStep;
+    return this;
+  }
+
+  /**
+   * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля
+   * продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+   *
+   * @return cpmStep
+   */
+  @jakarta.annotation.Nullable
+  public Long getCpmStep() {
+    return cpmStep;
+  }
+
+  public void setCpmStep(@jakarta.annotation.Nullable Long cpmStep) {
+    this.cpmStep = cpmStep;
+  }
 
   public V2GetConfigResponse currency(@jakarta.annotation.Nullable String currency) {
     this.currency = currency;
@@ -109,44 +201,25 @@ public class V2GetConfigResponse {
     this.currencyCode = currencyCode;
   }
 
-  public V2GetConfigResponse cpmStep(@jakarta.annotation.Nullable Long cpmStep) {
-    this.cpmStep = cpmStep;
+  public V2GetConfigResponse minDailyLimit(@jakarta.annotation.Nullable Long minDailyLimit) {
+    this.minDailyLimit = minDailyLimit;
     return this;
   }
 
   /**
-   * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля
-   * продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+   * Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в
+   * разменных единицах — 0,01 от базовой валюты [профиля
+   * продавца](https://cmp.wildberries.ru/campaigns/finances)
    *
-   * @return cpmStep
+   * @return minDailyLimit
    */
   @jakarta.annotation.Nullable
-  public Long getCpmStep() {
-    return cpmStep;
+  public Long getMinDailyLimit() {
+    return minDailyLimit;
   }
 
-  public void setCpmStep(@jakarta.annotation.Nullable Long cpmStep) {
-    this.cpmStep = cpmStep;
-  }
-
-  public V2GetConfigResponse cpcStep(@jakarta.annotation.Nullable Long cpcStep) {
-    this.cpcStep = cpcStep;
-    return this;
-  }
-
-  /**
-   * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля
-   * продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
-   *
-   * @return cpcStep
-   */
-  @jakarta.annotation.Nullable
-  public Long getCpcStep() {
-    return cpcStep;
-  }
-
-  public void setCpcStep(@jakarta.annotation.Nullable Long cpcStep) {
-    this.cpcStep = cpcStep;
+  public void setMinDailyLimit(@jakarta.annotation.Nullable Long minDailyLimit) {
+    this.minDailyLimit = minDailyLimit;
   }
 
   public V2GetConfigResponse minTopUp(@jakarta.annotation.Nullable Long minTopUp) {
@@ -171,27 +244,6 @@ public class V2GetConfigResponse {
     this.minTopUp = minTopUp;
   }
 
-  public V2GetConfigResponse minDailyLimit(@jakarta.annotation.Nullable Long minDailyLimit) {
-    this.minDailyLimit = minDailyLimit;
-    return this;
-  }
-
-  /**
-   * Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в
-   * разменных единицах — 0,01 от базовой валюты [профиля
-   * продавца](https://cmp.wildberries.ru/campaigns/finances)
-   *
-   * @return minDailyLimit
-   */
-  @jakarta.annotation.Nullable
-  public Long getMinDailyLimit() {
-    return minDailyLimit;
-  }
-
-  public void setMinDailyLimit(@jakarta.annotation.Nullable Long minDailyLimit) {
-    this.minDailyLimit = minDailyLimit;
-  }
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -201,29 +253,34 @@ public class V2GetConfigResponse {
       return false;
     }
     V2GetConfigResponse v2GetConfigResponse = (V2GetConfigResponse) o;
-    return Objects.equals(this.currency, v2GetConfigResponse.currency)
-        && Objects.equals(this.currencyCode, v2GetConfigResponse.currencyCode)
-        && Objects.equals(this.cpmStep, v2GetConfigResponse.cpmStep)
+    return Objects.equals(this.cpcMaxBid, v2GetConfigResponse.cpcMaxBid)
         && Objects.equals(this.cpcStep, v2GetConfigResponse.cpcStep)
-        && Objects.equals(this.minTopUp, v2GetConfigResponse.minTopUp)
-        && Objects.equals(this.minDailyLimit, v2GetConfigResponse.minDailyLimit);
+        && Objects.equals(this.cpmMaxBid, v2GetConfigResponse.cpmMaxBid)
+        && Objects.equals(this.cpmStep, v2GetConfigResponse.cpmStep)
+        && Objects.equals(this.currency, v2GetConfigResponse.currency)
+        && Objects.equals(this.currencyCode, v2GetConfigResponse.currencyCode)
+        && Objects.equals(this.minDailyLimit, v2GetConfigResponse.minDailyLimit)
+        && Objects.equals(this.minTopUp, v2GetConfigResponse.minTopUp);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(currency, currencyCode, cpmStep, cpcStep, minTopUp, minDailyLimit);
+    return Objects.hash(
+        cpcMaxBid, cpcStep, cpmMaxBid, cpmStep, currency, currencyCode, minDailyLimit, minTopUp);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class V2GetConfigResponse {\n");
+    sb.append("    cpcMaxBid: ").append(toIndentedString(cpcMaxBid)).append("\n");
+    sb.append("    cpcStep: ").append(toIndentedString(cpcStep)).append("\n");
+    sb.append("    cpmMaxBid: ").append(toIndentedString(cpmMaxBid)).append("\n");
+    sb.append("    cpmStep: ").append(toIndentedString(cpmStep)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    currencyCode: ").append(toIndentedString(currencyCode)).append("\n");
-    sb.append("    cpmStep: ").append(toIndentedString(cpmStep)).append("\n");
-    sb.append("    cpcStep: ").append(toIndentedString(cpcStep)).append("\n");
-    sb.append("    minTopUp: ").append(toIndentedString(minTopUp)).append("\n");
     sb.append("    minDailyLimit: ").append(toIndentedString(minDailyLimit)).append("\n");
+    sb.append("    minTopUp: ").append(toIndentedString(minTopUp)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -244,12 +301,14 @@ public class V2GetConfigResponse {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("cpcMaxBid");
+    openapiFields.add("cpcStep");
+    openapiFields.add("cpmMaxBid");
+    openapiFields.add("cpmStep");
     openapiFields.add("currency");
     openapiFields.add("currencyCode");
-    openapiFields.add("cpmStep");
-    openapiFields.add("cpcStep");
-    openapiFields.add("minTopUp");
     openapiFields.add("minDailyLimit");
+    openapiFields.add("minTopUp");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

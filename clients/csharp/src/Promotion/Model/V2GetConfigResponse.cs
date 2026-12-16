@@ -34,21 +34,53 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="V2GetConfigResponse" /> class.
         /// </summary>
+        /// <param name="cpcMaxBid">Максимальная ставка для кампаний CPC в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).</param>
+        /// <param name="cpcStep">Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC.</param>
+        /// <param name="cpmMaxBid">Максимальная ставка для кампаний CPM в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).</param>
+        /// <param name="cpmStep">Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний.</param>
         /// <param name="currency">Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).</param>
         /// <param name="currencyCode">Код валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).</param>
-        /// <param name="cpmStep">Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний.</param>
-        /// <param name="cpcStep">Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC.</param>
-        /// <param name="minTopUp">Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).  Например, минимальная сумма пополнения бюджета при &#x60;\&quot;minTopUp\&quot;: 10000&#x60; и &#x60;\&quot;currency\&quot;: \&quot;UZS\&quot;&#x60; — 100 узбекских сум .</param>
         /// <param name="minDailyLimit">Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) .</param>
-        public V2GetConfigResponse(string currency = default(string), long currencyCode = default(long), long cpmStep = default(long), long cpcStep = default(long), long minTopUp = default(long), long minDailyLimit = default(long))
+        /// <param name="minTopUp">Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).  Например, минимальная сумма пополнения бюджета при &#x60;\&quot;minTopUp\&quot;: 10000&#x60; и &#x60;\&quot;currency\&quot;: \&quot;UZS\&quot;&#x60; — 100 узбекских сум .</param>
+        public V2GetConfigResponse(long cpcMaxBid = default(long), long cpcStep = default(long), long cpmMaxBid = default(long), long cpmStep = default(long), string currency = default(string), long currencyCode = default(long), long minDailyLimit = default(long), long minTopUp = default(long))
         {
+            this.CpcMaxBid = cpcMaxBid;
+            this.CpcStep = cpcStep;
+            this.CpmMaxBid = cpmMaxBid;
+            this.CpmStep = cpmStep;
             this.Currency = currency;
             this.CurrencyCode = currencyCode;
-            this.CpmStep = cpmStep;
-            this.CpcStep = cpcStep;
-            this.MinTopUp = minTopUp;
             this.MinDailyLimit = minDailyLimit;
+            this.MinTopUp = minTopUp;
         }
+
+        /// <summary>
+        /// Максимальная ставка для кампаний CPC в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+        /// </summary>
+        /// <value>Максимальная ставка для кампаний CPC в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)</value>
+        [DataMember(Name = "cpcMaxBid", EmitDefaultValue = false)]
+        public long CpcMaxBid { get; set; }
+
+        /// <summary>
+        /// Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
+        /// </summary>
+        /// <value>Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC</value>
+        [DataMember(Name = "cpcStep", EmitDefaultValue = false)]
+        public long CpcStep { get; set; }
+
+        /// <summary>
+        /// Максимальная ставка для кампаний CPM в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+        /// </summary>
+        /// <value>Максимальная ставка для кампаний CPM в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)</value>
+        [DataMember(Name = "cpmMaxBid", EmitDefaultValue = false)]
+        public long CpmMaxBid { get; set; }
+
+        /// <summary>
+        /// Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+        /// </summary>
+        /// <value>Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний</value>
+        [DataMember(Name = "cpmStep", EmitDefaultValue = false)]
+        public long CpmStep { get; set; }
 
         /// <summary>
         /// Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
@@ -65,18 +97,11 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         public long CurrencyCode { get; set; }
 
         /// <summary>
-        /// Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+        /// Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) 
         /// </summary>
-        /// <value>Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний</value>
-        [DataMember(Name = "cpmStep", EmitDefaultValue = false)]
-        public long CpmStep { get; set; }
-
-        /// <summary>
-        /// Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
-        /// </summary>
-        /// <value>Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC</value>
-        [DataMember(Name = "cpcStep", EmitDefaultValue = false)]
-        public long CpcStep { get; set; }
+        /// <value>Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) </value>
+        [DataMember(Name = "minDailyLimit", EmitDefaultValue = false)]
+        public long MinDailyLimit { get; set; }
 
         /// <summary>
         /// Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).  Например, минимальная сумма пополнения бюджета при &#x60;\&quot;minTopUp\&quot;: 10000&#x60; и &#x60;\&quot;currency\&quot;: \&quot;UZS\&quot;&#x60; — 100 узбекских сум 
@@ -86,13 +111,6 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         public long MinTopUp { get; set; }
 
         /// <summary>
-        /// Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) 
-        /// </summary>
-        /// <value>Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) </value>
-        [DataMember(Name = "minDailyLimit", EmitDefaultValue = false)]
-        public long MinDailyLimit { get; set; }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -100,12 +118,14 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class V2GetConfigResponse {\n");
+            sb.Append("  CpcMaxBid: ").Append(CpcMaxBid).Append("\n");
+            sb.Append("  CpcStep: ").Append(CpcStep).Append("\n");
+            sb.Append("  CpmMaxBid: ").Append(CpmMaxBid).Append("\n");
+            sb.Append("  CpmStep: ").Append(CpmStep).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("  CurrencyCode: ").Append(CurrencyCode).Append("\n");
-            sb.Append("  CpmStep: ").Append(CpmStep).Append("\n");
-            sb.Append("  CpcStep: ").Append(CpcStep).Append("\n");
-            sb.Append("  MinTopUp: ").Append(MinTopUp).Append("\n");
             sb.Append("  MinDailyLimit: ").Append(MinDailyLimit).Append("\n");
+            sb.Append("  MinTopUp: ").Append(MinTopUp).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

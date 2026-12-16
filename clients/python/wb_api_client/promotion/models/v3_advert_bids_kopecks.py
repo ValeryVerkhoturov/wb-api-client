@@ -30,7 +30,10 @@ class V3AdvertBidsKopecks(BaseModel):
     """  # noqa: E501
 
     type: Optional[V3Placements] = None
-    value: Optional[StrictInt] = Field(default=None, description="Ставка")
+    value: Optional[StrictInt] = Field(
+        default=None,
+        description="Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)",
+    )
     __properties: ClassVar[List[str]] = ["type", "value"]
 
     model_config = ConfigDict(

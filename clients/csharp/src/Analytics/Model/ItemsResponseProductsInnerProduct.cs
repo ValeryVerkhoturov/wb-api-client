@@ -42,7 +42,7 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <param name="subjectName">Название предмета.</param>
         /// <param name="tags">Ярлыки.</param>
         /// <param name="productRating">Оценка карточки.</param>
-        /// <param name="feedbackRating">Оценка пользователей.</param>
+        /// <param name="feedbackRating">Оценка покупателей.</param>
         /// <param name="stocks">stocks.</param>
         public ItemsResponseProductsInnerProduct(long nmId = default(long), string title = default(string), string vendorCode = default(string), string brandName = default(string), long subjectId = default(long), string subjectName = default(string), List<Tag> tags = default(List<Tag>), decimal productRating = default(decimal), decimal feedbackRating = default(decimal), ItemStocks stocks = default(ItemStocks))
         {
@@ -136,9 +136,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public decimal ProductRating { get; set; }
 
         /// <summary>
-        /// Оценка пользователей
+        /// Оценка покупателей
         /// </summary>
-        /// <value>Оценка пользователей</value>
+        /// <value>Оценка покупателей</value>
         /*
         <example>4</example>
         */

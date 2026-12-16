@@ -79,10 +79,10 @@ class TableSizeResponseSizesInnerMetrics(BaseModel):
         default=None, alias="avgStockTurnover"
     )
     to_client_count: Optional[StrictInt] = Field(
-        default=None, description="В пути к клиенту, шт.", alias="toClientCount"
+        default=None, description="В пути к покупателю, шт.", alias="toClientCount"
     )
     from_client_count: Optional[StrictInt] = Field(
-        default=None, description="В пути от клиента, шт.", alias="fromClientCount"
+        default=None, description="В пути от покупателя, шт.", alias="fromClientCount"
     )
     office_missing_time: Optional[TableCommonMetricsOfficeMissingTime] = Field(
         default=None, alias="officeMissingTime"

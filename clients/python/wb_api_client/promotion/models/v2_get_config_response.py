@@ -28,6 +28,26 @@ class V2GetConfigResponse(BaseModel):
     V2GetConfigResponse
     """  # noqa: E501
 
+    cpc_max_bid: Optional[StrictInt] = Field(
+        default=None,
+        description="Максимальная ставка для кампаний CPC в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)",
+        alias="cpcMaxBid",
+    )
+    cpc_step: Optional[StrictInt] = Field(
+        default=None,
+        description="Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC",
+        alias="cpcStep",
+    )
+    cpm_max_bid: Optional[StrictInt] = Field(
+        default=None,
+        description="Максимальная ставка для кампаний CPM в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)",
+        alias="cpmMaxBid",
+    )
+    cpm_step: Optional[StrictInt] = Field(
+        default=None,
+        description="Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний",
+        alias="cpmStep",
+    )
     currency: Optional[StrictStr] = Field(
         default=None,
         description="Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)",
@@ -37,33 +57,25 @@ class V2GetConfigResponse(BaseModel):
         description="Код валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)",
         alias="currencyCode",
     )
-    cpm_step: Optional[StrictInt] = Field(
+    min_daily_limit: Optional[StrictInt] = Field(
         default=None,
-        description="Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний",
-        alias="cpmStep",
-    )
-    cpc_step: Optional[StrictInt] = Field(
-        default=None,
-        description="Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC",
-        alias="cpcStep",
+        description="Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) ",
+        alias="minDailyLimit",
     )
     min_top_up: Optional[StrictInt] = Field(
         default=None,
         description='Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).  Например, минимальная сумма пополнения бюджета при `"minTopUp": 10000` и `"currency": "UZS"` — 100 узбекских сум ',
         alias="minTopUp",
     )
-    min_daily_limit: Optional[StrictInt] = Field(
-        default=None,
-        description="Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) ",
-        alias="minDailyLimit",
-    )
     __properties: ClassVar[List[str]] = [
+        "cpcMaxBid",
+        "cpcStep",
+        "cpmMaxBid",
+        "cpmStep",
         "currency",
         "currencyCode",
-        "cpmStep",
-        "cpcStep",
-        "minTopUp",
         "minDailyLimit",
+        "minTopUp",
     ]
 
     model_config = ConfigDict(
@@ -116,12 +128,14 @@ class V2GetConfigResponse(BaseModel):
 
         _obj = cls.model_validate(
             {
+                "cpcMaxBid": obj.get("cpcMaxBid"),
+                "cpcStep": obj.get("cpcStep"),
+                "cpmMaxBid": obj.get("cpmMaxBid"),
+                "cpmStep": obj.get("cpmStep"),
                 "currency": obj.get("currency"),
                 "currencyCode": obj.get("currencyCode"),
-                "cpmStep": obj.get("cpmStep"),
-                "cpcStep": obj.get("cpcStep"),
-                "minTopUp": obj.get("minTopUp"),
                 "minDailyLimit": obj.get("minDailyLimit"),
+                "minTopUp": obj.get("minTopUp"),
             }
         )
         return _obj

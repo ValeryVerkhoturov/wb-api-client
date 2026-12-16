@@ -37,7 +37,7 @@ public class UpdateSupplyShippingMethod {
   public static final String SERIALIZED_NAME_SHIPPING_DT = "shippingDt";
 
   @SerializedName(SERIALIZED_NAME_SHIPPING_DT)
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   private String shippingDt;
 
   public static final String SERIALIZED_NAME_SHIPPING_POINT_ID = "shippingPointId";
@@ -116,22 +116,23 @@ public class UpdateSupplyShippingMethod {
 
   public UpdateSupplyShippingMethod() {}
 
-  public UpdateSupplyShippingMethod shippingDt(@jakarta.annotation.Nonnull String shippingDt) {
+  public UpdateSupplyShippingMethod shippingDt(@jakarta.annotation.Nullable String shippingDt) {
     this.shippingDt = shippingDt;
     return this;
   }
 
   /**
-   * Планируемая дата отгрузки поставки, формат &#x60;YYYY-MM-DD&#x60;
+   * Планируемая дата отгрузки поставки, формат &#x60;YYYY-MM-DD&#x60;. Обязательно для заказов МГТ
+   * (\&quot;cargoType\&quot;:1) и КГТ+ (\&quot;cargoType\&quot;:3)
    *
    * @return shippingDt
    */
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public String getShippingDt() {
     return shippingDt;
   }
 
-  public void setShippingDt(@jakarta.annotation.Nonnull String shippingDt) {
+  public void setShippingDt(@jakarta.annotation.Nullable String shippingDt) {
     this.shippingDt = shippingDt;
   }
 
@@ -253,7 +254,6 @@ public class UpdateSupplyShippingMethod {
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("shippingDt");
     openapiRequiredFields.add("shippingPointId");
     openapiRequiredFields.add("shippingType");
     openapiRequiredFields.add("supplyId");
@@ -297,7 +297,8 @@ public class UpdateSupplyShippingMethod {
       }
     }
     JsonObject jsonObj = jsonElement.getAsJsonObject();
-    if (!jsonObj.get("shippingDt").isJsonPrimitive()) {
+    if ((jsonObj.get("shippingDt") != null && !jsonObj.get("shippingDt").isJsonNull())
+        && !jsonObj.get("shippingDt").isJsonPrimitive()) {
       throw new IllegalArgumentException(
           String.format(
               "Expected the field `shippingDt` to be a primitive type in the JSON string but got `%s`",

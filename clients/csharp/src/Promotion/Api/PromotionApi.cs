@@ -50,6 +50,29 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> DeleteV0NormqueryBidsWithHttpInfo(V0DeleteNormQueryBidsRequest v0DeleteNormQueryBidsRequest, int operationIndex = 0);
         /// <summary>
+        /// Получить настройки автобиддера
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — &#x60;cpc&#x60;. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="advertIds">ID кампаний</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>V0GetAutobidResponse</returns>
+        V0GetAutobidResponse GetV0Autobid(string advertIds, int operationIndex = 0);
+
+        /// <summary>
+        /// Получить настройки автобиддера
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — &#x60;cpc&#x60;. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="advertIds">ID кампаний</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of V0GetAutobidResponse</returns>
+        ApiResponse<V0GetAutobidResponse> GetV0AutobidWithHttpInfo(string advertIds, int operationIndex = 0);
+        /// <summary>
         /// Рекомендуемые ставки для карточек товаров и поисковых кластеров
         /// </summary>
         /// <remarks>
@@ -578,7 +601,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// Статистика кампаний
         /// </summary>
         /// <remarks>
-        /// Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+        /// Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
         /// </remarks>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ids">ID кампаний, максимум 50 значений</param>
@@ -586,13 +609,14 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <param name="endDate">Дата окончания интервала</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;FullStatsItem&gt;</returns>
+        [Obsolete]
         List<FullStatsItem> GetV3Fullstats(string ids, string beginDate, string endDate, int operationIndex = 0);
 
         /// <summary>
         /// Статистика кампаний
         /// </summary>
         /// <remarks>
-        /// Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+        /// Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
         /// </remarks>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ids">ID кампаний, максимум 50 значений</param>
@@ -600,6 +624,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <param name="endDate">Дата окончания интервала</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;FullStatsItem&gt;</returns>
+        [Obsolete]
         ApiResponse<List<FullStatsItem>> GetV3FullstatsWithHttpInfo(string ids, string beginDate, string endDate, int operationIndex = 0);
         /// <summary>
         /// Плоская статистика кампаний
@@ -608,7 +633,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
         /// </remarks>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="advertIds">Список ID рекламных кампаний</param>
+        /// <param name="advertIds">Список ID кампаний</param>
         /// <param name="beginDate">Дата начала интервала</param>
         /// <param name="endDate">Дата окончания интервала</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -622,7 +647,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
         /// </remarks>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="advertIds">Список ID рекламных кампаний</param>
+        /// <param name="advertIds">Список ID кампаний</param>
         /// <param name="beginDate">Дата начала интервала</param>
         /// <param name="endDate">Дата окончания интервала</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -1151,6 +1176,29 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> PutV0AuctionPlacementsWithHttpInfo(PutV0AuctionPlacementsRequest putV0AuctionPlacementsRequest, int operationIndex = 0);
         /// <summary>
+        /// Управление автобиддером
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты &#x60;cpc&#x60; — за клики.  Для кампаний в статусах &#x60;4&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="v0PutAutobidRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns></returns>
+        void PutV0Autobid(V0PutAutobidRequest v0PutAutobidRequest, int operationIndex = 0);
+
+        /// <summary>
+        /// Управление автобиддером
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты &#x60;cpc&#x60; — за клики.  Для кампаний в статусах &#x60;4&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="v0PutAutobidRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        ApiResponse<Object> PutV0AutobidWithHttpInfo(V0PutAutobidRequest v0PutAutobidRequest, int operationIndex = 0);
+        /// <summary>
         /// Настройка дневных лимитов кампаний
         /// </summary>
         /// <remarks>
@@ -1207,6 +1255,31 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteV0NormqueryBidsWithHttpInfoAsync(V0DeleteNormQueryBidsRequest v0DeleteNormQueryBidsRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// Получить настройки автобиддера
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — &#x60;cpc&#x60;. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="advertIds">ID кампаний</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of V0GetAutobidResponse</returns>
+        System.Threading.Tasks.Task<V0GetAutobidResponse> GetV0AutobidAsync(string advertIds, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Получить настройки автобиддера
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — &#x60;cpc&#x60;. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="advertIds">ID кампаний</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (V0GetAutobidResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<V0GetAutobidResponse>> GetV0AutobidWithHttpInfoAsync(string advertIds, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Рекомендуемые ставки для карточек товаров и поисковых кластеров
         /// </summary>
@@ -1778,7 +1851,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// Статистика кампаний
         /// </summary>
         /// <remarks>
-        /// Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+        /// Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
         /// </remarks>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ids">ID кампаний, максимум 50 значений</param>
@@ -1787,13 +1860,14 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;FullStatsItem&gt;</returns>
+        [Obsolete]
         System.Threading.Tasks.Task<List<FullStatsItem>> GetV3FullstatsAsync(string ids, string beginDate, string endDate, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Статистика кампаний
         /// </summary>
         /// <remarks>
-        /// Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+        /// Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
         /// </remarks>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ids">ID кампаний, максимум 50 значений</param>
@@ -1802,6 +1876,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;FullStatsItem&gt;)</returns>
+        [Obsolete]
         System.Threading.Tasks.Task<ApiResponse<List<FullStatsItem>>> GetV3FullstatsWithHttpInfoAsync(string ids, string beginDate, string endDate, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Плоская статистика кампаний
@@ -1810,7 +1885,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
         /// </remarks>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="advertIds">Список ID рекламных кампаний</param>
+        /// <param name="advertIds">Список ID кампаний</param>
         /// <param name="beginDate">Дата начала интервала</param>
         /// <param name="endDate">Дата окончания интервала</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -1825,7 +1900,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
         /// </remarks>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="advertIds">Список ID рекламных кампаний</param>
+        /// <param name="advertIds">Список ID кампаний</param>
         /// <param name="beginDate">Дата начала интервала</param>
         /// <param name="endDate">Дата окончания интервала</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -2399,6 +2474,31 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> PutV0AuctionPlacementsWithHttpInfoAsync(PutV0AuctionPlacementsRequest putV0AuctionPlacementsRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
+        /// Управление автобиддером
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты &#x60;cpc&#x60; — за клики.  Для кампаний в статусах &#x60;4&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="v0PutAutobidRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        System.Threading.Tasks.Task PutV0AutobidAsync(V0PutAutobidRequest v0PutAutobidRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// Управление автобиддером
+        /// </summary>
+        /// <remarks>
+        /// Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты &#x60;cpc&#x60; — за клики.  Для кампаний в статусах &#x60;4&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+        /// </remarks>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="v0PutAutobidRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> PutV0AutobidWithHttpInfoAsync(V0PutAutobidRequest v0PutAutobidRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
         /// Настройка дневных лимитов кампаний
         /// </summary>
         /// <remarks>
@@ -2692,6 +2792,164 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("DeleteV0NormqueryBids", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Получить настройки автобиддера Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — &#x60;cpc&#x60;. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="advertIds">ID кампаний</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>V0GetAutobidResponse</returns>
+        public V0GetAutobidResponse GetV0Autobid(string advertIds, int operationIndex = 0)
+        {
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<V0GetAutobidResponse> localVarResponse = GetV0AutobidWithHttpInfo(advertIds);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Получить настройки автобиддера Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — &#x60;cpc&#x60;. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="advertIds">ID кампаний</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of V0GetAutobidResponse</returns>
+        public ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<V0GetAutobidResponse> GetV0AutobidWithHttpInfo(string advertIds, int operationIndex = 0)
+        {
+            // verify the required parameter 'advertIds' is set
+            if (advertIds == null)
+            {
+                throw new ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException(400, "Missing required parameter 'advertIds' when calling PromotionApi->GetV0Autobid");
+            }
+
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions localVarRequestOptions = new ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "advertIds", advertIds));
+
+            localVarRequestOptions.Operation = "PromotionApi.GetV0Autobid";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<V0GetAutobidResponse>("/api/advert/v0/autobid", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetV0Autobid", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Получить настройки автобиддера Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — &#x60;cpc&#x60;. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="advertIds">ID кампаний</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of V0GetAutobidResponse</returns>
+        public async System.Threading.Tasks.Task<V0GetAutobidResponse> GetV0AutobidAsync(string advertIds, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<V0GetAutobidResponse> localVarResponse = await GetV0AutobidWithHttpInfoAsync(advertIds, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Получить настройки автобиддера Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — &#x60;cpc&#x60;. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 5 запросов | 200 мс | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="advertIds">ID кампаний</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (V0GetAutobidResponse)</returns>
+        public async System.Threading.Tasks.Task<ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<V0GetAutobidResponse>> GetV0AutobidWithHttpInfoAsync(string advertIds, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'advertIds' is set
+            if (advertIds == null)
+            {
+                throw new ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException(400, "Missing required parameter 'advertIds' when calling PromotionApi->GetV0Autobid");
+            }
+
+
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions localVarRequestOptions = new ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.ParameterToMultiMap("", "advertIds", advertIds));
+
+            localVarRequestOptions.Operation = "PromotionApi.GetV0Autobid";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.GetAsync<V0GetAutobidResponse>("/api/advert/v0/autobid", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetV0Autobid", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;
@@ -6136,7 +6394,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         }
 
         /// <summary>
-        /// Статистика кампаний Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+        /// Статистика кампаний Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ids">ID кампаний, максимум 50 значений</param>
@@ -6144,6 +6402,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <param name="endDate">Дата окончания интервала</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>List&lt;FullStatsItem&gt;</returns>
+        [Obsolete]
         public List<FullStatsItem> GetV3Fullstats(string ids, string beginDate, string endDate, int operationIndex = 0)
         {
             ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<List<FullStatsItem>> localVarResponse = GetV3FullstatsWithHttpInfo(ids, beginDate, endDate);
@@ -6151,7 +6410,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         }
 
         /// <summary>
-        /// Статистика кампаний Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+        /// Статистика кампаний Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ids">ID кампаний, максимум 50 значений</param>
@@ -6159,6 +6418,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <param name="endDate">Дата окончания интервала</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of List&lt;FullStatsItem&gt;</returns>
+        [Obsolete]
         public ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<List<FullStatsItem>> GetV3FullstatsWithHttpInfo(string ids, string beginDate, string endDate, int operationIndex = 0)
         {
             // verify the required parameter 'ids' is set
@@ -6231,7 +6491,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         }
 
         /// <summary>
-        /// Статистика кампаний Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+        /// Статистика кампаний Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ids">ID кампаний, максимум 50 значений</param>
@@ -6240,6 +6500,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;FullStatsItem&gt;</returns>
+        [Obsolete]
         public async System.Threading.Tasks.Task<List<FullStatsItem>> GetV3FullstatsAsync(string ids, string beginDate, string endDate, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<List<FullStatsItem>> localVarResponse = await GetV3FullstatsWithHttpInfoAsync(ids, beginDate, endDate, operationIndex, cancellationToken).ConfigureAwait(false);
@@ -6247,7 +6508,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         }
 
         /// <summary>
-        /// Статистика кампаний Метод формирует статистику для кампаний независимо от типа.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
+        /// Статистика кампаний Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id&#x3D;624).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-adv-v3-fullstats
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ids">ID кампаний, максимум 50 значений</param>
@@ -6256,6 +6517,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;FullStatsItem&gt;)</returns>
+        [Obsolete]
         public async System.Threading.Tasks.Task<ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<List<FullStatsItem>>> GetV3FullstatsWithHttpInfoAsync(string ids, string beginDate, string endDate, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'ids' is set
@@ -6333,7 +6595,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// Плоская статистика кампаний Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="advertIds">Список ID рекламных кампаний</param>
+        /// <param name="advertIds">Список ID кампаний</param>
         /// <param name="beginDate">Дата начала интервала</param>
         /// <param name="endDate">Дата окончания интервала</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -6348,7 +6610,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// Плоская статистика кампаний Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="advertIds">Список ID рекламных кампаний</param>
+        /// <param name="advertIds">Список ID кампаний</param>
         /// <param name="beginDate">Дата начала интервала</param>
         /// <param name="endDate">Дата окончания интервала</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -6428,7 +6690,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// Плоская статистика кампаний Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="advertIds">Список ID рекламных кампаний</param>
+        /// <param name="advertIds">Список ID кампаний</param>
         /// <param name="beginDate">Дата начала интервала</param>
         /// <param name="endDate">Дата окончания интервала</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -6444,7 +6706,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
         /// Плоская статистика кампаний Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.  Максимальный период в запросе — 31 день.  Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | - -- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
         /// </summary>
         /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="advertIds">Список ID рекламных кампаний</param>
+        /// <param name="advertIds">Список ID кампаний</param>
         /// <param name="beginDate">Дата начала интервала</param>
         /// <param name="endDate">Дата окончания интервала</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
@@ -10076,6 +10338,164 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("PutV0AuctionPlacements", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Управление автобиддером Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты &#x60;cpc&#x60; — за клики.  Для кампаний в статусах &#x60;4&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="v0PutAutobidRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns></returns>
+        public void PutV0Autobid(V0PutAutobidRequest v0PutAutobidRequest, int operationIndex = 0)
+        {
+            PutV0AutobidWithHttpInfo(v0PutAutobidRequest);
+        }
+
+        /// <summary>
+        /// Управление автобиддером Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты &#x60;cpc&#x60; — за клики.  Для кампаний в статусах &#x60;4&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="v0PutAutobidRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        public ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<Object> PutV0AutobidWithHttpInfo(V0PutAutobidRequest v0PutAutobidRequest, int operationIndex = 0)
+        {
+            // verify the required parameter 'v0PutAutobidRequest' is set
+            if (v0PutAutobidRequest == null)
+            {
+                throw new ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException(400, "Missing required parameter 'v0PutAutobidRequest' when calling PromotionApi->PutV0Autobid");
+            }
+
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions localVarRequestOptions = new ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.Data = v0PutAutobidRequest;
+
+            localVarRequestOptions.Operation = "PromotionApi.PutV0Autobid";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<Object>("/api/advert/v0/autobid", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PutV0Autobid", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Управление автобиддером Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты &#x60;cpc&#x60; — за клики.  Для кампаний в статусах &#x60;4&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="v0PutAutobidRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        public async System.Threading.Tasks.Task PutV0AutobidAsync(V0PutAutobidRequest v0PutAutobidRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            await PutV0AutobidWithHttpInfoAsync(v0PutAutobidRequest, operationIndex, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Управление автобиддером Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты &#x60;cpc&#x60; — за клики.  Для кампаний в статусах &#x60;4&#x60;, &#x60;9&#x60; и &#x60;11&#x60;.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | - -- | - -- | - -- | - -- | | 1 сек | 1 запрос | 1 сек | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+        /// </summary>
+        /// <exception cref="ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="v0PutAutobidRequest"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        public async System.Threading.Tasks.Task<ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiResponse<Object>> PutV0AutobidWithHttpInfoAsync(V0PutAutobidRequest v0PutAutobidRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'v0PutAutobidRequest' is set
+            if (v0PutAutobidRequest == null)
+            {
+                throw new ValeryVerkhoturov.WbApiClient.Promotion.Client.ApiException(400, "Missing required parameter 'v0PutAutobidRequest' when calling PromotionApi->PutV0Autobid");
+            }
+
+
+            ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions localVarRequestOptions = new ValeryVerkhoturov.WbApiClient.Promotion.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json",
+                "application/problem+json"
+            };
+
+            var localVarContentType = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = ValeryVerkhoturov.WbApiClient.Promotion.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.Data = v0PutAutobidRequest;
+
+            localVarRequestOptions.Operation = "PromotionApi.PutV0Autobid";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PutAsync<Object>("/api/advert/v0/autobid", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PutV0Autobid", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;

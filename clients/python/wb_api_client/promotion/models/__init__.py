@@ -315,6 +315,13 @@ from wb_api_client.promotion.models.stats_error_errors_inner import (
 )
 from wb_api_client.promotion.models.timestamps import Timestamps
 from wb_api_client.promotion.models.timestamps_v2 import TimestampsV2
+from wb_api_client.promotion.models.v0_autobid_position_range_request import (
+    V0AutobidPositionRangeRequest,
+)
+from wb_api_client.promotion.models.v0_autobid_position_range_response import (
+    V0AutobidPositionRangeResponse,
+)
+from wb_api_client.promotion.models.v0_autobid_setting import V0AutobidSetting
 from wb_api_client.promotion.models.v0_bid_recommendation_base import (
     V0BidRecommendationBase,
 )
@@ -358,6 +365,7 @@ from wb_api_client.promotion.models.v0_delete_norm_query_bids_request import (
 from wb_api_client.promotion.models.v0_delete_norm_query_bids_request_item import (
     V0DeleteNormQueryBidsRequestItem,
 )
+from wb_api_client.promotion.models.v0_get_autobid_response import V0GetAutobidResponse
 from wb_api_client.promotion.models.v0_get_daily_limits_response import (
     V0GetDailyLimitsResponse,
 )
@@ -418,6 +426,8 @@ from wb_api_client.promotion.models.v0_get_norm_query_stats_response import (
 from wb_api_client.promotion.models.v0_positions_range import V0PositionsRange
 from wb_api_client.promotion.models.v0_positions_response import V0PositionsResponse
 from wb_api_client.promotion.models.v0_positions_row import V0PositionsRow
+from wb_api_client.promotion.models.v0_put_autobid_request import V0PutAutobidRequest
+from wb_api_client.promotion.models.v0_put_autobid_setting import V0PutAutobidSetting
 from wb_api_client.promotion.models.v0_put_daily_limits_advert_result import (
     V0PutDailyLimitsAdvertResult,
 )

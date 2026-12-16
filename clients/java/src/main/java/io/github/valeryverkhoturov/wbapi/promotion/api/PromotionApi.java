@@ -56,6 +56,7 @@ import io.github.valeryverkhoturov.wbapi.promotion.model.PostV2SupplierNmsRespon
 import io.github.valeryverkhoturov.wbapi.promotion.model.PutV0AuctionPlacementsRequest;
 import io.github.valeryverkhoturov.wbapi.promotion.model.ResponseWithReturn;
 import io.github.valeryverkhoturov.wbapi.promotion.model.V0DeleteNormQueryBidsRequest;
+import io.github.valeryverkhoturov.wbapi.promotion.model.V0GetAutobidResponse;
 import io.github.valeryverkhoturov.wbapi.promotion.model.V0GetDailyLimitsResponse;
 import io.github.valeryverkhoturov.wbapi.promotion.model.V0GetNormQueryBidsRequest;
 import io.github.valeryverkhoturov.wbapi.promotion.model.V0GetNormQueryBidsResponse;
@@ -66,6 +67,7 @@ import io.github.valeryverkhoturov.wbapi.promotion.model.V0GetNormQueryMinusResp
 import io.github.valeryverkhoturov.wbapi.promotion.model.V0GetNormQueryStatsRequest;
 import io.github.valeryverkhoturov.wbapi.promotion.model.V0GetNormQueryStatsResponse;
 import io.github.valeryverkhoturov.wbapi.promotion.model.V0PositionsResponse;
+import io.github.valeryverkhoturov.wbapi.promotion.model.V0PutAutobidRequest;
 import io.github.valeryverkhoturov.wbapi.promotion.model.V0PutDailyLimitsRequest;
 import io.github.valeryverkhoturov.wbapi.promotion.model.V0PutDailyLimitsResponse;
 import io.github.valeryverkhoturov.wbapi.promotion.model.V0SetMinusNormQueryRequest;
@@ -305,6 +307,196 @@ public class PromotionApi {
     okhttp3.Call localVarCall =
         deleteV0NormqueryBidsValidateBeforeCall(v0DeleteNormQueryBidsRequest, _callback);
     localVarApiClient.executeAsync(localVarCall, _callback);
+    return localVarCall;
+  }
+
+  /**
+   * Build call for getV0Autobid
+   *
+   * @param advertIds ID кампаний (required)
+   * @param _callback Callback for upload/download progress
+   * @return Call to execute
+   * @throws ApiException If fail to serialize the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call getV0AutobidCall(String advertIds, final ApiCallback _callback)
+      throws ApiException {
+    String basePath = null;
+    // Operation Servers
+    String[] localBasePaths = new String[] {"https://advert-api.wildberries.ru"};
+
+    // Determine Base Path to Use
+    if (localCustomBaseUrl != null) {
+      basePath = localCustomBaseUrl;
+    } else if (localBasePaths.length > 0) {
+      basePath = localBasePaths[localHostIndex];
+    } else {
+      basePath = null;
+    }
+
+    Object localVarPostBody = null;
+
+    // create path and map variables
+    String localVarPath = "/api/advert/v0/autobid";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    if (advertIds != null) {
+      localVarQueryParams.addAll(localVarApiClient.parameterToPair("advertIds", advertIds));
+    }
+
+    final String[] localVarAccepts = {"application/json", "application/problem+json"};
+    final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+    if (localVarAccept != null) {
+      localVarHeaderParams.put("Accept", localVarAccept);
+    }
+
+    final String[] localVarContentTypes = {};
+    final String localVarContentType =
+        localVarApiClient.selectHeaderContentType(localVarContentTypes);
+    if (localVarContentType != null) {
+      localVarHeaderParams.put("Content-Type", localVarContentType);
+    }
+
+    String[] localVarAuthNames = new String[] {"BearerAuth"};
+    return localVarApiClient.buildCall(
+        basePath,
+        localVarPath,
+        "GET",
+        localVarQueryParams,
+        localVarCollectionQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAuthNames,
+        _callback);
+  }
+
+  @SuppressWarnings("rawtypes")
+  private okhttp3.Call getV0AutobidValidateBeforeCall(String advertIds, final ApiCallback _callback)
+      throws ApiException {
+    // verify the required parameter 'advertIds' is set
+    if (advertIds == null) {
+      throw new ApiException(
+          "Missing the required parameter 'advertIds' when calling getV0Autobid(Async)");
+    }
+
+    return getV0AutobidCall(advertIds, _callback);
+  }
+
+  /**
+   * Получить настройки автобиддера Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает настройки автобиддера по ID кампаний с оплатой за клики — &#x60;cpc&#x60;.
+   * Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в
+   * поисковой выдаче. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * сек | 5 запросов | 200 мс | 1 запрос | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+   *
+   * @param advertIds ID кампаний (required)
+   * @return V0GetAutobidResponse
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public V0GetAutobidResponse getV0Autobid(String advertIds) throws ApiException {
+    ApiResponse<V0GetAutobidResponse> localVarResp = getV0AutobidWithHttpInfo(advertIds);
+    return localVarResp.getData();
+  }
+
+  /**
+   * Получить настройки автобиддера Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает настройки автобиддера по ID кампаний с оплатой за клики — &#x60;cpc&#x60;.
+   * Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в
+   * поисковой выдаче. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * сек | 5 запросов | 200 мс | 1 запрос | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+   *
+   * @param advertIds ID кампаний (required)
+   * @return ApiResponse&lt;V0GetAutobidResponse&gt;
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<V0GetAutobidResponse> getV0AutobidWithHttpInfo(String advertIds)
+      throws ApiException {
+    okhttp3.Call localVarCall = getV0AutobidValidateBeforeCall(advertIds, null);
+    Type localVarReturnType = new TypeToken<V0GetAutobidResponse>() {}.getType();
+    return localVarApiClient.execute(localVarCall, localVarReturnType);
+  }
+
+  /**
+   * Получить настройки автобиддера (asynchronously) Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает настройки автобиддера по ID кампаний с оплатой за клики — &#x60;cpc&#x60;.
+   * Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в
+   * поисковой выдаче. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * сек | 5 запросов | 200 мс | 1 запрос | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v0-autobid
+   *
+   * @param advertIds ID кампаний (required)
+   * @param _callback The callback to be executed when the API call finishes
+   * @return The request call
+   * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call getV0AutobidAsync(
+      String advertIds, final ApiCallback<V0GetAutobidResponse> _callback) throws ApiException {
+
+    okhttp3.Call localVarCall = getV0AutobidValidateBeforeCall(advertIds, _callback);
+    Type localVarReturnType = new TypeToken<V0GetAutobidResponse>() {}.getType();
+    localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     return localVarCall;
   }
 
@@ -4409,6 +4601,7 @@ public class PromotionApi {
    * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
    * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
    * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
@@ -4536,6 +4729,7 @@ public class PromotionApi {
    * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
    * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
    * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
@@ -4579,6 +4773,7 @@ public class PromotionApi {
    * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
    * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
    * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
@@ -4623,6 +4818,7 @@ public class PromotionApi {
    * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
    * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
    * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
@@ -4661,7 +4857,10 @@ public class PromotionApi {
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public okhttp3.Call getV3FullstatsCall(
       String ids, String beginDate, String endDate, final ApiCallback _callback)
       throws ApiException {
@@ -4729,6 +4928,7 @@ public class PromotionApi {
         _callback);
   }
 
+  @Deprecated
   @SuppressWarnings("rawtypes")
   private okhttp3.Call getV3FullstatsValidateBeforeCall(
       String ids, String beginDate, String endDate, final ApiCallback _callback)
@@ -4755,9 +4955,8 @@ public class PromotionApi {
   }
 
   /**
-   * Статистика кампаний Метод формирует статистику для кампаний независимо от типа. Максимальный
-   * период в запросе — 31 день. Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и
-   * &#x60;11&#x60;. [Лимит
+   * Статистика кампаний Метод будет отключен [8
+   * февраля](https://dev.wildberries.ru/release-notes?id&#x3D;624). [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | ---
    * | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3
@@ -4781,7 +4980,10 @@ public class PromotionApi {
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public List<FullStatsItem> getV3Fullstats(String ids, String beginDate, String endDate)
       throws ApiException {
     ApiResponse<List<FullStatsItem>> localVarResp =
@@ -4790,9 +4992,8 @@ public class PromotionApi {
   }
 
   /**
-   * Статистика кампаний Метод формирует статистику для кампаний независимо от типа. Максимальный
-   * период в запросе — 31 день. Для кампаний в статусах &#x60;7&#x60;, &#x60;9&#x60; и
-   * &#x60;11&#x60;. [Лимит
+   * Статистика кампаний Метод будет отключен [8
+   * февраля](https://dev.wildberries.ru/release-notes?id&#x3D;624). [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | ---
    * | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3
@@ -4816,7 +5017,10 @@ public class PromotionApi {
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public ApiResponse<List<FullStatsItem>> getV3FullstatsWithHttpInfo(
       String ids, String beginDate, String endDate) throws ApiException {
     okhttp3.Call localVarCall = getV3FullstatsValidateBeforeCall(ids, beginDate, endDate, null);
@@ -4825,9 +5029,8 @@ public class PromotionApi {
   }
 
   /**
-   * Статистика кампаний (asynchronously) Метод формирует статистику для кампаний независимо от
-   * типа. Максимальный период в запросе — 31 день. Для кампаний в статусах &#x60;7&#x60;,
-   * &#x60;9&#x60; и &#x60;11&#x60;. [Лимит
+   * Статистика кампаний (asynchronously) Метод будет отключен [8
+   * февраля](https://dev.wildberries.ru/release-notes?id&#x3D;624). [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | ---
    * | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3
@@ -4851,7 +5054,10 @@ public class PromotionApi {
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public okhttp3.Call getV3FullstatsAsync(
       String ids,
       String beginDate,
@@ -4869,7 +5075,7 @@ public class PromotionApi {
   /**
    * Build call for getV4Fullstats
    *
-   * @param advertIds Список ID рекламных кампаний (required)
+   * @param advertIds Список ID кампаний (required)
    * @param beginDate Дата начала интервала (required)
    * @param endDate Дата окончания интервала (required)
    * @param _callback Callback for upload/download progress
@@ -4991,7 +5197,7 @@ public class PromotionApi {
    * Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
    *
-   * @param advertIds Список ID рекламных кампаний (required)
+   * @param advertIds Список ID кампаний (required)
    * @param beginDate Дата начала интервала (required)
    * @param endDate Дата окончания интервала (required)
    * @return V4FullStatsResponse
@@ -5027,7 +5233,7 @@ public class PromotionApi {
    * Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
    *
-   * @param advertIds Список ID рекламных кампаний (required)
+   * @param advertIds Список ID кампаний (required)
    * @param beginDate Дата начала интервала (required)
    * @param endDate Дата окончания интервала (required)
    * @return ApiResponse&lt;V4FullStatsResponse&gt;
@@ -5064,7 +5270,7 @@ public class PromotionApi {
    * Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/get-api-advert-v4-fullstats
    *
-   * @param advertIds Список ID рекламных кампаний (required)
+   * @param advertIds Список ID кампаний (required)
    * @param beginDate Дата начала интервала (required)
    * @param endDate Дата окончания интервала (required)
    * @param _callback The callback to be executed when the API call finishes
@@ -9464,6 +9670,192 @@ public class PromotionApi {
 
     okhttp3.Call localVarCall =
         putV0AuctionPlacementsValidateBeforeCall(putV0AuctionPlacementsRequest, _callback);
+    localVarApiClient.executeAsync(localVarCall, _callback);
+    return localVarCall;
+  }
+
+  /**
+   * Build call for putV0Autobid
+   *
+   * @param v0PutAutobidRequest (required)
+   * @param _callback Callback for upload/download progress
+   * @return Call to execute
+   * @throws ApiException If fail to serialize the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call putV0AutobidCall(
+      V0PutAutobidRequest v0PutAutobidRequest, final ApiCallback _callback) throws ApiException {
+    String basePath = null;
+    // Operation Servers
+    String[] localBasePaths = new String[] {"https://advert-api.wildberries.ru"};
+
+    // Determine Base Path to Use
+    if (localCustomBaseUrl != null) {
+      basePath = localCustomBaseUrl;
+    } else if (localBasePaths.length > 0) {
+      basePath = localBasePaths[localHostIndex];
+    } else {
+      basePath = null;
+    }
+
+    Object localVarPostBody = v0PutAutobidRequest;
+
+    // create path and map variables
+    String localVarPath = "/api/advert/v0/autobid";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    final String[] localVarAccepts = {"application/json", "application/problem+json"};
+    final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+    if (localVarAccept != null) {
+      localVarHeaderParams.put("Accept", localVarAccept);
+    }
+
+    final String[] localVarContentTypes = {"application/json"};
+    final String localVarContentType =
+        localVarApiClient.selectHeaderContentType(localVarContentTypes);
+    if (localVarContentType != null) {
+      localVarHeaderParams.put("Content-Type", localVarContentType);
+    }
+
+    String[] localVarAuthNames = new String[] {"BearerAuth"};
+    return localVarApiClient.buildCall(
+        basePath,
+        localVarPath,
+        "PUT",
+        localVarQueryParams,
+        localVarCollectionQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAuthNames,
+        _callback);
+  }
+
+  @SuppressWarnings("rawtypes")
+  private okhttp3.Call putV0AutobidValidateBeforeCall(
+      V0PutAutobidRequest v0PutAutobidRequest, final ApiCallback _callback) throws ApiException {
+    // verify the required parameter 'v0PutAutobidRequest' is set
+    if (v0PutAutobidRequest == null) {
+      throw new ApiException(
+          "Missing the required parameter 'v0PutAutobidRequest' when calling putV0Autobid(Async)");
+    }
+
+    return putV0AutobidCall(v0PutAutobidRequest, _callback);
+  }
+
+  /**
+   * Управление автобиддером Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты
+   * &#x60;cpc&#x60; — за клики. Для кампаний в статусах &#x60;4&#x60;, &#x60;9&#x60; и
+   * &#x60;11&#x60;. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала
+   * выбранные позиции в поисковой выдаче. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * сек | 1 запрос | 1 сек | 1 запрос | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+   *
+   * @param v0PutAutobidRequest (required)
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public void putV0Autobid(V0PutAutobidRequest v0PutAutobidRequest) throws ApiException {
+    putV0AutobidWithHttpInfo(v0PutAutobidRequest);
+  }
+
+  /**
+   * Управление автобиддером Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты
+   * &#x60;cpc&#x60; — за клики. Для кампаний в статусах &#x60;4&#x60;, &#x60;9&#x60; и
+   * &#x60;11&#x60;. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала
+   * выбранные позиции в поисковой выдаче. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * сек | 1 запрос | 1 сек | 1 запрос | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+   *
+   * @param v0PutAutobidRequest (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<Void> putV0AutobidWithHttpInfo(V0PutAutobidRequest v0PutAutobidRequest)
+      throws ApiException {
+    okhttp3.Call localVarCall = putV0AutobidValidateBeforeCall(v0PutAutobidRequest, null);
+    return localVarApiClient.execute(localVarCall);
+  }
+
+  /**
+   * Управление автобиддером (asynchronously) Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты
+   * &#x60;cpc&#x60; — за клики. Для кампаний в статусах &#x60;4&#x60;, &#x60;9&#x60; и
+   * &#x60;11&#x60;. Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала
+   * выбранные позиции в поисковой выдаче. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * сек | 1 запрос | 1 сек | 1 запрос | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/put-api-advert-v0-autobid
+   *
+   * @param v0PutAutobidRequest (required)
+   * @param _callback The callback to be executed when the API call finishes
+   * @return The request call
+   * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 400 </td><td> Неправильный запрос </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call putV0AutobidAsync(
+      V0PutAutobidRequest v0PutAutobidRequest, final ApiCallback<Void> _callback)
+      throws ApiException {
+
+    okhttp3.Call localVarCall = putV0AutobidValidateBeforeCall(v0PutAutobidRequest, _callback);
     localVarApiClient.executeAsync(localVarCall, _callback);
     return localVarCall;
   }

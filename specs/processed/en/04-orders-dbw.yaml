@@ -508,8 +508,6 @@ paths:
                   $ref: '#/components/examples/IncorrectRequestBatch'
         '401':
           $ref: '#/components/responses/401'
-        '402':
-          $ref: '#/components/responses/402'
         '403':
           description: Access denied
           content:
@@ -949,8 +947,6 @@ paths:
                   $ref: '#/components/examples/IncorrectRequestBatch'
         '401':
           $ref: '#/components/responses/401'
-        '402':
-          $ref: '#/components/responses/402'
         '403':
           description: Access denied
           content:
@@ -1639,13 +1635,13 @@ components:
         message: ''
     AccessDeniedBatch:
       value:
-        detail: {}
+        detail: ''
         origin: dbw-public-api
         requestId: f1787bd2d1fdс35d6f537316514у4a05
         title: AccessDenied
     IncorrectRequestBatch:
       value:
-        detail: {}
+        detail: ''
         origin: dbw-public-api
         requestId: f1787bd2d1fdс35d6f537316514у4a05
         title: IncorrectRequest

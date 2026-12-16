@@ -39,7 +39,7 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <param name="warehouseId">ID склада.</param>
         /// <param name="warehouseName">Название склада.</param>
         /// <param name="regionName">Регион отгрузки.</param>
-        /// <param name="quantity">Количество товара на складе, доступное клиентам для добавления в корзину.</param>
+        /// <param name="quantity">Количество товара на складе, доступное покупателям для добавления в корзину.</param>
         public InventorySellerResponseItemsInner(long nmId = default(long), long chrtId = default(long), long warehouseId = default(long), string warehouseName = default(string), string regionName = default(string), long quantity = default(long))
         {
             this.NmId = nmId;
@@ -101,9 +101,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public string RegionName { get; set; }
 
         /// <summary>
-        /// Количество товара на складе, доступное клиентам для добавления в корзину
+        /// Количество товара на складе, доступное покупателям для добавления в корзину
         /// </summary>
-        /// <value>Количество товара на складе, доступное клиентам для добавления в корзину</value>
+        /// <value>Количество товара на складе, доступное покупателям для добавления в корзину</value>
         /*
         <example>43</example>
         */

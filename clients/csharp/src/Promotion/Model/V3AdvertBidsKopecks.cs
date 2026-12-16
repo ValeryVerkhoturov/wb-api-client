@@ -41,7 +41,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         /// Initializes a new instance of the <see cref="V3AdvertBidsKopecks" /> class.
         /// </summary>
         /// <param name="type">type.</param>
-        /// <param name="value">Ставка.</param>
+        /// <param name="value">Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).</param>
         public V3AdvertBidsKopecks(V3Placements? type = default(V3Placements?), long value = default(long))
         {
             this.Type = type;
@@ -49,9 +49,9 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         }
 
         /// <summary>
-        /// Ставка
+        /// Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
         /// </summary>
-        /// <value>Ставка</value>
+        /// <value>Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)</value>
         [DataMember(Name = "value", EmitDefaultValue = false)]
         public long Value { get; set; }
 

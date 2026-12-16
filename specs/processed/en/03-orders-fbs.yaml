@@ -3086,6 +3086,8 @@ paths:
               examples:
                 WaybillUUIDConflict:
                   $ref: '#/components/examples/WaybillUUIDConflict'
+                NoOrders:
+                  $ref: '#/components/examples/NoOrders'
         '429':
           $ref: '#/components/responses/429'
       x-tagKey: fbsSupplies
@@ -3339,6 +3341,10 @@ paths:
                   $ref: '#/components/examples/FulfillmentSupplyBoxesRequired'
                 SupplyDispatchRequired:
                   $ref: '#/components/examples/SupplyDispatchRequired'
+                SupplyNeedBoxes:
+                  $ref: '#/components/examples/SupplyNeedBoxes'
+                WaybillRequired:
+                  $ref: '#/components/examples/WaybillRequired'
         '429':
           $ref: '#/components/responses/429'
       x-tagKey: fbsSupplies
@@ -3526,10 +3532,10 @@ paths:
       - OrdersFbs
       summary: Add Shipping Units to the Supply
       description: |-
-        Adds the required number of shipping units to the supply.
+        Adds the required number of shipping [units](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx) to the [supply](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId). One shipping unit can contain only one order.
 
         You should add shipping units only to supplies dispatched to the pickup points.
-        You can add shipping units to an open supply only. One shipping unit can contain several orders. For example, if a supply has 10 orders, distribute them into boxes: the system will allow creating no more than 5 shipping units. For 20 orders — no more than 10 shipping units, for 100 — no more than 50.
+        You can add shipping units to an open supply only.
 
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for **FBS assembly orders, supplies, passes and auto-return settings** methods:
         | Period | Limit | Interval | Burst |
@@ -4440,10 +4446,25 @@ components:
       value:
         code: WaybillUUIDConflict
         message: Waybill UUID is already used
+    NoOrders:
+      description: Add orders to the supply
+      value:
+        code: '409'
+        message: There are no orders in the supply
     SupplyDispatchRequired:
       value:
         code: SupplyShippingRequired
         message: Specify shipping point, type and date to close the supply
+    SupplyNeedBoxes:
+      description: Add shipping units for the supply to the pickup point
+      value:
+        code: SupplyNeedBoxes
+        message: The pickup point won't accept the delivery without the cargo
+    WaybillRequired:
+      description: The supply is delivered by a transport company, the required waybill ID is not added or failed the validation
+      value:
+        code: WaybillRequired
+        message: Specify the waybill
     AccessDenied:
       value:
         code: AccessDenied
@@ -5867,13 +5888,12 @@ components:
     UpdateSupplyShippingMethod:
       type: object
       required:
-      - shippingDt
       - shippingPointId
       - shippingType
       - supplyId
       properties:
         shippingDt:
-          description: Planned supply dispatch date, format `YYYY-MM-DD`
+          description: Planned supply dispatch date, format `YYYY-MM-DD`. Required for orders for small-sized items ("cargoType":1) and dimensional cargo+ ("cargoType":3)
           type: string
           example: '2026-08-31'
         shippingPointId:

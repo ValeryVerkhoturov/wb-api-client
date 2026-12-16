@@ -39,9 +39,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <param name="warehouseId">[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
         /// <param name="warehouseName">[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
         /// <param name="regionName">[Страна отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
-        /// <param name="quantity">Количество товара на складе, доступное клиентам для добавления в корзину.</param>
-        /// <param name="inWayToClient">В пути к клиенту.</param>
-        /// <param name="inWayFromClient">В пути от клиента.</param>
+        /// <param name="quantity">Количество товара на складе, доступное покупателям для добавления в корзину.</param>
+        /// <param name="inWayToClient">В пути к покупателю.</param>
+        /// <param name="inWayFromClient">В пути от покупателя.</param>
         public InventoryWbResponseItemsInner(long nmId = default(long), long chrtId = default(long), long warehouseId = default(long), string warehouseName = default(string), string regionName = default(string), long quantity = default(long), long inWayToClient = default(long), long inWayFromClient = default(long))
         {
             this.NmId = nmId;
@@ -105,9 +105,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public string RegionName { get; set; }
 
         /// <summary>
-        /// Количество товара на складе, доступное клиентам для добавления в корзину
+        /// Количество товара на складе, доступное покупателям для добавления в корзину
         /// </summary>
-        /// <value>Количество товара на складе, доступное клиентам для добавления в корзину</value>
+        /// <value>Количество товара на складе, доступное покупателям для добавления в корзину</value>
         /*
         <example>43</example>
         */
@@ -115,9 +115,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public long Quantity { get; set; }
 
         /// <summary>
-        /// В пути к клиенту
+        /// В пути к покупателю
         /// </summary>
-        /// <value>В пути к клиенту</value>
+        /// <value>В пути к покупателю</value>
         /*
         <example>14</example>
         */
@@ -125,9 +125,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public long InWayToClient { get; set; }
 
         /// <summary>
-        /// В пути от клиента
+        /// В пути от покупателя
         /// </summary>
-        /// <value>В пути от клиента</value>
+        /// <value>В пути от покупателя</value>
         /*
         <example>11</example>
         */

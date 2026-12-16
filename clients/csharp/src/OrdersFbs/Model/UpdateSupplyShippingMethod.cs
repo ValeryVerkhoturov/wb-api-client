@@ -69,18 +69,12 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateSupplyShippingMethod" /> class.
         /// </summary>
-        /// <param name="shippingDt">Планируемая дата отгрузки поставки, формат &#x60;YYYY-MM-DD&#x60; (required).</param>
+        /// <param name="shippingDt">Планируемая дата отгрузки поставки, формат &#x60;YYYY-MM-DD&#x60;. Обязательно для заказов МГТ (\&quot;cargoType\&quot;:1) и КГТ+ (\&quot;cargoType\&quot;:3).</param>
         /// <param name="shippingPointId">ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints) (required).</param>
         /// <param name="shippingType">Способ доставки до пункта отгрузки:   - &#x60;selfShipping&#x60; — доставка силами продавца   - &#x60;transportCompany&#x60; — доставка через транспортную компанию. Для этого способа обязательно [укажите ID ЭТрН](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) — электронной транспортной накладной — в поле &#x60;waybillUuid&#x60;  (required).</param>
         /// <param name="supplyId">ID поставки (required).</param>
         public UpdateSupplyShippingMethod(string shippingDt = default(string), long shippingPointId = default(long), ShippingTypeEnum shippingType = default(ShippingTypeEnum), string supplyId = default(string))
         {
-            // to ensure "shippingDt" is required (not null)
-            if (shippingDt == null)
-            {
-                throw new ArgumentNullException("shippingDt is a required property for UpdateSupplyShippingMethod and cannot be null");
-            }
-            this.ShippingDt = shippingDt;
             this.ShippingPointId = shippingPointId;
             this.ShippingType = shippingType;
             // to ensure "supplyId" is required (not null)
@@ -89,16 +83,17 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
                 throw new ArgumentNullException("supplyId is a required property for UpdateSupplyShippingMethod and cannot be null");
             }
             this.SupplyId = supplyId;
+            this.ShippingDt = shippingDt;
         }
 
         /// <summary>
-        /// Планируемая дата отгрузки поставки, формат &#x60;YYYY-MM-DD&#x60;
+        /// Планируемая дата отгрузки поставки, формат &#x60;YYYY-MM-DD&#x60;. Обязательно для заказов МГТ (\&quot;cargoType\&quot;:1) и КГТ+ (\&quot;cargoType\&quot;:3)
         /// </summary>
-        /// <value>Планируемая дата отгрузки поставки, формат &#x60;YYYY-MM-DD&#x60;</value>
+        /// <value>Планируемая дата отгрузки поставки, формат &#x60;YYYY-MM-DD&#x60;. Обязательно для заказов МГТ (\&quot;cargoType\&quot;:1) и КГТ+ (\&quot;cargoType\&quot;:3)</value>
         /*
         <example>2026-08-31</example>
         */
-        [DataMember(Name = "shippingDt", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "shippingDt", EmitDefaultValue = false)]
         public string ShippingDt { get; set; }
 
         /// <summary>

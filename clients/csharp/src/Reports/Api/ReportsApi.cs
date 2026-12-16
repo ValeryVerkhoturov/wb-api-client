@@ -294,9 +294,10 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Api
         /// <param name="status">Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный  (optional, default to archive)</param>
         /// <param name="limit">Количество возвратов в ответе (optional, default to 1000)</param>
         /// <param name="offset">Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)</param>
+        /// <param name="locale">Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке  (optional, default to &quot;ru&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ItemReturns200Response</returns>
-        ItemReturns200Response GetV1ItemReturns(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ItemReturns200Response GetV1ItemReturns(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), string? locale = default(string?), int operationIndex = 0);
 
         /// <summary>
         /// Получить отчёт
@@ -310,9 +311,10 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Api
         /// <param name="status">Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный  (optional, default to archive)</param>
         /// <param name="limit">Количество возвратов в ответе (optional, default to 1000)</param>
         /// <param name="offset">Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)</param>
+        /// <param name="locale">Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке  (optional, default to &quot;ru&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ItemReturns200Response</returns>
-        ApiResponse<ItemReturns200Response> GetV1ItemReturnsWithHttpInfo(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0);
+        ApiResponse<ItemReturns200Response> GetV1ItemReturnsWithHttpInfo(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), string? locale = default(string?), int operationIndex = 0);
         /// <summary>
         /// Удержания за занижение габаритов упаковки
         /// </summary>
@@ -901,10 +903,11 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Api
         /// <param name="status">Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный  (optional, default to archive)</param>
         /// <param name="limit">Количество возвратов в ответе (optional, default to 1000)</param>
         /// <param name="offset">Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)</param>
+        /// <param name="locale">Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке  (optional, default to &quot;ru&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ItemReturns200Response</returns>
-        System.Threading.Tasks.Task<ItemReturns200Response> GetV1ItemReturnsAsync(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ItemReturns200Response> GetV1ItemReturnsAsync(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), string? locale = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Получить отчёт
@@ -918,10 +921,11 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Api
         /// <param name="status">Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный  (optional, default to archive)</param>
         /// <param name="limit">Количество возвратов в ответе (optional, default to 1000)</param>
         /// <param name="offset">Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)</param>
+        /// <param name="locale">Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке  (optional, default to &quot;ru&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ItemReturns200Response)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ItemReturns200Response>> GetV1ItemReturnsWithHttpInfoAsync(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ItemReturns200Response>> GetV1ItemReturnsWithHttpInfoAsync(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), string? locale = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Удержания за занижение габаритов упаковки
         /// </summary>
@@ -3118,11 +3122,12 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Api
         /// <param name="status">Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный  (optional, default to archive)</param>
         /// <param name="limit">Количество возвратов в ответе (optional, default to 1000)</param>
         /// <param name="offset">Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)</param>
+        /// <param name="locale">Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке  (optional, default to &quot;ru&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ItemReturns200Response</returns>
-        public ItemReturns200Response GetV1ItemReturns(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ItemReturns200Response GetV1ItemReturns(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), string? locale = default(string?), int operationIndex = 0)
         {
-            ValeryVerkhoturov.WbApiClient.Reports.Client.ApiResponse<ItemReturns200Response> localVarResponse = GetV1ItemReturnsWithHttpInfo(dateFrom, dateTo, status, limit, offset);
+            ValeryVerkhoturov.WbApiClient.Reports.Client.ApiResponse<ItemReturns200Response> localVarResponse = GetV1ItemReturnsWithHttpInfo(dateFrom, dateTo, status, limit, offset, locale);
             return localVarResponse.Data;
         }
 
@@ -3135,9 +3140,10 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Api
         /// <param name="status">Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный  (optional, default to archive)</param>
         /// <param name="limit">Количество возвратов в ответе (optional, default to 1000)</param>
         /// <param name="offset">Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)</param>
+        /// <param name="locale">Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке  (optional, default to &quot;ru&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ItemReturns200Response</returns>
-        public ValeryVerkhoturov.WbApiClient.Reports.Client.ApiResponse<ItemReturns200Response> GetV1ItemReturnsWithHttpInfo(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0)
+        public ValeryVerkhoturov.WbApiClient.Reports.Client.ApiResponse<ItemReturns200Response> GetV1ItemReturnsWithHttpInfo(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), string? locale = default(string?), int operationIndex = 0)
         {
             // verify the required parameter 'dateFrom' is set
             if (dateFrom == null)
@@ -3187,6 +3193,10 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Api
             if (offset != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Reports.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+            if (locale != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Reports.Client.ClientUtils.ParameterToMultiMap("", "locale", locale));
             }
 
             localVarRequestOptions.Operation = "ReportsApi.GetV1ItemReturns";
@@ -3222,12 +3232,13 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Api
         /// <param name="status">Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный  (optional, default to archive)</param>
         /// <param name="limit">Количество возвратов в ответе (optional, default to 1000)</param>
         /// <param name="offset">Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)</param>
+        /// <param name="locale">Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке  (optional, default to &quot;ru&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ItemReturns200Response</returns>
-        public async System.Threading.Tasks.Task<ItemReturns200Response> GetV1ItemReturnsAsync(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ItemReturns200Response> GetV1ItemReturnsAsync(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), string? locale = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            ValeryVerkhoturov.WbApiClient.Reports.Client.ApiResponse<ItemReturns200Response> localVarResponse = await GetV1ItemReturnsWithHttpInfoAsync(dateFrom, dateTo, status, limit, offset, operationIndex, cancellationToken).ConfigureAwait(false);
+            ValeryVerkhoturov.WbApiClient.Reports.Client.ApiResponse<ItemReturns200Response> localVarResponse = await GetV1ItemReturnsWithHttpInfoAsync(dateFrom, dateTo, status, limit, offset, locale, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3240,10 +3251,11 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Api
         /// <param name="status">Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный  (optional, default to archive)</param>
         /// <param name="limit">Количество возвратов в ответе (optional, default to 1000)</param>
         /// <param name="offset">Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)</param>
+        /// <param name="locale">Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке  (optional, default to &quot;ru&quot;)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ItemReturns200Response)</returns>
-        public async System.Threading.Tasks.Task<ValeryVerkhoturov.WbApiClient.Reports.Client.ApiResponse<ItemReturns200Response>> GetV1ItemReturnsWithHttpInfoAsync(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ValeryVerkhoturov.WbApiClient.Reports.Client.ApiResponse<ItemReturns200Response>> GetV1ItemReturnsWithHttpInfoAsync(string dateFrom, string dateTo, string? status = default(string?), int? limit = default(int?), int? offset = default(int?), string? locale = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'dateFrom' is set
             if (dateFrom == null)
@@ -3294,6 +3306,10 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Api
             if (offset != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Reports.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+            if (locale != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ValeryVerkhoturov.WbApiClient.Reports.Client.ClientUtils.ParameterToMultiMap("", "locale", locale));
             }
 
             localVarRequestOptions.Operation = "ReportsApi.GetV1ItemReturns";

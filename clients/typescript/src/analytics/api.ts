@@ -1557,7 +1557,7 @@ export interface InventorySellerResponseItemsInner {
    */
   regionName?: string;
   /**
-   * Количество товара на складе, доступное клиентам для добавления в корзину
+   * Количество товара на складе, доступное покупателям для добавления в корзину
    * @type {number}
    * @memberof InventorySellerResponseItemsInner
    */
@@ -1613,19 +1613,19 @@ export interface InventoryWbResponseItemsInner {
    */
   regionName?: string;
   /**
-   * Количество товара на складе, доступное клиентам для добавления в корзину
+   * Количество товара на складе, доступное покупателям для добавления в корзину
    * @type {number}
    * @memberof InventoryWbResponseItemsInner
    */
   quantity?: number;
   /**
-   * В пути к клиенту
+   * В пути к покупателю
    * @type {number}
    * @memberof InventoryWbResponseItemsInner
    */
   inWayToClient?: number;
   /**
-   * В пути от клиента
+   * В пути от покупателя
    * @type {number}
    * @memberof InventoryWbResponseItemsInner
    */
@@ -1686,7 +1686,7 @@ export interface Item {
    */
   productRating?: number;
   /**
-   * Оценка пользователей
+   * Оценка покупателей
    * @type {number}
    * @memberof Item
    */
@@ -2231,7 +2231,7 @@ export interface ItemsResponseProductsInnerProduct {
    */
   productRating?: number;
   /**
-   * Оценка пользователей
+   * Оценка покупателей
    * @type {number}
    * @memberof ItemsResponseProductsInnerProduct
    */
@@ -4980,13 +4980,13 @@ export interface TableCommonMetrics {
    */
   avgStockTurnover?: TableCommonMetricsAvgStockTurnover;
   /**
-   * В пути к клиенту, шт.
+   * В пути к покупателю, шт.
    * @type {number}
    * @memberof TableCommonMetrics
    */
   toClientCount?: number;
   /**
-   * В пути от клиента, шт.
+   * В пути от покупателя, шт.
    * @type {number}
    * @memberof TableCommonMetrics
    */
@@ -5263,13 +5263,13 @@ export interface TableDispatchOfficeMetrics {
    */
   saleRate?: TableCommonMetricsSaleRate;
   /**
-   * В пути к клиенту, шт.
+   * В пути к покупателю, шт.
    * @type {number}
    * @memberof TableDispatchOfficeMetrics
    */
   toClientCount?: number;
   /**
-   * В пути от клиента, шт.
+   * В пути от покупателя, шт.
    * @type {number}
    * @memberof TableDispatchOfficeMetrics
    */
@@ -5345,7 +5345,7 @@ export interface TableDispatchOfficeResponse {
   currency?: string;
 }
 /**
- * Сортировка по полю:   - `ordersCount` — Заказы, шт.   - `ordersSum` — Заказы, сумма   - `avgOrders` — Среднее количество заказов в день   - `buyoutCount` — Выкупы, шт.   - `buyoutSum` — Выкупы, сумма   - `buyoutPercent` — Процент выкупа   - `stockCount` — Остатки на текущий день, шт.   - `stockSum` — Стоимость остатков на текущий день   - `saleRate` — Оборачиваемость текущих остатков   - `avgStockTurnover` — Оборачиваемость средних остатков   - `toClientCount` — В пути к клиенту, шт.   - `fromClientCount` — В пути от клиента, шт.   - `minPrice` — Минимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба)   - `maxPrice` — Максимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба)   - `officeMissingTime` — Время отсутствия товара на складе   - `lostOrdersCount` — Упущенные заказы, шт.   - `lostOrdersSum` — Упущенные заказы, сумма   - `lostBuyoutsCount` — Упущенные выкупы, шт.   - `lostBuyoutsSum` — Упущенные выкупы, сумма
+ * Сортировка по полю:   - `ordersCount` — Заказы, шт.   - `ordersSum` — Заказы, сумма   - `avgOrders` — Среднее количество заказов в день   - `buyoutCount` — Выкупы, шт.   - `buyoutSum` — Выкупы, сумма   - `buyoutPercent` — Процент выкупа   - `stockCount` — Остатки на текущий день, шт.   - `stockSum` — Стоимость остатков на текущий день   - `saleRate` — Оборачиваемость текущих остатков   - `avgStockTurnover` — Оборачиваемость средних остатков   - `toClientCount` — В пути к покупателю, шт.   - `fromClientCount` — В пути от покупателя, шт.   - `minPrice` — Минимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба)   - `maxPrice` — Максимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба)   - `officeMissingTime` — Время отсутствия товара на складе   - `lostOrdersCount` — Упущенные заказы, шт.   - `lostOrdersSum` — Упущенные заказы, сумма   - `lostBuyoutsCount` — Упущенные выкупы, шт.   - `lostBuyoutsSum` — Упущенные выкупы, сумма
  * @export
  * @enum {string}
  */
@@ -6238,13 +6238,13 @@ export interface TableItemStMetrics {
    */
   avgStockTurnover?: TableCommonMetricsAvgStockTurnover;
   /**
-   * В пути к клиенту, шт.
+   * В пути к покупателю, шт.
    * @type {number}
    * @memberof TableItemStMetrics
    */
   toClientCount?: number;
   /**
-   * В пути от клиента, шт.
+   * В пути от покупателя, шт.
    * @type {number}
    * @memberof TableItemStMetrics
    */
@@ -6572,7 +6572,7 @@ export interface TableSearchTextItemAllOfFrequency {
   dynamics?: number;
 }
 /**
- * Медианная позиция. Учитываются только те позиции, из которых пользователи добавляли товар в корзину или переходили в его карточку. Серединное значение позиции в поисковой выдаче, которое исключает сильные отклонения данных от среднего значения
+ * Медианная позиция. Учитываются только те позиции, из которых покупатели добавляли товар в корзину или переходили в его карточку. Серединное значение позиции в поисковой выдаче, которое исключает сильные отклонения данных от среднего значения
  * @export
  * @interface TableSearchTextItemAllOfMedianPosition
  */
@@ -6851,13 +6851,13 @@ export interface TableSizeResponseSizesInnerMetrics {
    */
   avgStockTurnover?: TableCommonMetricsAvgStockTurnover;
   /**
-   * В пути к клиенту, шт.
+   * В пути к покупателю, шт.
    * @type {number}
    * @memberof TableSizeResponseSizesInnerMetrics
    */
   toClientCount?: number;
   /**
-   * В пути от клиента, шт.
+   * В пути от покупателя, шт.
    * @type {number}
    * @memberof TableSizeResponseSizesInnerMetrics
    */
@@ -7031,7 +7031,7 @@ export interface VisibilityInfoOpenCard {
   dynamics?: number;
 }
 /**
- * Видимость — процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции
+ * Видимость — процент вероятности, что покупатель увидит карточку товара. Зависит от средней позиции
  * @export
  * @interface VisibilityInfoVisibility
  */

@@ -95,6 +95,12 @@ export const operationServerMap: ServerMap = {
       description: "No description provided",
     },
   ],
+  "PromotionApi.getV0Autobid": [
+    {
+      url: "https://advert-api.wildberries.ru",
+      description: "No description provided",
+    },
+  ],
   "PromotionApi.getV0BidsRecommendations": [
     {
       url: "https://advert-api.wildberries.ru",
@@ -360,6 +366,12 @@ export const operationServerMap: ServerMap = {
     },
   ],
   "PromotionApi.putV0AuctionPlacements": [
+    {
+      url: "https://advert-api.wildberries.ru",
+      description: "No description provided",
+    },
+  ],
+  "PromotionApi.putV0Autobid": [
     {
       url: "https://advert-api.wildberries.ru",
       description: "No description provided",

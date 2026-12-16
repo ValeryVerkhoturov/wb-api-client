@@ -265,7 +265,7 @@ public class Item {
   }
 
   /**
-   * Оценка пользователей
+   * Оценка покупателей
    *
    * @return feedbackRating
    */

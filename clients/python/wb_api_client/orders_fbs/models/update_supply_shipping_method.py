@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,8 +28,9 @@ class UpdateSupplyShippingMethod(BaseModel):
     UpdateSupplyShippingMethod
     """  # noqa: E501
 
-    shipping_dt: StrictStr = Field(
-        description="Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`",
+    shipping_dt: Optional[StrictStr] = Field(
+        default=None,
+        description='Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`. Обязательно для заказов МГТ ("cargoType":1) и КГТ+ ("cargoType":3)',
         alias="shippingDt",
     )
     shipping_point_id: StrictInt = Field(

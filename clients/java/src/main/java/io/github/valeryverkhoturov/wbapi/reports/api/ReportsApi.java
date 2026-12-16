@@ -2320,6 +2320,14 @@ public class ReportsApi {
    * @param limit Количество возвратов в ответе (optional, default to 1000)
    * @param offset Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11
    *     элемента (optional, default to 0)
+   * @param locale Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;,
+   *     &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;: - &#x60;ru&#x60; — русский -
+   *     &#x60;en&#x60; — английский - &#x60;zh&#x60; — китайский - &#x60;hy&#x60; — армянский -
+   *     &#x60;ka&#x60; — грузинский - &#x60;kk&#x60; — казахский - &#x60;tg&#x60; — таджикский -
+   *     &#x60;tr&#x60; — турецкий - &#x60;uz&#x60; — узбекский При этом в поле
+   *     &#x60;dstOfficeAddress&#x60;: - адреса за пределами РФ возвращаются на английском языке при
+   *     любом &#x60;locale&#x60;, кроме &#x60;ru&#x60; - адреса в РФ всегда возвращаются на русском
+   *     языке (optional, default to ru)
    * @param _callback Callback for upload/download progress
    * @return Call to execute
    * @throws ApiException If fail to serialize the request body object
@@ -2341,6 +2349,7 @@ public class ReportsApi {
       String status,
       Integer limit,
       Integer offset,
+      String locale,
       final ApiCallback _callback)
       throws ApiException {
     String basePath = null;
@@ -2387,6 +2396,10 @@ public class ReportsApi {
       localVarQueryParams.addAll(localVarApiClient.parameterToPair("offset", offset));
     }
 
+    if (locale != null) {
+      localVarQueryParams.addAll(localVarApiClient.parameterToPair("locale", locale));
+    }
+
     final String[] localVarAccepts = {"application/json", "application/problem+json"};
     final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
     if (localVarAccept != null) {
@@ -2422,6 +2435,7 @@ public class ReportsApi {
       String status,
       Integer limit,
       Integer offset,
+      String locale,
       final ApiCallback _callback)
       throws ApiException {
     // verify the required parameter 'dateFrom' is set
@@ -2436,7 +2450,7 @@ public class ReportsApi {
           "Missing the required parameter 'dateTo' when calling getV1ItemReturns(Async)");
     }
 
-    return getV1ItemReturnsCall(dateFrom, dateTo, status, limit, offset, _callback);
+    return getV1ItemReturnsCall(dateFrom, dateTo, status, limit, offset, locale, _callback);
   }
 
   /**
@@ -2456,6 +2470,14 @@ public class ReportsApi {
    * @param limit Количество возвратов в ответе (optional, default to 1000)
    * @param offset Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11
    *     элемента (optional, default to 0)
+   * @param locale Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;,
+   *     &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;: - &#x60;ru&#x60; — русский -
+   *     &#x60;en&#x60; — английский - &#x60;zh&#x60; — китайский - &#x60;hy&#x60; — армянский -
+   *     &#x60;ka&#x60; — грузинский - &#x60;kk&#x60; — казахский - &#x60;tg&#x60; — таджикский -
+   *     &#x60;tr&#x60; — турецкий - &#x60;uz&#x60; — узбекский При этом в поле
+   *     &#x60;dstOfficeAddress&#x60;: - адреса за пределами РФ возвращаются на английском языке при
+   *     любом &#x60;locale&#x60;, кроме &#x60;ru&#x60; - адреса в РФ всегда возвращаются на русском
+   *     языке (optional, default to ru)
    * @return ItemReturns200Response
    * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
    *     response body
@@ -2472,10 +2494,10 @@ public class ReportsApi {
    * </table>
    */
   public ItemReturns200Response getV1ItemReturns(
-      String dateFrom, String dateTo, String status, Integer limit, Integer offset)
+      String dateFrom, String dateTo, String status, Integer limit, Integer offset, String locale)
       throws ApiException {
     ApiResponse<ItemReturns200Response> localVarResp =
-        getV1ItemReturnsWithHttpInfo(dateFrom, dateTo, status, limit, offset);
+        getV1ItemReturnsWithHttpInfo(dateFrom, dateTo, status, limit, offset, locale);
     return localVarResp.getData();
   }
 
@@ -2496,6 +2518,14 @@ public class ReportsApi {
    * @param limit Количество возвратов в ответе (optional, default to 1000)
    * @param offset Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11
    *     элемента (optional, default to 0)
+   * @param locale Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;,
+   *     &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;: - &#x60;ru&#x60; — русский -
+   *     &#x60;en&#x60; — английский - &#x60;zh&#x60; — китайский - &#x60;hy&#x60; — армянский -
+   *     &#x60;ka&#x60; — грузинский - &#x60;kk&#x60; — казахский - &#x60;tg&#x60; — таджикский -
+   *     &#x60;tr&#x60; — турецкий - &#x60;uz&#x60; — узбекский При этом в поле
+   *     &#x60;dstOfficeAddress&#x60;: - адреса за пределами РФ возвращаются на английском языке при
+   *     любом &#x60;locale&#x60;, кроме &#x60;ru&#x60; - адреса в РФ всегда возвращаются на русском
+   *     языке (optional, default to ru)
    * @return ApiResponse&lt;ItemReturns200Response&gt;
    * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
    *     response body
@@ -2512,10 +2542,10 @@ public class ReportsApi {
    * </table>
    */
   public ApiResponse<ItemReturns200Response> getV1ItemReturnsWithHttpInfo(
-      String dateFrom, String dateTo, String status, Integer limit, Integer offset)
+      String dateFrom, String dateTo, String status, Integer limit, Integer offset, String locale)
       throws ApiException {
     okhttp3.Call localVarCall =
-        getV1ItemReturnsValidateBeforeCall(dateFrom, dateTo, status, limit, offset, null);
+        getV1ItemReturnsValidateBeforeCall(dateFrom, dateTo, status, limit, offset, locale, null);
     Type localVarReturnType = new TypeToken<ItemReturns200Response>() {}.getType();
     return localVarApiClient.execute(localVarCall, localVarReturnType);
   }
@@ -2537,6 +2567,14 @@ public class ReportsApi {
    * @param limit Количество возвратов в ответе (optional, default to 1000)
    * @param offset Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11
    *     элемента (optional, default to 0)
+   * @param locale Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;,
+   *     &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;: - &#x60;ru&#x60; — русский -
+   *     &#x60;en&#x60; — английский - &#x60;zh&#x60; — китайский - &#x60;hy&#x60; — армянский -
+   *     &#x60;ka&#x60; — грузинский - &#x60;kk&#x60; — казахский - &#x60;tg&#x60; — таджикский -
+   *     &#x60;tr&#x60; — турецкий - &#x60;uz&#x60; — узбекский При этом в поле
+   *     &#x60;dstOfficeAddress&#x60;: - адреса за пределами РФ возвращаются на английском языке при
+   *     любом &#x60;locale&#x60;, кроме &#x60;ru&#x60; - адреса в РФ всегда возвращаются на русском
+   *     языке (optional, default to ru)
    * @param _callback The callback to be executed when the API call finishes
    * @return The request call
    * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2558,11 +2596,13 @@ public class ReportsApi {
       String status,
       Integer limit,
       Integer offset,
+      String locale,
       final ApiCallback<ItemReturns200Response> _callback)
       throws ApiException {
 
     okhttp3.Call localVarCall =
-        getV1ItemReturnsValidateBeforeCall(dateFrom, dateTo, status, limit, offset, _callback);
+        getV1ItemReturnsValidateBeforeCall(
+            dateFrom, dateTo, status, limit, offset, locale, _callback);
     Type localVarReturnType = new TypeToken<ItemReturns200Response>() {}.getType();
     localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     return localVarCall;

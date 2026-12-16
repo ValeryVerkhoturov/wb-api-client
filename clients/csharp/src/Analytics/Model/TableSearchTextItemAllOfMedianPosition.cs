@@ -26,7 +26,7 @@ using OpenAPIDateConverter = ValeryVerkhoturov.WbApiClient.Analytics.Client.Open
 namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
 {
     /// <summary>
-    /// Медианная позиция. Учитываются только те позиции, из которых пользователи добавляли товар в корзину или переходили в его карточку. Серединное значение позиции в поисковой выдаче, которое исключает сильные отклонения данных от среднего значения
+    /// Медианная позиция. Учитываются только те позиции, из которых покупатели добавляли товар в корзину или переходили в его карточку. Серединное значение позиции в поисковой выдаче, которое исключает сильные отклонения данных от среднего значения
     /// </summary>
     [DataContract(Name = "TableSearchTextItem_allOf_medianPosition")]
     public partial class TableSearchTextItemAllOfMedianPosition : IValidatableObject

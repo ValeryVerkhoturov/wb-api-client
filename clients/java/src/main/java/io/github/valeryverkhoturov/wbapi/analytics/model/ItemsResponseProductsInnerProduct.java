@@ -270,7 +270,7 @@ public class ItemsResponseProductsInnerProduct {
   }
 
   /**
-   * Оценка пользователей
+   * Оценка покупателей
    *
    * @return feedbackRating
    */

@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class VisibilityInfoVisibility(BaseModel):
     """
-    Видимость — процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции
+    Видимость — процент вероятности, что покупатель увидит карточку товара. Зависит от средней позиции
     """  # noqa: E501
 
     current: Optional[StrictInt] = Field(

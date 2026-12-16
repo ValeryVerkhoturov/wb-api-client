@@ -41,10 +41,10 @@ class TableDispatchOfficeMetrics(BaseModel):
         default=None, alias="saleRate"
     )
     to_client_count: Optional[StrictInt] = Field(
-        default=None, description="В пути к клиенту, шт.", alias="toClientCount"
+        default=None, description="В пути к покупателю, шт.", alias="toClientCount"
     )
     from_client_count: Optional[StrictInt] = Field(
-        default=None, description="В пути от клиента, шт.", alias="fromClientCount"
+        default=None, description="В пути от покупателя, шт.", alias="fromClientCount"
     )
     __properties: ClassVar[List[str]] = [
         "stockCount",

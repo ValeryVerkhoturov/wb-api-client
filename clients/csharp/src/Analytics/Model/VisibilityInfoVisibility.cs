@@ -26,7 +26,7 @@ using OpenAPIDateConverter = ValeryVerkhoturov.WbApiClient.Analytics.Client.Open
 namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
 {
     /// <summary>
-    /// Видимость — процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции
+    /// Видимость — процент вероятности, что покупатель увидит карточку товара. Зависит от средней позиции
     /// </summary>
     [DataContract(Name = "VisibilityInfo_visibility")]
     public partial class VisibilityInfoVisibility : IValidatableObject

@@ -38,9 +38,9 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// <param name="brand">Бренд.</param>
         /// <param name="completedDt">Дата и время выдачи возврата продавцу.</param>
         /// <param name="dstOfficeAddress">Адрес ПВЗ для выдачи возврата продавцу.</param>
-        /// <param name="kiz">Код маркировки [Честного знака](https://честныйзнак.рф/).</param>
         /// <param name="dstOfficeId">ID ПВЗ для выдачи возврата продавцу.</param>
         /// <param name="expiredDt">Дата и время истечения срока хранения возврата.</param>
+        /// <param name="kiz">Код маркировки [Честного знака](https://честныйзнак.рф/).</param>
         /// <param name="nmId">Артикул WB.</param>
         /// <param name="orderDt">Дата заказа на возврат.</param>
         /// <param name="orderId">ID сборочного задания.</param>
@@ -53,15 +53,17 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// <param name="stickerId">Стикер заказа на возврат.</param>
         /// <param name="subjectName">Предмет.</param>
         /// <param name="techSize">Размер.</param>
-        public ItemReturns200ResponseReportInner(string sku = default(string), string brand = default(string), string completedDt = default(string), string dstOfficeAddress = default(string), string kiz = default(string), long dstOfficeId = default(long), string expiredDt = default(string), long nmId = default(long), string orderDt = default(string), long orderId = default(long), string readyToReturnDt = default(string), string returnReason = default(string), string returnType = default(string), long shkId = default(long), string srid = default(string), string returnStatus = default(string), string stickerId = default(string), string subjectName = default(string), string techSize = default(string))
+        /// <param name="repaymentMethod">Способ возврата. Только для трансграничных возвратов.</param>
+        /// <param name="trackingNumber">Трек-номер. Только для трансграничных возвратов.</param>
+        public ItemReturns200ResponseReportInner(string sku = default(string), string brand = default(string), string completedDt = default(string), string dstOfficeAddress = default(string), long dstOfficeId = default(long), string expiredDt = default(string), string kiz = default(string), long nmId = default(long), string orderDt = default(string), long orderId = default(long), string readyToReturnDt = default(string), string returnReason = default(string), string returnType = default(string), long shkId = default(long), string srid = default(string), string returnStatus = default(string), string stickerId = default(string), string subjectName = default(string), string techSize = default(string), string repaymentMethod = default(string), string trackingNumber = default(string))
         {
             this.Sku = sku;
             this.Brand = brand;
             this.CompletedDt = completedDt;
             this.DstOfficeAddress = dstOfficeAddress;
-            this.Kiz = kiz;
             this.DstOfficeId = dstOfficeId;
             this.ExpiredDt = expiredDt;
+            this.Kiz = kiz;
             this.NmId = nmId;
             this.OrderDt = orderDt;
             this.OrderId = orderId;
@@ -74,6 +76,8 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
             this.StickerId = stickerId;
             this.SubjectName = subjectName;
             this.TechSize = techSize;
+            this.RepaymentMethod = repaymentMethod;
+            this.TrackingNumber = trackingNumber;
         }
 
         /// <summary>
@@ -81,7 +85,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Баркод</value>
         /*
-        <example>1680063403480</example>
+        <example>2045928210177</example>
         */
         [DataMember(Name = "sku", EmitDefaultValue = false)]
         public string Sku { get; set; }
@@ -91,7 +95,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Бренд</value>
         /*
-        <example>dub</example>
+        <example>TESHAMOLAK</example>
         */
         [DataMember(Name = "brand", EmitDefaultValue = false)]
         public string Brand { get; set; }
@@ -101,7 +105,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Дата и время выдачи возврата продавцу</value>
         /*
-        <example>2025-03-31T11:33:53</example>
+        <example>2026-08-14 14:42:36</example>
         */
         [DataMember(Name = "completedDt", EmitDefaultValue = true)]
         public string CompletedDt { get; set; }
@@ -111,27 +115,17 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Адрес ПВЗ для выдачи возврата продавцу</value>
         /*
-        <example>Жуковский Улица Маяковского 19</example>
+        <example>Москва, Остаповский Проезд 5с2</example>
         */
         [DataMember(Name = "dstOfficeAddress", EmitDefaultValue = false)]
         public string DstOfficeAddress { get; set; }
-
-        /// <summary>
-        /// Код маркировки [Честного знака](https://честныйзнак.рф/)
-        /// </summary>
-        /// <value>Код маркировки [Честного знака](https://честныйзнак.рф/)</value>
-        /*
-        <example>0102900000376311210G2CIS?ehge)S91002A92F9Qof4FDo/31Icm14kmtuVYQzLypxm3HWkC1vQ/+pVVjm1dNAth1laFMoAGn7yEMWlTjxIe7lQnJqZ7TRZhlHQ&#x3D;&#x3D;</example>
-        */
-        [DataMember(Name = "kiz", EmitDefaultValue = true)]
-        public string Kiz { get; set; }
 
         /// <summary>
         /// ID ПВЗ для выдачи возврата продавцу
         /// </summary>
         /// <value>ID ПВЗ для выдачи возврата продавцу</value>
         /*
-        <example>310105</example>
+        <example>50100669</example>
         */
         [DataMember(Name = "dstOfficeId", EmitDefaultValue = false)]
         public long DstOfficeId { get; set; }
@@ -141,17 +135,27 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Дата и время истечения срока хранения возврата</value>
         /*
-        <example>2025-03-31T11:33:53</example>
+        <example>2026-08-11 22:17:14</example>
         */
         [DataMember(Name = "expiredDt", EmitDefaultValue = true)]
         public string ExpiredDt { get; set; }
+
+        /// <summary>
+        /// Код маркировки [Честного знака](https://честныйзнак.рф/)
+        /// </summary>
+        /// <value>Код маркировки [Честного знака](https://честныйзнак.рф/)</value>
+        /*
+        <example>0104871647001288215KrIW!/.Tj:Ea</example>
+        */
+        [DataMember(Name = "kiz", EmitDefaultValue = true)]
+        public string Kiz { get; set; }
 
         /// <summary>
         /// Артикул WB
         /// </summary>
         /// <value>Артикул WB</value>
         /*
-        <example>12862181</example>
+        <example>529427009</example>
         */
         [DataMember(Name = "nmId", EmitDefaultValue = false)]
         public long NmId { get; set; }
@@ -161,7 +165,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Дата заказа на возврат</value>
         /*
-        <example>2024-08-26</example>
+        <example>2026-09-06</example>
         */
         [DataMember(Name = "orderDt", EmitDefaultValue = false)]
         public string OrderDt { get; set; }
@@ -171,7 +175,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>ID сборочного задания</value>
         /*
-        <example>2034240826</example>
+        <example>5662461427</example>
         */
         [DataMember(Name = "orderId", EmitDefaultValue = false)]
         public long OrderId { get; set; }
@@ -181,7 +185,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Дата и время готовности возврата к выдаче</value>
         /*
-        <example>2025-01-31T08:33:50</example>
+        <example>2026-09-08 09:14:04</example>
         */
         [DataMember(Name = "readyToReturnDt", EmitDefaultValue = true)]
         public string ReadyToReturnDt { get; set; }
@@ -201,7 +205,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Тип возврата</value>
         /*
-        <example>Возврат заблокированного товара</example>
+        <example>Возврат товара, который приехал по МП, продавцу</example>
         */
         [DataMember(Name = "returnType", EmitDefaultValue = false)]
         public string ReturnType { get; set; }
@@ -211,7 +215,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Штрихкод</value>
         /*
-        <example>23411783472</example>
+        <example>57583414023</example>
         */
         [DataMember(Name = "shkId", EmitDefaultValue = false)]
         public long ShkId { get; set; }
@@ -221,7 +225,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>ID заказа на возврат</value>
         /*
-        <example>mp.123130940efa4d67af77f901594c7d2c.r</example>
+        <example>mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r</example>
         */
         [DataMember(Name = "srid", EmitDefaultValue = false)]
         public string Srid { get; set; }
@@ -241,7 +245,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Стикер заказа на возврат</value>
         /*
-        <example>33811984302</example>
+        <example>55393548680</example>
         */
         [DataMember(Name = "stickerId", EmitDefaultValue = false)]
         public string StickerId { get; set; }
@@ -251,7 +255,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Предмет</value>
         /*
-        <example>Багажные бирки</example>
+        <example>Футболки</example>
         */
         [DataMember(Name = "subjectName", EmitDefaultValue = false)]
         public string SubjectName { get; set; }
@@ -261,10 +265,30 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Размер</value>
         /*
-        <example>0</example>
+        <example>S</example>
         */
         [DataMember(Name = "techSize", EmitDefaultValue = false)]
         public string TechSize { get; set; }
+
+        /// <summary>
+        /// Способ возврата. Только для трансграничных возвратов
+        /// </summary>
+        /// <value>Способ возврата. Только для трансграничных возвратов</value>
+        /*
+        <example>Заберу из ПВЗ в России</example>
+        */
+        [DataMember(Name = "repaymentMethod", EmitDefaultValue = false)]
+        public string RepaymentMethod { get; set; }
+
+        /// <summary>
+        /// Трек-номер. Только для трансграничных возвратов
+        /// </summary>
+        /// <value>Трек-номер. Только для трансграничных возвратов</value>
+        /*
+        <example>94584095835</example>
+        */
+        [DataMember(Name = "trackingNumber", EmitDefaultValue = false)]
+        public string TrackingNumber { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -278,9 +302,9 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
             sb.Append("  Brand: ").Append(Brand).Append("\n");
             sb.Append("  CompletedDt: ").Append(CompletedDt).Append("\n");
             sb.Append("  DstOfficeAddress: ").Append(DstOfficeAddress).Append("\n");
-            sb.Append("  Kiz: ").Append(Kiz).Append("\n");
             sb.Append("  DstOfficeId: ").Append(DstOfficeId).Append("\n");
             sb.Append("  ExpiredDt: ").Append(ExpiredDt).Append("\n");
+            sb.Append("  Kiz: ").Append(Kiz).Append("\n");
             sb.Append("  NmId: ").Append(NmId).Append("\n");
             sb.Append("  OrderDt: ").Append(OrderDt).Append("\n");
             sb.Append("  OrderId: ").Append(OrderId).Append("\n");
@@ -293,6 +317,8 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
             sb.Append("  StickerId: ").Append(StickerId).Append("\n");
             sb.Append("  SubjectName: ").Append(SubjectName).Append("\n");
             sb.Append("  TechSize: ").Append(TechSize).Append("\n");
+            sb.Append("  RepaymentMethod: ").Append(RepaymentMethod).Append("\n");
+            sb.Append("  TrackingNumber: ").Append(TrackingNumber).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

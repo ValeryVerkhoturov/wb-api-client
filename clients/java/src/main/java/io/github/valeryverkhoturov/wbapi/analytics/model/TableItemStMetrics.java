@@ -451,7 +451,7 @@ public class TableItemStMetrics {
   }
 
   /**
-   * В пути к клиенту, шт.
+   * В пути к покупателю, шт.
    *
    * @return toClientCount
    */
@@ -470,7 +470,7 @@ public class TableItemStMetrics {
   }
 
   /**
-   * В пути от клиента, шт.
+   * В пути от покупателя, шт.
    *
    * @return fromClientCount
    */

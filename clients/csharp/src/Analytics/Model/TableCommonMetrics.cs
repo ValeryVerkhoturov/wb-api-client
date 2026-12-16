@@ -45,8 +45,8 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <param name="stockSum">Стоимость остатков на текущий день.</param>
         /// <param name="saleRate">saleRate.</param>
         /// <param name="avgStockTurnover">avgStockTurnover.</param>
-        /// <param name="toClientCount">В пути к клиенту, шт..</param>
-        /// <param name="fromClientCount">В пути от клиента, шт..</param>
+        /// <param name="toClientCount">В пути к покупателю, шт..</param>
+        /// <param name="fromClientCount">В пути от покупателя, шт..</param>
         /// <param name="officeMissingTime">officeMissingTime.</param>
         /// <param name="lostOrdersCount">Упущенные заказы, шт. Особые случаи:   1. Значение меньше &#x60;0&#x60; и не равно &#x60;-2&#x60; — значение не рассчитано   2. Значение &#x60;-2&#x60; — нулевое значение .</param>
         /// <param name="lostOrdersSum">Упущенные заказы, сумма. Особые случаи:   1. Значение меньше &#x60;0&#x60; и не равно &#x60;-2&#x60; — значение не рассчитано   2. Значение &#x60;-2&#x60; — нулевое значение .</param>
@@ -174,9 +174,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public TableCommonMetricsAvgStockTurnover AvgStockTurnover { get; set; }
 
         /// <summary>
-        /// В пути к клиенту, шт.
+        /// В пути к покупателю, шт.
         /// </summary>
-        /// <value>В пути к клиенту, шт.</value>
+        /// <value>В пути к покупателю, шт.</value>
         /*
         <example>20</example>
         */
@@ -184,9 +184,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public long ToClientCount { get; set; }
 
         /// <summary>
-        /// В пути от клиента, шт.
+        /// В пути от покупателя, шт.
         /// </summary>
-        /// <value>В пути от клиента, шт.</value>
+        /// <value>В пути от покупателя, шт.</value>
         /*
         <example>30</example>
         */

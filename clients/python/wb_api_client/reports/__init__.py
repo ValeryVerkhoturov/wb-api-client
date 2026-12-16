@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "8.0.0"
+__version__ = "9.0.0"
 
 # import apis into sdk package
 from wb_api_client.reports.api.reports_api import ReportsApi

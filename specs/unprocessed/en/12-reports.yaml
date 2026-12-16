@@ -147,7 +147,7 @@ paths:
         Data storage is guaranteed for no more than 90 days from the date of order.<br><br>
 
         The responses do not include orders for which payment was not confirmed. For example, it could be orders with delayed payments or installment payments. However, if there are sales for such orders, you can get it using [details for the sales reports](/openapi/documents-and-accounting#tag/financialReports).<br>
-        To receive all completed orders, use [Order Feed](/openapi/analytics#tag/orderFeed).
+        To get all completed orders, use [Order Feed](/openapi/analytics#tag/orderFeed).
 
         <div class="description_important">
           The data in this report is preliminary and is used for operational monitoring
@@ -709,7 +709,7 @@ paths:
                       description: Volume, L
                     warehouses:
                       type: array
-                      description: Inventory and to and from the client. It will be included in the response only if `quantity` is non-zero
+                      description: Warehouses inventory and items to and from the buyer. It will be included in the response only if `quantity` is non-zero
                       items:
                         required:
                           - warehouseName
@@ -727,7 +727,7 @@ paths:
               example:
                 - brand: Wonderful
                   subjectName: Photo Albums
-                  vendorCode: 41058/прозрачный
+                  vendorCode: 41058/transparent
                   nmId: 183804172
                   barcode: '2037031652319'
                   techSize: '0'
@@ -739,11 +739,13 @@ paths:
                       quantity: 4
                     - warehouseName: Total in warehouses
                       quantity: 267
-                    - warehouseName: Warehouse WB Rus
-                      quantity: 134
-                    - warehouseName: Warehouse WB SGT Rus
-                      quantity: 10
-                    - warehouseName: Minsk
+                    - warehouseName: Warehouse WB RF FEFD SGT
+                      quantity: 11
+                    - warehouseName: Warehouse PFC RF
+                      quantity: 14
+                    - warehouseName: Warehouse WB RF SFD
+                      quantity: 119
+                    - warehouseName: SK Velikiy Kamen
                       quantity: 123
         '204':
           description: No data
@@ -807,7 +809,7 @@ paths:
       parameters:
         - in: query
           name: dateFrom
-          description: Report period start. By default the date when data for the report was first received is used
+          description: Report period start. By default the date when data for the report was first got is used
           schema:
             type: string
             format: date-time
@@ -899,7 +901,7 @@ paths:
       parameters:
         - in: query
           name: dateFrom
-          description: Report period start. By default the date when data for the report was first received is used
+          description: Report period start. By default the date when data for the report was first got is used
           schema:
             type: string
             format: date-time
@@ -991,7 +993,7 @@ paths:
       parameters:
         - name: dateFrom
           in: query
-          description: Report period start. By default the date and time when data for the report was first received is used
+          description: Report period start. By default the date and time when data for the report was first got is used
           schema:
             type: string
             format: date-time
@@ -1087,7 +1089,7 @@ paths:
       tags:
         - Retention Reports
       summary: Self-purchases
-      description: "Returns report with self-purchase deductions. The report is generated on Wednesdays at 7:00 UTC+4 and contains weekly data. Also you can get all data starting from August\_2023.\n<br><br>\nSelf-purchase deduction is\_30% of item price. Minimum deduction is\_100,000\_₽, if the total item cost delivered to the pick-up point is more than 100,000\_₽ per one week.\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Rate-Limits\">Request limit</a> per one seller account:\n\n\n| Type | Period | Limit | Interval | Burst |\n| --- | --- | --- | --- | --- |\n| Personal | 10 min | 1 request | 10 min | 10 requests |\n| Service | 10 min | 1 request | 10 min | 10 requests |\n| Base with secret | 10 min | 1 request | 10 min | 10 requests |\n| Base | 1 h | 1 request | 1 h | 1 request |\n</div>\n"
+      description: "Returns report with self-purchase deductions. The report is generated on Wednesdays at 7:00 UTC+4 and contains weekly data. Also you can get all data starting from August\_2023.\n<br><br>\nSelf-purchase deduction is\_30% of item price. Minimum deduction is\_100,000\_₽, if the total item cost delivered to the pickup point is more than 100,000\_₽ per one week.\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Rate-Limits\">Request limit</a> per one seller account:\n\n\n| Type | Period | Limit | Interval | Burst |\n| --- | --- | --- | --- | --- |\n| Personal | 10 min | 1 request | 10 min | 10 requests |\n| Service | 10 min | 1 request | 10 min | 10 requests |\n| Base with secret | 10 min | 1 request | 10 min | 10 requests |\n| Base | 1 h | 1 request | 1 h | 1 request |\n</div>\n"
       parameters:
         - $ref: '#/components/parameters/Date'
       responses:
@@ -2090,6 +2092,27 @@ paths:
             format: date
             example: 3
           description: How many results to skip. For example, for the value 10, the response will start with the 11 element
+        - name: locale
+          in: query
+          schema:
+            type: string
+            default: ru
+            example: en
+          description: |
+            Language of the `returnType`, `returnStatus`, `subjectName`, and `repaymentMethod` response fields:
+              - `ru` — Russian
+              - `en` — English
+              - `zh` — Chinese
+              - `hy` — Armenian
+              - `ka` — Georgian
+              - `kk` — Kazakh
+              - `tg` — Tajik
+              - `tr` — Turkish
+              - `uz` — Uzbek
+
+            At the same time, in the `dstOfficeAddress` field:
+              - addresses outside the Russian Federation are returned in English for any `locale' other than `ru`
+              - addresses in the Russian Federation are always returned in Russian
       responses:
         '200':
           description: Success
@@ -2097,9 +2120,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ItemReturns200Response'
-              examples:
-                ReportExample:
-                  $ref: '#/components/examples/ReportExample'
         '204':
           description: No data
         '400':
@@ -2166,52 +2186,52 @@ components:
             properties:
               sku:
                 type: string
-                example: '1680063403480'
+                example: '2045928210177'
                 description: SKU
               brand:
                 type: string
-                example: dub
+                example: TESHAMOLAK
                 description: Brand
               completedDt:
                 type: string
                 nullable: true
-                example: '2025-03-31T11:33:53'
-                description: Date and time the seller received the return
+                example: '2026-08-14 14:42:36'
+                description: Date and time the seller got the return
               dstOfficeAddress:
                 type: string
-                example: Жуковский Улица Маяковского 19
-                description: Address of pick-up point where the seller receives returns
-              kiz:
-                nullable: true
-                type: string
-                example: "0102900000376311210G2CIS?ehge)S\x1D91002A\x1D92F9Qof4FDo/31Icm14kmtuVYQzLypxm3HWkC1vQ/+pVVjm1dNAth1laFMoAGn7yEMWlTjxIe7lQnJqZ7TRZhlHQ=="
-                description: Labeling code [Chestny ZNAK](https://chestnyznak.ru/en)
+                example: Москва, Остаповский Проезд 5с2
+                description: Address of pickup point where the seller gets returns
               dstOfficeId:
                 type: integer
-                example: 310105
-                description: ID of pick-up point where the seller receives returns
+                example: 50100669
+                description: ID of pickup point where the seller gets returns
               expiredDt:
                 type: string
                 nullable: true
-                example: '2025-03-31T11:33:53'
+                example: '2026-08-11 22:17:14'
                 description: Expiration date and time of the storage period
+              kiz:
+                nullable: true
+                type: string
+                example: 0104871647001288215KrIW!/.Tj:Ea
+                description: Labeling code [Chestny ZNAK](https://chestnyznak.ru/en)
               nmId:
                 type: integer
-                example: 12862181
+                example: 529427009
                 description: WB item number
               orderDt:
                 type: string
                 format: date
-                example: '2024-08-26'
+                example: '2026-09-06'
                 description: Date of the return order
               orderId:
                 type: integer
-                example: 2034240826
+                example: 5662461427
                 description: Assembly order ID
               readyToReturnDt:
                 type: string
                 nullable: true
-                example: '2025-01-31T08:33:50'
+                example: '2026-09-08 09:14:04'
                 description: Date and time when the return is ready for pickup
               returnReason:
                 type: string
@@ -2221,32 +2241,40 @@ components:
                   The field is returned only when `"returnType":"Возврат неопознанного товара"`
               returnType:
                 type: string
-                example: Возврат заблокированного товара
+                example: FBS order return to seller
                 description: Return type
               shkId:
                 type: integer
-                example: 23411783472
+                example: 57583414023
                 description: Item No.
               srid:
                 type: string
-                example: mp.123130940efa4d67af77f901594c7d2c.r
+                example: mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r
                 description: Return order ID
               returnStatus:
                 type: string
-                example: В пути в пвз
+                example: On the way to pickup point
                 description: Return status
               stickerId:
                 type: string
-                example: '33811984302'
+                example: '55393548680'
                 description: Sticker of the return order
               subjectName:
                 type: string
-                example: Багажные бирки
+                example: T-Shirts
                 description: Subcategory
               techSize:
                 type: string
-                example: '0'
+                example: S
                 description: Size
+              repaymentMethod:
+                type: string
+                example: I'll pick it up from a pickup point in Russia
+                description: Return method. Only for cross-border returns
+              trackingNumber:
+                type: string
+                example: '94584095835'
+                description: Tracking No. Only for cross-border returns
     OrdersItem:
       required:
         - date
@@ -2566,6 +2594,13 @@ components:
     models.ExciseReportResponseData:
       type: array
       items:
+        required:
+          - currency_name_short
+          - excise_short
+          - fiscal_dt
+          - name
+          - price
+          - srid
         type: object
         properties:
           barcode:
@@ -3136,29 +3171,6 @@ components:
         example: '2024-04-30'
       required: true
   examples:
-    ReportExample:
-      description: Success
-      value:
-        count: 87
-        report:
-          - sku: '2045928210177'
-            brand: TESHAMOLAK
-            completedDt: '2026-08-14 14:42:36'
-            dstOfficeAddress: Москва, Остаповский Проезд 5с2
-            dstOfficeId: 50100669
-            expiredDt: '2026-08-11 22:17:14'
-            kiz: 0104871647001288215KrIW!/.Tj:Ea
-            nmId: 529427009
-            orderDt: '2026-09-06'
-            orderId: 5662461427
-            readyToReturnDt: '2026-09-08 09:14:04'
-            returnType: Возврат товара, который приехал по МП, продавцу
-            shkId: 57583414023
-            srid: mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r
-            returnStatus: В пути в пвз
-            stickerId: '55393548680'
-            subjectName: Футболки
-            techSize: S
     DateFromFieldRequired:
       description: Request error
       value:

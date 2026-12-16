@@ -1039,12 +1039,6 @@ export interface ItemReturns200ResponseReportInner {
    */
   dstOfficeAddress?: string;
   /**
-   * Код маркировки [Честного знака](https://честныйзнак.рф/)
-   * @type {string}
-   * @memberof ItemReturns200ResponseReportInner
-   */
-  kiz?: string | null;
-  /**
    * ID ПВЗ для выдачи возврата продавцу
    * @type {number}
    * @memberof ItemReturns200ResponseReportInner
@@ -1056,6 +1050,12 @@ export interface ItemReturns200ResponseReportInner {
    * @memberof ItemReturns200ResponseReportInner
    */
   expiredDt?: string | null;
+  /**
+   * Код маркировки [Честного знака](https://честныйзнак.рф/)
+   * @type {string}
+   * @memberof ItemReturns200ResponseReportInner
+   */
+  kiz?: string | null;
   /**
    * Артикул WB
    * @type {number}
@@ -1128,6 +1128,18 @@ export interface ItemReturns200ResponseReportInner {
    * @memberof ItemReturns200ResponseReportInner
    */
   techSize?: string;
+  /**
+   * Способ возврата. Только для трансграничных возвратов
+   * @type {string}
+   * @memberof ItemReturns200ResponseReportInner
+   */
+  repaymentMethod?: string;
+  /**
+   * Трек-номер. Только для трансграничных возвратов
+   * @type {string}
+   * @memberof ItemReturns200ResponseReportInner
+   */
+  trackingNumber?: string;
 }
 /**
  *
@@ -2629,6 +2641,7 @@ export const ReportsApiAxiosParamCreator = function (
      * @param {GetV1ItemReturnsStatusEnum} [status] Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный
      * @param {number} [limit] Количество возвратов в ответе
      * @param {number} [offset] Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
+     * @param {string} [locale] Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -2638,6 +2651,7 @@ export const ReportsApiAxiosParamCreator = function (
       status?: GetV1ItemReturnsStatusEnum,
       limit?: number,
       offset?: number,
+      locale?: string,
       options: RawAxiosRequestConfig = {},
     ): Promise<RequestArgs> => {
       // verify required parameter 'dateFrom' is not null or undefined
@@ -2682,6 +2696,10 @@ export const ReportsApiAxiosParamCreator = function (
 
       if (offset !== undefined) {
         localVarQueryParameter["offset"] = offset;
+      }
+
+      if (locale !== undefined) {
+        localVarQueryParameter["locale"] = locale;
       }
 
       setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -3790,6 +3808,7 @@ export const ReportsApiFp = function (configuration?: Configuration) {
      * @param {GetV1ItemReturnsStatusEnum} [status] Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный
      * @param {number} [limit] Количество возвратов в ответе
      * @param {number} [offset] Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
+     * @param {string} [locale] Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -3799,6 +3818,7 @@ export const ReportsApiFp = function (configuration?: Configuration) {
       status?: GetV1ItemReturnsStatusEnum,
       limit?: number,
       offset?: number,
+      locale?: string,
       options?: RawAxiosRequestConfig,
     ): Promise<
       (
@@ -3813,6 +3833,7 @@ export const ReportsApiFp = function (configuration?: Configuration) {
           status,
           limit,
           offset,
+          locale,
           options,
         );
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
@@ -4466,6 +4487,7 @@ export const ReportsApiFactory = function (
      * @param {GetV1ItemReturnsStatusEnum} [status] Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный
      * @param {number} [limit] Количество возвратов в ответе
      * @param {number} [offset] Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
+     * @param {string} [locale] Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -4475,10 +4497,19 @@ export const ReportsApiFactory = function (
       status?: GetV1ItemReturnsStatusEnum,
       limit?: number,
       offset?: number,
+      locale?: string,
       options?: RawAxiosRequestConfig,
     ): AxiosPromise<ItemReturns200Response> {
       return localVarFp
-        .getV1ItemReturns(dateFrom, dateTo, status, limit, offset, options)
+        .getV1ItemReturns(
+          dateFrom,
+          dateTo,
+          status,
+          limit,
+          offset,
+          locale,
+          options,
+        )
         .then((request) => request(axios, basePath));
     },
     /**
@@ -4879,6 +4910,7 @@ export interface ReportsApiInterface {
    * @param {GetV1ItemReturnsStatusEnum} [status] Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный
    * @param {number} [limit] Количество возвратов в ответе
    * @param {number} [offset] Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
+   * @param {string} [locale] Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
    * @memberof ReportsApiInterface
@@ -4889,6 +4921,7 @@ export interface ReportsApiInterface {
     status?: GetV1ItemReturnsStatusEnum,
     limit?: number,
     offset?: number,
+    locale?: string,
     options?: RawAxiosRequestConfig,
   ): AxiosPromise<ItemReturns200Response>;
 
@@ -5291,6 +5324,7 @@ export class ReportsApi extends BaseAPI implements ReportsApiInterface {
    * @param {GetV1ItemReturnsStatusEnum} [status] Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный
    * @param {number} [limit] Количество возвратов в ответе
    * @param {number} [offset] Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
+   * @param {string} [locale] Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
    * @memberof ReportsApi
@@ -5301,10 +5335,19 @@ export class ReportsApi extends BaseAPI implements ReportsApiInterface {
     status?: GetV1ItemReturnsStatusEnum,
     limit?: number,
     offset?: number,
+    locale?: string,
     options?: RawAxiosRequestConfig,
   ) {
     return ReportsApiFp(this.configuration)
-      .getV1ItemReturns(dateFrom, dateTo, status, limit, offset, options)
+      .getV1ItemReturns(
+        dateFrom,
+        dateTo,
+        status,
+        limit,
+        offset,
+        locale,
+        options,
+      )
       .then((request) => request(this.axios, this.basePath));
   }
 

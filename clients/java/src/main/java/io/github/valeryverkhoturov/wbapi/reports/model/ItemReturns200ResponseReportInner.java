@@ -57,12 +57,6 @@ public class ItemReturns200ResponseReportInner {
   @jakarta.annotation.Nullable
   private String dstOfficeAddress;
 
-  public static final String SERIALIZED_NAME_KIZ = "kiz";
-
-  @SerializedName(SERIALIZED_NAME_KIZ)
-  @jakarta.annotation.Nullable
-  private String kiz;
-
   public static final String SERIALIZED_NAME_DST_OFFICE_ID = "dstOfficeId";
 
   @SerializedName(SERIALIZED_NAME_DST_OFFICE_ID)
@@ -74,6 +68,12 @@ public class ItemReturns200ResponseReportInner {
   @SerializedName(SERIALIZED_NAME_EXPIRED_DT)
   @jakarta.annotation.Nullable
   private String expiredDt;
+
+  public static final String SERIALIZED_NAME_KIZ = "kiz";
+
+  @SerializedName(SERIALIZED_NAME_KIZ)
+  @jakarta.annotation.Nullable
+  private String kiz;
 
   public static final String SERIALIZED_NAME_NM_ID = "nmId";
 
@@ -146,6 +146,18 @@ public class ItemReturns200ResponseReportInner {
   @SerializedName(SERIALIZED_NAME_TECH_SIZE)
   @jakarta.annotation.Nullable
   private String techSize;
+
+  public static final String SERIALIZED_NAME_REPAYMENT_METHOD = "repaymentMethod";
+
+  @SerializedName(SERIALIZED_NAME_REPAYMENT_METHOD)
+  @jakarta.annotation.Nullable
+  private String repaymentMethod;
+
+  public static final String SERIALIZED_NAME_TRACKING_NUMBER = "trackingNumber";
+
+  @SerializedName(SERIALIZED_NAME_TRACKING_NUMBER)
+  @jakarta.annotation.Nullable
+  private String trackingNumber;
 
   public ItemReturns200ResponseReportInner() {}
 
@@ -227,25 +239,6 @@ public class ItemReturns200ResponseReportInner {
     this.dstOfficeAddress = dstOfficeAddress;
   }
 
-  public ItemReturns200ResponseReportInner kiz(@jakarta.annotation.Nullable String kiz) {
-    this.kiz = kiz;
-    return this;
-  }
-
-  /**
-   * Код маркировки [Честного знака](https://честныйзнак.рф/)
-   *
-   * @return kiz
-   */
-  @jakarta.annotation.Nullable
-  public String getKiz() {
-    return kiz;
-  }
-
-  public void setKiz(@jakarta.annotation.Nullable String kiz) {
-    this.kiz = kiz;
-  }
-
   public ItemReturns200ResponseReportInner dstOfficeId(
       @jakarta.annotation.Nullable Long dstOfficeId) {
     this.dstOfficeId = dstOfficeId;
@@ -284,6 +277,25 @@ public class ItemReturns200ResponseReportInner {
 
   public void setExpiredDt(@jakarta.annotation.Nullable String expiredDt) {
     this.expiredDt = expiredDt;
+  }
+
+  public ItemReturns200ResponseReportInner kiz(@jakarta.annotation.Nullable String kiz) {
+    this.kiz = kiz;
+    return this;
+  }
+
+  /**
+   * Код маркировки [Честного знака](https://честныйзнак.рф/)
+   *
+   * @return kiz
+   */
+  @jakarta.annotation.Nullable
+  public String getKiz() {
+    return kiz;
+  }
+
+  public void setKiz(@jakarta.annotation.Nullable String kiz) {
+    this.kiz = kiz;
   }
 
   public ItemReturns200ResponseReportInner nmId(@jakarta.annotation.Nullable Long nmId) {
@@ -521,6 +533,46 @@ public class ItemReturns200ResponseReportInner {
     this.techSize = techSize;
   }
 
+  public ItemReturns200ResponseReportInner repaymentMethod(
+      @jakarta.annotation.Nullable String repaymentMethod) {
+    this.repaymentMethod = repaymentMethod;
+    return this;
+  }
+
+  /**
+   * Способ возврата. Только для трансграничных возвратов
+   *
+   * @return repaymentMethod
+   */
+  @jakarta.annotation.Nullable
+  public String getRepaymentMethod() {
+    return repaymentMethod;
+  }
+
+  public void setRepaymentMethod(@jakarta.annotation.Nullable String repaymentMethod) {
+    this.repaymentMethod = repaymentMethod;
+  }
+
+  public ItemReturns200ResponseReportInner trackingNumber(
+      @jakarta.annotation.Nullable String trackingNumber) {
+    this.trackingNumber = trackingNumber;
+    return this;
+  }
+
+  /**
+   * Трек-номер. Только для трансграничных возвратов
+   *
+   * @return trackingNumber
+   */
+  @jakarta.annotation.Nullable
+  public String getTrackingNumber() {
+    return trackingNumber;
+  }
+
+  public void setTrackingNumber(@jakarta.annotation.Nullable String trackingNumber) {
+    this.trackingNumber = trackingNumber;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -535,9 +587,9 @@ public class ItemReturns200ResponseReportInner {
         && Objects.equals(this.brand, itemReturns200ResponseReportInner.brand)
         && Objects.equals(this.completedDt, itemReturns200ResponseReportInner.completedDt)
         && Objects.equals(this.dstOfficeAddress, itemReturns200ResponseReportInner.dstOfficeAddress)
-        && Objects.equals(this.kiz, itemReturns200ResponseReportInner.kiz)
         && Objects.equals(this.dstOfficeId, itemReturns200ResponseReportInner.dstOfficeId)
         && Objects.equals(this.expiredDt, itemReturns200ResponseReportInner.expiredDt)
+        && Objects.equals(this.kiz, itemReturns200ResponseReportInner.kiz)
         && Objects.equals(this.nmId, itemReturns200ResponseReportInner.nmId)
         && Objects.equals(this.orderDt, itemReturns200ResponseReportInner.orderDt)
         && Objects.equals(this.orderId, itemReturns200ResponseReportInner.orderId)
@@ -549,7 +601,9 @@ public class ItemReturns200ResponseReportInner {
         && Objects.equals(this.returnStatus, itemReturns200ResponseReportInner.returnStatus)
         && Objects.equals(this.stickerId, itemReturns200ResponseReportInner.stickerId)
         && Objects.equals(this.subjectName, itemReturns200ResponseReportInner.subjectName)
-        && Objects.equals(this.techSize, itemReturns200ResponseReportInner.techSize);
+        && Objects.equals(this.techSize, itemReturns200ResponseReportInner.techSize)
+        && Objects.equals(this.repaymentMethod, itemReturns200ResponseReportInner.repaymentMethod)
+        && Objects.equals(this.trackingNumber, itemReturns200ResponseReportInner.trackingNumber);
   }
 
   @Override
@@ -559,9 +613,9 @@ public class ItemReturns200ResponseReportInner {
         brand,
         completedDt,
         dstOfficeAddress,
-        kiz,
         dstOfficeId,
         expiredDt,
+        kiz,
         nmId,
         orderDt,
         orderId,
@@ -573,7 +627,9 @@ public class ItemReturns200ResponseReportInner {
         returnStatus,
         stickerId,
         subjectName,
-        techSize);
+        techSize,
+        repaymentMethod,
+        trackingNumber);
   }
 
   @Override
@@ -584,9 +640,9 @@ public class ItemReturns200ResponseReportInner {
     sb.append("    brand: ").append(toIndentedString(brand)).append("\n");
     sb.append("    completedDt: ").append(toIndentedString(completedDt)).append("\n");
     sb.append("    dstOfficeAddress: ").append(toIndentedString(dstOfficeAddress)).append("\n");
-    sb.append("    kiz: ").append(toIndentedString(kiz)).append("\n");
     sb.append("    dstOfficeId: ").append(toIndentedString(dstOfficeId)).append("\n");
     sb.append("    expiredDt: ").append(toIndentedString(expiredDt)).append("\n");
+    sb.append("    kiz: ").append(toIndentedString(kiz)).append("\n");
     sb.append("    nmId: ").append(toIndentedString(nmId)).append("\n");
     sb.append("    orderDt: ").append(toIndentedString(orderDt)).append("\n");
     sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
@@ -599,6 +655,8 @@ public class ItemReturns200ResponseReportInner {
     sb.append("    stickerId: ").append(toIndentedString(stickerId)).append("\n");
     sb.append("    subjectName: ").append(toIndentedString(subjectName)).append("\n");
     sb.append("    techSize: ").append(toIndentedString(techSize)).append("\n");
+    sb.append("    repaymentMethod: ").append(toIndentedString(repaymentMethod)).append("\n");
+    sb.append("    trackingNumber: ").append(toIndentedString(trackingNumber)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -623,9 +681,9 @@ public class ItemReturns200ResponseReportInner {
     openapiFields.add("brand");
     openapiFields.add("completedDt");
     openapiFields.add("dstOfficeAddress");
-    openapiFields.add("kiz");
     openapiFields.add("dstOfficeId");
     openapiFields.add("expiredDt");
+    openapiFields.add("kiz");
     openapiFields.add("nmId");
     openapiFields.add("orderDt");
     openapiFields.add("orderId");
@@ -638,6 +696,8 @@ public class ItemReturns200ResponseReportInner {
     openapiFields.add("stickerId");
     openapiFields.add("subjectName");
     openapiFields.add("techSize");
+    openapiFields.add("repaymentMethod");
+    openapiFields.add("trackingNumber");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -700,19 +760,19 @@ public class ItemReturns200ResponseReportInner {
               "Expected the field `dstOfficeAddress` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("dstOfficeAddress").toString()));
     }
-    if ((jsonObj.get("kiz") != null && !jsonObj.get("kiz").isJsonNull())
-        && !jsonObj.get("kiz").isJsonPrimitive()) {
-      throw new IllegalArgumentException(
-          String.format(
-              "Expected the field `kiz` to be a primitive type in the JSON string but got `%s`",
-              jsonObj.get("kiz").toString()));
-    }
     if ((jsonObj.get("expiredDt") != null && !jsonObj.get("expiredDt").isJsonNull())
         && !jsonObj.get("expiredDt").isJsonPrimitive()) {
       throw new IllegalArgumentException(
           String.format(
               "Expected the field `expiredDt` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("expiredDt").toString()));
+    }
+    if ((jsonObj.get("kiz") != null && !jsonObj.get("kiz").isJsonNull())
+        && !jsonObj.get("kiz").isJsonPrimitive()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `kiz` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("kiz").toString()));
     }
     if ((jsonObj.get("orderDt") != null && !jsonObj.get("orderDt").isJsonNull())
         && !jsonObj.get("orderDt").isJsonPrimitive()) {
@@ -776,6 +836,20 @@ public class ItemReturns200ResponseReportInner {
           String.format(
               "Expected the field `techSize` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("techSize").toString()));
+    }
+    if ((jsonObj.get("repaymentMethod") != null && !jsonObj.get("repaymentMethod").isJsonNull())
+        && !jsonObj.get("repaymentMethod").isJsonPrimitive()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `repaymentMethod` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("repaymentMethod").toString()));
+    }
+    if ((jsonObj.get("trackingNumber") != null && !jsonObj.get("trackingNumber").isJsonNull())
+        && !jsonObj.get("trackingNumber").isJsonPrimitive()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `trackingNumber` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("trackingNumber").toString()));
     }
   }
 

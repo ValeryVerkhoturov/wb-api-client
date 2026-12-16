@@ -81,7 +81,7 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// </summary>
         /// <value>Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента</value>
         /*
-        <example>500000</example>
+        <example>0</example>
         */
         [DataMember(Name = "offset", EmitDefaultValue = false)]
         public long Offset { get; set; }

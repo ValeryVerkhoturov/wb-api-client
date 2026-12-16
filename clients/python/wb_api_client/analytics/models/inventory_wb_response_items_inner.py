@@ -51,13 +51,13 @@ class InventoryWbResponseItemsInner(BaseModel):
     )
     quantity: Optional[StrictInt] = Field(
         default=None,
-        description="Количество товара на складе, доступное клиентам для добавления в корзину",
+        description="Количество товара на складе, доступное покупателям для добавления в корзину",
     )
     in_way_to_client: Optional[StrictInt] = Field(
-        default=None, description="В пути к клиенту", alias="inWayToClient"
+        default=None, description="В пути к покупателю", alias="inWayToClient"
     )
     in_way_from_client: Optional[StrictInt] = Field(
-        default=None, description="В пути от клиента", alias="inWayFromClient"
+        default=None, description="В пути от покупателя", alias="inWayFromClient"
     )
     __properties: ClassVar[List[str]] = [
         "nmId",
