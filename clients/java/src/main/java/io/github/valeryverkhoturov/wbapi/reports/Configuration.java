@@ -16,7 +16,7 @@ package io.github.valeryverkhoturov.wbapi.reports;
     value = "org.openapitools.codegen.languages.JavaClientCodegen",
     comments = "Generator version: 7.10.0")
 public class Configuration {
-  public static final String VERSION = "9.0.1";
+  public static final String VERSION = "10.0.0";
 
   private static ApiClient defaultApiClient = new ApiClient();
 

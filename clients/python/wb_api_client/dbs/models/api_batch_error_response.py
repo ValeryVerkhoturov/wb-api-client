@@ -33,7 +33,7 @@ class ApiBatchErrorResponse(BaseModel):
     )
     detail: Optional[StrictStr] = Field(
         default=None,
-        description='- `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `"isB2b":true` - `InvalidOriginCountryCode` — некорректный код страны происхождения товара ',
+        description='- `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `"isB2B":true` - `InvalidOriginCountryCode` — некорректный код страны происхождения товара ',
     )
     __properties: ClassVar[List[str]] = ["code", "detail"]
 

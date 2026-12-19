@@ -34,7 +34,7 @@ class PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInner(BaseModel):
     ] = Field(description="Номер ДТ", alias="customsDeclaration")
     order_id: StrictInt = Field(description="ID сборочного задания", alias="orderId")
     origin_country_code: Annotated[str, Field(strict=True, max_length=3)] = Field(
-        description='Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи `"isB2b":true` ',
+        description='Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи `"isB2B":true` ',
         alias="originCountryCode",
     )
     __properties: ClassVar[List[str]] = [

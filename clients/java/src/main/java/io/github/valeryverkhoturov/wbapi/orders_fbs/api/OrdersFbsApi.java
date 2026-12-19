@@ -4529,10 +4529,13 @@ public class OrdersFbsApi {
    * &#x60;selfShipping&#x60;. Если вы хотите изменить способ доставки обратно на
    * &#x60;transportCompany&#x60;, [добавьте
    * ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill)
-   * заново. Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять
-   * параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка
-   * будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. ЭТрН обрабатывается
-   * [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
+   * заново. Параметры отгрузки нужно указать до [передачи поставки в
+   * доставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver).
+   * Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте
+   * отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60; в
+   * объектах поставок ответа &#x60;200&#x60;. Чтобы проверить статус обработки ЭТрН, используйте
+   * [метод получения
+   * статусов](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
    * В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой
    * поставки отдельно. Доступно только для продавцов из РФ. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -4578,10 +4581,13 @@ public class OrdersFbsApi {
    * &#x60;selfShipping&#x60;. Если вы хотите изменить способ доставки обратно на
    * &#x60;transportCompany&#x60;, [добавьте
    * ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill)
-   * заново. Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять
-   * параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка
-   * будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. ЭТрН обрабатывается
-   * [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
+   * заново. Параметры отгрузки нужно указать до [передачи поставки в
+   * доставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver).
+   * Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте
+   * отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60; в
+   * объектах поставок ответа &#x60;200&#x60;. Чтобы проверить статус обработки ЭТрН, используйте
+   * [метод получения
+   * статусов](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
    * В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой
    * поставки отдельно. Доступно только для продавцов из РФ. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -4630,10 +4636,13 @@ public class OrdersFbsApi {
    * &#x60;selfShipping&#x60;. Если вы хотите изменить способ доставки обратно на
    * &#x60;transportCompany&#x60;, [добавьте
    * ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill)
-   * заново. Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять
-   * параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка
-   * будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. ЭТрН обрабатывается
-   * [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
+   * заново. Параметры отгрузки нужно указать до [передачи поставки в
+   * доставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver).
+   * Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте
+   * отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60; в
+   * объектах поставок ответа &#x60;200&#x60;. Чтобы проверить статус обработки ЭТрН, используйте
+   * [метод получения
+   * статусов](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
    * В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой
    * поставки отдельно. Доступно только для продавцов из РФ. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
@@ -5009,12 +5018,13 @@ public class OrdersFbsApi {
    * Чтобы использовать метод, укажите [место отгрузки
    * поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod)
    * со способом доставки &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60;. ID
-   * ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка
-   * будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. Вы можете изменить ЭТрН: -
-   * при ошибке обработки или подписания - до подписания,
+   * ЭТрН нужно указать до [передачи поставки в
+   * доставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver).
+   * Вы можете изменить ЭТрН: - при ошибке обработки или подписания - до подписания,
    * [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
-   * &#x60;processing&#x60; - до сканирования поставки или её грузомест в пункте отгрузки Проверяйте
-   * [статус обработки
+   * &#x60;processing&#x60; - до сканирования поставки или её грузомест в пункте отгрузки. Когда
+   * поставка будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60; в объектах
+   * поставок ответа &#x60;200&#x60; Проверяйте [статус обработки
    * ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
    * после установки В запросе можно указать максимум 100 поставок. Результат обработки возвращается
    * для каждой поставки отдельно. Доступно только для продавцов из РФ. [Лимит
@@ -5053,12 +5063,13 @@ public class OrdersFbsApi {
    * Чтобы использовать метод, укажите [место отгрузки
    * поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod)
    * со способом доставки &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60;. ID
-   * ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка
-   * будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. Вы можете изменить ЭТрН: -
-   * при ошибке обработки или подписания - до подписания,
+   * ЭТрН нужно указать до [передачи поставки в
+   * доставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver).
+   * Вы можете изменить ЭТрН: - при ошибке обработки или подписания - до подписания,
    * [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
-   * &#x60;processing&#x60; - до сканирования поставки или её грузомест в пункте отгрузки Проверяйте
-   * [статус обработки
+   * &#x60;processing&#x60; - до сканирования поставки или её грузомест в пункте отгрузки. Когда
+   * поставка будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60; в объектах
+   * поставок ответа &#x60;200&#x60; Проверяйте [статус обработки
    * ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
    * после установки В запросе можно указать максимум 100 поставок. Результат обработки возвращается
    * для каждой поставки отдельно. Доступно только для продавцов из РФ. [Лимит
@@ -5098,12 +5109,13 @@ public class OrdersFbsApi {
    * транспортной накладной. Чтобы использовать метод, укажите [место отгрузки
    * поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod)
    * со способом доставки &#x60;\&quot;shippingType\&quot;:\&quot;transportCompany\&quot;&#x60;. ID
-   * ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка
-   * будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60;. Вы можете изменить ЭТрН: -
-   * при ошибке обработки или подписания - до подписания,
+   * ЭТрН нужно указать до [передачи поставки в
+   * доставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver).
+   * Вы можете изменить ЭТрН: - при ошибке обработки или подписания - до подписания,
    * [статус](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
-   * &#x60;processing&#x60; - до сканирования поставки или её грузомест в пункте отгрузки Проверяйте
-   * [статус обработки
+   * &#x60;processing&#x60; - до сканирования поставки или её грузомест в пункте отгрузки. Когда
+   * поставка будет отсканирована, метод начнёт возвращать ошибку &#x60;409&#x60; в объектах
+   * поставок ответа &#x60;200&#x60; Проверяйте [статус обработки
    * ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
    * после установки В запросе можно указать максимум 100 поставок. Результат обработки возвращается
    * для каждой поставки отдельно. Доступно только для продавцов из РФ. [Лимит
@@ -8173,6 +8185,7 @@ public class OrdersFbsApi {
    * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+   * <tr><td> 409 </td><td> Ошибка добавления грузомест </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
@@ -8258,8 +8271,12 @@ public class OrdersFbsApi {
    * [грузомест](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx)
    * в
    * [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId).
-   * В одном грузоместе может быть только один заказ. Грузоместа необходимо добавлять только в
-   * поставки, отгружаемые на ПВЗ. Грузоместа можно добавить только в открытую поставку. [Лимит
+   * Грузоместа необходимо добавлять только в поставки, отгружаемые на ПВЗ. Грузоместа можно
+   * добавить только в открытую поставку. В одном грузоместе может быть несколько заказов.
+   * Количество грузомест в поставке зависит от количества заказов в ней — максимальное количество
+   * грузомест должно быть вдвое меньше, чем количество заказов. Например, если в поставке 10
+   * заказов, распределите их по коробам: система позволит создать не больше 5 грузомест. Для 20
+   * заказов — не больше 10 грузомест, для 21 — не больше 11. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
    * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
@@ -8283,6 +8300,7 @@ public class OrdersFbsApi {
    * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+   * <tr><td> 409 </td><td> Ошибка добавления грузомест </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
@@ -8299,8 +8317,12 @@ public class OrdersFbsApi {
    * [грузомест](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx)
    * в
    * [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId).
-   * В одном грузоместе может быть только один заказ. Грузоместа необходимо добавлять только в
-   * поставки, отгружаемые на ПВЗ. Грузоместа можно добавить только в открытую поставку. [Лимит
+   * Грузоместа необходимо добавлять только в поставки, отгружаемые на ПВЗ. Грузоместа можно
+   * добавить только в открытую поставку. В одном грузоместе может быть несколько заказов.
+   * Количество грузомест в поставке зависит от количества заказов в ней — максимальное количество
+   * грузомест должно быть вдвое меньше, чем количество заказов. Например, если в поставке 10
+   * заказов, распределите их по коробам: система позволит создать не больше 5 грузомест. Для 20
+   * заказов — не больше 10 грузомест, для 21 — не больше 11. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
    * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
@@ -8324,6 +8346,7 @@ public class OrdersFbsApi {
    * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+   * <tr><td> 409 </td><td> Ошибка добавления грузомест </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
@@ -8342,8 +8365,12 @@ public class OrdersFbsApi {
    * [грузомест](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx)
    * в
    * [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId).
-   * В одном грузоместе может быть только один заказ. Грузоместа необходимо добавлять только в
-   * поставки, отгружаемые на ПВЗ. Грузоместа можно добавить только в открытую поставку. [Лимит
+   * Грузоместа необходимо добавлять только в поставки, отгружаемые на ПВЗ. Грузоместа можно
+   * добавить только в открытую поставку. В одном грузоместе может быть несколько заказов.
+   * Количество грузомест в поставке зависит от количества заказов в ней — максимальное количество
+   * грузомест должно быть вдвое меньше, чем количество заказов. Например, если в поставке 10
+   * заказов, распределите их по коробам: система позволит создать не больше 5 грузомест. Для 20
+   * заказов — не больше 10 грузомест, для 21 — не больше 11. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек
    * автовозврата FBS**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин |
@@ -8367,6 +8394,7 @@ public class OrdersFbsApi {
    * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
    * <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+   * <tr><td> 409 </td><td> Ошибка добавления грузомест </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */

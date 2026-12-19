@@ -28,12 +28,12 @@ class OrderNewDBSOptions(BaseModel):
     Опции заказа
     """  # noqa: E501
 
-    is_b2b: Optional[StrictBool] = Field(
+    is_b2_b: Optional[StrictBool] = Field(
         default=None,
         description="Признак B2B-продажи:   - `false` — не B2B-продажа   - `true` — B2B-продажа ",
-        alias="isB2b",
+        alias="isB2B",
     )
-    __properties: ClassVar[List[str]] = ["isB2b"]
+    __properties: ClassVar[List[str]] = ["isB2B"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -83,5 +83,5 @@ class OrderNewDBSOptions(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate({"isB2b": obj.get("isB2b")})
+        _obj = cls.model_validate({"isB2B": obj.get("isB2B")})
         return _obj

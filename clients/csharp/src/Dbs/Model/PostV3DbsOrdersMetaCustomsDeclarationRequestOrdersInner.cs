@@ -41,7 +41,7 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// </summary>
         /// <param name="customsDeclaration">Номер ДТ (required).</param>
         /// <param name="orderId">ID сборочного задания (required).</param>
-        /// <param name="originCountryCode">Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи &#x60;\&quot;isB2b\&quot;:true&#x60;  (required).</param>
+        /// <param name="originCountryCode">Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи &#x60;\&quot;isB2B\&quot;:true&#x60;  (required).</param>
         public PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInner(string customsDeclaration = default(string), long orderId = default(long), string originCountryCode = default(string))
         {
             // to ensure "customsDeclaration" is required (not null)
@@ -77,9 +77,9 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         public long OrderId { get; set; }
 
         /// <summary>
-        /// Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи &#x60;\&quot;isB2b\&quot;:true&#x60; 
+        /// Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи &#x60;\&quot;isB2B\&quot;:true&#x60; 
         /// </summary>
-        /// <value>Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи &#x60;\&quot;isB2b\&quot;:true&#x60; </value>
+        /// <value>Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи &#x60;\&quot;isB2B\&quot;:true&#x60; </value>
         /*
         <example>643</example>
         */

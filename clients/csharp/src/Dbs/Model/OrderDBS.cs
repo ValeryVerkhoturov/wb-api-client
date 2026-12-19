@@ -88,7 +88,7 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// <param name="comment">Комментарий покупателя.</param>
         /// <param name="isZeroOrder">Признак заказа товара с нулевым остатком:   - &#x60;false&#x60; — заказ сделан на товар с ненулевым остатком   - &#x60;true&#x60; — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену .</param>
         /// <param name="wbStickerId">ID стикера. Отображается только для заказов в ПВЗ.</param>
-        public OrderDBS(OrderDBSAddress address = default(OrderDBSAddress), string deliveryType = default(string), OrderNewDBSOptions options = default(OrderNewDBSOptions), string orderUid = default(string), Guid groupId = default(Guid), string article = default(string), string colorCode = default(string), Object rid = default(Object), string createdAt = default(string), List<string> skus = default(List<string>), long id = default(long), long warehouseId = default(long), long nmId = default(long), long chrtId = default(long), long? scanPrice = default(long?), long price = default(long), long convertedPrice = default(long), int currencyCode = default(int), int convertedCurrencyCode = default(int), long convertedFinalPrice = default(long), long finalPrice = default(long), CargoTypeEnum? cargoType = default(CargoTypeEnum?), string comment = default(string), bool isZeroOrder = default(bool), long wbStickerId = default(long))
+        public OrderDBS(OrderDBSAddress address = default(OrderDBSAddress), string deliveryType = default(string), OrderNewDBSOptions options = default(OrderNewDBSOptions), string orderUid = default(string), Guid groupId = default(Guid), string article = default(string), string colorCode = default(string), Object rid = default(Object), string createdAt = default(string), List<string> skus = default(List<string>), long id = default(long), long warehouseId = default(long), long nmId = default(long), long chrtId = default(long), long? scanPrice = default(long?), long price = default(long), long convertedPrice = default(long), int currencyCode = default(int), int convertedCurrencyCode = default(int), long convertedFinalPrice = default(long), long finalPrice = default(long), CargoTypeEnum? cargoType = default(CargoTypeEnum?), string comment = default(string), bool isZeroOrder = default(bool), long? wbStickerId = default(long?))
         {
             this.Address = address;
             this.DeliveryType = deliveryType;
@@ -340,8 +340,8 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /*
         <example>123456</example>
         */
-        [DataMember(Name = "wbStickerId", EmitDefaultValue = false)]
-        public long WbStickerId { get; set; }
+        [DataMember(Name = "wbStickerId", EmitDefaultValue = true)]
+        public long? WbStickerId { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

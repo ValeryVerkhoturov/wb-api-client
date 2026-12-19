@@ -34,18 +34,18 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="OrderNewDBSOptions" /> class.
         /// </summary>
-        /// <param name="isB2b">Признак B2B-продажи:   - &#x60;false&#x60; — не B2B-продажа   - &#x60;true&#x60; — B2B-продажа .</param>
-        public OrderNewDBSOptions(bool isB2b = default(bool))
+        /// <param name="isB2B">Признак B2B-продажи:   - &#x60;false&#x60; — не B2B-продажа   - &#x60;true&#x60; — B2B-продажа .</param>
+        public OrderNewDBSOptions(bool isB2B = default(bool))
         {
-            this.IsB2b = isB2b;
+            this.IsB2B = isB2B;
         }
 
         /// <summary>
         /// Признак B2B-продажи:   - &#x60;false&#x60; — не B2B-продажа   - &#x60;true&#x60; — B2B-продажа 
         /// </summary>
         /// <value>Признак B2B-продажи:   - &#x60;false&#x60; — не B2B-продажа   - &#x60;true&#x60; — B2B-продажа </value>
-        [DataMember(Name = "isB2b", EmitDefaultValue = true)]
-        public bool IsB2b { get; set; }
+        [DataMember(Name = "isB2B", EmitDefaultValue = true)]
+        public bool IsB2B { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -55,7 +55,7 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OrderNewDBSOptions {\n");
-            sb.Append("  IsB2b: ").Append(IsB2b).Append("\n");
+            sb.Append("  IsB2B: ").Append(IsB2B).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

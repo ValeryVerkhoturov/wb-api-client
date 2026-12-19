@@ -33,31 +33,31 @@ import java.util.Set;
     value = "org.openapitools.codegen.languages.JavaClientCodegen",
     comments = "Generator version: 7.10.0")
 public class OrderNewDBSOptions {
-  public static final String SERIALIZED_NAME_IS_B2B = "isB2b";
+  public static final String SERIALIZED_NAME_IS_B2_B = "isB2B";
 
-  @SerializedName(SERIALIZED_NAME_IS_B2B)
+  @SerializedName(SERIALIZED_NAME_IS_B2_B)
   @jakarta.annotation.Nullable
-  private Boolean isB2b;
+  private Boolean isB2B;
 
   public OrderNewDBSOptions() {}
 
-  public OrderNewDBSOptions isB2b(@jakarta.annotation.Nullable Boolean isB2b) {
-    this.isB2b = isB2b;
+  public OrderNewDBSOptions isB2B(@jakarta.annotation.Nullable Boolean isB2B) {
+    this.isB2B = isB2B;
     return this;
   }
 
   /**
    * Признак B2B-продажи: - &#x60;false&#x60; — не B2B-продажа - &#x60;true&#x60; — B2B-продажа
    *
-   * @return isB2b
+   * @return isB2B
    */
   @jakarta.annotation.Nullable
-  public Boolean getIsB2b() {
-    return isB2b;
+  public Boolean getIsB2B() {
+    return isB2B;
   }
 
-  public void setIsB2b(@jakarta.annotation.Nullable Boolean isB2b) {
-    this.isB2b = isB2b;
+  public void setIsB2B(@jakarta.annotation.Nullable Boolean isB2B) {
+    this.isB2B = isB2B;
   }
 
   @Override
@@ -69,19 +69,19 @@ public class OrderNewDBSOptions {
       return false;
     }
     OrderNewDBSOptions orderNewDBSOptions = (OrderNewDBSOptions) o;
-    return Objects.equals(this.isB2b, orderNewDBSOptions.isB2b);
+    return Objects.equals(this.isB2B, orderNewDBSOptions.isB2B);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(isB2b);
+    return Objects.hash(isB2B);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OrderNewDBSOptions {\n");
-    sb.append("    isB2b: ").append(toIndentedString(isB2b)).append("\n");
+    sb.append("    isB2B: ").append(toIndentedString(isB2B)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -102,7 +102,7 @@ public class OrderNewDBSOptions {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
-    openapiFields.add("isB2b");
+    openapiFields.add("isB2B");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

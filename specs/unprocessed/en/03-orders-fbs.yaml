@@ -3404,7 +3404,7 @@ paths:
           The waybill added to a supply is reset if the dispatch type is changed from <code>"shippingType":"transportCompany"</code> to <code>selfShipping</code>. If you want to change the dispatch type back to <code>transportCompany</code>, <a href="/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill">re-add the waybill</a>.
         </div>
 
-        The dispatch method must be specified before transferring supply to delivery. You can update the dispatch method until the supply or its shipping units are scanned at the dispatch point. Once the supply has been scanned, this method will start returning a `409` error. The waybill is processed [separately](/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).<br><br>
+        The dispatch method must be specified before [transferring supply to delivery](/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver). You can update the dispatch method until the supply or its shipping units are scanned at the dispatch point. Once the supply has been scanned, this method will start returning a `409` error in the supply objects of the `200` response. Use the [method for getting statuses](/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) to get the waybill processing status.<br><br>
 
         You can specify a maximum of 100 supplies per request. The processing result is returned for each supply separately.<br><br>
 
@@ -3473,8 +3473,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/v3.APIError'
               examples:
-                WaybillUUIDConflict:
-                  $ref: '#/components/examples/WaybillUUIDConflict'
                 NoOrders:
                   $ref: '#/components/examples/NoOrders'
         '429':
@@ -3495,12 +3493,12 @@ paths:
       description: |
         This method sets the ID of the electronic waybill. To use this method, ensure that the supply's dispatch method is set to `"shippingType": "transportCompany"` by updating the [supply dispatch method](/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod).
 
-        The waybill ID must be specified before the supply or its shipping units are scanned at the dispatch point. Once the supply is scanned, the method will start returning a `409` error.
+        The waybill ID must be specified before [transferring supply to delivery](/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver).<br><br>
 
         You can change the waybill:
           - if there is an error during processing or signing
           - before signing, the `processing` <a href="/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus">status</a>
-          - before the supply or its shipping units are scanned at the dispatch point
+          - before the supply or its shipping units are scanned at the dispatch point. Once the supply is scanned, the method will start returning a `409` error in the supply objects of the `200` response
 
 
         <div class="description_important">
@@ -3959,11 +3957,11 @@ paths:
         - FBS Supplies
       summary: Add Shipping Units to the Supply
       description: |
-        Adds the required number of shipping [units](/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx) to the [supply](/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId). One shipping unit can contain only one order.
+        Adds the required number of shipping [units](/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx) to the [supply](/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId).
         <br>
         <br>
         You should add shipping units only to supplies dispatched to the pickup points.
-        You can add shipping units to an open supply only.
+        You can add shipping units to an open supply only. One shipping unit can contain several orders. The number of shipping units in a supply depends on the number of orders in it: the maximum number of shipping units must be half the number of orders. For example, if a supply has 10 orders, distribute them into boxes: the system will allow creating no more than 5 shipping units. For 20 orders — no more than 10 shipping units, for 21 — no more than 11.
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Rate-Limits">Request limit</a> per one seller account for <strong>FBS assembly orders, supplies, passes and auto-return settings</strong> methods:
@@ -4042,6 +4040,15 @@ paths:
                   $ref: '#/components/examples/Response403TokenCategory'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          description: Error adding shipping units
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/409SupplyDeliverError'
+              examples:
+                FailedToAddSupplyTrbx:
+                  $ref: '#/components/examples/FailedToAddSupplyTrbx'
         '429':
           $ref: '#/components/responses/429'
       x-tagKey: fbsSupplies
@@ -5039,10 +5046,6 @@ components:
             error:
               code: 409
               detail: WaybillUUIDNotSpecified
-    WaybillUUIDConflict:
-      value:
-        code: WaybillUUIDConflict
-        message: Waybill UUID is already used
     NoOrders:
       description: Add orders to the supply
       value:
@@ -5071,6 +5074,10 @@ components:
       value:
         title: NotAcceptable
         detail: Not acceptable
+    FailedToAddSupplyTrbx:
+      value:
+        code: FailedToAddSupplyTrbx
+        message: Failed to add box. Make sure that the supply meets all the necessary requirements.
     Response403TokenCategory:
       value:
         status: 403

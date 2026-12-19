@@ -1850,7 +1850,7 @@ paths:
       description: |
         Sets the customs declaration numbers and numeric codes of the countries of origin for [assembly order label identifiers](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails). One assembly order can have only one customs declaration number.<br>
         Customs declaration number can only be added if all the conditions are met:
-          - the assembly order has the B2B sale attribute — `"isB2b": true` in the response of the method [getting new assembly orders](/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew)
+          - the assembly order has the B2B sale attribute — `"isB2B": true` in the response of the method [getting new assembly orders](/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew)
           - the assembly order is in `confirm` or `deliver` [statuses](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo)
           - the `customsDeclaration` field is returned in the response of the [Get order label identifiers](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails) method
 
@@ -1895,7 +1895,7 @@ paths:
                       originCountryCode:
                         type: string
                         description: |
-                          Numeric code of the country of origin according to [Russian classification of countries of the world](https://esnsi.gosuslugi.ru/classifiers/16269). Required only for assembly orders with the B2B sale indicator `"isB2b": true`
+                          Numeric code of the country of origin according to [Russian classification of countries of the world](https://esnsi.gosuslugi.ru/classifiers/16269). Required only for assembly orders with the B2B sale indicator `"isB2B": true`
                         maxLength: 3
                         example: '643'
                     required:
@@ -2383,9 +2383,9 @@ components:
           type: object
           description: Order options
           required:
-            - isB2b
+            - isB2B
           properties:
-            isB2b:
+            isB2B:
               type: boolean
               description: |
                 Indicator of a B2B sale:
@@ -2556,7 +2556,7 @@ components:
         wbStickerId:
           type: integer
           description: Sticker ID. Only displayed for orders to pickup point
-          nullable: false
+          nullable: true
           example: 123456
     OrderDBS:
       type: object
@@ -2624,7 +2624,7 @@ components:
           type: object
           description: Order options
           properties:
-            isB2b:
+            isB2B:
               type: boolean
               description: |
                 Indicator of a B2B sale:
@@ -2773,7 +2773,7 @@ components:
         wbStickerId:
           type: integer
           description: Sticker ID. Only displayed for orders to pickup point
-          nullable: false
+          nullable: true
           example: 123456
     DbsOnlyClientInfo:
       required:
@@ -3457,7 +3457,7 @@ components:
             - `NotFound` —  assembly order is not found
             - `StatusMismatch` — operation is not possible for this assembly order status
             - `ImeiIsNotFilled` — IMEI is not filled
-            - `OrderNotB2B` — operation is available only for assembly orders with the B2B sale indicator `"isB2b": true`
+            - `OrderNotB2B` — operation is available only for assembly orders with the B2B sale indicator `"isB2B": true`
             - `InvalidOriginCountryCode` — invalid country of origin code
           example: NotFound
       type: object

@@ -75,7 +75,7 @@ public class ApiBatchErrorResponse {
    * - &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция
    * невозможна для этого статуса сборочного задания - &#x60;ImeiIsNotFilled&#x60; — не заполнен
    * IMEI - &#x60;OrderNotB2B&#x60; — операция доступна только для сборочных заданий с признаком
-   * B2B-продажи &#x60;\&quot;isB2b\&quot;:true&#x60; - &#x60;InvalidOriginCountryCode&#x60; —
+   * B2B-продажи &#x60;\&quot;isB2B\&quot;:true&#x60; - &#x60;InvalidOriginCountryCode&#x60; —
    * некорректный код страны происхождения товара
    *
    * @return detail

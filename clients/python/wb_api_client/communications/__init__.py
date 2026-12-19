@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "9.0.1"
+__version__ = "10.0.0"
 
 # import apis into sdk package
 from wb_api_client.communications.api.communications_api import CommunicationsApi

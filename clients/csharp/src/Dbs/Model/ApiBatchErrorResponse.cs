@@ -35,7 +35,7 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// Initializes a new instance of the <see cref="ApiBatchErrorResponse" /> class.
         /// </summary>
         /// <param name="code">Код ошибки:   - &#x60;404&#x60;   - &#x60;409&#x60;   - &#x60;400&#x60; .</param>
-        /// <param name="detail">- &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция невозможна для этого статуса сборочного задания - &#x60;ImeiIsNotFilled&#x60; — не заполнен IMEI - &#x60;OrderNotB2B&#x60; — операция доступна только для сборочных заданий с признаком B2B-продажи &#x60;\&quot;isB2b\&quot;:true&#x60; - &#x60;InvalidOriginCountryCode&#x60; — некорректный код страны происхождения товара .</param>
+        /// <param name="detail">- &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция невозможна для этого статуса сборочного задания - &#x60;ImeiIsNotFilled&#x60; — не заполнен IMEI - &#x60;OrderNotB2B&#x60; — операция доступна только для сборочных заданий с признаком B2B-продажи &#x60;\&quot;isB2B\&quot;:true&#x60; - &#x60;InvalidOriginCountryCode&#x60; — некорректный код страны происхождения товара .</param>
         public ApiBatchErrorResponse(long code = default(long), string detail = default(string))
         {
             this.Code = code;
@@ -53,9 +53,9 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         public long Code { get; set; }
 
         /// <summary>
-        /// - &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция невозможна для этого статуса сборочного задания - &#x60;ImeiIsNotFilled&#x60; — не заполнен IMEI - &#x60;OrderNotB2B&#x60; — операция доступна только для сборочных заданий с признаком B2B-продажи &#x60;\&quot;isB2b\&quot;:true&#x60; - &#x60;InvalidOriginCountryCode&#x60; — некорректный код страны происхождения товара 
+        /// - &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция невозможна для этого статуса сборочного задания - &#x60;ImeiIsNotFilled&#x60; — не заполнен IMEI - &#x60;OrderNotB2B&#x60; — операция доступна только для сборочных заданий с признаком B2B-продажи &#x60;\&quot;isB2B\&quot;:true&#x60; - &#x60;InvalidOriginCountryCode&#x60; — некорректный код страны происхождения товара 
         /// </summary>
-        /// <value>- &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция невозможна для этого статуса сборочного задания - &#x60;ImeiIsNotFilled&#x60; — не заполнен IMEI - &#x60;OrderNotB2B&#x60; — операция доступна только для сборочных заданий с признаком B2B-продажи &#x60;\&quot;isB2b\&quot;:true&#x60; - &#x60;InvalidOriginCountryCode&#x60; — некорректный код страны происхождения товара </value>
+        /// <value>- &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция невозможна для этого статуса сборочного задания - &#x60;ImeiIsNotFilled&#x60; — не заполнен IMEI - &#x60;OrderNotB2B&#x60; — операция доступна только для сборочных заданий с признаком B2B-продажи &#x60;\&quot;isB2B\&quot;:true&#x60; - &#x60;InvalidOriginCountryCode&#x60; — некорректный код страны происхождения товара </value>
         /*
         <example>NotFound</example>
         */

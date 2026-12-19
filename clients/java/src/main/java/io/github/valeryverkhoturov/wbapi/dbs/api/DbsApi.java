@@ -1598,7 +1598,7 @@ public class DbsApi {
    * заданий](https://dev.wildberries.ru/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails).
    * У одного сборочного задания может быть только один номер ДТ. Закрепить номер ДТ можно, только
    * если выполняются все условия: - сборочное задание имеет признак B2B-продажи —
-   * &#x60;\&quot;isB2b\&quot;:true&#x60; в ответе метода [получения новых сборочных
+   * &#x60;\&quot;isB2B\&quot;:true&#x60; в ответе метода [получения новых сборочных
    * заданий](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew)
    * - сборочное задание находится в
    * [статусах](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo)
@@ -1647,7 +1647,7 @@ public class DbsApi {
    * заданий](https://dev.wildberries.ru/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails).
    * У одного сборочного задания может быть только один номер ДТ. Закрепить номер ДТ можно, только
    * если выполняются все условия: - сборочное задание имеет признак B2B-продажи —
-   * &#x60;\&quot;isB2b\&quot;:true&#x60; в ответе метода [получения новых сборочных
+   * &#x60;\&quot;isB2B\&quot;:true&#x60; в ответе метода [получения новых сборочных
    * заданий](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew)
    * - сборочное задание находится в
    * [статусах](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo)
@@ -1698,7 +1698,7 @@ public class DbsApi {
    * заданий](https://dev.wildberries.ru/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails).
    * У одного сборочного задания может быть только один номер ДТ. Закрепить номер ДТ можно, только
    * если выполняются все условия: - сборочное задание имеет признак B2B-продажи —
-   * &#x60;\&quot;isB2b\&quot;:true&#x60; в ответе метода [получения новых сборочных
+   * &#x60;\&quot;isB2B\&quot;:true&#x60; в ответе метода [получения новых сборочных
    * заданий](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew)
    * - сборочное задание находится в
    * [статусах](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo)

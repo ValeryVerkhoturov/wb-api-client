@@ -102,7 +102,7 @@ public class PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInner {
   /**
    * Числовой код страны происхождения товара из [Общероссийского классификатора стран
    * мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных
-   * заданий с признаком B2B-продажи &#x60;\&quot;isB2b\&quot;:true&#x60;
+   * заданий с признаком B2B-продажи &#x60;\&quot;isB2B\&quot;:true&#x60;
    *
    * @return originCountryCode
    */
