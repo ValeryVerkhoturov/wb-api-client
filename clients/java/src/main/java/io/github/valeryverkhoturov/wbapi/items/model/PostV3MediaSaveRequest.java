@@ -38,18 +38,18 @@ public class PostV3MediaSaveRequest {
   public static final String SERIALIZED_NAME_NM_ID = "nmId";
 
   @SerializedName(SERIALIZED_NAME_NM_ID)
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   private Long nmId;
 
   public static final String SERIALIZED_NAME_DATA = "data";
 
   @SerializedName(SERIALIZED_NAME_DATA)
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   private List<String> data = new ArrayList<>();
 
   public PostV3MediaSaveRequest() {}
 
-  public PostV3MediaSaveRequest nmId(@jakarta.annotation.Nullable Long nmId) {
+  public PostV3MediaSaveRequest nmId(@jakarta.annotation.Nonnull Long nmId) {
     this.nmId = nmId;
     return this;
   }
@@ -59,16 +59,16 @@ public class PostV3MediaSaveRequest {
    *
    * @return nmId
    */
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   public Long getNmId() {
     return nmId;
   }
 
-  public void setNmId(@jakarta.annotation.Nullable Long nmId) {
+  public void setNmId(@jakarta.annotation.Nonnull Long nmId) {
     this.nmId = nmId;
   }
 
-  public PostV3MediaSaveRequest data(@jakarta.annotation.Nullable List<String> data) {
+  public PostV3MediaSaveRequest data(@jakarta.annotation.Nonnull List<String> data) {
     this.data = data;
     return this;
   }
@@ -82,17 +82,17 @@ public class PostV3MediaSaveRequest {
   }
 
   /**
-   * Ссылки на изображения в том порядке, в котором они будут в карточке товара, и на видео, на
-   * любой позиции массива
+   * Список ссылок: - на изображения — в том порядке, в котором они будут в карточке товара - на
+   * видео — на любой позиции массива
    *
    * @return data
    */
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   public List<String> getData() {
     return data;
   }
 
-  public void setData(@jakarta.annotation.Nullable List<String> data) {
+  public void setData(@jakarta.annotation.Nonnull List<String> data) {
     this.data = data;
   }
 
@@ -145,6 +145,8 @@ public class PostV3MediaSaveRequest {
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields.add("nmId");
+    openapiRequiredFields.add("data");
   }
 
   /**
@@ -174,11 +176,22 @@ public class PostV3MediaSaveRequest {
                 entry.getKey(), jsonElement.toString()));
       }
     }
+
+    // check to make sure all required properties/fields are present in the JSON string
+    for (String requiredField : PostV3MediaSaveRequest.openapiRequiredFields) {
+      if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+        throw new IllegalArgumentException(
+            String.format(
+                "The required field `%s` is not found in the JSON string: %s",
+                requiredField, jsonElement.toString()));
+      }
+    }
     JsonObject jsonObj = jsonElement.getAsJsonObject();
-    // ensure the optional json data is an array if present
-    if (jsonObj.get("data") != null
-        && !jsonObj.get("data").isJsonNull()
-        && !jsonObj.get("data").isJsonArray()) {
+    // ensure the required json array is present
+    if (jsonObj.get("data") == null) {
+      throw new IllegalArgumentException(
+          "Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+    } else if (!jsonObj.get("data").isJsonArray()) {
       throw new IllegalArgumentException(
           String.format(
               "Expected the field `data` to be an array in the JSON string but got `%s`",

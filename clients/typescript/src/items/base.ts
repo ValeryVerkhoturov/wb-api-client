@@ -329,6 +329,12 @@ export const operationServerMap: ServerMap = {
       description: "No description provided",
     },
   ],
+  "ItemsApi.getV3MediaTaskIdStatus": [
+    {
+      url: "https://content-api.wildberries.ru",
+      description: "No description provided",
+    },
+  ],
   "ItemsApi.getV3Offices": [
     {
       url: "https://marketplace-api.wildberries.ru",

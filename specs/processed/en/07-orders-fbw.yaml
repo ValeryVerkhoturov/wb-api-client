@@ -1128,7 +1128,7 @@ paths:
         **Personal** token,
         **Service** token
 
-        The method returns information about discrepancies between the declared and actual item quantity in the supply.
+        The method returns information about discrepancies between the declared and actual item quantity in the supply, except for supplies to pickup points and partner fulfillment centers (PFC).
 
         Available for supplies accepted no more than one year ago.
 
@@ -1845,7 +1845,10 @@ components:
               The field is returned only when `"boxTypeID": 2`
         correctedQuantity:
           type: integer
-          description: "Number of items per Adjustment Certificate that is not included in the `acceptedQuantity`.\n Returned if discrepancies were found during the acceptance of the supply"
+          description: |-
+            Number of items per Adjustment Certificate that is not included in the `acceptedQuantity`.
+            Returned only for supplies with `"boxTypeID": 2` delivered to sorting centers and warehouses if discrepancies were found during the acceptance of the supply.
+            If discrepancies are found after the supply has been accepted, the value will be changed
           format: int64
       example:
         phone: +7 903 *** 98 62

@@ -52,6 +52,13 @@ public class PostV2GetCardsListResponse200CardsInnerDocuments {
   @jakarta.annotation.Nullable
   private PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict overallVerdict;
 
+  public static final String SERIALIZED_NAME_ISSUES = "issues";
+
+  @SerializedName(SERIALIZED_NAME_ISSUES)
+  @jakarta.annotation.Nullable
+  private List<PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner> issues =
+      new ArrayList<>();
+
   public static final String SERIALIZED_NAME_EXCLUDE_DOCUMENTS = "excludeDocuments";
 
   @SerializedName(SERIALIZED_NAME_EXCLUDE_DOCUMENTS)
@@ -115,6 +122,38 @@ public class PostV2GetCardsListResponse200CardsInnerDocuments {
     this.overallVerdict = overallVerdict;
   }
 
+  public PostV2GetCardsListResponse200CardsInnerDocuments issues(
+      @jakarta.annotation.Nullable
+          List<PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner> issues) {
+    this.issues = issues;
+    return this;
+  }
+
+  public PostV2GetCardsListResponse200CardsInnerDocuments addIssuesItem(
+      PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner issuesItem) {
+    if (this.issues == null) {
+      this.issues = new ArrayList<>();
+    }
+    this.issues.add(issuesItem);
+    return this;
+  }
+
+  /**
+   * Список документов с ошибками
+   *
+   * @return issues
+   */
+  @jakarta.annotation.Nullable
+  public List<PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner> getIssues() {
+    return issues;
+  }
+
+  public void setIssues(
+      @jakarta.annotation.Nullable
+          List<PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner> issues) {
+    this.issues = issues;
+  }
+
   public PostV2GetCardsListResponse200CardsInnerDocuments excludeDocuments(
       @jakarta.annotation.Nullable Boolean excludeDocuments) {
     this.excludeDocuments = excludeDocuments;
@@ -154,6 +193,7 @@ public class PostV2GetCardsListResponse200CardsInnerDocuments {
     return Objects.equals(this.items, postV2GetCardsListResponse200CardsInnerDocuments.items)
         && Objects.equals(
             this.overallVerdict, postV2GetCardsListResponse200CardsInnerDocuments.overallVerdict)
+        && Objects.equals(this.issues, postV2GetCardsListResponse200CardsInnerDocuments.issues)
         && Objects.equals(
             this.excludeDocuments,
             postV2GetCardsListResponse200CardsInnerDocuments.excludeDocuments);
@@ -161,7 +201,7 @@ public class PostV2GetCardsListResponse200CardsInnerDocuments {
 
   @Override
   public int hashCode() {
-    return Objects.hash(items, overallVerdict, excludeDocuments);
+    return Objects.hash(items, overallVerdict, issues, excludeDocuments);
   }
 
   @Override
@@ -170,6 +210,7 @@ public class PostV2GetCardsListResponse200CardsInnerDocuments {
     sb.append("class PostV2GetCardsListResponse200CardsInnerDocuments {\n");
     sb.append("    items: ").append(toIndentedString(items)).append("\n");
     sb.append("    overallVerdict: ").append(toIndentedString(overallVerdict)).append("\n");
+    sb.append("    issues: ").append(toIndentedString(issues)).append("\n");
     sb.append("    excludeDocuments: ").append(toIndentedString(excludeDocuments)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -193,6 +234,7 @@ public class PostV2GetCardsListResponse200CardsInnerDocuments {
     openapiFields = new HashSet<String>();
     openapiFields.add("items");
     openapiFields.add("overallVerdict");
+    openapiFields.add("issues");
     openapiFields.add("excludeDocuments");
 
     // a set of required properties/fields (JSON key names)
@@ -252,6 +294,25 @@ public class PostV2GetCardsListResponse200CardsInnerDocuments {
     if (jsonObj.get("overallVerdict") != null && !jsonObj.get("overallVerdict").isJsonNull()) {
       PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict.validateJsonElement(
           jsonObj.get("overallVerdict"));
+    }
+    if (jsonObj.get("issues") != null && !jsonObj.get("issues").isJsonNull()) {
+      JsonArray jsonArrayissues = jsonObj.getAsJsonArray("issues");
+      if (jsonArrayissues != null) {
+        // ensure the json data is an array
+        if (!jsonObj.get("issues").isJsonArray()) {
+          throw new IllegalArgumentException(
+              String.format(
+                  "Expected the field `issues` to be an array in the JSON string but got `%s`",
+                  jsonObj.get("issues").toString()));
+        }
+
+        // validate the optional field `issues` (array)
+        for (int i = 0; i < jsonArrayissues.size(); i++) {
+          PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner.validateJsonElement(
+              jsonArrayissues.get(i));
+        }
+        ;
+      }
     }
   }
 

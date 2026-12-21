@@ -127,27 +127,6 @@ public class GetUsersResponseUsersInner {
   @jakarta.annotation.Nullable
   private Boolean isOwner;
 
-  public static final String SERIALIZED_NAME_FIRST_NAME = "firstName";
-
-  @Deprecated
-  @SerializedName(SERIALIZED_NAME_FIRST_NAME)
-  @jakarta.annotation.Nullable
-  private String firstName;
-
-  public static final String SERIALIZED_NAME_SECOND_NAME = "secondName";
-
-  @Deprecated
-  @SerializedName(SERIALIZED_NAME_SECOND_NAME)
-  @jakarta.annotation.Nullable
-  private String secondName;
-
-  public static final String SERIALIZED_NAME_PATRONYMIC = "patronymic";
-
-  @Deprecated
-  @SerializedName(SERIALIZED_NAME_PATRONYMIC)
-  @jakarta.annotation.Nullable
-  private String patronymic;
-
   public static final String SERIALIZED_NAME_GOODS_RETURN = "goodsReturn";
 
   @SerializedName(SERIALIZED_NAME_GOODS_RETURN)
@@ -289,78 +268,6 @@ public class GetUsersResponseUsersInner {
     this.isOwner = isOwner;
   }
 
-  @Deprecated
-  public GetUsersResponseUsersInner firstName(@jakarta.annotation.Nullable String firstName) {
-    this.firstName = firstName;
-    return this;
-  }
-
-  /**
-   * Имя пользователя. Поле будет отключено [21
-   * декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)
-   *
-   * @return firstName
-   * @deprecated
-   */
-  @Deprecated
-  @jakarta.annotation.Nullable
-  public String getFirstName() {
-    return firstName;
-  }
-
-  @Deprecated
-  public void setFirstName(@jakarta.annotation.Nullable String firstName) {
-    this.firstName = firstName;
-  }
-
-  @Deprecated
-  public GetUsersResponseUsersInner secondName(@jakarta.annotation.Nullable String secondName) {
-    this.secondName = secondName;
-    return this;
-  }
-
-  /**
-   * Фамилия пользователя. Поле будет отключено [21
-   * декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)
-   *
-   * @return secondName
-   * @deprecated
-   */
-  @Deprecated
-  @jakarta.annotation.Nullable
-  public String getSecondName() {
-    return secondName;
-  }
-
-  @Deprecated
-  public void setSecondName(@jakarta.annotation.Nullable String secondName) {
-    this.secondName = secondName;
-  }
-
-  @Deprecated
-  public GetUsersResponseUsersInner patronymic(@jakarta.annotation.Nullable String patronymic) {
-    this.patronymic = patronymic;
-    return this;
-  }
-
-  /**
-   * Отчество пользователя. Поле будет отключено [21
-   * декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)
-   *
-   * @return patronymic
-   * @deprecated
-   */
-  @Deprecated
-  @jakarta.annotation.Nullable
-  public String getPatronymic() {
-    return patronymic;
-  }
-
-  @Deprecated
-  public void setPatronymic(@jakarta.annotation.Nullable String patronymic) {
-    this.patronymic = patronymic;
-  }
-
   public GetUsersResponseUsersInner goodsReturn(@jakarta.annotation.Nullable Boolean goodsReturn) {
     this.goodsReturn = goodsReturn;
     return this;
@@ -465,9 +372,6 @@ public class GetUsersResponseUsersInner {
         && Objects.equals(this.phone, getUsersResponseUsersInner.phone)
         && Objects.equals(this.email, getUsersResponseUsersInner.email)
         && Objects.equals(this.isOwner, getUsersResponseUsersInner.isOwner)
-        && Objects.equals(this.firstName, getUsersResponseUsersInner.firstName)
-        && Objects.equals(this.secondName, getUsersResponseUsersInner.secondName)
-        && Objects.equals(this.patronymic, getUsersResponseUsersInner.patronymic)
         && Objects.equals(this.goodsReturn, getUsersResponseUsersInner.goodsReturn)
         && Objects.equals(this.isInvitee, getUsersResponseUsersInner.isInvitee)
         && Objects.equals(this.inviteeInfo, getUsersResponseUsersInner.inviteeInfo)
@@ -477,19 +381,7 @@ public class GetUsersResponseUsersInner {
   @Override
   public int hashCode() {
     return Objects.hash(
-        id,
-        role,
-        position,
-        phone,
-        email,
-        isOwner,
-        firstName,
-        secondName,
-        patronymic,
-        goodsReturn,
-        isInvitee,
-        inviteeInfo,
-        access);
+        id, role, position, phone, email, isOwner, goodsReturn, isInvitee, inviteeInfo, access);
   }
 
   @Override
@@ -502,9 +394,6 @@ public class GetUsersResponseUsersInner {
     sb.append("    phone: ").append(toIndentedString(phone)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    isOwner: ").append(toIndentedString(isOwner)).append("\n");
-    sb.append("    firstName: ").append(toIndentedString(firstName)).append("\n");
-    sb.append("    secondName: ").append(toIndentedString(secondName)).append("\n");
-    sb.append("    patronymic: ").append(toIndentedString(patronymic)).append("\n");
     sb.append("    goodsReturn: ").append(toIndentedString(goodsReturn)).append("\n");
     sb.append("    isInvitee: ").append(toIndentedString(isInvitee)).append("\n");
     sb.append("    inviteeInfo: ").append(toIndentedString(inviteeInfo)).append("\n");
@@ -535,9 +424,6 @@ public class GetUsersResponseUsersInner {
     openapiFields.add("phone");
     openapiFields.add("email");
     openapiFields.add("isOwner");
-    openapiFields.add("firstName");
-    openapiFields.add("secondName");
-    openapiFields.add("patronymic");
     openapiFields.add("goodsReturn");
     openapiFields.add("isInvitee");
     openapiFields.add("inviteeInfo");
@@ -606,27 +492,6 @@ public class GetUsersResponseUsersInner {
           String.format(
               "Expected the field `email` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("email").toString()));
-    }
-    if ((jsonObj.get("firstName") != null && !jsonObj.get("firstName").isJsonNull())
-        && !jsonObj.get("firstName").isJsonPrimitive()) {
-      throw new IllegalArgumentException(
-          String.format(
-              "Expected the field `firstName` to be a primitive type in the JSON string but got `%s`",
-              jsonObj.get("firstName").toString()));
-    }
-    if ((jsonObj.get("secondName") != null && !jsonObj.get("secondName").isJsonNull())
-        && !jsonObj.get("secondName").isJsonPrimitive()) {
-      throw new IllegalArgumentException(
-          String.format(
-              "Expected the field `secondName` to be a primitive type in the JSON string but got `%s`",
-              jsonObj.get("secondName").toString()));
-    }
-    if ((jsonObj.get("patronymic") != null && !jsonObj.get("patronymic").isJsonNull())
-        && !jsonObj.get("patronymic").isJsonPrimitive()) {
-      throw new IllegalArgumentException(
-          String.format(
-              "Expected the field `patronymic` to be a primitive type in the JSON string but got `%s`",
-              jsonObj.get("patronymic").toString()));
     }
     // validate the optional field `inviteeInfo`
     if (jsonObj.get("inviteeInfo") != null && !jsonObj.get("inviteeInfo").isJsonNull()) {

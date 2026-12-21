@@ -111,6 +111,8 @@ tags:
       You can manage media files in a listing in two ways:
         1. By directly [uploading a single media file](./item-management#tag/mediaFiles/operation/postV3MediaFile) to the listing.
         1. By [listing links to media files](./item-management#tag/mediaFiles/operation/postV3MediaSave). In this case, the new media files replace the media files already added to the listing.
+
+      You can also check the [file upload status](./item-management#tag/mediaFiles/operation/getV3MediaTaskIdStatus).
   - name: Labels
     x-displayName: Labels
     description: ''
@@ -2638,6 +2640,29 @@ paths:
                                   type: string
                                   format: date-time
                                   description: Listing validation date and time
+                            issues:
+                              type: array
+                              description: Document issues
+                              items:
+                                type: object
+                                properties:
+                                  code:
+                                    type: string
+                                    description: Issue
+                                  documentTypes:
+                                    type: array
+                                    items:
+                                      type: integer
+                                    description: |
+                                      Types of documents the error relates to:
+                                        - `1` — Certificate of Conformity
+                                        - `2` — The Correspondence Declaration
+                                        - `3` — Certificate of Registration of SGR
+                                        - `4` — Registration Certificate
+                                        - `5` — Certificate of Registration of the Republic of Belarus
+                                        - `7` — Registration of a Pesticide
+                                        - `8` — Registration of an Agrochemical
+                                        - `9` — Medicine Registration Certificate
                             excludeDocuments:
                               type: boolean
                               description: |
@@ -2770,6 +2795,10 @@ paths:
                             additionalData: null
                             createdAt: '2026-05-28T18:10:43.375306+03:00'
                           createdAt: '2026-05-28T18:09:25.394692+03:00'
+                      issues:
+                        - code: document_missing
+                          documentTypes:
+                            - 1
                       overallVerdict:
                         isFullyChecked: true
                         status: 1
@@ -3035,7 +3064,7 @@ paths:
 
         The dimensions of the items can only be specified in `centimeters`, and the weight of packed items must be specified in `kilograms`.
         <br><br>
-        If this method response is Success (`200`) but listing was not updated, check errors using [failed listings with errors](/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.<br>
+        If this method response is Success (`200`) but listing was not updated, check errors using the [failed listings with errors](/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.<br>
         With one request you can edit maximum 3000 listings (`nmID`). Maximum request size is 10 Mb.<br>
         The process of synchronizing data with services may take up to 30 minutes. During this time, you can't add inventory to warehouses and set prices.
 
@@ -4219,7 +4248,7 @@ paths:
       tags:
         - Listing Items
       summary: List Items
-      description: "Lists items. You can specify item description and characteristics.<br>\n\nHow to list an item:\n\n  1. Get [parent categories list](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectParentAll)\n  2. Get the [category and get all subcategories](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectAll)\n  3. Choose the [subcategory and get all available characteristics](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId). For `Color`, `Gender`, `Country of origin`, `Season`, `VAT rate`, `HS-code` characteristics use values from [category](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics).\n  4. Send the request. If the response is Success (`200`) but the item was not listed, check errors using [failed listing with errors](/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.\n\nThe dimensions of the items can only be specified in `centimeters`, and the weight of packed items must be specified in `kilograms`.<br>\n\nWith one request you can list maximum 100\_individual items or 100 groups of [merged](/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items#merging-and-unmerging-listings) listings, 30\_listings (`nmID`) in\_each. Maximum request size is 10 Mb.<br>\n\nItems are listed asynchronously. The process of synchronizing a new listing with services may take up to 30 minutes. During this time, you can't add inventory to warehouses and set prices. In the sandbox, the listing is created immediately, without waiting.<br><br>\n\nTo add documents to the listing, pass the document data in the `documents` request object.<br>\nTo confirm that no documents are required for the item, pass `true` in the `excludeDocuments` parameter.<br><br>\nDocument validation is performed asynchronously and can take up to 3 days. When the listing or document is changed, the validation is started again.<br>\nThe validation results are displayed in the [listings](/openapi/item-management#tag/listings/operation/postV2GetCardsList), the `documents` object:\n  - the result for each document in the `verdict` fields of the `items` object. If `verdict` is not returned in the response, the document validation is not completed yet\n  - the final overall result for the listing in the `overallVerdict` field. During the listing validation, not only the results of the document validation are taken into account, but also other data. For example, the data of required labeling codes and information from external registries. If `overallVerdict` is not returned in the response, the listing validation is not completed yet\n\n<div class=\"description_important\">\n  The types of documents that you can add for the item are specified in <a href=\"/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId\">subcategory characteristics</a>.\n  <br>\n  Not all the documents that you can add are required and are being validated. You independently determine which permits are required for the item in accordance with the law.\n</div>\n\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Rate-Limits\">Request limit</a> per one seller account for all methods in the <strong>Content</strong> category:\n\n| Period | Limit | Interval | Burst |\n| --- | --- | --- | --- |\n| 1 min | 10 requests | 6 s | 5 requests |\n\nExceptions are the methods:\n<ul>\n    <li><a href=\"/openapi/item-management#tag/listingItems/operation/postV2CardsUpload\">creating listings</a></li>\n    <li><a href=\"/openapi/item-management#tag/listingItems/operation/postV2CardsUploadAdd\">creating listings with merge</a></li>\n    <li><a href=\"/openapi/item-management#tag/listings/operation/postV2CardsUpdate\">editing listings</a></li>\n    <li><a href=\"/openapi/item-management#tag/listings/operation/postV2CardsRecover\">recovering product card from trash</a></li>\n    <li><a href=\"/openapi/item-management#tag/recommendations/operation/postV1RecommendationsList\">getting item recommendation list</a></li>\n    <li><a href=\"/openapi/item-management#tag/recommendations/operation/postV1RecommendationsSet\">setting item recommendations</a></li>\n</ul>\n\n<hr>\n\nIn <a href='/en/sandbox'>Sandbox</a> — maximum of 1 request per second for all <strong>Content</strong> methods in total.\n\n</div>\n"
+      description: "Lists items. You can specify item description and characteristics.<br>\n\nHow to list an item:\n\n  1. Get [parent categories list](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectParentAll)\n  2. Get the [category and get all subcategories](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectAll)\n  3. Choose the [subcategory and get all available characteristics](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId). For `Color`, `Gender`, `Country of origin`, `Season`, `VAT rate`, `HS-code` characteristics use values from [category](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics).\n  4. Send the request. If the response is Success (`200`) but the item was not listed, check errors using the [failed listings with errors](/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.\n\nThe dimensions of the items can only be specified in `centimeters`, and the weight of packed items must be specified in `kilograms`.<br>\n\nWith one request you can list maximum 100\_individual items or 100 groups of [merged](/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items#merging-and-unmerging-listings) listings, 30\_listings (`nmID`) in\_each. Maximum request size is 10 Mb.<br>\n\nItems are listed asynchronously. The process of synchronizing a new listing with services may take up to 30 minutes. During this time, you can't add inventory to warehouses and set prices. In the sandbox, the listing is created immediately, without waiting.<br><br>\n\nTo add documents to the listing, pass the document data in the `documents` request object.<br>\nTo confirm that no documents are required for the item, pass `true` in the `excludeDocuments` parameter.<br><br>\nDocument validation is performed asynchronously and can take up to 3 days. When the listing or document is changed, the validation is started again.<br>\nThe validation results are displayed in the [listings](/openapi/item-management#tag/listings/operation/postV2GetCardsList), the `documents` object:\n  - the result for each document in the `verdict` fields of the `items` object. If `verdict` is not returned in the response, the document validation is not completed yet\n  - the final overall result for the listing in the `overallVerdict` field. During the listing validation, not only the results of the document validation are taken into account, but also other data. For example, the data of required labeling codes and information from external registries. If `overallVerdict` is not returned in the response, the listing validation is not completed yet\n\n<div class=\"description_important\">\n  The types of documents that you can add for the item are specified in <a href=\"/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId\">subcategory characteristics</a>.\n  <br>\n  Not all the documents that you can add are required and are being validated. You independently determine which permits are required for the item in accordance with the law.\n</div>\n\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Rate-Limits\">Request limit</a> per one seller account for all methods in the <strong>Content</strong> category:\n\n| Period | Limit | Interval | Burst |\n| --- | --- | --- | --- |\n| 1 min | 10 requests | 6 s | 5 requests |\n\nExceptions are the methods:\n<ul>\n    <li><a href=\"/openapi/item-management#tag/listingItems/operation/postV2CardsUpload\">creating listings</a></li>\n    <li><a href=\"/openapi/item-management#tag/listingItems/operation/postV2CardsUploadAdd\">creating listings with merge</a></li>\n    <li><a href=\"/openapi/item-management#tag/listings/operation/postV2CardsUpdate\">editing listings</a></li>\n    <li><a href=\"/openapi/item-management#tag/listings/operation/postV2CardsRecover\">recovering product card from trash</a></li>\n    <li><a href=\"/openapi/item-management#tag/recommendations/operation/postV1RecommendationsList\">getting item recommendation list</a></li>\n    <li><a href=\"/openapi/item-management#tag/recommendations/operation/postV1RecommendationsSet\">setting item recommendations</a></li>\n</ul>\n\n<hr>\n\nIn <a href='/en/sandbox'>Sandbox</a> — maximum of 1 request per second for all <strong>Content</strong> methods in total.\n\n</div>\n"
       requestBody:
         content:
           application/json:
@@ -4480,7 +4509,7 @@ paths:
         The method lists items by merging it with existing individual listings and groups of [merged](/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items#merging-and-unmerging-listings) listings. There can be no more than 30 listings in one group of merged listings, respectively, you can list no more than 29 items in one request.
         <br><br>
         The dimensions of the items can only be specified in `centimeters`, and the weight of packed items must be specified in `kilograms`.<br>
-        If this method response is Success (`200`) but listing was not updated, check errors using [failed listings with errors](/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.<br>
+        If this method response is Success (`200`) but listing was not updated, check errors using the [failed listings with errors](/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.<br>
         Items are listed asynchronously. The process of synchronizing a new listing with services may take up to 30 minutes. During this time, you can't add inventory to warehouses and set prices. In the sandbox, the listing is created immediately, without waiting.<br><br>
 
         To add documents to the listing, pass the document data in the `documents` request object.<br>
@@ -4823,66 +4852,68 @@ paths:
       security:
         - HeaderApiKey: []
       summary: Upload Media File
-      description: "Uploads and adds one media file for the listing.\n\nRequirements for images:\n\n  * maximum images for\_each listing \_— 30,\n  * minimal resolution – 700\_×\_900 pixels,\n  * maximum size\_— 32\_МB,\n  * minimal quality\_— 65%,\n  * formats\_— JPG, PNG, BMP, GIF (static), WebP.\n\nRequirements for video:\n\n  * maximum one video for\_each listing\n  * maximum size\_— 50\_MB\n  * formats\_— MOV, MP4\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Rate-Limits\">Request limit</a> per one seller account for all <strong>Media Files</strong> methods:\n\n\n| Type | Period | Limit | Interval | Burst |\n| --- | --- | --- | --- | --- |\n| Personal | 1 min | 100 requests | 600 ms | 5 requests |\n| Service | 1 min | 100 requests | 600 ms | 5 requests |\n| Base with secret | 1 min | 100 requests | 600 ms | 5 requests |\n| Base | 1 h | 2 requests | 30 min | 1 request |\n\n<hr>\n\nIn <a href='/en/sandbox'>Sandbox</a> — maximum of 1 request per second for all <strong>Content</strong> methods in total.\n\n</div>\n"
+      description: |
+        Uploads and adds one media file for the listing.
+
+        Requirements for images:
+          * maximum images for each listing — 30
+          * minimal resolution — 700x900 pixels
+          * maximum size — 32 MB
+          * minimal quality — 65%
+          * formats — JPG, PNG, BMP, GIF (static), WebP
+
+        Requirements for video:
+          * maximum one video for each listing
+          * maximum size — 50 MB
+          * formats — MOV, MP4
+
+        <div class="description_limit">
+        <a href="/openapi/api-information#tag/introduction/Rate-Limits">Request limit</a> per one seller account for both <strong>Media Files</strong> upload methods:
+
+
+        | Type | Period | Limit | Interval | Burst |
+        | --- | --- | --- | --- | --- |
+        | Personal | 1 min | 100 requests | 600 ms | 5 requests |
+        | Service | 1 min | 100 requests | 600 ms | 5 requests |
+        | Base with secret | 1 min | 100 requests | 600 ms | 5 requests |
+        | Base | 1 h | 2 requests | 30 min | 1 request |
+
+        <hr>
+
+        In <a href='/en/sandbox'>Sandbox</a> — maximum of 1 request per second for all <strong>Content</strong> methods in total.
+
+        </div>
       tags:
         - Media Files
       parameters:
         - name: X-Nm-Id
           in: header
-          description: WB item number
+          required: true
           schema:
             type: string
             example: '213864079'
-          required: true
+          description: WB item number
         - name: X-Photo-Number
           in: header
-          description: "Number of media file, starting from\_`1`. To add the video set `1`.\n\nTo add the image to the uploaded ones, set file the number more then number of uploaded files.\n"
+          required: true
           schema:
             type: integer
             example: 2
-          required: true
+          description: "Number of media file, starting from\_`1`. To add the video set `1`.<br>To add the image to the uploaded ones, set file the number more then number of uploaded files"
       requestBody:
-        required: true
-        content:
-          multipart/form-data:
-            schema:
-              type: object
-              properties:
-                uploadfile:
-                  type: string
-                  format: binary
-              additionalProperties: true
+        $ref: '#/components/requestBodies/MediaFilesFile'
       responses:
         '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                  error:
-                    description: Error flag
-                    type: boolean
-                  errorText:
-                    description: Error description
-                    type: string
-                  additionalErrors:
-                    nullable: true
-                    description: Additional errors
-                    type: object
-              example:
-                data: {}
-                error: false
-                errorText: ''
-                additionalErrors: null
+          $ref: '#/components/responses/MediaFilesUpload'
         '400':
           description: Bad request
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/mediaErrors'
+                $ref: '#/components/schemas/MediaErrors'
+              examples:
+                MediaErrors400File:
+                  $ref: '#/components/examples/MediaErrors400File'
             plain/text:
               example: Invalid 'boundary' for 'multipart/form-data' request
         '401':
@@ -4894,7 +4925,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/mediaErrors'
+                $ref: '#/components/schemas/MediaErrors'
+              examples:
+                MediaErrors403:
+                  $ref: '#/components/examples/MediaErrors403'
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Response4XX'
@@ -4919,60 +4953,23 @@ paths:
       security:
         - HeaderApiKey: []
       summary: Upload Media Files via Links
-      description: "The method uploads a set of media files to a listing by specifying links in the request.\n\n<div class=\"description_important\">\n  New media files (<code>data</code>) replace old ones (<code>mediaFiles</code>). To add new files, set links both to\_new and old files.\n</div>\n\nRequirements for links:\n  * no authorization is required to access the file via the link\n  * the link must point directly to the file. Ensure the link does not lead to a preview or authentication page. The link must end with the file name including its extension — for example, `/file_name.jpg`. If the link opens a TXT or HTML page, it is considered invalid. <br>\n  Note that some storage services do not generate direct links and therefore are not suitable for use. **Google Drive** is an example of such a service, as it only generates links to a file preview or internal service pages.\n\nRequirements for images:\n  * maximum images for\_each listing\_— 30\n  * minimal resolution – 700\_×\_900 pixels\n  * maximum size\_— 32\_MB\n  * minimal quality\_— 65%\n  * formats\_— JPG, PNG, BMP, GIF (static), WebP\n\n\nRequirements for video:\n  * maximum one video for\_each listing\n  * maximum size\_— 50\_MB\n  * formats\_— MOV, MP4\n\n\nIf one or several images or a video do not meet the requirements, no images and a video will be uploaded even if you have the success response\_(`200`)\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Rate-Limits\">Request limit</a> per one seller account for all <strong>Media Files</strong> methods:\n\n\n| Type | Period | Limit | Interval | Burst |\n| --- | --- | --- | --- | --- |\n| Personal | 1 min | 100 requests | 600 ms | 5 requests |\n| Service | 1 min | 100 requests | 600 ms | 5 requests |\n| Base with secret | 1 min | 100 requests | 600 ms | 5 requests |\n| Base | 1 h | 2 requests | 30 min | 1 request |\n\n<hr>\n\nIn <a href='/en/sandbox'>Sandbox</a> — maximum of 1 request per second for all <strong>Content</strong> methods in total.\n\n</div>\n"
+      description: "The method uploads a set of media files to a listing by specifying links in the request.\n\n<div class=\"description_important\">\n  New media files (<code>data</code>) replace old ones (<code>mediaFiles</code>). To add new files, set links both to\_new and old files.\n</div>\n\nRequirements for links:\n  * no authorization is required to access the file via the link\n  * the link must point directly to the file. Ensure the link does not lead to a preview or authentication page. The link must end with the file name including its extension — for example, `/file_name.jpg`. If the link opens a TXT or HTML page, it is considered invalid. <br>\n  Note that some storage services do not generate direct links and therefore are not suitable for use. **Google Drive** is an example of such a service, as it only generates links to a file preview or internal service pages.\n\nRequirements for images:\n  * maximum images for each listing — 30\n  * minimal resolution — 700x900 pixels\n  * maximum size — 32 MB\n  * minimal quality — 65%\n  * formats — JPG, PNG, BMP, GIF (static), WebP\n\nRequirements for video:\n  * maximum one video for each listing\n  * maximum size — 50 MB\n  * formats — MOV, MP4\n\nIf one or several images or a video do not meet the requirements, no images and a video will be uploaded even if you have the success response\_(`200`)\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Rate-Limits\">Request limit</a> per one seller account for both <strong>Media Files</strong> upload methods:\n\n\n| Type | Period | Limit | Interval | Burst |\n| --- | --- | --- | --- | --- |\n| Personal | 1 min | 100 requests | 600 ms | 5 requests |\n| Service | 1 min | 100 requests | 600 ms | 5 requests |\n| Base with secret | 1 min | 100 requests | 600 ms | 5 requests |\n| Base | 1 h | 2 requests | 30 min | 1 request |\n\n<hr>\n\nIn <a href='/en/sandbox'>Sandbox</a> — maximum of 1 request per second for all <strong>Content</strong> methods in total.\n\n</div>\n"
       tags:
         - Media Files
       requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                nmId:
-                  description: WB item number
-                  type: integer
-                data:
-                  description: Links to images in the order that they are on the listing, and a video at any position of the array
-                  type: array
-                  items:
-                    type: string
-            example:
-              nmId: 213864079
-              data:
-                - https://basket-stage-02.dasec.ru/vol669/part66964/66964260/images/big/2.jpg
-                - https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_mb.mp4
+        $ref: '#/components/requestBodies/MediaFilesSave'
       responses:
         '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: object
-                  error:
-                    description: Error flag
-                    type: boolean
-                  errorText:
-                    description: Error description
-                    type: string
-                  additionalErrors:
-                    nullable: true
-                    description: Additional errors
-                    type: object
-              example:
-                data: {}
-                error: false
-                errorText: ''
-                additionalErrors: null
+          $ref: '#/components/responses/MediaFilesUpload'
         '400':
           description: Bad request
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/mediaErrors'
+                $ref: '#/components/schemas/MediaErrors'
+              examples:
+                MediaErrors400File:
+                  $ref: '#/components/examples/MediaErrors400Save'
         '401':
           $ref: '#/components/responses/401'
         '402':
@@ -4982,7 +4979,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/mediaErrors'
+                $ref: '#/components/schemas/MediaErrors'
+              examples:
+                MediaErrors403:
+                  $ref: '#/components/examples/MediaErrors403'
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Response4XX'
@@ -4990,17 +4990,94 @@ paths:
                 Response403TokenCategory:
                   $ref: '#/components/examples/Response403TokenCategory'
         '409':
-          description: Error saving some of the links
+          description: Conflict
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/mediaErrors'
-        '422':
-          description: The parameter nmId is missing
+                $ref: '#/components/schemas/MediaErrors'
+              examples:
+                MediaErrors409:
+                  $ref: '#/components/examples/MediaErrors409'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: mediaFiles
+  /api/content/v3/media/{taskId}/status:
+    servers:
+      - url: https://content-api.wildberries.ru
+    get:
+      operationId: getV3MediaTaskIdStatus
+      x-readonly-method: true
+      x-category: content
+      x-token-types:
+        - personal
+        - service
+        - base-with-secret
+      security:
+        - HeaderApiKey: []
+      summary: Check Media File Upload Status
+      description: |
+
+        <div class="description_token">
+            Method is <a href="/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens">available</a> by
+                <strong>Personal</strong> token, 
+                <strong>Service</strong> token, 
+                <strong>Base</strong> token <strong>with secret</strong>
+        </div>
+
+        The method returns the status of media file loading in the listing.
+        <br><br>
+        The status applies to all uploaded files. The method will start returning `200` response with `"status":"success"` only after the last media file in the request has been placed in the listing. Video always takes longer to convert.
+        <br><br>
+        The status can only be `success`.
+
+        <div class="description_limit">
+        <a href="/openapi/api-information#tag/introduction/Rate-Limits">Request limit</a> per one seller account:
+
+        | Period | Limit | Interval | Burst |
+        | --- | --- | --- | --- |
+        | 1 min | 200 requests | 300 ms | 5 requests |
+        </div>
+      tags:
+        - Media Files
+      parameters:
+        - name: taskId
+          in: path
+          description: |
+            Upload task ID from the responses to the methods of:
+              - [media file upload](./item-management#tag/mediaFiles/operation/postV3MediaFile)
+              - [media files via links upload](./item-management#tag/mediaFiles/operation/postV3MediaSave)
+          schema:
+            type: string
+            format: uuid
+            example: 556ea173-41d7-4711-bf8a-14b0b669a7fe
+          required: true
+      responses:
+        '200':
+          $ref: '#/components/responses/MediaFilesTaskIdStatus'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          description: Access denied
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Response4XX'
+              examples:
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+                Response403TokenType:
+                  $ref: '#/components/examples/Response403TokenType'
+        '404':
+          description: Not found
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/mediaErrors'
+                $ref: '#/components/schemas/MediaErrors'
+              examples:
+                RequestedEntityNotFound:
+                  $ref: '#/components/examples/RequestedEntityNotFound'
+                InvalidTaskId:
+                  $ref: '#/components/examples/InvalidTaskId'
         '429':
           $ref: '#/components/responses/429'
       x-tagKey: mediaFiles
@@ -6172,7 +6249,7 @@ paths:
 
         | Period | Limit | Interval | Burst |
         | --- | --- | --- | --- |
-        | 1 min | 300 requests | 200 ms | 20 requests |
+        | 1 min | 3 requests | 20 s | 2 requests |
 
         One request with <code>4XX</code> response codes is counted as 10 requests.
 
@@ -6410,7 +6487,7 @@ paths:
 
         | Period | Limit | Interval | Burst |
         | --- | --- | --- | --- |
-        | 1 min | 300 requests | 200 ms | 20 requests |
+        | 1 min | 3 requests | 20 s | 2 requests |
 
         One request with <code>4XX</code> response codes is counted as 10 requests.
 
@@ -7305,28 +7382,28 @@ components:
         error: false
         errorText: ''
         additionalErrors: null
-    mediaErrors:
+    MediaErrors:
+      required:
+        - additionalErrors
+        - data
+        - error
+        - errorText
       type: object
       properties:
         additionalErrors:
-          description: Additional errors
+          type: string
           nullable: true
-          type: object
+          description: Additional errors
         data:
           type: object
           nullable: true
           description: Error data
         error:
-          description: Error flag
           type: boolean
+          description: Error flag
         errorText:
-          description: Error description
           type: string
-      example:
-        additionalErrors: null
-        data: null
-        error: true
-        errorText: Failed to deserialize the JSON body into the target type
+          description: Error description
     ResponseError:
       type: object
       properties:
@@ -8636,7 +8713,7 @@ components:
     uploadID:
       in: query
       name: uploadID
-      description: Download ID
+      description: Upload ID
       required: true
       schema:
         type: integer
@@ -8676,6 +8753,43 @@ components:
         type: integer
       example: 44589768676
   requestBodies:
+    MediaFilesFile:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            required:
+              - uploadfile
+            type: object
+            properties:
+              uploadfile:
+                type: string
+                format: binary
+    MediaFilesSave:
+      required: true
+      content:
+        application/json:
+          schema:
+            required:
+              - nmId
+              - data
+            type: object
+            properties:
+              nmId:
+                type: integer
+                example: 213864079
+                description: WB item number
+              data:
+                type: array
+                example:
+                  - https://basket-stage-02.dasec.ru/vol669/part66964/66964260/images/big/2.jpg
+                  - https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_mb.mp4
+                description: |
+                  Links to images:
+                    - to images — in the order that they are on the listing
+                    - to a video — at any position of the array
+                items:
+                  type: string
     SellerTaskRequest:
       required: true
       content:
@@ -8907,6 +9021,77 @@ components:
           example:
             code: NotFound
             message: Not found
+    MediaFilesUpload:
+      description: Success
+      content:
+        application/json:
+          schema:
+            required:
+              - data
+              - error
+              - errorText
+              - additionalErrors
+            type: object
+            properties:
+              data:
+                required:
+                  - taskId
+                type: object
+                properties:
+                  taskId:
+                    type: string
+                    format: uuid
+                    example: 556ea173-41d7-4711-bf8a-14b0b669a7fe
+                    description: Upload task ID
+              error:
+                type: boolean
+                example: false
+                description: Error flag
+              errorText:
+                type: string
+                example: ''
+                description: Error description
+              additionalErrors:
+                type: string
+                nullable: true
+                example: null
+                description: Additional errors
+    MediaFilesTaskIdStatus:
+      description: Success
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+              - error
+              - errorText
+              - additionalErrors
+            properties:
+              data:
+                required:
+                  - status
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                    enum:
+                      - success
+                    description: Upload status
+              error:
+                type: boolean
+                example: false
+                description: Error flag
+              errorText:
+                type: string
+                example: ''
+                description: Error description
+              additionalErrors:
+                type: string
+                nullable: true
+                example: null
+                description: Additional errors
     ResponseItemsLists:
       description: Success
       content:
@@ -9759,6 +9944,48 @@ components:
         data: null
         error: true
         errorText: Such a label does not exist
+        additionalErrors: null
+    MediaErrors400File:
+      value:
+        additionalErrors: null
+        data: null
+        error: true
+        errorText: Укажите `multipart/form-data` поле 'uploadfile'
+    MediaErrors400Save:
+      value:
+        additionalErrors: null
+        data: null
+        error: true
+        errorText: 'Failed to deserialize the JSON body into the target type: missing field `nmId` at line 7 column 1'
+    MediaErrors403:
+      value:
+        additionalErrors: null
+        data: null
+        error: true
+        errorText: Product access forbidden nm_id=213864079
+    MediaErrors409:
+      value:
+        additionalErrors: null
+        data: null
+        error: true
+        errorText: 'Ошибка сохранения товара: ошибки для некоторых ссылок: [Не удалось выполнить загрузку медиафайла: скачивание файла по ссылке ''https://i.pinimg.com/originals/70/44/74/704474270daec4d9b311a7ed650f577.png'']'
+    RequestedEntityNotFound:
+      description: |
+        The error will return:
+          - while the media file upload is not complete
+          - 24 hours after the upload is complete
+          - if the request contains an incorrect but format-compliant `taskId` value
+      value:
+        data: null
+        error: true
+        errorText: requested entity not found
+        additionalErrors: null
+    InvalidTaskId:
+      description: The `taskId` format is incorrect
+      value:
+        data: null
+        error: true
+        errorText: invalid task id
         additionalErrors: null
     BodySizeExceedsTheGivenLimit:
       description: The request body size exceeds the given limit

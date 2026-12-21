@@ -26,52 +26,35 @@ using OpenAPIDateConverter = ValeryVerkhoturov.WbApiClient.Items.Client.OpenAPID
 namespace ValeryVerkhoturov.WbApiClient.Items.Model
 {
     /// <summary>
-    /// PostV3MediaSaveResponse200
+    /// PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner
     /// </summary>
-    [DataContract(Name = "PostV3MediaSaveResponse200")]
-    public partial class PostV3MediaSaveResponse200 : IValidatableObject
+    [DataContract(Name = "PostV2GetCardsListResponse200_cards_inner_documents_issues_inner")]
+    public partial class PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="PostV3MediaSaveResponse200" /> class.
+        /// Initializes a new instance of the <see cref="PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner" /> class.
         /// </summary>
-        /// <param name="data">data.</param>
-        /// <param name="error">Флаг ошибки.</param>
-        /// <param name="errorText">Описание ошибки.</param>
-        /// <param name="additionalErrors">Дополнительные ошибки.</param>
-        public PostV3MediaSaveResponse200(Object data = default(Object), bool error = default(bool), string errorText = default(string), Object additionalErrors = default(Object))
+        /// <param name="code">Ошибка.</param>
+        /// <param name="documentTypes">Типы документов, к которым относится ошибка:   - &#x60;1&#x60; — Сертификат соответствия   - &#x60;2&#x60; — Декларация о соответствии   - &#x60;3&#x60; — Свидетельство о государственной регистрации (СГР)   - &#x60;4&#x60; — Регистрационное удостоверение (РУ) на медицинские изделия   - &#x60;5&#x60; — Регистрационное удостоверение Республики Беларусь   - &#x60;7&#x60; — Данные о регистрации пестицида   - &#x60;8&#x60; — Данные о регистрации агрохимиката   - &#x60;9&#x60; — Регистрационное удостоверение (РУ) на лекарственные препараты .</param>
+        public PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner(string code = default(string), List<long> documentTypes = default(List<long>))
         {
-            this.Data = data;
-            this.Error = error;
-            this.ErrorText = errorText;
-            this.AdditionalErrors = additionalErrors;
+            this.Code = code;
+            this.DocumentTypes = documentTypes;
         }
 
         /// <summary>
-        /// Gets or Sets Data
+        /// Ошибка
         /// </summary>
-        [DataMember(Name = "data", EmitDefaultValue = false)]
-        public Object Data { get; set; }
+        /// <value>Ошибка</value>
+        [DataMember(Name = "code", EmitDefaultValue = false)]
+        public string Code { get; set; }
 
         /// <summary>
-        /// Флаг ошибки
+        /// Типы документов, к которым относится ошибка:   - &#x60;1&#x60; — Сертификат соответствия   - &#x60;2&#x60; — Декларация о соответствии   - &#x60;3&#x60; — Свидетельство о государственной регистрации (СГР)   - &#x60;4&#x60; — Регистрационное удостоверение (РУ) на медицинские изделия   - &#x60;5&#x60; — Регистрационное удостоверение Республики Беларусь   - &#x60;7&#x60; — Данные о регистрации пестицида   - &#x60;8&#x60; — Данные о регистрации агрохимиката   - &#x60;9&#x60; — Регистрационное удостоверение (РУ) на лекарственные препараты 
         /// </summary>
-        /// <value>Флаг ошибки</value>
-        [DataMember(Name = "error", EmitDefaultValue = true)]
-        public bool Error { get; set; }
-
-        /// <summary>
-        /// Описание ошибки
-        /// </summary>
-        /// <value>Описание ошибки</value>
-        [DataMember(Name = "errorText", EmitDefaultValue = false)]
-        public string ErrorText { get; set; }
-
-        /// <summary>
-        /// Дополнительные ошибки
-        /// </summary>
-        /// <value>Дополнительные ошибки</value>
-        [DataMember(Name = "additionalErrors", EmitDefaultValue = true)]
-        public Object AdditionalErrors { get; set; }
+        /// <value>Типы документов, к которым относится ошибка:   - &#x60;1&#x60; — Сертификат соответствия   - &#x60;2&#x60; — Декларация о соответствии   - &#x60;3&#x60; — Свидетельство о государственной регистрации (СГР)   - &#x60;4&#x60; — Регистрационное удостоверение (РУ) на медицинские изделия   - &#x60;5&#x60; — Регистрационное удостоверение Республики Беларусь   - &#x60;7&#x60; — Данные о регистрации пестицида   - &#x60;8&#x60; — Данные о регистрации агрохимиката   - &#x60;9&#x60; — Регистрационное удостоверение (РУ) на лекарственные препараты </value>
+        [DataMember(Name = "documentTypes", EmitDefaultValue = false)]
+        public List<long> DocumentTypes { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -80,11 +63,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class PostV3MediaSaveResponse200 {\n");
-            sb.Append("  Data: ").Append(Data).Append("\n");
-            sb.Append("  Error: ").Append(Error).Append("\n");
-            sb.Append("  ErrorText: ").Append(ErrorText).Append("\n");
-            sb.Append("  AdditionalErrors: ").Append(AdditionalErrors).Append("\n");
+            sb.Append("class PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner {\n");
+            sb.Append("  Code: ").Append(Code).Append("\n");
+            sb.Append("  DocumentTypes: ").Append(DocumentTypes).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

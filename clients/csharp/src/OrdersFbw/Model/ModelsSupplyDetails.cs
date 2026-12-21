@@ -105,7 +105,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// <param name="depersonalizedQuantity">Количество обезличенного товара, шт.</param>
         /// <param name="discrepancies">Расхождения между заявленным и фактическим количеством товара в поставке.  Только при &#x60;\&quot;statusID\&quot;:5&#x60;.</param>
         /// <param name="isBoxOnPallet">Тип поставки — **Поштучная палета**:   - &#x60;true&#x60; — да   - &#x60;false&#x60; — нет    Поле возвращается только при &#x60;\&quot;boxTypeID\&quot;: 2&#x60; .</param>
-        /// <param name="correctedQuantity">Количество товаров по Акту корректировки, которое не входит в &#x60;acceptedQuantity&#x60;. Возвращается, если есть расхождения, зафиксированные при приёмке поставки.</param>
+        /// <param name="correctedQuantity">Количество товаров по Акту корректировки, которое не входит в &#x60;acceptedQuantity&#x60;. Возвращается только для поставок &#x60;\&quot;boxTypeID\&quot;: 5&#x60; в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки. Если расхождения обнаружатся после приёмки поставки, значение будет изменено.</param>
         public ModelsSupplyDetails(string phone = default(string), StatusIDEnum? statusID = default(StatusIDEnum?), long virtualTypeID = default(long), long boxTypeID = default(long), string createDate = default(string), string supplyDate = default(string), string factDate = default(string), string updatedDate = default(string), long warehouseID = default(long), string warehouseName = default(string), long? actualWarehouseID = default(long?), string actualWarehouseName = default(string), long? transitWarehouseID = default(long?), string transitWarehouseName = default(string), decimal? acceptanceCost = default(decimal?), decimal? paidAcceptanceCoefficient = default(decimal?), string rejectReason = default(string), string supplierAssignName = default(string), string storageCoef = default(string), string deliveryCoef = default(string), long quantity = default(long), long readyForSaleQuantity = default(long), long acceptedQuantity = default(long), long unloadingQuantity = default(long), long? depersonalizedQuantity = default(long?), long discrepancies = default(long), bool isBoxOnPallet = default(bool), long correctedQuantity = default(long))
         {
             this.Phone = phone;
@@ -321,9 +321,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         public bool IsBoxOnPallet { get; set; }
 
         /// <summary>
-        /// Количество товаров по Акту корректировки, которое не входит в &#x60;acceptedQuantity&#x60;. Возвращается, если есть расхождения, зафиксированные при приёмке поставки
+        /// Количество товаров по Акту корректировки, которое не входит в &#x60;acceptedQuantity&#x60;. Возвращается только для поставок &#x60;\&quot;boxTypeID\&quot;: 5&#x60; в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки. Если расхождения обнаружатся после приёмки поставки, значение будет изменено
         /// </summary>
-        /// <value>Количество товаров по Акту корректировки, которое не входит в &#x60;acceptedQuantity&#x60;. Возвращается, если есть расхождения, зафиксированные при приёмке поставки</value>
+        /// <value>Количество товаров по Акту корректировки, которое не входит в &#x60;acceptedQuantity&#x60;. Возвращается только для поставок &#x60;\&quot;boxTypeID\&quot;: 5&#x60; в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки. Если расхождения обнаружатся после приёмки поставки, значение будет изменено</value>
         [DataMember(Name = "correctedQuantity", EmitDefaultValue = false)]
         public long CorrectedQuantity { get; set; }
 

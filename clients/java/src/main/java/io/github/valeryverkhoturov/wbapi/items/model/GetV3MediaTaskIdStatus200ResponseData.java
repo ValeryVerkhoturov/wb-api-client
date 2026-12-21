@@ -17,6 +17,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
@@ -28,112 +29,86 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/** PostV3MediaFileResponse200 */
+/** GetV3MediaTaskIdStatus200ResponseData */
 @jakarta.annotation.Generated(
     value = "org.openapitools.codegen.languages.JavaClientCodegen",
     comments = "Generator version: 7.10.0")
-public class PostV3MediaFileResponse200 {
-  public static final String SERIALIZED_NAME_DATA = "data";
+public class GetV3MediaTaskIdStatus200ResponseData {
+  /** Статус загрузки: - &#x60;success&#x60; — успешно */
+  @JsonAdapter(StatusEnum.Adapter.class)
+  public enum StatusEnum {
+    SUCCESS("success");
 
-  @SerializedName(SERIALIZED_NAME_DATA)
-  @jakarta.annotation.Nullable
-  private Object data;
+    private String value;
 
-  public static final String SERIALIZED_NAME_ERROR = "error";
+    StatusEnum(String value) {
+      this.value = value;
+    }
 
-  @SerializedName(SERIALIZED_NAME_ERROR)
-  @jakarta.annotation.Nullable
-  private Boolean error;
+    public String getValue() {
+      return value;
+    }
 
-  public static final String SERIALIZED_NAME_ERROR_TEXT = "errorText";
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
 
-  @SerializedName(SERIALIZED_NAME_ERROR_TEXT)
-  @jakarta.annotation.Nullable
-  private String errorText;
+    public static StatusEnum fromValue(String value) {
+      for (StatusEnum b : StatusEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
 
-  public static final String SERIALIZED_NAME_ADDITIONAL_ERRORS = "additionalErrors";
+    public static class Adapter extends TypeAdapter<StatusEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final StatusEnum enumeration)
+          throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
 
-  @SerializedName(SERIALIZED_NAME_ADDITIONAL_ERRORS)
-  @jakarta.annotation.Nullable
-  private Object additionalErrors;
+      @Override
+      public StatusEnum read(final JsonReader jsonReader) throws IOException {
+        String value = jsonReader.nextString();
+        return StatusEnum.fromValue(value);
+      }
+    }
 
-  public PostV3MediaFileResponse200() {}
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      StatusEnum.fromValue(value);
+    }
+  }
 
-  public PostV3MediaFileResponse200 data(@jakarta.annotation.Nullable Object data) {
-    this.data = data;
+  public static final String SERIALIZED_NAME_STATUS = "status";
+
+  @SerializedName(SERIALIZED_NAME_STATUS)
+  @jakarta.annotation.Nonnull
+  private StatusEnum status;
+
+  public GetV3MediaTaskIdStatus200ResponseData() {}
+
+  public GetV3MediaTaskIdStatus200ResponseData status(
+      @jakarta.annotation.Nonnull StatusEnum status) {
+    this.status = status;
     return this;
   }
 
   /**
-   * Get data
+   * Статус загрузки: - &#x60;success&#x60; — успешно
    *
-   * @return data
+   * @return status
    */
-  @jakarta.annotation.Nullable
-  public Object getData() {
-    return data;
+  @jakarta.annotation.Nonnull
+  public StatusEnum getStatus() {
+    return status;
   }
 
-  public void setData(@jakarta.annotation.Nullable Object data) {
-    this.data = data;
-  }
-
-  public PostV3MediaFileResponse200 error(@jakarta.annotation.Nullable Boolean error) {
-    this.error = error;
-    return this;
-  }
-
-  /**
-   * Флаг ошибки
-   *
-   * @return error
-   */
-  @jakarta.annotation.Nullable
-  public Boolean getError() {
-    return error;
-  }
-
-  public void setError(@jakarta.annotation.Nullable Boolean error) {
-    this.error = error;
-  }
-
-  public PostV3MediaFileResponse200 errorText(@jakarta.annotation.Nullable String errorText) {
-    this.errorText = errorText;
-    return this;
-  }
-
-  /**
-   * Описание ошибки
-   *
-   * @return errorText
-   */
-  @jakarta.annotation.Nullable
-  public String getErrorText() {
-    return errorText;
-  }
-
-  public void setErrorText(@jakarta.annotation.Nullable String errorText) {
-    this.errorText = errorText;
-  }
-
-  public PostV3MediaFileResponse200 additionalErrors(
-      @jakarta.annotation.Nullable Object additionalErrors) {
-    this.additionalErrors = additionalErrors;
-    return this;
-  }
-
-  /**
-   * Дополнительные ошибки
-   *
-   * @return additionalErrors
-   */
-  @jakarta.annotation.Nullable
-  public Object getAdditionalErrors() {
-    return additionalErrors;
-  }
-
-  public void setAdditionalErrors(@jakarta.annotation.Nullable Object additionalErrors) {
-    this.additionalErrors = additionalErrors;
+  public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
+    this.status = status;
   }
 
   @Override
@@ -144,26 +119,21 @@ public class PostV3MediaFileResponse200 {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    PostV3MediaFileResponse200 postV3MediaFileResponse200 = (PostV3MediaFileResponse200) o;
-    return Objects.equals(this.data, postV3MediaFileResponse200.data)
-        && Objects.equals(this.error, postV3MediaFileResponse200.error)
-        && Objects.equals(this.errorText, postV3MediaFileResponse200.errorText)
-        && Objects.equals(this.additionalErrors, postV3MediaFileResponse200.additionalErrors);
+    GetV3MediaTaskIdStatus200ResponseData getV3MediaTaskIdStatus200ResponseData =
+        (GetV3MediaTaskIdStatus200ResponseData) o;
+    return Objects.equals(this.status, getV3MediaTaskIdStatus200ResponseData.status);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, error, errorText, additionalErrors);
+    return Objects.hash(status);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class PostV3MediaFileResponse200 {\n");
-    sb.append("    data: ").append(toIndentedString(data)).append("\n");
-    sb.append("    error: ").append(toIndentedString(error)).append("\n");
-    sb.append("    errorText: ").append(toIndentedString(errorText)).append("\n");
-    sb.append("    additionalErrors: ").append(toIndentedString(additionalErrors)).append("\n");
+    sb.append("class GetV3MediaTaskIdStatus200ResponseData {\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -184,73 +154,85 @@ public class PostV3MediaFileResponse200 {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
-    openapiFields.add("data");
-    openapiFields.add("error");
-    openapiFields.add("errorText");
-    openapiFields.add("additionalErrors");
+    openapiFields.add("status");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields.add("status");
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to PostV3MediaFileResponse200
+   * @throws IOException if the JSON Element is invalid with respect to
+   *     GetV3MediaTaskIdStatus200ResponseData
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
     if (jsonElement == null) {
-      if (!PostV3MediaFileResponse200.openapiRequiredFields
+      if (!GetV3MediaTaskIdStatus200ResponseData.openapiRequiredFields
           .isEmpty()) { // has required fields but JSON element is null
         throw new IllegalArgumentException(
             String.format(
-                "The required field(s) %s in PostV3MediaFileResponse200 is not found in the empty JSON string",
-                PostV3MediaFileResponse200.openapiRequiredFields.toString()));
+                "The required field(s) %s in GetV3MediaTaskIdStatus200ResponseData is not found in the empty JSON string",
+                GetV3MediaTaskIdStatus200ResponseData.openapiRequiredFields.toString()));
       }
     }
 
     Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
     // check to see if the JSON string contains additional fields
     for (Map.Entry<String, JsonElement> entry : entries) {
-      if (!PostV3MediaFileResponse200.openapiFields.contains(entry.getKey())) {
+      if (!GetV3MediaTaskIdStatus200ResponseData.openapiFields.contains(entry.getKey())) {
         throw new IllegalArgumentException(
             String.format(
-                "The field `%s` in the JSON string is not defined in the `PostV3MediaFileResponse200` properties. JSON: %s",
+                "The field `%s` in the JSON string is not defined in the `GetV3MediaTaskIdStatus200ResponseData` properties. JSON: %s",
                 entry.getKey(), jsonElement.toString()));
       }
     }
+
+    // check to make sure all required properties/fields are present in the JSON string
+    for (String requiredField : GetV3MediaTaskIdStatus200ResponseData.openapiRequiredFields) {
+      if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+        throw new IllegalArgumentException(
+            String.format(
+                "The required field `%s` is not found in the JSON string: %s",
+                requiredField, jsonElement.toString()));
+      }
+    }
     JsonObject jsonObj = jsonElement.getAsJsonObject();
-    if ((jsonObj.get("errorText") != null && !jsonObj.get("errorText").isJsonNull())
-        && !jsonObj.get("errorText").isJsonPrimitive()) {
+    if (!jsonObj.get("status").isJsonPrimitive()) {
       throw new IllegalArgumentException(
           String.format(
-              "Expected the field `errorText` to be a primitive type in the JSON string but got `%s`",
-              jsonObj.get("errorText").toString()));
+              "Expected the field `status` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("status").toString()));
     }
+    // validate the required field `status`
+    StatusEnum.validateJsonElement(jsonObj.get("status"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-      if (!PostV3MediaFileResponse200.class.isAssignableFrom(type.getRawType())) {
-        return null; // this class only serializes 'PostV3MediaFileResponse200' and its subtypes
+      if (!GetV3MediaTaskIdStatus200ResponseData.class.isAssignableFrom(type.getRawType())) {
+        return null; // this class only serializes 'GetV3MediaTaskIdStatus200ResponseData' and its
+        // subtypes
       }
       final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-      final TypeAdapter<PostV3MediaFileResponse200> thisAdapter =
-          gson.getDelegateAdapter(this, TypeToken.get(PostV3MediaFileResponse200.class));
+      final TypeAdapter<GetV3MediaTaskIdStatus200ResponseData> thisAdapter =
+          gson.getDelegateAdapter(this, TypeToken.get(GetV3MediaTaskIdStatus200ResponseData.class));
 
       return (TypeAdapter<T>)
-          new TypeAdapter<PostV3MediaFileResponse200>() {
+          new TypeAdapter<GetV3MediaTaskIdStatus200ResponseData>() {
             @Override
-            public void write(JsonWriter out, PostV3MediaFileResponse200 value) throws IOException {
+            public void write(JsonWriter out, GetV3MediaTaskIdStatus200ResponseData value)
+                throws IOException {
               JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
               elementAdapter.write(out, obj);
             }
 
             @Override
-            public PostV3MediaFileResponse200 read(JsonReader in) throws IOException {
+            public GetV3MediaTaskIdStatus200ResponseData read(JsonReader in) throws IOException {
               JsonElement jsonElement = elementAdapter.read(in);
               validateJsonElement(jsonElement);
               return thisAdapter.fromJsonTree(jsonElement);
@@ -260,18 +242,20 @@ public class PostV3MediaFileResponse200 {
   }
 
   /**
-   * Create an instance of PostV3MediaFileResponse200 given an JSON string
+   * Create an instance of GetV3MediaTaskIdStatus200ResponseData given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of PostV3MediaFileResponse200
-   * @throws IOException if the JSON string is invalid with respect to PostV3MediaFileResponse200
+   * @return An instance of GetV3MediaTaskIdStatus200ResponseData
+   * @throws IOException if the JSON string is invalid with respect to
+   *     GetV3MediaTaskIdStatus200ResponseData
    */
-  public static PostV3MediaFileResponse200 fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, PostV3MediaFileResponse200.class);
+  public static GetV3MediaTaskIdStatus200ResponseData fromJson(String jsonString)
+      throws IOException {
+    return JSON.getGson().fromJson(jsonString, GetV3MediaTaskIdStatus200ResponseData.class);
   }
 
   /**
-   * Convert an instance of PostV3MediaFileResponse200 to an JSON string
+   * Convert an instance of GetV3MediaTaskIdStatus200ResponseData to an JSON string
    *
    * @return JSON string
    */

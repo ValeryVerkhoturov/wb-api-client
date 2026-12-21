@@ -59,20 +59,6 @@ class GetUsersResponseUsersInner(BaseModel):
         description="Является ли пользователь владельцем профиля продавца",
         alias="isOwner",
     )
-    first_name: Optional[StrictStr] = Field(
-        default=None,
-        description="Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)",
-        alias="firstName",
-    )
-    second_name: Optional[StrictStr] = Field(
-        default=None,
-        description="Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)",
-        alias="secondName",
-    )
-    patronymic: Optional[StrictStr] = Field(
-        default=None,
-        description="Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)",
-    )
     goods_return: Optional[StrictBool] = Field(
         default=None,
         description="Может ли пользователь одобрять возвраты товаров",
@@ -94,9 +80,6 @@ class GetUsersResponseUsersInner(BaseModel):
         "phone",
         "email",
         "isOwner",
-        "firstName",
-        "secondName",
-        "patronymic",
         "goodsReturn",
         "isInvitee",
         "inviteeInfo",
@@ -184,9 +167,6 @@ class GetUsersResponseUsersInner(BaseModel):
                 "phone": obj.get("phone"),
                 "email": obj.get("email"),
                 "isOwner": obj.get("isOwner"),
-                "firstName": obj.get("firstName"),
-                "secondName": obj.get("secondName"),
-                "patronymic": obj.get("patronymic"),
                 "goodsReturn": obj.get("goodsReturn"),
                 "isInvitee": obj.get("isInvitee"),
                 "inviteeInfo": (

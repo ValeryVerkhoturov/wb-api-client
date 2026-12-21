@@ -1499,6 +1499,58 @@ export interface GetV3DbwWarehousesWarehouseIdContactsResponse200ContactsInner {
 /**
  *
  * @export
+ * @interface GetV3MediaTaskIdStatus200Response
+ */
+export interface GetV3MediaTaskIdStatus200Response {
+  /**
+   *
+   * @type {GetV3MediaTaskIdStatus200ResponseData}
+   * @memberof GetV3MediaTaskIdStatus200Response
+   */
+  data: GetV3MediaTaskIdStatus200ResponseData;
+  /**
+   * Флаг ошибки
+   * @type {boolean}
+   * @memberof GetV3MediaTaskIdStatus200Response
+   */
+  error: boolean;
+  /**
+   * Описание ошибки
+   * @type {string}
+   * @memberof GetV3MediaTaskIdStatus200Response
+   */
+  errorText: string;
+  /**
+   * Дополнительные ошибки
+   * @type {string}
+   * @memberof GetV3MediaTaskIdStatus200Response
+   */
+  additionalErrors: string | null;
+}
+/**
+ *
+ * @export
+ * @interface GetV3MediaTaskIdStatus200ResponseData
+ */
+export interface GetV3MediaTaskIdStatus200ResponseData {
+  /**
+   * Статус загрузки:   - `success` — успешно
+   * @type {string}
+   * @memberof GetV3MediaTaskIdStatus200ResponseData
+   */
+  status: GetV3MediaTaskIdStatus200ResponseDataStatusEnum;
+}
+
+export const GetV3MediaTaskIdStatus200ResponseDataStatusEnum = {
+  Success: "success",
+} as const;
+
+export type GetV3MediaTaskIdStatus200ResponseDataStatusEnum =
+  (typeof GetV3MediaTaskIdStatus200ResponseDataStatusEnum)[keyof typeof GetV3MediaTaskIdStatus200ResponseDataStatusEnum];
+
+/**
+ *
+ * @export
  * @interface GoodBufferHistory
  */
 export interface GoodBufferHistory {
@@ -1755,10 +1807,10 @@ export interface ItemsListSizesInner {
 export interface MediaErrors {
   /**
    * Дополнительные ошибки
-   * @type {object}
+   * @type {string}
    * @memberof MediaErrors
    */
-  additionalErrors?: object | null;
+  additionalErrors?: string | null;
   /**
    * Данные ошибки
    * @type {object}
@@ -3408,11 +3460,36 @@ export interface PostV2GetCardsListResponse200CardsInnerDocuments {
    */
   overallVerdict?: PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict;
   /**
+   * Список документов с ошибками
+   * @type {Array<PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner>}
+   * @memberof PostV2GetCardsListResponse200CardsInnerDocuments
+   */
+  issues?: Array<PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner>;
+  /**
    * Подтверждение продавца, что для товара не требуются разрешительные документы:   - `true` —  продавец подтверждает, что документы не требуются. Все значения, переданные в `documents`, будут заменены на пустые значения   - `false` —  продавец не подтверждает, что документы не требуются  Обязательность документов проверяется при создании и изменении карточки товара. Если для товара требуются документы и указано значение `true`, карточка не пройдёт проверку
    * @type {boolean}
    * @memberof PostV2GetCardsListResponse200CardsInnerDocuments
    */
   excludeDocuments?: boolean;
+}
+/**
+ *
+ * @export
+ * @interface PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner
+ */
+export interface PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner {
+  /**
+   * Ошибка
+   * @type {string}
+   * @memberof PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner
+   */
+  code?: string;
+  /**
+   * Типы документов, к которым относится ошибка:   - `1` — Сертификат соответствия   - `2` — Декларация о соответствии   - `3` — Свидетельство о государственной регистрации (СГР)   - `4` — Регистрационное удостоверение (РУ) на медицинские изделия   - `5` — Регистрационное удостоверение Республики Беларусь   - `7` — Данные о регистрации пестицида   - `8` — Данные о регистрации агрохимиката   - `9` — Регистрационное удостоверение (РУ) на лекарственные препараты
+   * @type {Array<number>}
+   * @memberof PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner
+   */
+  documentTypes?: Array<number>;
 }
 /**
  *
@@ -4034,48 +4111,59 @@ export interface PostV2UploadTaskSizeRequest {
 /**
  *
  * @export
+ * @interface PostV3MediaFile200Response
+ */
+export interface PostV3MediaFile200Response {
+  /**
+   *
+   * @type {PostV3MediaFile200ResponseData}
+   * @memberof PostV3MediaFile200Response
+   */
+  data: PostV3MediaFile200ResponseData;
+  /**
+   * Флаг ошибки
+   * @type {boolean}
+   * @memberof PostV3MediaFile200Response
+   */
+  error: boolean;
+  /**
+   * Описание ошибки
+   * @type {string}
+   * @memberof PostV3MediaFile200Response
+   */
+  errorText: string;
+  /**
+   * Дополнительные ошибки
+   * @type {string}
+   * @memberof PostV3MediaFile200Response
+   */
+  additionalErrors: string | null;
+}
+/**
+ *
+ * @export
+ * @interface PostV3MediaFile200ResponseData
+ */
+export interface PostV3MediaFile200ResponseData {
+  /**
+   * ID задания на загрузку
+   * @type {string}
+   * @memberof PostV3MediaFile200ResponseData
+   */
+  taskId: string;
+}
+/**
+ *
+ * @export
  * @interface PostV3MediaFileRequest
  */
 export interface PostV3MediaFileRequest {
-  [key: string]: any;
-
   /**
    *
    * @type {File}
    * @memberof PostV3MediaFileRequest
    */
-  uploadfile?: File;
-}
-/**
- *
- * @export
- * @interface PostV3MediaFileResponse200
- */
-export interface PostV3MediaFileResponse200 {
-  /**
-   *
-   * @type {object}
-   * @memberof PostV3MediaFileResponse200
-   */
-  data?: object;
-  /**
-   * Флаг ошибки
-   * @type {boolean}
-   * @memberof PostV3MediaFileResponse200
-   */
-  error?: boolean;
-  /**
-   * Описание ошибки
-   * @type {string}
-   * @memberof PostV3MediaFileResponse200
-   */
-  errorText?: string;
-  /**
-   * Дополнительные ошибки
-   * @type {object}
-   * @memberof PostV3MediaFileResponse200
-   */
-  additionalErrors?: object | null;
+  uploadfile: File;
 }
 /**
  *
@@ -4088,44 +4176,13 @@ export interface PostV3MediaSaveRequest {
    * @type {number}
    * @memberof PostV3MediaSaveRequest
    */
-  nmId?: number;
+  nmId: number;
   /**
-   * Ссылки на изображения в том порядке, в котором они будут в карточке товара, и на видео, на любой позиции массива
+   * Список ссылок:   - на изображения — в том порядке, в котором они будут в карточке товара   - на видео — на любой позиции массива
    * @type {Array<string>}
    * @memberof PostV3MediaSaveRequest
    */
-  data?: Array<string>;
-}
-/**
- *
- * @export
- * @interface PostV3MediaSaveResponse200
- */
-export interface PostV3MediaSaveResponse200 {
-  /**
-   *
-   * @type {object}
-   * @memberof PostV3MediaSaveResponse200
-   */
-  data?: object;
-  /**
-   * Флаг ошибки
-   * @type {boolean}
-   * @memberof PostV3MediaSaveResponse200
-   */
-  error?: boolean;
-  /**
-   * Описание ошибки
-   * @type {string}
-   * @memberof PostV3MediaSaveResponse200
-   */
-  errorText?: string;
-  /**
-   * Дополнительные ошибки
-   * @type {object}
-   * @memberof PostV3MediaSaveResponse200
-   */
-  additionalErrors?: object | null;
+  data: Array<string>;
 }
 /**
  *
@@ -6894,6 +6951,56 @@ export const ItemsApiAxiosParamCreator = function (
       };
     },
     /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает статус загрузки медиафайлов.  Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ `200` со `\"status\":\"success\"` только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше.  Статус может быть только `success`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 200 запросов | 300 мс | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+     * @summary Проверить статус загрузки медиафайлов
+     * @param {string} taskId ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave)
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getV3MediaTaskIdStatus: async (
+      taskId: string,
+      options: RawAxiosRequestConfig = {},
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'taskId' is not null or undefined
+      assertParamExists("getV3MediaTaskIdStatus", "taskId", taskId);
+      const localVarPath = `/api/content/v3/media/{taskId}/status`.replace(
+        `{${"taskId"}}`,
+        encodeURIComponent(String(taskId)),
+      );
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: "GET",
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication BearerAuth required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration);
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions =
+        baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
      * Метод возвращает список складов WB для привязки к складу продавца при его [создании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/postV3Warehouses) или [редактировании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **складов продавца**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-v3-offices
      * @summary Получить список складов WB
      * @param {*} [options] Override http request option.
@@ -8127,24 +8234,26 @@ export const ItemsApiAxiosParamCreator = function (
       };
     },
     /**
-     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
+     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
      * @summary Загрузить медиафайл
      * @param {string} xNmId Артикул WB
-     * @param {number} xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов.
-     * @param {File} [uploadfile]
+     * @param {number} xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов
+     * @param {File} uploadfile
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     postV3MediaFile: async (
       xNmId: string,
       xPhotoNumber: number,
-      uploadfile?: File,
+      uploadfile: File,
       options: RawAxiosRequestConfig = {},
     ): Promise<RequestArgs> => {
       // verify required parameter 'xNmId' is not null or undefined
       assertParamExists("postV3MediaFile", "xNmId", xNmId);
       // verify required parameter 'xPhotoNumber' is not null or undefined
       assertParamExists("postV3MediaFile", "xPhotoNumber", xPhotoNumber);
+      // verify required parameter 'uploadfile' is not null or undefined
+      assertParamExists("postV3MediaFile", "uploadfile", uploadfile);
       const localVarPath = `/content/v3/media/file`;
       // use dummy base URL string because the URL constructor only accepts absolute URLs.
       const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -8199,7 +8308,7 @@ export const ItemsApiAxiosParamCreator = function (
       };
     },
     /**
-     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file\\_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700×900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
+     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file\\_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
      * @summary Загрузить медиафайлы по ссылкам
      * @param {PostV3MediaSaveRequest} postV3MediaSaveRequest
      * @param {*} [options] Override http request option.
@@ -8257,7 +8366,7 @@ export const ItemsApiAxiosParamCreator = function (
       };
     },
     /**
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      * @summary Получить остатки товаров
      * @param {number} warehouseId ID склада продавца
      * @param {PostV3StocksWarehouseIdRequest} postV3StocksWarehouseIdRequest
@@ -8450,7 +8559,7 @@ export const ItemsApiAxiosParamCreator = function (
       };
     },
     /**
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      * @summary Обновить остатки товаров
      * @param {number} warehouseId ID склада продавца
      * @param {PutV3StocksWarehouseIdRequest} [putV3StocksWarehouseIdRequest]
@@ -9494,6 +9603,37 @@ export const ItemsApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает статус загрузки медиафайлов.  Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ `200` со `\"status\":\"success\"` только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше.  Статус может быть только `success`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 200 запросов | 300 мс | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+     * @summary Проверить статус загрузки медиафайлов
+     * @param {string} taskId ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave)
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async getV3MediaTaskIdStatus(
+      taskId: string,
+      options?: RawAxiosRequestConfig,
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string,
+      ) => AxiosPromise<GetV3MediaTaskIdStatus200Response>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.getV3MediaTaskIdStatus(taskId, options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["ItemsApi.getV3MediaTaskIdStatus"]?.[
+          localVarOperationServerIndex
+        ]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
      * Метод возвращает список складов WB для привязки к складу продавца при его [создании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/postV3Warehouses) или [редактировании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **складов продавца**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-v3-offices
      * @summary Получить список складов WB
      * @param {*} [options] Override http request option.
@@ -10222,24 +10362,24 @@ export const ItemsApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
-     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
+     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
      * @summary Загрузить медиафайл
      * @param {string} xNmId Артикул WB
-     * @param {number} xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов.
-     * @param {File} [uploadfile]
+     * @param {number} xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов
+     * @param {File} uploadfile
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     async postV3MediaFile(
       xNmId: string,
       xPhotoNumber: number,
-      uploadfile?: File,
+      uploadfile: File,
       options?: RawAxiosRequestConfig,
     ): Promise<
       (
         axios?: AxiosInstance,
         basePath?: string,
-      ) => AxiosPromise<PostV3MediaFileResponse200>
+      ) => AxiosPromise<PostV3MediaFile200Response>
     > {
       const localVarAxiosArgs = await localVarAxiosParamCreator.postV3MediaFile(
         xNmId,
@@ -10261,7 +10401,7 @@ export const ItemsApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
-     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file\\_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700×900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
+     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file\\_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
      * @summary Загрузить медиафайлы по ссылкам
      * @param {PostV3MediaSaveRequest} postV3MediaSaveRequest
      * @param {*} [options] Override http request option.
@@ -10274,7 +10414,7 @@ export const ItemsApiFp = function (configuration?: Configuration) {
       (
         axios?: AxiosInstance,
         basePath?: string,
-      ) => AxiosPromise<PostV3MediaSaveResponse200>
+      ) => AxiosPromise<PostV3MediaFile200Response>
     > {
       const localVarAxiosArgs = await localVarAxiosParamCreator.postV3MediaSave(
         postV3MediaSaveRequest,
@@ -10294,7 +10434,7 @@ export const ItemsApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      * @summary Получить остатки товаров
      * @param {number} warehouseId ID склада продавца
      * @param {PostV3StocksWarehouseIdRequest} postV3StocksWarehouseIdRequest
@@ -10399,7 +10539,7 @@ export const ItemsApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      * @summary Обновить остатки товаров
      * @param {number} warehouseId ID склада продавца
      * @param {PutV3StocksWarehouseIdRequest} [putV3StocksWarehouseIdRequest]
@@ -10915,6 +11055,21 @@ export const ItemsApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
+     * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает статус загрузки медиафайлов.  Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ `200` со `\"status\":\"success\"` только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше.  Статус может быть только `success`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 200 запросов | 300 мс | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+     * @summary Проверить статус загрузки медиафайлов
+     * @param {string} taskId ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave)
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getV3MediaTaskIdStatus(
+      taskId: string,
+      options?: RawAxiosRequestConfig,
+    ): AxiosPromise<GetV3MediaTaskIdStatus200Response> {
+      return localVarFp
+        .getV3MediaTaskIdStatus(taskId, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
      * Метод возвращает список складов WB для привязки к складу продавца при его [создании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/postV3Warehouses) или [редактировании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **складов продавца**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-v3-offices
      * @summary Получить список складов WB
      * @param {*} [options] Override http request option.
@@ -11257,26 +11412,26 @@ export const ItemsApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
-     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
+     * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
      * @summary Загрузить медиафайл
      * @param {string} xNmId Артикул WB
-     * @param {number} xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов.
-     * @param {File} [uploadfile]
+     * @param {number} xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов
+     * @param {File} uploadfile
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
     postV3MediaFile(
       xNmId: string,
       xPhotoNumber: number,
-      uploadfile?: File,
+      uploadfile: File,
       options?: RawAxiosRequestConfig,
-    ): AxiosPromise<PostV3MediaFileResponse200> {
+    ): AxiosPromise<PostV3MediaFile200Response> {
       return localVarFp
         .postV3MediaFile(xNmId, xPhotoNumber, uploadfile, options)
         .then((request) => request(axios, basePath));
     },
     /**
-     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file\\_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700×900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
+     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file\\_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
      * @summary Загрузить медиафайлы по ссылкам
      * @param {PostV3MediaSaveRequest} postV3MediaSaveRequest
      * @param {*} [options] Override http request option.
@@ -11285,13 +11440,13 @@ export const ItemsApiFactory = function (
     postV3MediaSave(
       postV3MediaSaveRequest: PostV3MediaSaveRequest,
       options?: RawAxiosRequestConfig,
-    ): AxiosPromise<PostV3MediaSaveResponse200> {
+    ): AxiosPromise<PostV3MediaFile200Response> {
       return localVarFp
         .postV3MediaSave(postV3MediaSaveRequest, options)
         .then((request) => request(axios, basePath));
     },
     /**
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      * @summary Получить остатки товаров
      * @param {number} warehouseId ID склада продавца
      * @param {PostV3StocksWarehouseIdRequest} postV3StocksWarehouseIdRequest
@@ -11348,7 +11503,7 @@ export const ItemsApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      * @summary Обновить остатки товаров
      * @param {number} warehouseId ID склада продавца
      * @param {PutV3StocksWarehouseIdRequest} [putV3StocksWarehouseIdRequest]
@@ -11777,6 +11932,19 @@ export interface ItemsApiInterface {
   ): AxiosPromise<GetV3DbwWarehousesWarehouseIdContactsResponse200>;
 
   /**
+   * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает статус загрузки медиафайлов.  Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ `200` со `\"status\":\"success\"` только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше.  Статус может быть только `success`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 200 запросов | 300 мс | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+   * @summary Проверить статус загрузки медиафайлов
+   * @param {string} taskId ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave)
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof ItemsApiInterface
+   */
+  getV3MediaTaskIdStatus(
+    taskId: string,
+    options?: RawAxiosRequestConfig,
+  ): AxiosPromise<GetV3MediaTaskIdStatus200Response>;
+
+  /**
    * Метод возвращает список складов WB для привязки к складу продавца при его [создании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/postV3Warehouses) или [редактировании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **складов продавца**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-v3-offices
    * @summary Получить список складов WB
    * @param {*} [options] Override http request option.
@@ -12065,11 +12233,11 @@ export interface ItemsApiInterface {
   ): AxiosPromise<TaskCreated>;
 
   /**
-   * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
+   * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
    * @summary Загрузить медиафайл
    * @param {string} xNmId Артикул WB
-   * @param {number} xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов.
-   * @param {File} [uploadfile]
+   * @param {number} xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов
+   * @param {File} uploadfile
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
    * @memberof ItemsApiInterface
@@ -12077,12 +12245,12 @@ export interface ItemsApiInterface {
   postV3MediaFile(
     xNmId: string,
     xPhotoNumber: number,
-    uploadfile?: File,
+    uploadfile: File,
     options?: RawAxiosRequestConfig,
-  ): AxiosPromise<PostV3MediaFileResponse200>;
+  ): AxiosPromise<PostV3MediaFile200Response>;
 
   /**
-   * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file\\_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700×900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
+   * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file\\_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
    * @summary Загрузить медиафайлы по ссылкам
    * @param {PostV3MediaSaveRequest} postV3MediaSaveRequest
    * @param {*} [options] Override http request option.
@@ -12092,10 +12260,10 @@ export interface ItemsApiInterface {
   postV3MediaSave(
     postV3MediaSaveRequest: PostV3MediaSaveRequest,
     options?: RawAxiosRequestConfig,
-  ): AxiosPromise<PostV3MediaSaveResponse200>;
+  ): AxiosPromise<PostV3MediaFile200Response>;
 
   /**
-   * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+   * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
    * @summary Получить остатки товаров
    * @param {number} warehouseId ID склада продавца
    * @param {PostV3StocksWarehouseIdRequest} postV3StocksWarehouseIdRequest
@@ -12138,7 +12306,7 @@ export interface ItemsApiInterface {
   ): AxiosPromise<void>;
 
   /**
-   * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+   * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
    * @summary Обновить остатки товаров
    * @param {number} warehouseId ID склада продавца
    * @param {PutV3StocksWarehouseIdRequest} [putV3StocksWarehouseIdRequest]
@@ -12643,6 +12811,23 @@ export class ItemsApi extends BaseAPI implements ItemsApiInterface {
   }
 
   /**
+   * Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом**  Метод возвращает статус загрузки медиафайлов.  Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ `200` со `\"status\":\"success\"` только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше.  Статус может быть только `success`.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 200 запросов | 300 мс | 5 запросов |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+   * @summary Проверить статус загрузки медиафайлов
+   * @param {string} taskId ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave)
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof ItemsApi
+   */
+  public getV3MediaTaskIdStatus(
+    taskId: string,
+    options?: RawAxiosRequestConfig,
+  ) {
+    return ItemsApiFp(this.configuration)
+      .getV3MediaTaskIdStatus(taskId, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
    * Метод возвращает список складов WB для привязки к складу продавца при его [создании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/postV3Warehouses) или [редактировании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **складов продавца**: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов.  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-v3-offices
    * @summary Получить список складов WB
    * @param {*} [options] Override http request option.
@@ -13027,11 +13212,11 @@ export class ItemsApi extends BaseAPI implements ItemsApiInterface {
   }
 
   /**
-   * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
+   * Метод загружает и добавляет один медиафайл к карточке товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
    * @summary Загрузить медиафайл
    * @param {string} xNmId Артикул WB
-   * @param {number} xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов.
-   * @param {File} [uploadfile]
+   * @param {number} xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов
+   * @param {File} uploadfile
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
    * @memberof ItemsApi
@@ -13039,7 +13224,7 @@ export class ItemsApi extends BaseAPI implements ItemsApiInterface {
   public postV3MediaFile(
     xNmId: string,
     xPhotoNumber: number,
-    uploadfile?: File,
+    uploadfile: File,
     options?: RawAxiosRequestConfig,
   ) {
     return ItemsApiFp(this.configuration)
@@ -13048,7 +13233,7 @@ export class ItemsApi extends BaseAPI implements ItemsApiInterface {
   }
 
   /**
-   * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file\\_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700×900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
+   * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы.  Требования к ссылкам: \\* для доступа к файлу по ссылке не нужна авторизация \\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file\\_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
    * @summary Загрузить медиафайлы по ссылкам
    * @param {PostV3MediaSaveRequest} postV3MediaSaveRequest
    * @param {*} [options] Override http request option.
@@ -13065,7 +13250,7 @@ export class ItemsApi extends BaseAPI implements ItemsApiInterface {
   }
 
   /**
-   * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+   * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
    * @summary Получить остатки товаров
    * @param {number} warehouseId ID склада продавца
    * @param {PostV3StocksWarehouseIdRequest} postV3StocksWarehouseIdRequest
@@ -13128,7 +13313,7 @@ export class ItemsApi extends BaseAPI implements ItemsApiInterface {
   }
 
   /**
-   * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+   * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
    * @summary Обновить остатки товаров
    * @param {number} warehouseId ID склада продавца
    * @param {PutV3StocksWarehouseIdRequest} [putV3StocksWarehouseIdRequest]

@@ -2211,8 +2211,8 @@ components:
                 example: '2026-08-11 22:17:14'
                 description: Expiration date and time of the storage period
               kiz:
-                nullable: true
                 type: string
+                nullable: true
                 example: 0104871647001288215KrIW!/.Tj:Ea
                 description: Labeling code [Chestny ZNAK](https://chestnyznak.ru/en)
               nmId:
@@ -2236,9 +2236,7 @@ components:
               returnReason:
                 type: string
                 example: Цвет
-                description: |
-                  The reason for the return.<br>
-                  The field is returned only when `"returnType":"Возврат неопознанного товара"`
+                description: The reason for the return.<br>The field is returned only when `"returnType":"Возврат неопознанного товара"`
               returnType:
                 type: string
                 example: FBS order return to seller

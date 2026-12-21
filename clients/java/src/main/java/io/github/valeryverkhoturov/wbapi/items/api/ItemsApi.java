@@ -45,6 +45,7 @@ import io.github.valeryverkhoturov.wbapi.items.model.GetV2ObjectParentAllRespons
 import io.github.valeryverkhoturov.wbapi.items.model.GetV2QuarantineGoods200Response;
 import io.github.valeryverkhoturov.wbapi.items.model.GetV2TagsResponse200;
 import io.github.valeryverkhoturov.wbapi.items.model.GetV3DbwWarehousesWarehouseIdContactsResponse200;
+import io.github.valeryverkhoturov.wbapi.items.model.GetV3MediaTaskIdStatus200Response;
 import io.github.valeryverkhoturov.wbapi.items.model.Office;
 import io.github.valeryverkhoturov.wbapi.items.model.PatchV2TagIdRequest;
 import io.github.valeryverkhoturov.wbapi.items.model.PostV1UploadTaskB2bWholesale200Response;
@@ -68,9 +69,8 @@ import io.github.valeryverkhoturov.wbapi.items.model.PostV2TagRequest;
 import io.github.valeryverkhoturov.wbapi.items.model.PostV2UploadTaskClubDiscountRequest;
 import io.github.valeryverkhoturov.wbapi.items.model.PostV2UploadTaskRequest;
 import io.github.valeryverkhoturov.wbapi.items.model.PostV2UploadTaskSizeRequest;
-import io.github.valeryverkhoturov.wbapi.items.model.PostV3MediaFileResponse200;
+import io.github.valeryverkhoturov.wbapi.items.model.PostV3MediaFile200Response;
 import io.github.valeryverkhoturov.wbapi.items.model.PostV3MediaSaveRequest;
-import io.github.valeryverkhoturov.wbapi.items.model.PostV3MediaSaveResponse200;
 import io.github.valeryverkhoturov.wbapi.items.model.PostV3StocksWarehouseIdRequest;
 import io.github.valeryverkhoturov.wbapi.items.model.PostV3StocksWarehouseIdResponse200;
 import io.github.valeryverkhoturov.wbapi.items.model.PostV3WarehousesRequest;
@@ -93,6 +93,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 public class ItemsApi {
   private ApiClient localVarApiClient;
@@ -6001,6 +6002,207 @@ public class ItemsApi {
   }
 
   /**
+   * Build call for getV3MediaTaskIdStatus
+   *
+   * @param taskId ID задания на загрузку из ответов методов загрузки: -
+   *     [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile) - [медиафайлов по
+   *     ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+   * @param _callback Callback for upload/download progress
+   * @return Call to execute
+   * @throws ApiException If fail to serialize the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call getV3MediaTaskIdStatusCall(UUID taskId, final ApiCallback _callback)
+      throws ApiException {
+    String basePath = null;
+    // Operation Servers
+    String[] localBasePaths = new String[] {"https://content-api.wildberries.ru"};
+
+    // Determine Base Path to Use
+    if (localCustomBaseUrl != null) {
+      basePath = localCustomBaseUrl;
+    } else if (localBasePaths.length > 0) {
+      basePath = localBasePaths[localHostIndex];
+    } else {
+      basePath = null;
+    }
+
+    Object localVarPostBody = null;
+
+    // create path and map variables
+    String localVarPath =
+        "/api/content/v3/media/{taskId}/status"
+            .replace("{" + "taskId" + "}", localVarApiClient.escapeString(taskId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, String> localVarCookieParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    final String[] localVarAccepts = {"application/json", "application/problem+json"};
+    final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+    if (localVarAccept != null) {
+      localVarHeaderParams.put("Accept", localVarAccept);
+    }
+
+    final String[] localVarContentTypes = {};
+    final String localVarContentType =
+        localVarApiClient.selectHeaderContentType(localVarContentTypes);
+    if (localVarContentType != null) {
+      localVarHeaderParams.put("Content-Type", localVarContentType);
+    }
+
+    String[] localVarAuthNames = new String[] {"BearerAuth"};
+    return localVarApiClient.buildCall(
+        basePath,
+        localVarPath,
+        "GET",
+        localVarQueryParams,
+        localVarCollectionQueryParams,
+        localVarPostBody,
+        localVarHeaderParams,
+        localVarCookieParams,
+        localVarFormParams,
+        localVarAuthNames,
+        _callback);
+  }
+
+  @SuppressWarnings("rawtypes")
+  private okhttp3.Call getV3MediaTaskIdStatusValidateBeforeCall(
+      UUID taskId, final ApiCallback _callback) throws ApiException {
+    // verify the required parameter 'taskId' is set
+    if (taskId == null) {
+      throw new ApiException(
+          "Missing the required parameter 'taskId' when calling getV3MediaTaskIdStatus(Async)");
+    }
+
+    return getV3MediaTaskIdStatusCall(taskId, _callback);
+  }
+
+  /**
+   * Проверить статус загрузки медиафайлов Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает статус загрузки медиафайлов. Статус относится ко всем файлам загрузки. Метод начнёт
+   * возвращать ответ &#x60;200&#x60; со &#x60;\&quot;status\&quot;:\&quot;success\&quot;&#x60;
+   * только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео
+   * всегда конвертируется дольше. Статус может быть только &#x60;success&#x60;. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * мин | 200 запросов | 300 мс | 5 запросов | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+   *
+   * @param taskId ID задания на загрузку из ответов методов загрузки: -
+   *     [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile) - [медиафайлов по
+   *     ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+   * @return GetV3MediaTaskIdStatus200Response
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public GetV3MediaTaskIdStatus200Response getV3MediaTaskIdStatus(UUID taskId) throws ApiException {
+    ApiResponse<GetV3MediaTaskIdStatus200Response> localVarResp =
+        getV3MediaTaskIdStatusWithHttpInfo(taskId);
+    return localVarResp.getData();
+  }
+
+  /**
+   * Проверить статус загрузки медиафайлов Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает статус загрузки медиафайлов. Статус относится ко всем файлам загрузки. Метод начнёт
+   * возвращать ответ &#x60;200&#x60; со &#x60;\&quot;status\&quot;:\&quot;success\&quot;&#x60;
+   * только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео
+   * всегда конвертируется дольше. Статус может быть только &#x60;success&#x60;. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * мин | 200 запросов | 300 мс | 5 запросов | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+   *
+   * @param taskId ID задания на загрузку из ответов методов загрузки: -
+   *     [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile) - [медиафайлов по
+   *     ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+   * @return ApiResponse&lt;GetV3MediaTaskIdStatus200Response&gt;
+   * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+   *     response body
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public ApiResponse<GetV3MediaTaskIdStatus200Response> getV3MediaTaskIdStatusWithHttpInfo(
+      UUID taskId) throws ApiException {
+    okhttp3.Call localVarCall = getV3MediaTaskIdStatusValidateBeforeCall(taskId, null);
+    Type localVarReturnType = new TypeToken<GetV3MediaTaskIdStatus200Response>() {}.getType();
+    return localVarApiClient.execute(localVarCall, localVarReturnType);
+  }
+
+  /**
+   * Проверить статус загрузки медиафайлов (asynchronously) Метод
+   * [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API)
+   * по **Персональному** токену, **Сервисному** токену, **Базовому** токену **с секретом** Метод
+   * возвращает статус загрузки медиафайлов. Статус относится ко всем файлам загрузки. Метод начнёт
+   * возвращать ответ &#x60;200&#x60; со &#x60;\&quot;status\&quot;:\&quot;success\&quot;&#x60;
+   * только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео
+   * всегда конвертируется дольше. Статус может быть только &#x60;success&#x60;. [Лимит
+   * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
+   * на один профиль продавца: | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1
+   * мин | 200 запросов | 300 мс | 5 запросов | Library doc:
+   * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+   *
+   * @param taskId ID задания на загрузку из ответов методов загрузки: -
+   *     [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile) - [медиафайлов по
+   *     ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+   * @param _callback The callback to be executed when the API call finishes
+   * @return The request call
+   * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+   * @http.response.details
+   *     <table border="1">
+   * <caption>Response Details</caption>
+   * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   * <tr><td> 200 </td><td> Успешно </td><td>  -  </td></tr>
+   * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+   * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
+   * <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+   * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+   * </table>
+   */
+  public okhttp3.Call getV3MediaTaskIdStatusAsync(
+      UUID taskId, final ApiCallback<GetV3MediaTaskIdStatus200Response> _callback)
+      throws ApiException {
+
+    okhttp3.Call localVarCall = getV3MediaTaskIdStatusValidateBeforeCall(taskId, _callback);
+    Type localVarReturnType = new TypeToken<GetV3MediaTaskIdStatus200Response>() {}.getType();
+    localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+    return localVarCall;
+  }
+
+  /**
    * Build call for getV3Offices
    *
    * @param _callback Callback for upload/download progress
@@ -11334,8 +11536,8 @@ public class ItemsApi {
    * @param xNmId Артикул WB (required)
    * @param xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке
    *     видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер
-   *     медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-   * @param uploadfile (optional)
+   *     медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+   * @param uploadfile (required)
    * @param _callback Callback for upload/download progress
    * @return Call to execute
    * @throws ApiException If fail to serialize the request body object
@@ -11437,30 +11639,36 @@ public class ItemsApi {
           "Missing the required parameter 'xPhotoNumber' when calling postV3MediaFile(Async)");
     }
 
+    // verify the required parameter 'uploadfile' is set
+    if (uploadfile == null) {
+      throw new ApiException(
+          "Missing the required parameter 'uploadfile' when calling postV3MediaFile(Async)");
+    }
+
     return postV3MediaFileCall(xNmId, xPhotoNumber, uploadfile, _callback);
   }
 
   /**
    * Загрузить медиафайл Метод загружает и добавляет один медиафайл к карточке товара. Требования к
-   * изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное
-   * разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\*
-   * форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для
-   * одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 [Лимит
+   * изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное
+   * разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\*
+   * форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для
+   * одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
-   * на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал |
-   * Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5
-   * запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1
-   * мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |
-   * --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно
-   * для всех методов **Контента**. Library doc:
+   * на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит |
+   * Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов |
+   * 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с
+   * секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин |
+   * 1 запрос | --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду
+   * суммарно для всех методов **Контента**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
    *
    * @param xNmId Артикул WB (required)
    * @param xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке
    *     видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер
-   *     медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-   * @param uploadfile (optional)
-   * @return PostV3MediaFileResponse200
+   *     медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+   * @param uploadfile (required)
+   * @return PostV3MediaFile200Response
    * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
    *     response body
    * @http.response.details
@@ -11475,34 +11683,34 @@ public class ItemsApi {
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
-  public PostV3MediaFileResponse200 postV3MediaFile(
+  public PostV3MediaFile200Response postV3MediaFile(
       String xNmId, Long xPhotoNumber, File uploadfile) throws ApiException {
-    ApiResponse<PostV3MediaFileResponse200> localVarResp =
+    ApiResponse<PostV3MediaFile200Response> localVarResp =
         postV3MediaFileWithHttpInfo(xNmId, xPhotoNumber, uploadfile);
     return localVarResp.getData();
   }
 
   /**
    * Загрузить медиафайл Метод загружает и добавляет один медиафайл к карточке товара. Требования к
-   * изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное
-   * разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\*
-   * форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для
-   * одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 [Лимит
+   * изображениям: \\* максимум изображений для одной карточки товара — 30 \\* минимальное
+   * разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество — 65% \\*
+   * форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно видео для
+   * одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
-   * на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал |
-   * Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5
-   * запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1
-   * мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |
-   * --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно
-   * для всех методов **Контента**. Library doc:
+   * на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит |
+   * Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов |
+   * 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с
+   * секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин |
+   * 1 запрос | --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду
+   * суммарно для всех методов **Контента**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
    *
    * @param xNmId Артикул WB (required)
    * @param xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке
    *     видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер
-   *     медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-   * @param uploadfile (optional)
-   * @return ApiResponse&lt;PostV3MediaFileResponse200&gt;
+   *     медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+   * @param uploadfile (required)
+   * @return ApiResponse&lt;PostV3MediaFile200Response&gt;
    * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
    *     response body
    * @http.response.details
@@ -11517,35 +11725,34 @@ public class ItemsApi {
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
-  public ApiResponse<PostV3MediaFileResponse200> postV3MediaFileWithHttpInfo(
+  public ApiResponse<PostV3MediaFile200Response> postV3MediaFileWithHttpInfo(
       String xNmId, Long xPhotoNumber, File uploadfile) throws ApiException {
     okhttp3.Call localVarCall =
         postV3MediaFileValidateBeforeCall(xNmId, xPhotoNumber, uploadfile, null);
-    Type localVarReturnType = new TypeToken<PostV3MediaFileResponse200>() {}.getType();
+    Type localVarReturnType = new TypeToken<PostV3MediaFile200Response>() {}.getType();
     return localVarApiClient.execute(localVarCall, localVarReturnType);
   }
 
   /**
    * Загрузить медиафайл (asynchronously) Метод загружает и добавляет один медиафайл к карточке
-   * товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\*
-   * минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество —
-   * 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум
-   * одно видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4
-   * [Лимит
+   * товара. Требования к изображениям: \\* максимум изображений для одной карточки товара — 30 \\*
+   * минимальное разрешение — 700x900 px \\* максимальный размер — 32 Мб \\* минимальное качество —
+   * 65% \\* форматы — JPG, PNG, BMP, GIF (статичные), WebP Требования к видео: \\* максимум одно
+   * видео для одной карточки товара \\* максимальный размер — 50 Мб \\* форматы — MOV, MP4 [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
-   * на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал |
-   * Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5
-   * запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1
-   * мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |
-   * --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно
-   * для всех методов **Контента**. Library doc:
+   * на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит |
+   * Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов |
+   * 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с
+   * секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин |
+   * 1 запрос | --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду
+   * суммарно для всех методов **Контента**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-file
    *
    * @param xNmId Артикул WB (required)
    * @param xPhotoNumber Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке
    *     видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер
-   *     медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-   * @param uploadfile (optional)
+   *     медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+   * @param uploadfile (required)
    * @param _callback The callback to be executed when the API call finishes
    * @return The request call
    * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -11565,12 +11772,12 @@ public class ItemsApi {
       String xNmId,
       Long xPhotoNumber,
       File uploadfile,
-      final ApiCallback<PostV3MediaFileResponse200> _callback)
+      final ApiCallback<PostV3MediaFile200Response> _callback)
       throws ApiException {
 
     okhttp3.Call localVarCall =
         postV3MediaFileValidateBeforeCall(xNmId, xPhotoNumber, uploadfile, _callback);
-    Type localVarReturnType = new TypeToken<PostV3MediaFileResponse200>() {}.getType();
+    Type localVarReturnType = new TypeToken<PostV3MediaFile200Response>() {}.getType();
     localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     return localVarCall;
   }
@@ -11591,8 +11798,7 @@ public class ItemsApi {
    * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
    * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
-   * <tr><td> 409 </td><td> Ошибка сохранения части ссылок </td><td>  -  </td></tr>
-   * <tr><td> 422 </td><td> Отсутствует параметр nmId </td><td>  -  </td></tr>
+   * <tr><td> 409 </td><td> Конфликт </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
@@ -11678,23 +11884,23 @@ public class ItemsApi {
    * некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким
    * хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на
    * предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум
-   * изображений для одной карточки товара — 30 \\* минимальное разрешение — 700×900 px \\*
-   * максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF
-   * (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\*
-   * максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в
+   * изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\*
+   * максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF
+   * (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\*
+   * максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в
    * запросе не соответствует требованиям, то даже при успешном ответе (&#x60;200&#x60;) ни одно
    * изображение/видео не загрузится. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
-   * на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал |
-   * Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5
-   * запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1
-   * мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |
-   * --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно
-   * для всех методов **Контента**. Library doc:
+   * на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит |
+   * Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов |
+   * 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с
+   * секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин |
+   * 1 запрос | --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду
+   * суммарно для всех методов **Контента**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
    *
    * @param postV3MediaSaveRequest (required)
-   * @return PostV3MediaSaveResponse200
+   * @return PostV3MediaFile200Response
    * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
    *     response body
    * @http.response.details
@@ -11706,14 +11912,13 @@ public class ItemsApi {
    * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
    * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
-   * <tr><td> 409 </td><td> Ошибка сохранения части ссылок </td><td>  -  </td></tr>
-   * <tr><td> 422 </td><td> Отсутствует параметр nmId </td><td>  -  </td></tr>
+   * <tr><td> 409 </td><td> Конфликт </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
-  public PostV3MediaSaveResponse200 postV3MediaSave(PostV3MediaSaveRequest postV3MediaSaveRequest)
+  public PostV3MediaFile200Response postV3MediaSave(PostV3MediaSaveRequest postV3MediaSaveRequest)
       throws ApiException {
-    ApiResponse<PostV3MediaSaveResponse200> localVarResp =
+    ApiResponse<PostV3MediaFile200Response> localVarResp =
         postV3MediaSaveWithHttpInfo(postV3MediaSaveRequest);
     return localVarResp.getData();
   }
@@ -11729,23 +11934,23 @@ public class ItemsApi {
    * некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким
    * хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только на
    * предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум
-   * изображений для одной карточки товара — 30 \\* минимальное разрешение — 700×900 px \\*
-   * максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF
-   * (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\*
-   * максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в
+   * изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\*
+   * максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF
+   * (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\*
+   * максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в
    * запросе не соответствует требованиям, то даже при успешном ответе (&#x60;200&#x60;) ни одно
    * изображение/видео не загрузится. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
-   * на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал |
-   * Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5
-   * запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1
-   * мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |
-   * --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно
-   * для всех методов **Контента**. Library doc:
+   * на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит |
+   * Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов |
+   * 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с
+   * секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин |
+   * 1 запрос | --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду
+   * суммарно для всех методов **Контента**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
    *
    * @param postV3MediaSaveRequest (required)
-   * @return ApiResponse&lt;PostV3MediaSaveResponse200&gt;
+   * @return ApiResponse&lt;PostV3MediaFile200Response&gt;
    * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
    *     response body
    * @http.response.details
@@ -11757,15 +11962,14 @@ public class ItemsApi {
    * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
    * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
-   * <tr><td> 409 </td><td> Ошибка сохранения части ссылок </td><td>  -  </td></tr>
-   * <tr><td> 422 </td><td> Отсутствует параметр nmId </td><td>  -  </td></tr>
+   * <tr><td> 409 </td><td> Конфликт </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
-  public ApiResponse<PostV3MediaSaveResponse200> postV3MediaSaveWithHttpInfo(
+  public ApiResponse<PostV3MediaFile200Response> postV3MediaSaveWithHttpInfo(
       PostV3MediaSaveRequest postV3MediaSaveRequest) throws ApiException {
     okhttp3.Call localVarCall = postV3MediaSaveValidateBeforeCall(postV3MediaSaveRequest, null);
-    Type localVarReturnType = new TypeToken<PostV3MediaSaveResponse200>() {}.getType();
+    Type localVarReturnType = new TypeToken<PostV3MediaFile200Response>() {}.getType();
     return localVarApiClient.execute(localVarCall, localVarReturnType);
   }
 
@@ -11780,19 +11984,19 @@ public class ItemsApi {
    * что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К
    * таким хранилищам относится, например, \\*\\*Google Drive\\*\\*, который формирует ссылки только
    * на предпросмотр файла либо на служебные страницы. Требования к изображениям: \\* максимум
-   * изображений для одной карточки товара — 30 \\* минимальное разрешение — 700×900 px \\*
-   * максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF
-   * (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\*
-   * максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в
+   * изображений для одной карточки товара — 30 \\* минимальное разрешение — 700x900 px \\*
+   * максимальный размер — 32 Мб \\* минимальное качество — 65% \\* форматы — JPG, PNG, BMP, GIF
+   * (статичные), WebP Требования к видео: \\* максимум одно видео для одной карточки товара \\*
+   * максимальный размер — 50 Мб \\* форматы — MOV, MP4 Если видео или хотя бы одно изображение в
    * запросе не соответствует требованиям, то даже при успешном ответе (&#x60;200&#x60;) ни одно
    * изображение/видео не загрузится. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
-   * на один профиль продавца для всех методов **Медиафайлов**: | Тип | Период | Лимит | Интервал |
-   * Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5
-   * запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1
-   * мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |
-   * --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно
-   * для всех методов **Контента**. Library doc:
+   * на один профиль продавца для обоих методов загрузки **Медиафайлов**: | Тип | Период | Лимит |
+   * Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов |
+   * 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с
+   * секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин |
+   * 1 запрос | --- В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду
+   * суммарно для всех методов **Контента**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v3-media-save
    *
    * @param postV3MediaSaveRequest (required)
@@ -11808,19 +12012,18 @@ public class ItemsApi {
    * <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
    * <tr><td> 402 </td><td> Требуется платёж </td><td>  -  </td></tr>
    * <tr><td> 403 </td><td> Доступ запрещён </td><td>  -  </td></tr>
-   * <tr><td> 409 </td><td> Ошибка сохранения части ссылок </td><td>  -  </td></tr>
-   * <tr><td> 422 </td><td> Отсутствует параметр nmId </td><td>  -  </td></tr>
+   * <tr><td> 409 </td><td> Конфликт </td><td>  -  </td></tr>
    * <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
    * </table>
    */
   public okhttp3.Call postV3MediaSaveAsync(
       PostV3MediaSaveRequest postV3MediaSaveRequest,
-      final ApiCallback<PostV3MediaSaveResponse200> _callback)
+      final ApiCallback<PostV3MediaFile200Response> _callback)
       throws ApiException {
 
     okhttp3.Call localVarCall =
         postV3MediaSaveValidateBeforeCall(postV3MediaSaveRequest, _callback);
-    Type localVarReturnType = new TypeToken<PostV3MediaSaveResponse200>() {}.getType();
+    Type localVarReturnType = new TypeToken<PostV3MediaFile200Response>() {}.getType();
     localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
     return localVarCall;
   }
@@ -11937,10 +12140,10 @@ public class ItemsApi {
    * на один профиль продавца для всех методов **остатков на складах продавца** кроме метода
    * [удаления
    * остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
-   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200
-   * мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов ---
-   * В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для
-   * всех методов **Маркетплейса**. Library doc:
+   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек
+   * | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов --- В
+   * [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех
+   * методов **Маркетплейса**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
    *
    * @param warehouseId ID склада продавца (required)
@@ -11976,10 +12179,10 @@ public class ItemsApi {
    * на один профиль продавца для всех методов **остатков на складах продавца** кроме метода
    * [удаления
    * остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
-   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200
-   * мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов ---
-   * В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для
-   * всех методов **Маркетплейса**. Library doc:
+   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек
+   * | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов --- В
+   * [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех
+   * методов **Маркетплейса**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
    *
    * @param warehouseId ID склада продавца (required)
@@ -12018,10 +12221,10 @@ public class ItemsApi {
    * на один профиль продавца для всех методов **остатков на складах продавца** кроме метода
    * [удаления
    * остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
-   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200
-   * мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов ---
-   * В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для
-   * всех методов **Маркетплейса**. Library doc:
+   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек
+   * | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов --- В
+   * [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех
+   * методов **Маркетплейса**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
    *
    * @param warehouseId ID склада продавца (required)
@@ -12600,10 +12803,10 @@ public class ItemsApi {
    * на один профиль продавца для всех методов **остатков на складах продавца** кроме метода
    * [удаления
    * остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
-   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200
-   * мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов ---
-   * В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для
-   * всех методов **Маркетплейса**. Library doc:
+   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек
+   * | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов --- В
+   * [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех
+   * методов **Маркетплейса**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
    *
    * @param warehouseId ID склада продавца (required)
@@ -12640,10 +12843,10 @@ public class ItemsApi {
    * на один профиль продавца для всех методов **остатков на складах продавца** кроме метода
    * [удаления
    * остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
-   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200
-   * мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов ---
-   * В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для
-   * всех методов **Маркетплейса**. Library doc:
+   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек
+   * | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов --- В
+   * [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех
+   * методов **Маркетплейса**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
    *
    * @param warehouseId ID склада продавца (required)
@@ -12684,10 +12887,10 @@ public class ItemsApi {
    * на один профиль продавца для всех методов **остатков на складах продавца** кроме метода
    * [удаления
    * остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
-   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200
-   * мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов ---
-   * В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для
-   * всех методов **Маркетплейса**. Library doc:
+   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек
+   * | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов --- В
+   * [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех
+   * методов **Маркетплейса**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
    *
    * @param warehouseId ID склада продавца (required)

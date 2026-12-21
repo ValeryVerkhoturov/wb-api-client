@@ -70,7 +70,7 @@ class ItemReturns200ResponseReportInner(BaseModel):
     )
     return_reason: Optional[StrictStr] = Field(
         default=None,
-        description='Причина возврата.  Поле возвращается только при `"returnType":"Возврат неопознанного товара"`',
+        description='Причина возврата. Поле возвращается только при `"returnType":"Возврат неопознанного товара"`',
         alias="returnReason",
     )
     return_type: Optional[StrictStr] = Field(

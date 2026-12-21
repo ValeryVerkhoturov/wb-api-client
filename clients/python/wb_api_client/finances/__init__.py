@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "10.0.0"
+__version__ = "11.0.0"
 
 # import apis into sdk package
 from wb_api_client.finances.api.finances_api import FinancesApi

@@ -3093,7 +3093,8 @@ paths:
         - HeaderApiKey: []
       summary: Количество медиакампаний
       description: |
-        Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.
+        Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.<br>
+        Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -3173,20 +3174,7 @@ paths:
       security:
         - HeaderApiKey: []
       summary: Список медиакампаний
-      description: |
-        Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам.
-
-        <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
-
-
-        | Тип | Период | Лимит | Интервал | Всплеск |
-        | --- | --- | --- | --- | --- |
-        | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов |
-        | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов |
-        | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов |
-        | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |
-        </div>
+      description: "Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам.\nТолько для кампаний сервиса [WB Медиа](\_https://cmp.wildberries.ru/cmpf).\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:\n\n\n| Тип | Период | Лимит | Интервал | Всплеск |\n| --- | --- | --- | --- | --- |\n| Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов |\n| Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов |\n| Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов |\n| Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |\n</div>\n"
       tags:
         - Медиа
       parameters:
@@ -3328,20 +3316,7 @@ paths:
       security:
         - HeaderApiKey: []
       summary: Информация о медиакампании
-      description: |
-        Метод возвращает информацию о кампании [WB Медиа](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.
-
-        <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
-
-
-        | Тип | Период | Лимит | Интервал | Всплеск |
-        | --- | --- | --- | --- | --- |
-        | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов |
-        | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов |
-        | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов |
-        | Базовый | 1 ч | 5 запросов | 12 мин | 1 запрос |
-        </div>
+      description: "Метод возвращает информацию о [медиакампании](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.<br>\nТолько для кампаний сервиса [WB Медиа](\_https://cmp.wildberries.ru/cmpf).\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:\n\n\n| Тип | Период | Лимит | Интервал | Всплеск |\n| --- | --- | --- | --- | --- |\n| Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов |\n| Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов |\n| Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов |\n| Базовый | 1 ч | 5 запросов | 12 мин | 1 запрос |\n</div>\n"
       tags:
         - Медиа
       parameters:
@@ -4052,6 +4027,7 @@ paths:
         - HeaderApiKey: []
       summary: Статистика медиакампаний
       description: |
+        Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf). <br>
         Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).
 
         <div class="description_limit">
@@ -5045,7 +5021,7 @@ paths:
                 <strong>Базовому</strong> токену <strong>с секретом</strong>
         </div>
 
-        Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+        Метод формирует статистику кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -5212,6 +5188,8 @@ paths:
                   $ref: '#/components/examples/SupplierAccess'
                 Response403TokenCategory:
                   $ref: '#/components/examples/Response403TokenCategory'
+                Response403TokenType:
+                  $ref: '#/components/examples/Response403TokenType'
         '422':
           description: Неправильный запрос
           content:
@@ -5251,7 +5229,7 @@ paths:
                 <strong>Базовому</strong> токену <strong>с секретом</strong>
         </div>
 
-        Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+        Метод формирует статистику по группам объявлений для кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -5376,6 +5354,8 @@ paths:
                   $ref: '#/components/examples/SupplierAccess'
                 Response403TokenCategory:
                   $ref: '#/components/examples/Response403TokenCategory'
+                Response403TokenType:
+                  $ref: '#/components/examples/Response403TokenType'
         '422':
           description: Неправильный запрос
           content:
@@ -5415,7 +5395,7 @@ paths:
                 <strong>Базовому</strong> токену <strong>с секретом</strong>
         </div>
 
-        Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+        Метод формирует статистику по креативам кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -5546,6 +5526,8 @@ paths:
                   $ref: '#/components/examples/SupplierAccess'
                 Response403TokenCategory:
                   $ref: '#/components/examples/Response403TokenCategory'
+                Response403TokenType:
+                  $ref: '#/components/examples/Response403TokenType'
         '422':
           description: Неправильный запрос
           content:

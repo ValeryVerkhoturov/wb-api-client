@@ -26,52 +26,48 @@ using OpenAPIDateConverter = ValeryVerkhoturov.WbApiClient.Items.Client.OpenAPID
 namespace ValeryVerkhoturov.WbApiClient.Items.Model
 {
     /// <summary>
-    /// PostV3MediaFileResponse200
+    /// GetV3MediaTaskIdStatus200ResponseData
     /// </summary>
-    [DataContract(Name = "PostV3MediaFileResponse200")]
-    public partial class PostV3MediaFileResponse200 : IValidatableObject
+    [DataContract(Name = "getV3MediaTaskIdStatus_200_response_data")]
+    public partial class GetV3MediaTaskIdStatus200ResponseData : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="PostV3MediaFileResponse200" /> class.
+        /// Статус загрузки:   - &#x60;success&#x60; — успешно 
         /// </summary>
-        /// <param name="data">data.</param>
-        /// <param name="error">Флаг ошибки.</param>
-        /// <param name="errorText">Описание ошибки.</param>
-        /// <param name="additionalErrors">Дополнительные ошибки.</param>
-        public PostV3MediaFileResponse200(Object data = default(Object), bool error = default(bool), string errorText = default(string), Object additionalErrors = default(Object))
+        /// <value>Статус загрузки:   - &#x60;success&#x60; — успешно </value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum StatusEnum
         {
-            this.Data = data;
-            this.Error = error;
-            this.ErrorText = errorText;
-            this.AdditionalErrors = additionalErrors;
+            /// <summary>
+            /// Enum Success for value: success
+            /// </summary>
+            [EnumMember(Value = "success")]
+            Success = 1
         }
 
-        /// <summary>
-        /// Gets or Sets Data
-        /// </summary>
-        [DataMember(Name = "data", EmitDefaultValue = false)]
-        public Object Data { get; set; }
 
         /// <summary>
-        /// Флаг ошибки
+        /// Статус загрузки:   - &#x60;success&#x60; — успешно 
         /// </summary>
-        /// <value>Флаг ошибки</value>
-        [DataMember(Name = "error", EmitDefaultValue = true)]
-        public bool Error { get; set; }
-
+        /// <value>Статус загрузки:   - &#x60;success&#x60; — успешно </value>
+        /*
+        <example>success</example>
+        */
+        [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
+        public StatusEnum Status { get; set; }
         /// <summary>
-        /// Описание ошибки
+        /// Initializes a new instance of the <see cref="GetV3MediaTaskIdStatus200ResponseData" /> class.
         /// </summary>
-        /// <value>Описание ошибки</value>
-        [DataMember(Name = "errorText", EmitDefaultValue = false)]
-        public string ErrorText { get; set; }
-
+        [JsonConstructorAttribute]
+        protected GetV3MediaTaskIdStatus200ResponseData() { }
         /// <summary>
-        /// Дополнительные ошибки
+        /// Initializes a new instance of the <see cref="GetV3MediaTaskIdStatus200ResponseData" /> class.
         /// </summary>
-        /// <value>Дополнительные ошибки</value>
-        [DataMember(Name = "additionalErrors", EmitDefaultValue = true)]
-        public Object AdditionalErrors { get; set; }
+        /// <param name="status">Статус загрузки:   - &#x60;success&#x60; — успешно  (required).</param>
+        public GetV3MediaTaskIdStatus200ResponseData(StatusEnum status = default(StatusEnum))
+        {
+            this.Status = status;
+        }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -80,11 +76,8 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class PostV3MediaFileResponse200 {\n");
-            sb.Append("  Data: ").Append(Data).Append("\n");
-            sb.Append("  Error: ").Append(Error).Append("\n");
-            sb.Append("  ErrorText: ").Append(ErrorText).Append("\n");
-            sb.Append("  AdditionalErrors: ").Append(AdditionalErrors).Append("\n");
+            sb.Append("class GetV3MediaTaskIdStatus200ResponseData {\n");
+            sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

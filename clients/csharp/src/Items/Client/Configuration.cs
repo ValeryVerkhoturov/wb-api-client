@@ -33,7 +33,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Client
         /// Version of the package.
         /// </summary>
         /// <value>Version of the package.</value>
-        public const string Version = "10.0.0";
+        public const string Version = "11.0.0";
 
         /// <summary>
         /// Identifier for ISO 8601 DateTime Format
@@ -587,6 +587,18 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Client
                             new Dictionary<string, object>
                             {
                                 {"url", "https://marketplace-api.wildberries.ru"},
+                                {"description", "No description provided"}
+                            }
+                        },
+                    }
+                },
+                {
+                    "ItemsApi.GetV3MediaTaskIdStatus", new List<IReadOnlyDictionary<string, object>>
+                    {
+                        {
+                            new Dictionary<string, object>
+                            {
+                                {"url", "https://content-api.wildberries.ru"},
                                 {"description", "No description provided"}
                             }
                         },
@@ -1538,7 +1550,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Client
             report += "    OS: " + System.Environment.OSVersion + "\n";
             report += "    .NET Framework Version: " + System.Environment.Version + "\n";
             report += "    Version of the API: items\n";
-            report += "    SDK Package Version: 10.0.0\n";
+            report += "    SDK Package Version: 11.0.0\n";
 
             return report;
         }

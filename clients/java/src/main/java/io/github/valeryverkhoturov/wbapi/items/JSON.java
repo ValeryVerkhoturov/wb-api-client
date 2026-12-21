@@ -248,6 +248,12 @@ public class JSON {
             .GetV3DbwWarehousesWarehouseIdContactsResponse200ContactsInner
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
+        new io.github.valeryverkhoturov.wbapi.items.model.GetV3MediaTaskIdStatus200Response
+            .CustomTypeAdapterFactory());
+    gsonBuilder.registerTypeAdapterFactory(
+        new io.github.valeryverkhoturov.wbapi.items.model.GetV3MediaTaskIdStatus200ResponseData
+            .CustomTypeAdapterFactory());
+    gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.items.model.GoodBufferHistory
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
@@ -410,6 +416,10 @@ public class JSON {
             .PostV2GetCardsListResponse200CardsInnerDocuments.CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.items.model
+            .PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner
+            .CustomTypeAdapterFactory());
+    gsonBuilder.registerTypeAdapterFactory(
+        new io.github.valeryverkhoturov.wbapi.items.model
             .PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner.CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.items.model
@@ -480,16 +490,16 @@ public class JSON {
         new io.github.valeryverkhoturov.wbapi.items.model.PostV2UploadTaskSizeRequest
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
+        new io.github.valeryverkhoturov.wbapi.items.model.PostV3MediaFile200Response
+            .CustomTypeAdapterFactory());
+    gsonBuilder.registerTypeAdapterFactory(
+        new io.github.valeryverkhoturov.wbapi.items.model.PostV3MediaFile200ResponseData
+            .CustomTypeAdapterFactory());
+    gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.items.model.PostV3MediaFileRequest
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.items.model.PostV3MediaFileResponse200
-            .CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.items.model.PostV3MediaSaveRequest
-            .CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.items.model.PostV3MediaSaveResponse200
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.items.model.PostV3StocksWarehouseIdRequest

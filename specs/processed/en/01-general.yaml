@@ -1102,9 +1102,6 @@ paths:
                       phone: '79998888888'
                       email: ''
                       isOwner: false
-                      firstName: ''
-                      secondName: ''
-                      patronymic: ''
                       goodsReturn: false
                       isInvitee: true
                       inviteeInfo:
@@ -1160,9 +1157,6 @@ paths:
                       phone: 7999XXXX102
                       email: ''
                       isOwner: false
-                      firstName: ''
-                      secondName: ''
-                      patronymic: ''
                       goodsReturn: false
                       isInvitee: true
                       inviteeInfo:
@@ -1225,9 +1219,6 @@ paths:
                       phone: '79999999999'
                       email: user1@example.com
                       isOwner: true
-                      firstName: Иван
-                      secondName: Иванов
-                      patronymic: ''
                       goodsReturn: true
                       isInvitee: false
                       inviteeInfo:
@@ -1278,9 +1269,6 @@ paths:
                       phone: '79997777777'
                       email: user2@example.com
                       isOwner: false
-                      firstName: Владимир
-                      secondName: Смирнов
-                      patronymic: ''
                       goodsReturn: true
                       isInvitee: true
                       inviteeInfo:
@@ -1526,18 +1514,6 @@ components:
               isOwner:
                 type: boolean
                 description: Is the user the seller account's owner
-              firstName:
-                deprecated: true
-                type: string
-                description: User's first name. The field will be deprecated on [December 21](https://dev.wildberries.ru/en/release-notes?id=619)
-              secondName:
-                deprecated: true
-                type: string
-                description: User's last name. The field will be deprecated on [December 21](https://dev.wildberries.ru/en/release-notes?id=619)
-              patronymic:
-                deprecated: true
-                type: string
-                description: User's patronymic. The field will be deprecated on [December 21](https://dev.wildberries.ru/en/release-notes?id=619)
               goodsReturn:
                 type: boolean
                 description: Can user approve item returns

@@ -67,14 +67,11 @@ namespace ValeryVerkhoturov.WbApiClient.General.Model
         /// <param name="phone">Номер телефона пользователя.</param>
         /// <param name="email">Email пользователя.</param>
         /// <param name="isOwner">Является ли пользователь владельцем профиля продавца.</param>
-        /// <param name="firstName">Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619).</param>
-        /// <param name="secondName">Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619).</param>
-        /// <param name="patronymic">Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619).</param>
         /// <param name="goodsReturn">Может ли пользователь одобрять возвраты товаров.</param>
         /// <param name="isInvitee">Приглашён ли пользователь.</param>
         /// <param name="inviteeInfo">inviteeInfo.</param>
         /// <param name="access">Настройки доступа к разделам профиля продавца.</param>
-        public GetUsersResponseUsersInner(long id = default(long), RoleEnum? role = default(RoleEnum?), string position = default(string), string phone = default(string), string email = default(string), bool isOwner = default(bool), string firstName = default(string), string secondName = default(string), string patronymic = default(string), bool goodsReturn = default(bool), bool isInvitee = default(bool), GetUsersResponseUsersInnerInviteeInfo inviteeInfo = default(GetUsersResponseUsersInnerInviteeInfo), List<GetUsersResponseUsersInnerAccessInner> access = default(List<GetUsersResponseUsersInnerAccessInner>))
+        public GetUsersResponseUsersInner(long id = default(long), RoleEnum? role = default(RoleEnum?), string position = default(string), string phone = default(string), string email = default(string), bool isOwner = default(bool), bool goodsReturn = default(bool), bool isInvitee = default(bool), GetUsersResponseUsersInnerInviteeInfo inviteeInfo = default(GetUsersResponseUsersInnerInviteeInfo), List<GetUsersResponseUsersInnerAccessInner> access = default(List<GetUsersResponseUsersInnerAccessInner>))
         {
             this.Id = id;
             this.Role = role;
@@ -82,9 +79,6 @@ namespace ValeryVerkhoturov.WbApiClient.General.Model
             this.Phone = phone;
             this.Email = email;
             this.IsOwner = isOwner;
-            this.FirstName = firstName;
-            this.SecondName = secondName;
-            this.Patronymic = patronymic;
             this.GoodsReturn = goodsReturn;
             this.IsInvitee = isInvitee;
             this.InviteeInfo = inviteeInfo;
@@ -125,30 +119,6 @@ namespace ValeryVerkhoturov.WbApiClient.General.Model
         /// <value>Является ли пользователь владельцем профиля продавца</value>
         [DataMember(Name = "isOwner", EmitDefaultValue = true)]
         public bool IsOwner { get; set; }
-
-        /// <summary>
-        /// Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)
-        /// </summary>
-        /// <value>Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)</value>
-        [DataMember(Name = "firstName", EmitDefaultValue = false)]
-        [Obsolete]
-        public string FirstName { get; set; }
-
-        /// <summary>
-        /// Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)
-        /// </summary>
-        /// <value>Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)</value>
-        [DataMember(Name = "secondName", EmitDefaultValue = false)]
-        [Obsolete]
-        public string SecondName { get; set; }
-
-        /// <summary>
-        /// Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)
-        /// </summary>
-        /// <value>Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id&#x3D;619)</value>
-        [DataMember(Name = "patronymic", EmitDefaultValue = false)]
-        [Obsolete]
-        public string Patronymic { get; set; }
 
         /// <summary>
         /// Может ли пользователь одобрять возвраты товаров
@@ -194,9 +164,6 @@ namespace ValeryVerkhoturov.WbApiClient.General.Model
             sb.Append("  Phone: ").Append(Phone).Append("\n");
             sb.Append("  Email: ").Append(Email).Append("\n");
             sb.Append("  IsOwner: ").Append(IsOwner).Append("\n");
-            sb.Append("  FirstName: ").Append(FirstName).Append("\n");
-            sb.Append("  SecondName: ").Append(SecondName).Append("\n");
-            sb.Append("  Patronymic: ").Append(Patronymic).Append("\n");
             sb.Append("  GoodsReturn: ").Append(GoodsReturn).Append("\n");
             sb.Append("  IsInvitee: ").Append(IsInvitee).Append("\n");
             sb.Append("  InviteeInfo: ").Append(InviteeInfo).Append("\n");

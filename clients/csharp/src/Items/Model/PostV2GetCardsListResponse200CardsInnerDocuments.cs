@@ -36,11 +36,13 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <param name="items">Список документов и результаты проверки каждого документа.</param>
         /// <param name="overallVerdict">overallVerdict.</param>
+        /// <param name="issues">Список документов с ошибками.</param>
         /// <param name="excludeDocuments">Подтверждение продавца, что для товара не требуются разрешительные документы:   - &#x60;true&#x60; —  продавец подтверждает, что документы не требуются. Все значения, переданные в &#x60;documents&#x60;, будут заменены на пустые значения   - &#x60;false&#x60; —  продавец не подтверждает, что документы не требуются  Обязательность документов проверяется при создании и изменении карточки товара. Если для товара требуются документы и указано значение &#x60;true&#x60;, карточка не пройдёт проверку .</param>
-        public PostV2GetCardsListResponse200CardsInnerDocuments(List<PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner> items = default(List<PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner>), PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict overallVerdict = default(PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict), bool excludeDocuments = default(bool))
+        public PostV2GetCardsListResponse200CardsInnerDocuments(List<PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner> items = default(List<PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner>), PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict overallVerdict = default(PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict), List<PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner> issues = default(List<PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner>), bool excludeDocuments = default(bool))
         {
             this.Items = items;
             this.OverallVerdict = overallVerdict;
+            this.Issues = issues;
             this.ExcludeDocuments = excludeDocuments;
         }
 
@@ -56,6 +58,13 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         [DataMember(Name = "overallVerdict", EmitDefaultValue = false)]
         public PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict OverallVerdict { get; set; }
+
+        /// <summary>
+        /// Список документов с ошибками
+        /// </summary>
+        /// <value>Список документов с ошибками</value>
+        [DataMember(Name = "issues", EmitDefaultValue = false)]
+        public List<PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner> Issues { get; set; }
 
         /// <summary>
         /// Подтверждение продавца, что для товара не требуются разрешительные документы:   - &#x60;true&#x60; —  продавец подтверждает, что документы не требуются. Все значения, переданные в &#x60;documents&#x60;, будут заменены на пустые значения   - &#x60;false&#x60; —  продавец не подтверждает, что документы не требуются  Обязательность документов проверяется при создании и изменении карточки товара. Если для товара требуются документы и указано значение &#x60;true&#x60;, карточка не пройдёт проверку 
@@ -74,6 +83,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
             sb.Append("class PostV2GetCardsListResponse200CardsInnerDocuments {\n");
             sb.Append("  Items: ").Append(Items).Append("\n");
             sb.Append("  OverallVerdict: ").Append(OverallVerdict).Append("\n");
+            sb.Append("  Issues: ").Append(Issues).Append("\n");
             sb.Append("  ExcludeDocuments: ").Append(ExcludeDocuments).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

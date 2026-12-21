@@ -28,7 +28,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
     /// <summary>
     /// MediaErrors
     /// </summary>
-    [DataContract(Name = "mediaErrors")]
+    [DataContract(Name = "MediaErrors")]
     public partial class MediaErrors : IValidatableObject
     {
         /// <summary>
@@ -38,7 +38,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// <param name="data">Данные ошибки.</param>
         /// <param name="error">Флаг ошибки.</param>
         /// <param name="errorText">Описание ошибки.</param>
-        public MediaErrors(Object additionalErrors = default(Object), Object data = default(Object), bool error = default(bool), string errorText = default(string))
+        public MediaErrors(string additionalErrors = default(string), Object data = default(Object), bool error = default(bool), string errorText = default(string))
         {
             this.AdditionalErrors = additionalErrors;
             this.Data = data;
@@ -51,7 +51,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>Дополнительные ошибки</value>
         [DataMember(Name = "additionalErrors", EmitDefaultValue = true)]
-        public Object AdditionalErrors { get; set; }
+        public string AdditionalErrors { get; set; }
 
         /// <summary>
         /// Данные ошибки

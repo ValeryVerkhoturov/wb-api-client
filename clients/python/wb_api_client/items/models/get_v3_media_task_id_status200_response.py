@@ -19,22 +19,23 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from wb_api_client.items.models.get_v3_media_task_id_status200_response_data import (
+    GetV3MediaTaskIdStatus200ResponseData,
+)
 from typing import Optional, Set
 from typing_extensions import Self
 
 
-class PostV3MediaFileResponse200(BaseModel):
+class GetV3MediaTaskIdStatus200Response(BaseModel):
     """
-    PostV3MediaFileResponse200
+    GetV3MediaTaskIdStatus200Response
     """  # noqa: E501
 
-    data: Optional[Dict[str, Any]] = None
-    error: Optional[StrictBool] = Field(default=None, description="Флаг ошибки")
-    error_text: Optional[StrictStr] = Field(
-        default=None, description="Описание ошибки", alias="errorText"
-    )
-    additional_errors: Optional[Dict[str, Any]] = Field(
-        default=None, description="Дополнительные ошибки", alias="additionalErrors"
+    data: GetV3MediaTaskIdStatus200ResponseData
+    error: StrictBool = Field(description="Флаг ошибки")
+    error_text: StrictStr = Field(description="Описание ошибки", alias="errorText")
+    additional_errors: Optional[StrictStr] = Field(
+        description="Дополнительные ошибки", alias="additionalErrors"
     )
     __properties: ClassVar[List[str]] = [
         "data",
@@ -60,7 +61,7 @@ class PostV3MediaFileResponse200(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of PostV3MediaFileResponse200 from a JSON string"""
+        """Create an instance of GetV3MediaTaskIdStatus200Response from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -80,6 +81,9 @@ class PostV3MediaFileResponse200(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of data
+        if self.data:
+            _dict["data"] = self.data.to_dict()
         # set to None if additional_errors (nullable) is None
         # and model_fields_set contains the field
         if (
@@ -92,7 +96,7 @@ class PostV3MediaFileResponse200(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of PostV3MediaFileResponse200 from a dict"""
+        """Create an instance of GetV3MediaTaskIdStatus200Response from a dict"""
         if obj is None:
             return None
 
@@ -101,7 +105,11 @@ class PostV3MediaFileResponse200(BaseModel):
 
         _obj = cls.model_validate(
             {
-                "data": obj.get("data"),
+                "data": (
+                    GetV3MediaTaskIdStatus200ResponseData.from_dict(obj["data"])
+                    if obj.get("data") is not None
+                    else None
+                ),
                 "error": obj.get("error"),
                 "errorText": obj.get("errorText"),
                 "additionalErrors": obj.get("additionalErrors"),

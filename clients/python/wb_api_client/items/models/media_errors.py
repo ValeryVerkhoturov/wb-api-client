@@ -28,7 +28,7 @@ class MediaErrors(BaseModel):
     MediaErrors
     """  # noqa: E501
 
-    additional_errors: Optional[Dict[str, Any]] = Field(
+    additional_errors: Optional[StrictStr] = Field(
         default=None, description="Дополнительные ошибки", alias="additionalErrors"
     )
     data: Optional[Dict[str, Any]] = Field(default=None, description="Данные ошибки")

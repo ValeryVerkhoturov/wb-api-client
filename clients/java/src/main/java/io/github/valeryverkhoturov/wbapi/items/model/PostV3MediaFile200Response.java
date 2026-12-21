@@ -28,38 +28,39 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/** PostV3MediaSaveResponse200 */
+/** PostV3MediaFile200Response */
 @jakarta.annotation.Generated(
     value = "org.openapitools.codegen.languages.JavaClientCodegen",
     comments = "Generator version: 7.10.0")
-public class PostV3MediaSaveResponse200 {
+public class PostV3MediaFile200Response {
   public static final String SERIALIZED_NAME_DATA = "data";
 
   @SerializedName(SERIALIZED_NAME_DATA)
-  @jakarta.annotation.Nullable
-  private Object data;
+  @jakarta.annotation.Nonnull
+  private PostV3MediaFile200ResponseData data;
 
   public static final String SERIALIZED_NAME_ERROR = "error";
 
   @SerializedName(SERIALIZED_NAME_ERROR)
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   private Boolean error;
 
   public static final String SERIALIZED_NAME_ERROR_TEXT = "errorText";
 
   @SerializedName(SERIALIZED_NAME_ERROR_TEXT)
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   private String errorText;
 
   public static final String SERIALIZED_NAME_ADDITIONAL_ERRORS = "additionalErrors";
 
   @SerializedName(SERIALIZED_NAME_ADDITIONAL_ERRORS)
   @jakarta.annotation.Nullable
-  private Object additionalErrors;
+  private String additionalErrors;
 
-  public PostV3MediaSaveResponse200() {}
+  public PostV3MediaFile200Response() {}
 
-  public PostV3MediaSaveResponse200 data(@jakarta.annotation.Nullable Object data) {
+  public PostV3MediaFile200Response data(
+      @jakarta.annotation.Nonnull PostV3MediaFile200ResponseData data) {
     this.data = data;
     return this;
   }
@@ -69,16 +70,16 @@ public class PostV3MediaSaveResponse200 {
    *
    * @return data
    */
-  @jakarta.annotation.Nullable
-  public Object getData() {
+  @jakarta.annotation.Nonnull
+  public PostV3MediaFile200ResponseData getData() {
     return data;
   }
 
-  public void setData(@jakarta.annotation.Nullable Object data) {
+  public void setData(@jakarta.annotation.Nonnull PostV3MediaFile200ResponseData data) {
     this.data = data;
   }
 
-  public PostV3MediaSaveResponse200 error(@jakarta.annotation.Nullable Boolean error) {
+  public PostV3MediaFile200Response error(@jakarta.annotation.Nonnull Boolean error) {
     this.error = error;
     return this;
   }
@@ -88,16 +89,16 @@ public class PostV3MediaSaveResponse200 {
    *
    * @return error
    */
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   public Boolean getError() {
     return error;
   }
 
-  public void setError(@jakarta.annotation.Nullable Boolean error) {
+  public void setError(@jakarta.annotation.Nonnull Boolean error) {
     this.error = error;
   }
 
-  public PostV3MediaSaveResponse200 errorText(@jakarta.annotation.Nullable String errorText) {
+  public PostV3MediaFile200Response errorText(@jakarta.annotation.Nonnull String errorText) {
     this.errorText = errorText;
     return this;
   }
@@ -107,17 +108,17 @@ public class PostV3MediaSaveResponse200 {
    *
    * @return errorText
    */
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   public String getErrorText() {
     return errorText;
   }
 
-  public void setErrorText(@jakarta.annotation.Nullable String errorText) {
+  public void setErrorText(@jakarta.annotation.Nonnull String errorText) {
     this.errorText = errorText;
   }
 
-  public PostV3MediaSaveResponse200 additionalErrors(
-      @jakarta.annotation.Nullable Object additionalErrors) {
+  public PostV3MediaFile200Response additionalErrors(
+      @jakarta.annotation.Nullable String additionalErrors) {
     this.additionalErrors = additionalErrors;
     return this;
   }
@@ -128,11 +129,11 @@ public class PostV3MediaSaveResponse200 {
    * @return additionalErrors
    */
   @jakarta.annotation.Nullable
-  public Object getAdditionalErrors() {
+  public String getAdditionalErrors() {
     return additionalErrors;
   }
 
-  public void setAdditionalErrors(@jakarta.annotation.Nullable Object additionalErrors) {
+  public void setAdditionalErrors(@jakarta.annotation.Nullable String additionalErrors) {
     this.additionalErrors = additionalErrors;
   }
 
@@ -144,11 +145,11 @@ public class PostV3MediaSaveResponse200 {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    PostV3MediaSaveResponse200 postV3MediaSaveResponse200 = (PostV3MediaSaveResponse200) o;
-    return Objects.equals(this.data, postV3MediaSaveResponse200.data)
-        && Objects.equals(this.error, postV3MediaSaveResponse200.error)
-        && Objects.equals(this.errorText, postV3MediaSaveResponse200.errorText)
-        && Objects.equals(this.additionalErrors, postV3MediaSaveResponse200.additionalErrors);
+    PostV3MediaFile200Response postV3MediaFile200Response = (PostV3MediaFile200Response) o;
+    return Objects.equals(this.data, postV3MediaFile200Response.data)
+        && Objects.equals(this.error, postV3MediaFile200Response.error)
+        && Objects.equals(this.errorText, postV3MediaFile200Response.errorText)
+        && Objects.equals(this.additionalErrors, postV3MediaFile200Response.additionalErrors);
   }
 
   @Override
@@ -159,7 +160,7 @@ public class PostV3MediaSaveResponse200 {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class PostV3MediaSaveResponse200 {\n");
+    sb.append("class PostV3MediaFile200Response {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("    error: ").append(toIndentedString(error)).append("\n");
     sb.append("    errorText: ").append(toIndentedString(errorText)).append("\n");
@@ -191,42 +192,64 @@ public class PostV3MediaSaveResponse200 {
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields.add("data");
+    openapiRequiredFields.add("error");
+    openapiRequiredFields.add("errorText");
+    openapiRequiredFields.add("additionalErrors");
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to PostV3MediaSaveResponse200
+   * @throws IOException if the JSON Element is invalid with respect to PostV3MediaFile200Response
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
     if (jsonElement == null) {
-      if (!PostV3MediaSaveResponse200.openapiRequiredFields
+      if (!PostV3MediaFile200Response.openapiRequiredFields
           .isEmpty()) { // has required fields but JSON element is null
         throw new IllegalArgumentException(
             String.format(
-                "The required field(s) %s in PostV3MediaSaveResponse200 is not found in the empty JSON string",
-                PostV3MediaSaveResponse200.openapiRequiredFields.toString()));
+                "The required field(s) %s in PostV3MediaFile200Response is not found in the empty JSON string",
+                PostV3MediaFile200Response.openapiRequiredFields.toString()));
       }
     }
 
     Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
     // check to see if the JSON string contains additional fields
     for (Map.Entry<String, JsonElement> entry : entries) {
-      if (!PostV3MediaSaveResponse200.openapiFields.contains(entry.getKey())) {
+      if (!PostV3MediaFile200Response.openapiFields.contains(entry.getKey())) {
         throw new IllegalArgumentException(
             String.format(
-                "The field `%s` in the JSON string is not defined in the `PostV3MediaSaveResponse200` properties. JSON: %s",
+                "The field `%s` in the JSON string is not defined in the `PostV3MediaFile200Response` properties. JSON: %s",
                 entry.getKey(), jsonElement.toString()));
       }
     }
+
+    // check to make sure all required properties/fields are present in the JSON string
+    for (String requiredField : PostV3MediaFile200Response.openapiRequiredFields) {
+      if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+        throw new IllegalArgumentException(
+            String.format(
+                "The required field `%s` is not found in the JSON string: %s",
+                requiredField, jsonElement.toString()));
+      }
+    }
     JsonObject jsonObj = jsonElement.getAsJsonObject();
-    if ((jsonObj.get("errorText") != null && !jsonObj.get("errorText").isJsonNull())
-        && !jsonObj.get("errorText").isJsonPrimitive()) {
+    // validate the required field `data`
+    PostV3MediaFile200ResponseData.validateJsonElement(jsonObj.get("data"));
+    if (!jsonObj.get("errorText").isJsonPrimitive()) {
       throw new IllegalArgumentException(
           String.format(
               "Expected the field `errorText` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("errorText").toString()));
+    }
+    if ((jsonObj.get("additionalErrors") != null && !jsonObj.get("additionalErrors").isJsonNull())
+        && !jsonObj.get("additionalErrors").isJsonPrimitive()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `additionalErrors` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("additionalErrors").toString()));
     }
   }
 
@@ -234,23 +257,23 @@ public class PostV3MediaSaveResponse200 {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-      if (!PostV3MediaSaveResponse200.class.isAssignableFrom(type.getRawType())) {
-        return null; // this class only serializes 'PostV3MediaSaveResponse200' and its subtypes
+      if (!PostV3MediaFile200Response.class.isAssignableFrom(type.getRawType())) {
+        return null; // this class only serializes 'PostV3MediaFile200Response' and its subtypes
       }
       final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-      final TypeAdapter<PostV3MediaSaveResponse200> thisAdapter =
-          gson.getDelegateAdapter(this, TypeToken.get(PostV3MediaSaveResponse200.class));
+      final TypeAdapter<PostV3MediaFile200Response> thisAdapter =
+          gson.getDelegateAdapter(this, TypeToken.get(PostV3MediaFile200Response.class));
 
       return (TypeAdapter<T>)
-          new TypeAdapter<PostV3MediaSaveResponse200>() {
+          new TypeAdapter<PostV3MediaFile200Response>() {
             @Override
-            public void write(JsonWriter out, PostV3MediaSaveResponse200 value) throws IOException {
+            public void write(JsonWriter out, PostV3MediaFile200Response value) throws IOException {
               JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
               elementAdapter.write(out, obj);
             }
 
             @Override
-            public PostV3MediaSaveResponse200 read(JsonReader in) throws IOException {
+            public PostV3MediaFile200Response read(JsonReader in) throws IOException {
               JsonElement jsonElement = elementAdapter.read(in);
               validateJsonElement(jsonElement);
               return thisAdapter.fromJsonTree(jsonElement);
@@ -260,18 +283,18 @@ public class PostV3MediaSaveResponse200 {
   }
 
   /**
-   * Create an instance of PostV3MediaSaveResponse200 given an JSON string
+   * Create an instance of PostV3MediaFile200Response given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of PostV3MediaSaveResponse200
-   * @throws IOException if the JSON string is invalid with respect to PostV3MediaSaveResponse200
+   * @return An instance of PostV3MediaFile200Response
+   * @throws IOException if the JSON string is invalid with respect to PostV3MediaFile200Response
    */
-  public static PostV3MediaSaveResponse200 fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, PostV3MediaSaveResponse200.class);
+  public static PostV3MediaFile200Response fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, PostV3MediaFile200Response.class);
   }
 
   /**
-   * Convert an instance of PostV3MediaSaveResponse200 to an JSON string
+   * Convert an instance of PostV3MediaFile200Response to an JSON string
    *
    * @return JSON string
    */

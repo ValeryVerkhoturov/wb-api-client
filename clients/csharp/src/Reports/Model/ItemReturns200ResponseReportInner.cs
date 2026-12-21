@@ -45,7 +45,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// <param name="orderDt">Дата заказа на возврат.</param>
         /// <param name="orderId">ID сборочного задания.</param>
         /// <param name="readyToReturnDt">Дата и время готовности возврата к выдаче.</param>
-        /// <param name="returnReason">Причина возврата.  Поле возвращается только при &#x60;\&quot;returnType\&quot;:\&quot;Возврат неопознанного товара\&quot;&#x60;.</param>
+        /// <param name="returnReason">Причина возврата. Поле возвращается только при &#x60;\&quot;returnType\&quot;:\&quot;Возврат неопознанного товара\&quot;&#x60;.</param>
         /// <param name="returnType">Тип возврата.</param>
         /// <param name="shkId">Штрихкод.</param>
         /// <param name="srid">ID заказа на возврат.</param>
@@ -191,9 +191,9 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         public string ReadyToReturnDt { get; set; }
 
         /// <summary>
-        /// Причина возврата.  Поле возвращается только при &#x60;\&quot;returnType\&quot;:\&quot;Возврат неопознанного товара\&quot;&#x60;
+        /// Причина возврата. Поле возвращается только при &#x60;\&quot;returnType\&quot;:\&quot;Возврат неопознанного товара\&quot;&#x60;
         /// </summary>
-        /// <value>Причина возврата.  Поле возвращается только при &#x60;\&quot;returnType\&quot;:\&quot;Возврат неопознанного товара\&quot;&#x60;</value>
+        /// <value>Причина возврата. Поле возвращается только при &#x60;\&quot;returnType\&quot;:\&quot;Возврат неопознанного товара\&quot;&#x60;</value>
         /*
         <example>Цвет</example>
         */

@@ -153,7 +153,7 @@ class ModelsSupplyDetails(BaseModel):
     )
     corrected_quantity: Optional[StrictInt] = Field(
         default=None,
-        description="Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`. Возвращается, если есть расхождения, зафиксированные при приёмке поставки",
+        description='Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`. Возвращается только для поставок `"boxTypeID": 5` в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки. Если расхождения обнаружатся после приёмки поставки, значение будет изменено',
         alias="correctedQuantity",
     )
     __properties: ClassVar[List[str]] = [

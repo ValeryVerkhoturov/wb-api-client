@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,12 +28,9 @@ class PostV3MediaSaveRequest(BaseModel):
     PostV3MediaSaveRequest
     """  # noqa: E501
 
-    nm_id: Optional[StrictInt] = Field(
-        default=None, description="Артикул WB", alias="nmId"
-    )
-    data: Optional[List[StrictStr]] = Field(
-        default=None,
-        description="Ссылки на изображения в том порядке, в котором они будут в карточке товара, и на видео, на любой позиции массива",
+    nm_id: StrictInt = Field(description="Артикул WB", alias="nmId")
+    data: List[StrictStr] = Field(
+        description="Список ссылок:   - на изображения — в том порядке, в котором они будут в карточке товара   - на видео — на любой позиции массива "
     )
     __properties: ClassVar[List[str]] = ["nmId", "data"]
 

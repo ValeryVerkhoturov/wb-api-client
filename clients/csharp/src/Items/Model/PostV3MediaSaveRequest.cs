@@ -34,11 +34,21 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PostV3MediaSaveRequest" /> class.
         /// </summary>
-        /// <param name="nmId">Артикул WB.</param>
-        /// <param name="data">Ссылки на изображения в том порядке, в котором они будут в карточке товара, и на видео, на любой позиции массива.</param>
+        [JsonConstructorAttribute]
+        protected PostV3MediaSaveRequest() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PostV3MediaSaveRequest" /> class.
+        /// </summary>
+        /// <param name="nmId">Артикул WB (required).</param>
+        /// <param name="data">Список ссылок:   - на изображения — в том порядке, в котором они будут в карточке товара   - на видео — на любой позиции массива  (required).</param>
         public PostV3MediaSaveRequest(long nmId = default(long), List<string> data = default(List<string>))
         {
             this.NmId = nmId;
+            // to ensure "data" is required (not null)
+            if (data == null)
+            {
+                throw new ArgumentNullException("data is a required property for PostV3MediaSaveRequest and cannot be null");
+            }
             this.Data = data;
         }
 
@@ -46,14 +56,20 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Артикул WB
         /// </summary>
         /// <value>Артикул WB</value>
-        [DataMember(Name = "nmId", EmitDefaultValue = false)]
+        /*
+        <example>213864079</example>
+        */
+        [DataMember(Name = "nmId", IsRequired = true, EmitDefaultValue = true)]
         public long NmId { get; set; }
 
         /// <summary>
-        /// Ссылки на изображения в том порядке, в котором они будут в карточке товара, и на видео, на любой позиции массива
+        /// Список ссылок:   - на изображения — в том порядке, в котором они будут в карточке товара   - на видео — на любой позиции массива 
         /// </summary>
-        /// <value>Ссылки на изображения в том порядке, в котором они будут в карточке товара, и на видео, на любой позиции массива</value>
-        [DataMember(Name = "data", EmitDefaultValue = false)]
+        /// <value>Список ссылок:   - на изображения — в том порядке, в котором они будут в карточке товара   - на видео — на любой позиции массива </value>
+        /*
+        <example>[&quot;https://basket-stage-02.dasec.ru/vol669/part66964/66964260/images/big/2.jpg&quot;,&quot;https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_mb.mp4&quot;]</example>
+        */
+        [DataMember(Name = "data", IsRequired = true, EmitDefaultValue = true)]
         public List<string> Data { get; set; }
 
         /// <summary>

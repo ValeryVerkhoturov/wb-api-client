@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "10.0.0"
+__version__ = "11.0.0"
 
 # import apis into sdk package
 from wb_api_client.items.api.items_api import ItemsApi
@@ -170,6 +170,12 @@ from wb_api_client.items.models.get_v3_dbw_warehouses_warehouse_id_contacts_resp
 from wb_api_client.items.models.get_v3_dbw_warehouses_warehouse_id_contacts_response200_contacts_inner import (
     GetV3DbwWarehousesWarehouseIdContactsResponse200ContactsInner,
 )
+from wb_api_client.items.models.get_v3_media_task_id_status200_response import (
+    GetV3MediaTaskIdStatus200Response,
+)
+from wb_api_client.items.models.get_v3_media_task_id_status200_response_data import (
+    GetV3MediaTaskIdStatus200ResponseData,
+)
 from wb_api_client.items.models.good_buffer_history import GoodBufferHistory
 from wb_api_client.items.models.good_history import GoodHistory
 from wb_api_client.items.models.item import Item
@@ -313,6 +319,9 @@ from wb_api_client.items.models.post_v2_get_cards_list_response200_cards_inner_d
 from wb_api_client.items.models.post_v2_get_cards_list_response200_cards_inner_documents import (
     PostV2GetCardsListResponse200CardsInnerDocuments,
 )
+from wb_api_client.items.models.post_v2_get_cards_list_response200_cards_inner_documents_issues_inner import (
+    PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner,
+)
 from wb_api_client.items.models.post_v2_get_cards_list_response200_cards_inner_documents_items_inner import (
     PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner,
 )
@@ -380,14 +389,14 @@ from wb_api_client.items.models.post_v2_upload_task_request import (
 from wb_api_client.items.models.post_v2_upload_task_size_request import (
     PostV2UploadTaskSizeRequest,
 )
+from wb_api_client.items.models.post_v3_media_file200_response import (
+    PostV3MediaFile200Response,
+)
+from wb_api_client.items.models.post_v3_media_file200_response_data import (
+    PostV3MediaFile200ResponseData,
+)
 from wb_api_client.items.models.post_v3_media_file_request import PostV3MediaFileRequest
-from wb_api_client.items.models.post_v3_media_file_response200 import (
-    PostV3MediaFileResponse200,
-)
 from wb_api_client.items.models.post_v3_media_save_request import PostV3MediaSaveRequest
-from wb_api_client.items.models.post_v3_media_save_response200 import (
-    PostV3MediaSaveResponse200,
-)
 from wb_api_client.items.models.post_v3_stocks_warehouse_id_request import (
     PostV3StocksWarehouseIdRequest,
 )

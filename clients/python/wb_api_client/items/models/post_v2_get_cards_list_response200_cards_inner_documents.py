@@ -19,6 +19,9 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
+from wb_api_client.items.models.post_v2_get_cards_list_response200_cards_inner_documents_issues_inner import (
+    PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner,
+)
 from wb_api_client.items.models.post_v2_get_cards_list_response200_cards_inner_documents_items_inner import (
     PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner,
 )
@@ -43,12 +46,20 @@ class PostV2GetCardsListResponse200CardsInnerDocuments(BaseModel):
     overall_verdict: Optional[
         PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict
     ] = Field(default=None, alias="overallVerdict")
+    issues: Optional[
+        List[PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner]
+    ] = Field(default=None, description="Список документов с ошибками")
     exclude_documents: Optional[StrictBool] = Field(
         default=None,
         description="Подтверждение продавца, что для товара не требуются разрешительные документы:   - `true` —  продавец подтверждает, что документы не требуются. Все значения, переданные в `documents`, будут заменены на пустые значения   - `false` —  продавец не подтверждает, что документы не требуются  Обязательность документов проверяется при создании и изменении карточки товара. Если для товара требуются документы и указано значение `true`, карточка не пройдёт проверку ",
         alias="excludeDocuments",
     )
-    __properties: ClassVar[List[str]] = ["items", "overallVerdict", "excludeDocuments"]
+    __properties: ClassVar[List[str]] = [
+        "items",
+        "overallVerdict",
+        "issues",
+        "excludeDocuments",
+    ]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -97,6 +108,13 @@ class PostV2GetCardsListResponse200CardsInnerDocuments(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of overall_verdict
         if self.overall_verdict:
             _dict["overallVerdict"] = self.overall_verdict.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in issues (list)
+        _items = []
+        if self.issues:
+            for _item_issues in self.issues:
+                if _item_issues:
+                    _items.append(_item_issues.to_dict())
+            _dict["issues"] = _items
         return _dict
 
     @classmethod
@@ -125,6 +143,16 @@ class PostV2GetCardsListResponse200CardsInnerDocuments(BaseModel):
                         obj["overallVerdict"]
                     )
                     if obj.get("overallVerdict") is not None
+                    else None
+                ),
+                "issues": (
+                    [
+                        PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner.from_dict(
+                            _item
+                        )
+                        for _item in obj["issues"]
+                    ]
+                    if obj.get("issues") is not None
                     else None
                 ),
                 "excludeDocuments": obj.get("excludeDocuments"),

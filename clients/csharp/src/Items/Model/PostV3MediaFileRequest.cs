@@ -34,24 +34,27 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PostV3MediaFileRequest" /> class.
         /// </summary>
-        /// <param name="uploadfile">uploadfile.</param>
+        [JsonConstructorAttribute]
+        protected PostV3MediaFileRequest() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PostV3MediaFileRequest" /> class.
+        /// </summary>
+        /// <param name="uploadfile">uploadfile (required).</param>
         public PostV3MediaFileRequest(System.IO.Stream uploadfile = default(System.IO.Stream))
         {
+            // to ensure "uploadfile" is required (not null)
+            if (uploadfile == null)
+            {
+                throw new ArgumentNullException("uploadfile is a required property for PostV3MediaFileRequest and cannot be null");
+            }
             this.Uploadfile = uploadfile;
-            this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
         /// Gets or Sets Uploadfile
         /// </summary>
-        [DataMember(Name = "uploadfile", EmitDefaultValue = false)]
+        [DataMember(Name = "uploadfile", IsRequired = true, EmitDefaultValue = true)]
         public System.IO.Stream Uploadfile { get; set; }
-
-        /// <summary>
-        /// Gets or Sets additional properties
-        /// </summary>
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -62,7 +65,6 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class PostV3MediaFileRequest {\n");
             sb.Append("  Uploadfile: ").Append(Uploadfile).Append("\n");
-            sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
