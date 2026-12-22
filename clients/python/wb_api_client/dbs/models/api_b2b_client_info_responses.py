@@ -32,7 +32,7 @@ class ApiB2bClientInfoResponses(BaseModel):
     """  # noqa: E501
 
     request_id: Optional[StrictStr] = Field(
-        default=None, description="Уникальный ID запроса", alias="requestId"
+        default=None, description="ID запроса", alias="requestId"
     )
     results: Optional[List[ApiB2bClientInfoResponse]] = None
     __properties: ClassVar[List[str]] = ["requestId", "results"]

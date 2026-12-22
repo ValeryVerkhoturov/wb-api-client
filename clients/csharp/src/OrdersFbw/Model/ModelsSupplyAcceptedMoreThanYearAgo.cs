@@ -34,11 +34,11 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ModelsSupplyAcceptedMoreThanYearAgo" /> class.
         /// </summary>
-        /// <param name="status">HTTP-статус код.</param>
-        /// <param name="title">Краткое описание ошибки.</param>
-        /// <param name="detail">Подробное описание ошибки.</param>
+        /// <param name="status">HTTP статус-код.</param>
+        /// <param name="title">Заголовок ошибки.</param>
+        /// <param name="detail">Детали ошибки.</param>
         /// <param name="requestId">ID запроса.</param>
-        /// <param name="origin">Сервис, в котором произошла ошибка.</param>
+        /// <param name="origin">ID внутреннего сервиса WB.</param>
         public ModelsSupplyAcceptedMoreThanYearAgo(long status = default(long), string title = default(string), string detail = default(string), string requestId = default(string), string origin = default(string))
         {
             this.Status = status;
@@ -49,23 +49,32 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         }
 
         /// <summary>
-        /// HTTP-статус код
+        /// HTTP статус-код
         /// </summary>
-        /// <value>HTTP-статус код</value>
+        /// <value>HTTP статус-код</value>
+        /*
+        <example>403</example>
+        */
         [DataMember(Name = "status", EmitDefaultValue = false)]
         public long Status { get; set; }
 
         /// <summary>
-        /// Краткое описание ошибки
+        /// Заголовок ошибки
         /// </summary>
-        /// <value>Краткое описание ошибки</value>
+        /// <value>Заголовок ошибки</value>
+        /*
+        <example>Forbidden</example>
+        */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
 
         /// <summary>
-        /// Подробное описание ошибки
+        /// Детали ошибки
         /// </summary>
-        /// <value>Подробное описание ошибки</value>
+        /// <value>Детали ошибки</value>
+        /*
+        <example>scope is not allowed for this resource</example>
+        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 
@@ -73,13 +82,19 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// ID запроса
         /// </summary>
         /// <value>ID запроса</value>
+        /*
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
+        */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
 
         /// <summary>
-        /// Сервис, в котором произошла ошибка
+        /// ID внутреннего сервиса WB
         /// </summary>
-        /// <value>Сервис, в котором произошла ошибка</value>
+        /// <value>ID внутреннего сервиса WB</value>
+        /*
+        <example>ag-marketplace</example>
+        */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }
 

@@ -78,7 +78,7 @@ public class StatsErrorErrorsInner {
   }
 
   /**
-   * Текст ошибки
+   * Описание ошибки
    *
    * @return message
    */

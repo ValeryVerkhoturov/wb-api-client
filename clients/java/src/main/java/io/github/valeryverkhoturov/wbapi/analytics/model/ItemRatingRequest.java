@@ -94,7 +94,7 @@ public class ItemRatingRequest {
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Long limit = 100l;
+  private Long limit = 100;
 
   public static final String SERIALIZED_NAME_OFFSET = "offset";
 
@@ -321,7 +321,7 @@ public class ItemRatingRequest {
   }
 
   /**
-   * Количество товаров в ответе maximum: 1000
+   * Количество элементов на одной странице (пагинация) maximum: 1000.0
    *
    * @return limit
    */
@@ -340,7 +340,7 @@ public class ItemRatingRequest {
   }
 
   /**
-   * Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11
+   * Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11
    * элемента
    *
    * @return offset

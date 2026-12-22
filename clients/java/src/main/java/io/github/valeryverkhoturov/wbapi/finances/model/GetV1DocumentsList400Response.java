@@ -23,7 +23,6 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.github.valeryverkhoturov.wbapi.finances.JSON;
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
@@ -44,7 +43,7 @@ public class GetV1DocumentsList400Response {
 
   @SerializedName(SERIALIZED_NAME_STATUS)
   @jakarta.annotation.Nullable
-  private BigDecimal status;
+  private Long status;
 
   public static final String SERIALIZED_NAME_DETAIL = "detail";
 
@@ -85,7 +84,7 @@ public class GetV1DocumentsList400Response {
     this.title = title;
   }
 
-  public GetV1DocumentsList400Response status(@jakarta.annotation.Nullable BigDecimal status) {
+  public GetV1DocumentsList400Response status(@jakarta.annotation.Nullable Long status) {
     this.status = status;
     return this;
   }
@@ -96,11 +95,11 @@ public class GetV1DocumentsList400Response {
    * @return status
    */
   @jakarta.annotation.Nullable
-  public BigDecimal getStatus() {
+  public Long getStatus() {
     return status;
   }
 
-  public void setStatus(@jakarta.annotation.Nullable BigDecimal status) {
+  public void setStatus(@jakarta.annotation.Nullable Long status) {
     this.status = status;
   }
 
@@ -110,7 +109,7 @@ public class GetV1DocumentsList400Response {
   }
 
   /**
-   * Детализация ошибки
+   * Детали ошибки
    *
    * @return detail
    */
@@ -129,7 +128,7 @@ public class GetV1DocumentsList400Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

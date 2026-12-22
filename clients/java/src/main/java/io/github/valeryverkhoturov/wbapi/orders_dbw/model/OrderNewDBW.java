@@ -452,7 +452,7 @@ public class OrderNewDBW {
   }
 
   /**
-   * Дата создания сборочного задания
+   * Дата и время создания
    *
    * @return createdAt
    */

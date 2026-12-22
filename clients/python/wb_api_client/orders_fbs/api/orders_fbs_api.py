@@ -1392,10 +1392,10 @@ class OrdersFbsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "V3ArchiveOrders",
             "400": "ArhiveOrderError400",
-            "401": "GetV3PassesOffices401Response",
+            "401": "GetV3FbsOrdersArchive401Response",
             "402": "GetV3PassesOffices402Response",
             "403": "GetV3FbsOrdersArchive403Response",
-            "429": "GetV3PassesOffices401Response",
+            "429": "GetV3FbsOrdersArchive401Response",
         }
         response_data = self.api_client.call_api(
             *_param, _request_timeout=_request_timeout
@@ -1488,10 +1488,10 @@ class OrdersFbsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "V3ArchiveOrders",
             "400": "ArhiveOrderError400",
-            "401": "GetV3PassesOffices401Response",
+            "401": "GetV3FbsOrdersArchive401Response",
             "402": "GetV3PassesOffices402Response",
             "403": "GetV3FbsOrdersArchive403Response",
-            "429": "GetV3PassesOffices401Response",
+            "429": "GetV3FbsOrdersArchive401Response",
         }
         response_data = self.api_client.call_api(
             *_param, _request_timeout=_request_timeout
@@ -1584,10 +1584,10 @@ class OrdersFbsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "V3ArchiveOrders",
             "400": "ArhiveOrderError400",
-            "401": "GetV3PassesOffices401Response",
+            "401": "GetV3FbsOrdersArchive401Response",
             "402": "GetV3PassesOffices402Response",
             "403": "GetV3FbsOrdersArchive403Response",
-            "429": "GetV3PassesOffices401Response",
+            "429": "GetV3FbsOrdersArchive401Response",
         }
         response_data = self.api_client.call_api(
             *_param, _request_timeout=_request_timeout
@@ -2311,11 +2311,11 @@ class OrdersFbsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "SupplyDispatchPointsResponse",
             "400": "Error",
-            "401": "GetV3PassesOffices401Response",
-            "403": "GetV3FbsSuppliesSupplyIdShippingPoints403Response",
+            "401": "GetV3FbsOrdersArchive401Response",
+            "403": "GetV3FbsOrdersArchive401Response",
             "404": "Error",
             "409": "Error",
-            "429": "GetV3PassesOffices401Response",
+            "429": "GetV3FbsOrdersArchive401Response",
         }
         response_data = self.api_client.call_api(
             *_param, _request_timeout=_request_timeout
@@ -2406,11 +2406,11 @@ class OrdersFbsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "SupplyDispatchPointsResponse",
             "400": "Error",
-            "401": "GetV3PassesOffices401Response",
-            "403": "GetV3FbsSuppliesSupplyIdShippingPoints403Response",
+            "401": "GetV3FbsOrdersArchive401Response",
+            "403": "GetV3FbsOrdersArchive401Response",
             "404": "Error",
             "409": "Error",
-            "429": "GetV3PassesOffices401Response",
+            "429": "GetV3FbsOrdersArchive401Response",
         }
         response_data = self.api_client.call_api(
             *_param, _request_timeout=_request_timeout
@@ -2501,11 +2501,11 @@ class OrdersFbsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "SupplyDispatchPointsResponse",
             "400": "Error",
-            "401": "GetV3PassesOffices401Response",
-            "403": "GetV3FbsSuppliesSupplyIdShippingPoints403Response",
+            "401": "GetV3FbsOrdersArchive401Response",
+            "403": "GetV3FbsOrdersArchive401Response",
             "404": "Error",
             "409": "Error",
-            "429": "GetV3PassesOffices401Response",
+            "429": "GetV3FbsOrdersArchive401Response",
         }
         response_data = self.api_client.call_api(
             *_param, _request_timeout=_request_timeout

@@ -402,7 +402,7 @@ public class GetV3SuppliesSupplyIdResponse200 {
   }
 
   /**
-   * Дата создания поставки (RFC3339)
+   * Дата и время создания
    *
    * @return createdAt
    */

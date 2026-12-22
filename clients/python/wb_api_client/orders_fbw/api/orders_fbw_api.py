@@ -1315,7 +1315,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "404": "ModelsErrorModel",
             "429": "PostV1AcceptanceOptions401Response",
         }
@@ -1394,7 +1394,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "404": "ModelsErrorModel",
             "429": "PostV1AcceptanceOptions401Response",
         }
@@ -1473,7 +1473,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "404": "ModelsErrorModel",
             "429": "PostV1AcceptanceOptions401Response",
         }
@@ -1622,7 +1622,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "429": "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -1714,7 +1714,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "429": "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -1806,7 +1806,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "429": "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -1945,7 +1945,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "429": "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2014,7 +2014,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "429": "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2083,7 +2083,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "429": "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2456,7 +2456,7 @@ class OrdersFbwApi:
             "200": "List[ModelsTransitTariff]",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "429": "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2520,7 +2520,7 @@ class OrdersFbwApi:
             "200": "List[ModelsTransitTariff]",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "429": "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2584,7 +2584,7 @@ class OrdersFbwApi:
             "200": "List[ModelsTransitTariff]",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "429": "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2696,7 +2696,7 @@ class OrdersFbwApi:
             "200": "List[ModelsWarehousesResultItems]",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "404": None,
             "429": "PostV1AcceptanceOptions401Response",
         }
@@ -2761,7 +2761,7 @@ class OrdersFbwApi:
             "200": "List[ModelsWarehousesResultItems]",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "404": None,
             "429": "PostV1AcceptanceOptions401Response",
         }
@@ -2826,7 +2826,7 @@ class OrdersFbwApi:
             "200": "List[ModelsWarehousesResultItems]",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "404": None,
             "429": "PostV1AcceptanceOptions401Response",
         }
@@ -2953,7 +2953,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "404": None,
             "429": "PostV1AcceptanceOptions401Response",
         }
@@ -3032,7 +3032,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "404": None,
             "429": "PostV1AcceptanceOptions401Response",
         }
@@ -3111,7 +3111,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "404": None,
             "429": "PostV1AcceptanceOptions401Response",
         }
@@ -3789,7 +3789,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "429": "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -3872,7 +3872,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "429": "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -3955,7 +3955,7 @@ class OrdersFbwApi:
             "400": "ModelsErrorModel",
             "401": "PostV1AcceptanceOptions401Response",
             "402": "PostV1AcceptanceOptions402Response",
-            "403": "PostV1AcceptanceOptions403Response",
+            "403": "PostV1AcceptanceOptions401Response",
             "429": "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(

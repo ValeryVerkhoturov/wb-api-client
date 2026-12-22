@@ -36,7 +36,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// </summary>
         /// <param name="cargoType">Тип товара:   - &#x60;mgt&#x60; — малогабаритный товар (МГТ)   - &#x60;sgt&#x60; — сверхгабаритный товар (СГТ)   - &#x60;kgtPlus&#x60; — крупногабаритный товар (КГТ+) .</param>
         /// <param name="colorCode">Код цвета для колеруемых товаров.</param>
-        /// <param name="createdAt">Дата создания заказа.</param>
+        /// <param name="createdAt">Дата и время создания.</param>
         /// <param name="crossBorder">crossBorder.</param>
         /// <param name="crossBorderType">Тип сборочного задания:   - &#x60;local&#x60; — внутренняя поставка   - &#x60;crossBorder&#x60; — трансграничная поставка .</param>
         /// <param name="id">ID сборочного задания.</param>
@@ -95,11 +95,11 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         public string ColorCode { get; set; }
 
         /// <summary>
-        /// Дата создания заказа
+        /// Дата и время создания
         /// </summary>
-        /// <value>Дата создания заказа</value>
+        /// <value>Дата и время создания</value>
         /*
-        <example>2022-05-04</example>
+        <example>2026-05-28T18:10:43.375306+03:00</example>
         */
         [DataMember(Name = "createdAt", EmitDefaultValue = false)]
         public string CreatedAt { get; set; }

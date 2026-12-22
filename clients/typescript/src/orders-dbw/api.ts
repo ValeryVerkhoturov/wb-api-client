@@ -58,7 +58,7 @@ export interface ApiBatchError {
    */
   origin?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiBatchError
    */
@@ -77,7 +77,7 @@ export interface ApiBatchError {
  */
 export interface ApiBatchErrorDeliverResponse {
   /**
-   * Код ошибки:   - `404`   - `409`
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiBatchErrorDeliverResponse
    */
@@ -127,7 +127,7 @@ export interface ApiBatchErrorDeliverResponseMetaDetailsInner {
  */
 export interface ApiBatchErrorResponse {
   /**
-   * Код ошибки:   - `404`   - `409`
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiBatchErrorResponse
    */
@@ -146,7 +146,7 @@ export interface ApiBatchErrorResponse {
  */
 export interface ApiMetaDeleteResponses {
   /**
-   * Уникальный ID запроса. Отображается для ответов с ошибками
+   * ID запроса
    * @type {string}
    * @memberof ApiMetaDeleteResponses
    */
@@ -190,7 +190,7 @@ export interface ApiMetaDeleteResponsesResultsInner {
  */
 export interface ApiMetaDeleteResponsesResultsInnerErrorsInner {
   /**
-   * Код ошибки:   - `404`   - `409`
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiMetaDeleteResponsesResultsInnerErrorsInner
    */
@@ -209,7 +209,7 @@ export interface ApiMetaDeleteResponsesResultsInnerErrorsInner {
  */
 export interface ApiOrdersMetaDetailsResponse {
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiOrdersMetaDetailsResponse
    */
@@ -403,7 +403,7 @@ export interface ApiStatusSetDeliverResponse {
  */
 export interface ApiStatusSetDeliverResponses {
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiStatusSetDeliverResponses
    */
@@ -447,7 +447,7 @@ export interface ApiStatusSetResponse {
  */
 export interface ApiStatusSetResponses {
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiStatusSetResponses
    */
@@ -689,7 +689,7 @@ export interface GetV3DbwOrdersNew401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV3DbwOrdersNew401Response
    */
@@ -789,11 +789,11 @@ export interface ModelError {
    */
   message?: string;
   /**
-   * Дополнительные данные ошибки
-   * @type {object}
+   * Дополнительные ошибки
+   * @type {any}
    * @memberof ModelError
    */
-  data?: object | null;
+  data?: any | null;
 }
 /**
  *
@@ -844,7 +844,7 @@ export interface Order {
    */
   rid?: string;
   /**
-   * Дата создания сборочного задания
+   * Дата и время создания
    * @type {string}
    * @memberof Order
    */
@@ -1031,7 +1031,7 @@ export interface OrderNewDBW {
    */
   rid?: string;
   /**
-   * Дата создания сборочного задания
+   * Дата и время создания
    * @type {string}
    * @memberof OrderNewDBW
    */
@@ -1183,11 +1183,11 @@ export interface PostV3DbwOrdersClientResponse400 {
    */
   message?: string;
   /**
-   * Дополнительные данные ошибки
-   * @type {object}
+   * Дополнительные ошибки
+   * @type {any}
    * @memberof PostV3DbwOrdersClientResponse400
    */
-  data?: object | null;
+  data?: any | null;
   /**
    * Детали ошибки
    * @type {string}
@@ -1201,7 +1201,7 @@ export interface PostV3DbwOrdersClientResponse400 {
    */
   origin?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof PostV3DbwOrdersClientResponse400
    */
@@ -1220,7 +1220,7 @@ export interface PostV3DbwOrdersClientResponse400 {
  */
 export interface PostV3DbwOrdersMetaDeleteResponse200 {
   /**
-   * Уникальный ID запроса. Отображается для ответов с ошибками
+   * ID запроса
    * @type {string}
    * @memberof PostV3DbwOrdersMetaDeleteResponse200
    */

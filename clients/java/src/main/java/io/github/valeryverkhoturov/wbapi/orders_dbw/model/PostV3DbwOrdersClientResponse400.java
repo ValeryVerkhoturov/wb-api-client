@@ -121,7 +121,7 @@ public class PostV3DbwOrdersClientResponse400 {
   }
 
   /**
-   * Дополнительные данные ошибки
+   * Дополнительные ошибки
    *
    * @return data
    */
@@ -178,7 +178,7 @@ public class PostV3DbwOrdersClientResponse400 {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

@@ -182,7 +182,7 @@ class CommunicationsApi:
             "400": "RespondResultErr",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -257,7 +257,7 @@ class CommunicationsApi:
             "400": "RespondResultErr",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -332,7 +332,7 @@ class CommunicationsApi:
             "400": "RespondResultErr",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -491,7 +491,7 @@ class CommunicationsApi:
             "400": "GetV1Claims400Response",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -587,7 +587,7 @@ class CommunicationsApi:
             "400": "GetV1Claims400Response",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -683,7 +683,7 @@ class CommunicationsApi:
             "400": "GetV1Claims400Response",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -824,7 +824,7 @@ class CommunicationsApi:
             "200": "GetV1FeedbackResponse200",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "422": "ResponseFeedbackQuestionErr",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
@@ -893,7 +893,7 @@ class CommunicationsApi:
             "200": "GetV1FeedbackResponse200",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "422": "ResponseFeedbackQuestionErr",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
@@ -962,7 +962,7 @@ class CommunicationsApi:
             "200": "GetV1FeedbackResponse200",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "422": "ResponseFeedbackQuestionErr",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
@@ -2725,7 +2725,7 @@ class CommunicationsApi:
             "400": "RespondResultErr",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2855,7 +2855,7 @@ class CommunicationsApi:
             "400": "RespondResultErr",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2985,7 +2985,7 @@ class CommunicationsApi:
             "400": "RespondResultErr",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -3194,7 +3194,7 @@ class CommunicationsApi:
             "400": "RespondResultErr",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -3310,7 +3310,7 @@ class CommunicationsApi:
             "400": "RespondResultErr",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -3426,7 +3426,7 @@ class CommunicationsApi:
             "400": "RespondResultErr",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -3573,7 +3573,7 @@ class CommunicationsApi:
             "200": "GetV1PinsLimitsResponse200",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -3637,7 +3637,7 @@ class CommunicationsApi:
             "200": "GetV1PinsLimitsResponse200",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -3701,7 +3701,7 @@ class CommunicationsApi:
             "200": "GetV1PinsLimitsResponse200",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -5086,7 +5086,7 @@ class CommunicationsApi:
             "200": "ChatsResponse",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -5150,7 +5150,7 @@ class CommunicationsApi:
             "200": "ChatsResponse",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -5214,7 +5214,7 @@ class CommunicationsApi:
             "200": "ChatsResponse",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -5337,7 +5337,7 @@ class CommunicationsApi:
             "400": "GetV1SellerDownloadIdResponse400",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
             "451": "GetV1SellerDownloadIdResponse451",
         }
@@ -5413,7 +5413,7 @@ class CommunicationsApi:
             "400": "GetV1SellerDownloadIdResponse400",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
             "451": "GetV1SellerDownloadIdResponse451",
         }
@@ -5489,7 +5489,7 @@ class CommunicationsApi:
             "400": "GetV1SellerDownloadIdResponse400",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
             "451": "GetV1SellerDownloadIdResponse451",
         }
@@ -5621,7 +5621,7 @@ class CommunicationsApi:
             "400": "GetV1SellerEventsResponse400",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -5695,7 +5695,7 @@ class CommunicationsApi:
             "400": "GetV1SellerEventsResponse400",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -5769,7 +5769,7 @@ class CommunicationsApi:
             "400": "GetV1SellerEventsResponse400",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -5893,7 +5893,7 @@ class CommunicationsApi:
             "400": "PatchV1Claim400Response",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -5964,7 +5964,7 @@ class CommunicationsApi:
             "400": "PatchV1Claim400Response",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -6035,7 +6035,7 @@ class CommunicationsApi:
             "400": "PatchV1Claim400Response",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -6166,7 +6166,7 @@ class CommunicationsApi:
             "204": None,
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -6236,7 +6236,7 @@ class CommunicationsApi:
             "204": None,
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -6306,7 +6306,7 @@ class CommunicationsApi:
             "204": None,
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -6716,7 +6716,7 @@ class CommunicationsApi:
             "400": "StandardizedFQError",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -6785,7 +6785,7 @@ class CommunicationsApi:
             "400": "StandardizedFQError",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -6854,7 +6854,7 @@ class CommunicationsApi:
             "400": "StandardizedFQError",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -6987,7 +6987,7 @@ class CommunicationsApi:
             "400": "ResponseFeedbackQuestionErr",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "422": "ResponseFeedbackQuestionErr",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
@@ -7057,7 +7057,7 @@ class CommunicationsApi:
             "400": "ResponseFeedbackQuestionErr",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "422": "ResponseFeedbackQuestionErr",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
@@ -7127,7 +7127,7 @@ class CommunicationsApi:
             "400": "ResponseFeedbackQuestionErr",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "422": "ResponseFeedbackQuestionErr",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
@@ -7562,7 +7562,7 @@ class CommunicationsApi:
             "400": "PostV1SellerMessageResponse400",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -7656,7 +7656,7 @@ class CommunicationsApi:
             "400": "PostV1SellerMessageResponse400",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(
@@ -7750,7 +7750,7 @@ class CommunicationsApi:
             "400": "PostV1SellerMessageResponse400",
             "401": "GetV1NewFeedbacksQuestions401Response",
             "402": "GetV1NewFeedbacksQuestions402Response",
-            "403": "PostV1FeedbacksAnswer403Response",
+            "403": "GetV1NewFeedbacksQuestions401Response",
             "429": "GetV1NewFeedbacksQuestions401Response",
         }
         response_data = self.api_client.call_api(

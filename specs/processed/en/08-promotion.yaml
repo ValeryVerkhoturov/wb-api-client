@@ -2769,6 +2769,7 @@ paths:
       summary: Media Campaigns Number
       description: |-
         Method allows you to get the number of the seller media campaigns.
+        Only for [WB Media](https://cmp.wildberries.ru/cmpf) service campaigns.
 
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
         | Type | Period | Limit | Interval | Burst |
@@ -2814,7 +2815,8 @@ paths:
       - BearerAuth: []
       summary: List of Media Campaigns
       description: |-
-        The method allows to get the list of media campaigns of the seller
+        The method allows to get the list of media campaigns of the seller.
+        Only for [WB Media](https://cmp.wildberries.ru/cmpf) service campaigns.
 
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
         | Type | Period | Limit | Interval | Burst |
@@ -2931,7 +2933,8 @@ paths:
       - BearerAuth: []
       summary: Information About Media Campaign
       description: |-
-        The method allows to get information about a media campaign
+        The method allows to get information about a [media campaign](https://cmp.wildberries.ru/cmpf/list).
+        Only for [WB Media](https://cmp.wildberries.ru/cmpf) service campaigns.
 
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
         | Type | Period | Limit | Interval | Burst |
@@ -3418,6 +3421,7 @@ paths:
       - BearerAuth: []
       summary: Media Campaign Statistics
       description: |-
+        Only for [WB Media](https://cmp.wildberries.ru/cmpf) service campaigns.
         The deprecated method will be disabled on [February 15](https://dev.wildberries.ru/en/release-notes?id=621).
 
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
@@ -4374,7 +4378,7 @@ paths:
       - BearerAuth: []
       summary: Media Campaign Statistics
       description: |-
-        The method allows to get statistics of [WB Media](https://cmp.wildberries.ru/media) campaigns.
+        The method allows to get statistics of campaigns in the [new section](https://seller.wildberries.ru/news-v2/news-details?id=10044) of the [WB Media](https://cmp.wildberries.ru/media) service.
 
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
         | Period | Limit | Interval | Burst |
@@ -4456,6 +4460,8 @@ paths:
                   $ref: '#/components/examples/SupplierAccess'
                 Response403TokenCategory:
                   $ref: '#/components/examples/Response403TokenCategory'
+                Response403TokenType:
+                  $ref: '#/components/examples/Response403TokenType'
         '422':
           description: Неправильный запрос
           content:
@@ -4489,7 +4495,7 @@ paths:
       - BearerAuth: []
       summary: Advertisement Groups Statistics
       description: |-
-        The method allows to get advertisement group statistics of [WB Media](https://cmp.wildberries.ru/media) campaigns.
+        The method allows to get advertisement group statistics of campaigns in the [new section](https://seller.wildberries.ru/news-v2/news-details?id=10044) of the [WB Media](https://cmp.wildberries.ru/media) service.
 
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
         | Period | Limit | Interval | Burst |
@@ -4559,6 +4565,8 @@ paths:
                   $ref: '#/components/examples/SupplierAccess'
                 Response403TokenCategory:
                   $ref: '#/components/examples/Response403TokenCategory'
+                Response403TokenType:
+                  $ref: '#/components/examples/Response403TokenType'
         '422':
           description: Неправильный запрос
           content:
@@ -4592,7 +4600,7 @@ paths:
       - BearerAuth: []
       summary: Creative Statistics
       description: |-
-        The method allows to get statistics of creatives of [WB Media](https://cmp.wildberries.ru/media) campaigns.
+        The method allows to get statistics of creatives for campaigns in the [new section](https://seller.wildberries.ru/news-v2/news-details?id=10044) of the [WB Media](https://cmp.wildberries.ru/media) service.
 
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
         | Period | Limit | Interval | Burst |
@@ -4663,6 +4671,8 @@ paths:
                   $ref: '#/components/examples/SupplierAccess'
                 Response403TokenCategory:
                   $ref: '#/components/examples/Response403TokenCategory'
+                Response403TokenType:
+                  $ref: '#/components/examples/Response403TokenType'
         '422':
           description: Неправильный запрос
           content:
@@ -5323,6 +5333,17 @@ components:
           example:
           - 1234567
           - 63453471
+    PlacementType:
+      type: string
+      enum:
+      - combined
+      - search
+      - recommendation
+      description: |
+        Placements:
+          - `search` — search
+          - `recommendation` — recommendation
+          - `combined` — search and recommendation
     V1SetNormQueryBidsRequestItem:
       type: object
       required:
@@ -5782,17 +5803,6 @@ components:
           format: double
           description: |
             Item promo costs in a specific search cluster of the campaign
-    PlacementType:
-      type: string
-      enum:
-      - combined
-      - search
-      - recommendation
-      description: |
-        Placements:
-          - `search` — search
-          - `recommendation` — recommendation
-          - `combined` — search and recommendation
     V0GetNormQueryStatsRequest:
       type: object
       required:
@@ -6102,26 +6112,15 @@ components:
       type: object
       properties:
         detail:
-          type: string
-          description: Error details
-          example: some nms are not belong to advert
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: WB internal service ID
-          example: camp-api-public-cache
+          $ref: '#/components/schemas/Origin'
         request_id:
-          description: Unique request ID
-          type: string
-          example: 123e4567-e89b-12d3-a456-426614174000
+          $ref: '#/components/schemas/RequestId'
         status:
-          type: integer
-          description: HTTP Status Code
-          example: 400
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Error title
-          example: Invalid Params
+          $ref: '#/components/schemas/Title'
     ResponseWithReturn:
       type: object
       properties:
@@ -6337,25 +6336,15 @@ components:
       type: object
       properties:
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: WB internal service ID
-          example: camp-api-public-cache
+          $ref: '#/components/schemas/Origin'
         request_id:
-          type: string
-          description: Unique request ID
-          example: 6023d2950af564838f9b44a279d2140c
+          $ref: '#/components/schemas/RequestId'
         status:
-          type: integer
-          description: HTTP status code
-          example: 400
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Error title
-          example: invalid payload
+          $ref: '#/components/schemas/Title'
     StatInterval:
       additionalProperties: false
       type: object
@@ -6595,7 +6584,7 @@ components:
           description: (cost per click) — CPC, click price for the promoted item
           type: number
         status:
-          description: Media campaign status
+          description: Campaign Status
           type: integer
           format: int64
         daily_stats:
@@ -6944,27 +6933,20 @@ components:
             type: object
             properties:
               detail:
-                type: string
-                description: Error details
+                $ref: '#/components/schemas/Detail'
               field:
                 type: string
                 description: Parameter with error
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         request_id:
-          type: string
-          description: Request ID
+          $ref: '#/components/schemas/RequestId'
         status:
-          type: integer
-          description: HTTP status code
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         type:
           type: string
           description: Error type
@@ -6973,21 +6955,15 @@ components:
       description: Bad request
       properties:
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         status:
-          type: integer
-          description: HTTP status code
-          format: int64
+          $ref: '#/components/schemas/Status'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Request ID
+          $ref: '#/components/schemas/RequestId'
         errors:
           type: array
           items:
@@ -6997,8 +6973,7 @@ components:
                 type: string
                 description: Parameter where the error occurred
               message:
-                type: string
-                description: Error text
+                $ref: '#/components/schemas/Message'
               value:
                 description: Value of the parameter where the error occurred
     VideoStats:
@@ -7128,6 +7103,27 @@ components:
           type: number
           format: double
           description: Advertising cost ratio, %
+    Detail:
+      type: string
+      description: Error description
+      example: scope is not allowed for this resource
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Status:
+      type: integer
+      description: HTTP status code
+      example: 403
+      format: int64
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
     Response4XX:
       type: object
       properties:
@@ -7155,6 +7151,14 @@ components:
         timestamp:
           type: string
           description: Request date and time
+    ErrorText:
+      type: string
+      description: Error description
+      example: Error text
+    Message:
+      type: string
+      description: Error description
+      example: Error description
     Http400Response:
       type: object
       properties:
@@ -8159,7 +8163,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -8257,7 +8261,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -8287,8 +8291,7 @@ components:
             type: object
             properties:
               errorText:
-                type: string
-                description: Error text
+                $ref: '#/components/schemas/ErrorText'
           examples:
             PromoCompletedOrNotExist:
               description: The promo has been completed, or the promo with this ID does not exist
@@ -8302,9 +8305,7 @@ components:
             type: object
             properties:
               errorText:
-                type: string
-                description: Error text
-                example: Invalid query params
+                $ref: '#/components/schemas/ErrorText'
     ResponsePromoItemsLists:
       description: Success
       content:
@@ -8349,9 +8350,7 @@ components:
             type: object
             properties:
               errorText:
-                description: Error text
-                type: string
-                example: Unprocessable entity
+                $ref: '#/components/schemas/ErrorText'
     PromosGetByIDSuccessResponse:
       description: Success
       content:
@@ -8526,9 +8525,7 @@ components:
             type: object
             properties:
               errorText:
-                type: string
-                description: Error text
-                example: Failed to parse data
+                $ref: '#/components/schemas/ErrorText'
   examples:
     V2GetConfigResponseExmpl:
       value:

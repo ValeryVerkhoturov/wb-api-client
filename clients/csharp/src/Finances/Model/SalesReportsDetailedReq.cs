@@ -71,11 +71,11 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// </summary>
         /// <param name="dateFrom">Начальная дата отчёта. Можно передать дату или дату со временем. Время можно указывать с точностью до секунд или миллисекунд. Дата передаётся в формате [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339), время — в часовом поясе Москва &#x60;UTC+3&#x60;. Примеры: - &#x60;2025-06-20&#x60; - &#x60;2025-06-20T23:59:59&#x60; - &#x60;2025-06-20T00:00:00.12345&#x60; - &#x60;2025-06-20T00:00:00&#x60; (required).</param>
         /// <param name="dateTo">Конечная дата отчёта. Дата в формате [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339). Можно передать дату или дату со временем. Время можно указывать с точностью до секунд или миллисекунд. Время передаётся в часовом поясе Москва &#x60;UTC+3&#x60;. Примеры: - &#x60;2025-06-20&#x60; - &#x60;2025-06-20T23:59:59&#x60; - &#x60;2025-06-20T00:00:00.12345&#x60; - &#x60;2025-06-20T00:00:00&#x60; (required).</param>
-        /// <param name="limit">Количество строк в ответе (default to 100000).</param>
+        /// <param name="limit">Количество элементов на одной странице (пагинация).</param>
         /// <param name="rrdId">ID строки ответа. Необходим для получения отчёта частями. Начинайте загрузку отчёта с &#x60;\&quot;rrdid\&quot;:0&#x60;. В последующих запросах передавайте значение &#x60;rrdId&#x60; из последней строки предыдущего ответа. Повторяйте запрос, пока не получите ответ &#x60;204&#x60; (default to 0).</param>
         /// <param name="period">Периодичность отчётов:   - &#x60;weekly&#x60; — еженедельные   - &#x60;daily&#x60; — ежедневные  (default to PeriodEnum.Weekly).</param>
         /// <param name="fields">Список полей, которые вернутся в ответе. Если параметр не указан, возвращаются все поля.</param>
-        public SalesReportsDetailedReq(string dateFrom = default(string), string dateTo = default(string), long limit = 100000, long rrdId = 0, PeriodEnum? period = PeriodEnum.Weekly, List<string> fields = default(List<string>))
+        public SalesReportsDetailedReq(string dateFrom = default(string), string dateTo = default(string), long limit = default(long), long rrdId = 0, PeriodEnum? period = PeriodEnum.Weekly, List<string> fields = default(List<string>))
         {
             // to ensure "dateFrom" is required (not null)
             if (dateFrom == null)
@@ -116,11 +116,11 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         public string DateTo { get; set; }
 
         /// <summary>
-        /// Количество строк в ответе
+        /// Количество элементов на одной странице (пагинация)
         /// </summary>
-        /// <value>Количество строк в ответе</value>
+        /// <value>Количество элементов на одной странице (пагинация)</value>
         /*
-        <example>21100</example>
+        <example>1000</example>
         */
         [DataMember(Name = "limit", EmitDefaultValue = false)]
         public long Limit { get; set; }
@@ -176,12 +176,6 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Limit (long) maximum
-            if (this.Limit > (long)100000)
-            {
-                yield return new ValidationResult("Invalid value for Limit, must be a value less than or equal to 100000.", new[] { "Limit" });
-            }
-
             yield break;
         }
     }

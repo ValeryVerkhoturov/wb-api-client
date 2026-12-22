@@ -32,8 +32,8 @@ class GetRecomReq(BaseModel):
     brand_names: Optional[Annotated[List[StrictStr], Field(max_length=30)]] = Field(
         default=None, description="Бренды", alias="brandNames"
     )
-    limit: Optional[Annotated[int, Field(le=5000, strict=True, ge=0)]] = Field(
-        default=20, description="Количество товаров в ответе"
+    limit: Optional[StrictInt] = Field(
+        default=None, description="Количество элементов на одной странице (пагинация)"
     )
     next: Optional[StrictInt] = Field(
         default=0, description="Курсор. Последний `nmId` в ответе"
@@ -104,7 +104,7 @@ class GetRecomReq(BaseModel):
         _obj = cls.model_validate(
             {
                 "brandNames": obj.get("brandNames"),
-                "limit": obj.get("limit") if obj.get("limit") is not None else 20,
+                "limit": obj.get("limit"),
                 "next": obj.get("next") if obj.get("next") is not None else 0,
                 "search": obj.get("search"),
                 "subjectIds": obj.get("subjectIds"),

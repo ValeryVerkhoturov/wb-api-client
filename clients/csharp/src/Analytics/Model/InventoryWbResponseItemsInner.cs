@@ -32,23 +32,54 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
     public partial class InventoryWbResponseItemsInner : IValidatableObject
     {
         /// <summary>
+        /// Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ 
+        /// </summary>
+        /// <value>Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ </value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum CargoTypeEnum
+        {
+            /// <summary>
+            /// Enum XLRG for value: XLRG
+            /// </summary>
+            [EnumMember(Value = "XLRG")]
+            XLRG = 1,
+
+            /// <summary>
+            /// Enum Empty for value: 
+            /// </summary>
+            [EnumMember(Value = "")]
+            Empty = 2
+        }
+
+
+        /// <summary>
+        /// Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ 
+        /// </summary>
+        /// <value>Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ </value>
+        [DataMember(Name = "cargoType", EmitDefaultValue = false)]
+        public CargoTypeEnum? CargoType { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="InventoryWbResponseItemsInner" /> class.
         /// </summary>
         /// <param name="nmId">Артикул WB.</param>
         /// <param name="chrtId">ID размера.</param>
-        /// <param name="warehouseId">[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
-        /// <param name="warehouseName">[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
-        /// <param name="regionName">[Страна отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
+        /// <param name="warehouseId">[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) .</param>
+        /// <param name="warehouseName">[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) .</param>
+        /// <param name="regionName">[Регион отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;628) .</param>
+        /// <param name="countryName">Страна отгрузки.</param>
+        /// <param name="cargoType">Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ .</param>
         /// <param name="quantity">Количество товара на складе, доступное покупателям для добавления в корзину.</param>
         /// <param name="inWayToClient">В пути к покупателю.</param>
         /// <param name="inWayFromClient">В пути от покупателя.</param>
-        public InventoryWbResponseItemsInner(long nmId = default(long), long chrtId = default(long), long warehouseId = default(long), string warehouseName = default(string), string regionName = default(string), long quantity = default(long), long inWayToClient = default(long), long inWayFromClient = default(long))
+        public InventoryWbResponseItemsInner(long nmId = default(long), long chrtId = default(long), long warehouseId = default(long), string warehouseName = default(string), string regionName = default(string), string countryName = default(string), CargoTypeEnum? cargoType = default(CargoTypeEnum?), long quantity = default(long), long inWayToClient = default(long), long inWayFromClient = default(long))
         {
             this.NmId = nmId;
             this.ChrtId = chrtId;
             this.WarehouseId = warehouseId;
             this.WarehouseName = warehouseName;
             this.RegionName = regionName;
+            this.CountryName = countryName;
+            this.CargoType = cargoType;
             this.Quantity = quantity;
             this.InWayToClient = inWayToClient;
             this.InWayFromClient = inWayFromClient;
@@ -75,34 +106,44 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public long ChrtId { get; set; }
 
         /// <summary>
-        /// [ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) 
+        /// [ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) 
         /// </summary>
-        /// <value>[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) </value>
+        /// <value>[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) </value>
         /*
-        <example>-999999</example>
+        <example>-1000071</example>
         */
         [DataMember(Name = "warehouseId", EmitDefaultValue = false)]
         public long WarehouseId { get; set; }
 
         /// <summary>
-        /// [Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) 
+        /// [Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) 
         /// </summary>
-        /// <value>[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) </value>
+        /// <value>[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) </value>
         /*
-        <example>Склад WB РФ</example>
+        <example>Склад WB</example>
         */
         [DataMember(Name = "warehouseName", EmitDefaultValue = false)]
         public string WarehouseName { get; set; }
 
         /// <summary>
-        /// [Страна отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;605) 
+        /// [Регион отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;628) 
         /// </summary>
-        /// <value>[Страна отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;605) </value>
+        /// <value>[Регион отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;628) </value>
         /*
-        <example>Россия</example>
+        <example>Приволжский</example>
         */
         [DataMember(Name = "regionName", EmitDefaultValue = false)]
         public string RegionName { get; set; }
+
+        /// <summary>
+        /// Страна отгрузки
+        /// </summary>
+        /// <value>Страна отгрузки</value>
+        /*
+        <example>Россия</example>
+        */
+        [DataMember(Name = "countryName", EmitDefaultValue = false)]
+        public string CountryName { get; set; }
 
         /// <summary>
         /// Количество товара на складе, доступное покупателям для добавления в корзину
@@ -147,6 +188,8 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
             sb.Append("  WarehouseId: ").Append(WarehouseId).Append("\n");
             sb.Append("  WarehouseName: ").Append(WarehouseName).Append("\n");
             sb.Append("  RegionName: ").Append(RegionName).Append("\n");
+            sb.Append("  CountryName: ").Append(CountryName).Append("\n");
+            sb.Append("  CargoType: ").Append(CargoType).Append("\n");
             sb.Append("  Quantity: ").Append(Quantity).Append("\n");
             sb.Append("  InWayToClient: ").Append(InWayToClient).Append("\n");
             sb.Append("  InWayFromClient: ").Append(InWayFromClient).Append("\n");

@@ -1700,7 +1700,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -1756,7 +1756,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -1833,9 +1833,7 @@ components:
           isError: false
       properties:
         requestId:
-          type: string
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           items:
@@ -1871,8 +1869,7 @@ components:
           isError: false
       properties:
         requestId:
-          type: string
-          description: Уникальный ID запроса
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           items:
@@ -1897,13 +1894,7 @@ components:
     api.BatchErrorResponse:
       properties:
         code:
-          type: integer
-          description: |
-            Код ошибки:
-              - `404`
-              - `409`
-          example: 404
-          format: int64
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -1914,13 +1905,7 @@ components:
     api.BatchErrorDeliverResponse:
       properties:
         code:
-          type: integer
-          description: |
-            Код ошибки:
-              - `404`
-              - `409`
-          example: 404
-          format: int64
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -1966,8 +1951,7 @@ components:
       type: object
       properties:
         requestId:
-          type: string
-          description: Уникальный ID запроса. Отображается для ответов с ошибками
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           items:
@@ -1978,12 +1962,7 @@ components:
                   type: object
                   properties:
                     code:
-                      type: integer
-                      description: |
-                        Код ошибки:
-                          - `404`
-                          - `409`
-                      format: int64
+                      $ref: '#/components/schemas/Code'
                     detail:
                       type: string
                       description: |
@@ -2181,9 +2160,7 @@ components:
       type: object
       properties:
         requestId:
-          type: string
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         orders:
           type: array
           description: Идентификаторы маркировки сборочных заданий и статусы их валидации
@@ -2275,22 +2252,15 @@ components:
     api.BatchError:
       properties:
         detail:
-          type: string
           description: Детали ошибки
           nullable: true
-          example:
+          type: string
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
-          example: dbw-public-api
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         title:
-          type: string
-          description: Заголовок ошибки
-          example: IncorrectRequest
+          $ref: '#/components/schemas/Title'
       type: object
     Error:
       type: object
@@ -2301,13 +2271,15 @@ components:
           description: Код ошибки
           nullable: false
         message:
+          allOf:
+          - $ref: '#/components/schemas/Message'
           type: string
-          description: Описание ошибки
           nullable: false
         data:
-          type: object
-          description: Дополнительные данные ошибки
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
+          type: object
     OrdersRequestAPI:
       properties:
         orders:
@@ -2433,10 +2405,10 @@ components:
             - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           example: f884001e44e511edb8780242ac120002
         createdAt:
+          allOf:
+          - $ref: '#/components/schemas/CreatedAt'
           type: string
           nullable: false
-          description: Дата создания сборочного задания
-          example: '2022-05-04T07:56:29Z'
         skus:
           type: array
           nullable: false
@@ -2582,10 +2554,7 @@ components:
             - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           example: f884001e44e511edb8780242ac120002
         createdAt:
-          type: string
-          nullable: false
-          description: Дата создания сборочного задания
-          example: '2022-05-04T07:56:29Z'
+          $ref: '#/components/schemas/CreatedAt'
         skus:
           type: array
           nullable: false
@@ -2710,6 +2679,17 @@ components:
                 description: ID сборочного задания
                 example: 1234567890
                 format: int64
+    CreatedAt:
+      type: string
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Дата и время создания
+    Message:
+      type: string
+      description: Описание ошибки
+      example: Error description
+    AdditionalErrors:
+      description: Дополнительные ошибки
+      example: Additional errors
     Response4XX:
       type: object
       properties:
@@ -2737,6 +2717,23 @@ components:
         timestamp:
           type: string
           description: Дата и время запроса
+    Origin:
+      type: string
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+    RequestId:
+      type: string
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Title:
+      type: string
+      description: Заголовок ошибки
+      example: Forbidden
+    Code:
+      type: integer
+      description: Внутренний код ошибки
+      example: 404
+      format: int64
     GetV3DbwOrdersNewResponse200:
       type: object
       nullable: false

@@ -28,7 +28,7 @@ class PostV3DbsOrdersStatusReceiveResponse200ResultsInnerErrorsInner(BaseModel):
     PostV3DbsOrdersStatusReceiveResponse200ResultsInnerErrorsInner
     """  # noqa: E501
 
-    code: Optional[StrictInt] = Field(default=None, description="Код ошибки")
+    code: Optional[StrictInt] = Field(default=None, description="Внутренний код ошибки")
     detail: Optional[StrictStr] = Field(
         default=None,
         description="- `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `SGTINIsNotFilled` — обязательный [код маркировки](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin) не указан ",

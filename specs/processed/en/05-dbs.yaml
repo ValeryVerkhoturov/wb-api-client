@@ -1939,7 +1939,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -1995,7 +1995,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -2036,8 +2036,7 @@ components:
       type: object
       properties:
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           items:
@@ -2124,13 +2123,15 @@ components:
           description: Error code
           nullable: false
         message:
+          allOf:
+          - $ref: '#/components/schemas/Message'
           type: string
-          description: Error description
           nullable: false
         data:
-          type: object
-          description: Additional data for the error
+          allOf:
+          - $ref: '#/components/schemas/Data'
           nullable: true
+          type: object
     OrdersRequestAPI:
       properties:
         orders:
@@ -2253,10 +2254,10 @@ components:
             - [Details for the Acquiring Expenses Reports by Period](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           example: f884001e44e511edb8780242ac120002
         createdAt:
+          allOf:
+          - $ref: '#/components/schemas/CreatedAt'
           type: string
           nullable: false
-          description: Order creation date
-          example: '2022-05-04T07:56:29Z'
         deliveryType:
           type: string
           nullable: false
@@ -2448,10 +2449,10 @@ components:
             - [Details for the Acquiring Expenses Reports by Period](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           example: f884001e44e511edb8780242ac120002
         createdAt:
+          allOf:
+          - $ref: '#/components/schemas/CreatedAt'
           type: string
           nullable: false
-          description: Order creation date
-          example: '2022-05-04T07:56:29Z'
         skus:
           type: array
           nullable: false
@@ -2868,9 +2869,7 @@ components:
           isError: false
       properties:
         requestId:
-          type: string
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           items:
@@ -2915,9 +2914,7 @@ components:
           isError: false
       properties:
         requestId:
-          type: string
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           items:
@@ -2943,9 +2940,7 @@ components:
       type: object
       properties:
         requestId:
-          type: string
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         orders:
           type: array
           description: Assembly orders label identifiers and validation statuses
@@ -3109,31 +3104,17 @@ components:
         detail:
           type: object
           description: Error details
-          example: {}
         origin:
-          type: string
-          description: WB internal service ID
-          example: dbs-public-api
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         title:
-          type: string
-          description: Error title
-          example: IncorrectRequest
+          $ref: '#/components/schemas/Title'
       type: object
     api.BatchErrorFinalPriceResponse:
       properties:
         code:
-          type: integer
-          description: |
-            Error code:
-              - `404` — `NotFound`
-              - `400` — `StatusMismatch`
-              - `422` — `PriceNotCalculated`
-          example: 404
-          format: int64
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -3145,13 +3126,7 @@ components:
     api.BatchErrorDeliverResponse:
       properties:
         code:
-          type: integer
-          description: |
-            Error code:
-              - `404`
-              - `409`
-          example: 404
-          format: int64
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -3195,14 +3170,7 @@ components:
     api.BatchErrorResponse:
       properties:
         code:
-          type: integer
-          description: |
-            Error code:
-              - `404`
-              - `409`
-              - `400`
-          example: 404
-          format: int64
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -3216,21 +3184,15 @@ components:
     api.Error:
       properties:
         detail:
+          allOf:
+          - $ref: '#/components/schemas/Detail'
           type: object
-          description: Error details
-          example: {}
         origin:
-          type: string
-          description: WB internal service ID
-          example: dbs-public-api
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         title:
-          type: string
-          description: Error title
-          example: FailedToUpdateMeta
+          $ref: '#/components/schemas/Title'
       type: object
     api.B2bClientInfoResponses:
       type: object
@@ -3250,8 +3212,7 @@ components:
             kpp: ''
       properties:
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           items:
@@ -3268,12 +3229,9 @@ components:
             type: object
             properties:
               code:
-                type: integer
-                description: Error code
-                format: int64
+                $ref: '#/components/schemas/Code'
               detail:
-                type: string
-                description: Error description
+                $ref: '#/components/schemas/Detail'
         isError:
           type: boolean
           description: Are there any errors
@@ -3296,6 +3254,16 @@ components:
         orgName:
           type: string
           description: Company name
+    CreatedAt:
+      type: string
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Creation date and time
+    Message:
+      type: string
+      description: Error description
+      example: Error description
+    Data:
+      description: Response data
     Response4XX:
       type: object
       properties:
@@ -3323,6 +3291,27 @@ components:
         timestamp:
           type: string
           description: Request date and time
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Code:
+      type: integer
+      description: Internal error code
+      example: 404
+      format: int64
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
+    Detail:
+      type: string
+      description: Error description
+      example: scope is not allowed for this resource
     GetV3DbsOrdersNewResponse200:
       type: object
       properties:
@@ -3422,9 +3411,7 @@ components:
           isError: false
       properties:
         requestId:
-          type: string
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           items:
@@ -3435,17 +3422,13 @@ components:
                   type: object
                   properties:
                     code:
-                      type: integer
-                      description: Error code
-                      example: 404
-                      format: int64
+                      $ref: '#/components/schemas/Code'
                     detail:
                       type: string
                       description: |
                         - `NotFound` — assembly order is not found
                         - `StatusMismatch` — operation is not possible for this assembly order status
                         - `SGTINIsNotFilled` — required [labeling code Chestny ZNAK](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin) is not specified
-                      example: NotFound
                 type: array
                 description: Error details
               isError:

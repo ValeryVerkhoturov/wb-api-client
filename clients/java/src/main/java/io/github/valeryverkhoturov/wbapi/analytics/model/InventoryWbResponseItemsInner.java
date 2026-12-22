@@ -17,6 +17,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
@@ -62,6 +63,72 @@ public class InventoryWbResponseItemsInner {
   @SerializedName(SERIALIZED_NAME_REGION_NAME)
   @jakarta.annotation.Nullable
   private String regionName;
+
+  public static final String SERIALIZED_NAME_COUNTRY_NAME = "countryName";
+
+  @SerializedName(SERIALIZED_NAME_COUNTRY_NAME)
+  @jakarta.annotation.Nullable
+  private String countryName;
+
+  /**
+   * Тип товара: - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ) - &#x60;\&quot;\&quot;&#x60; —
+   * другие товары, кроме СГТ
+   */
+  @JsonAdapter(CargoTypeEnum.Adapter.class)
+  public enum CargoTypeEnum {
+    XLRG("XLRG"),
+
+    EMPTY("");
+
+    private String value;
+
+    CargoTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static CargoTypeEnum fromValue(String value) {
+      for (CargoTypeEnum b : CargoTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<CargoTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final CargoTypeEnum enumeration)
+          throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public CargoTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value = jsonReader.nextString();
+        return CargoTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      CargoTypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_CARGO_TYPE = "cargoType";
+
+  @SerializedName(SERIALIZED_NAME_CARGO_TYPE)
+  @jakarta.annotation.Nullable
+  private CargoTypeEnum cargoType;
 
   public static final String SERIALIZED_NAME_QUANTITY = "quantity";
 
@@ -127,7 +194,7 @@ public class InventoryWbResponseItemsInner {
   }
 
   /**
-   * [ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;605)
+   * [ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;628)
    *
    * @return warehouseId
    */
@@ -147,7 +214,7 @@ public class InventoryWbResponseItemsInner {
   }
 
   /**
-   * [Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;605)
+   * [Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;628)
    *
    * @return warehouseName
    */
@@ -166,7 +233,7 @@ public class InventoryWbResponseItemsInner {
   }
 
   /**
-   * [Страна отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;605)
+   * [Регион отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;628)
    *
    * @return regionName
    */
@@ -177,6 +244,47 @@ public class InventoryWbResponseItemsInner {
 
   public void setRegionName(@jakarta.annotation.Nullable String regionName) {
     this.regionName = regionName;
+  }
+
+  public InventoryWbResponseItemsInner countryName(
+      @jakarta.annotation.Nullable String countryName) {
+    this.countryName = countryName;
+    return this;
+  }
+
+  /**
+   * Страна отгрузки
+   *
+   * @return countryName
+   */
+  @jakarta.annotation.Nullable
+  public String getCountryName() {
+    return countryName;
+  }
+
+  public void setCountryName(@jakarta.annotation.Nullable String countryName) {
+    this.countryName = countryName;
+  }
+
+  public InventoryWbResponseItemsInner cargoType(
+      @jakarta.annotation.Nullable CargoTypeEnum cargoType) {
+    this.cargoType = cargoType;
+    return this;
+  }
+
+  /**
+   * Тип товара: - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ) - &#x60;\&quot;\&quot;&#x60; —
+   * другие товары, кроме СГТ
+   *
+   * @return cargoType
+   */
+  @jakarta.annotation.Nullable
+  public CargoTypeEnum getCargoType() {
+    return cargoType;
+  }
+
+  public void setCargoType(@jakarta.annotation.Nullable CargoTypeEnum cargoType) {
+    this.cargoType = cargoType;
   }
 
   public InventoryWbResponseItemsInner quantity(@jakarta.annotation.Nullable Long quantity) {
@@ -252,6 +360,8 @@ public class InventoryWbResponseItemsInner {
         && Objects.equals(this.warehouseId, inventoryWbResponseItemsInner.warehouseId)
         && Objects.equals(this.warehouseName, inventoryWbResponseItemsInner.warehouseName)
         && Objects.equals(this.regionName, inventoryWbResponseItemsInner.regionName)
+        && Objects.equals(this.countryName, inventoryWbResponseItemsInner.countryName)
+        && Objects.equals(this.cargoType, inventoryWbResponseItemsInner.cargoType)
         && Objects.equals(this.quantity, inventoryWbResponseItemsInner.quantity)
         && Objects.equals(this.inWayToClient, inventoryWbResponseItemsInner.inWayToClient)
         && Objects.equals(this.inWayFromClient, inventoryWbResponseItemsInner.inWayFromClient);
@@ -265,6 +375,8 @@ public class InventoryWbResponseItemsInner {
         warehouseId,
         warehouseName,
         regionName,
+        countryName,
+        cargoType,
         quantity,
         inWayToClient,
         inWayFromClient);
@@ -279,6 +391,8 @@ public class InventoryWbResponseItemsInner {
     sb.append("    warehouseId: ").append(toIndentedString(warehouseId)).append("\n");
     sb.append("    warehouseName: ").append(toIndentedString(warehouseName)).append("\n");
     sb.append("    regionName: ").append(toIndentedString(regionName)).append("\n");
+    sb.append("    countryName: ").append(toIndentedString(countryName)).append("\n");
+    sb.append("    cargoType: ").append(toIndentedString(cargoType)).append("\n");
     sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     sb.append("    inWayToClient: ").append(toIndentedString(inWayToClient)).append("\n");
     sb.append("    inWayFromClient: ").append(toIndentedString(inWayFromClient)).append("\n");
@@ -307,6 +421,8 @@ public class InventoryWbResponseItemsInner {
     openapiFields.add("warehouseId");
     openapiFields.add("warehouseName");
     openapiFields.add("regionName");
+    openapiFields.add("countryName");
+    openapiFields.add("cargoType");
     openapiFields.add("quantity");
     openapiFields.add("inWayToClient");
     openapiFields.add("inWayFromClient");
@@ -357,6 +473,24 @@ public class InventoryWbResponseItemsInner {
           String.format(
               "Expected the field `regionName` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("regionName").toString()));
+    }
+    if ((jsonObj.get("countryName") != null && !jsonObj.get("countryName").isJsonNull())
+        && !jsonObj.get("countryName").isJsonPrimitive()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `countryName` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("countryName").toString()));
+    }
+    if ((jsonObj.get("cargoType") != null && !jsonObj.get("cargoType").isJsonNull())
+        && !jsonObj.get("cargoType").isJsonPrimitive()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `cargoType` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("cargoType").toString()));
+    }
+    // validate the optional field `cargoType`
+    if (jsonObj.get("cargoType") != null && !jsonObj.get("cargoType").isJsonNull()) {
+      CargoTypeEnum.validateJsonElement(jsonObj.get("cargoType"));
     }
   }
 

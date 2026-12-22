@@ -1332,21 +1332,15 @@ components:
       type: object
       properties:
         status:
-          type: integer
-          description: HTTP статус-код
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Уникальный ID запроса
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
+          $ref: '#/components/schemas/Origin'
     models.DraftAdditemsRequest:
       type: object
       required:
@@ -1386,21 +1380,15 @@ components:
     models.DraftAddItemsResultError:
       properties:
         detail:
-          description: Детали ошибки
-          example: Создайте карточку товара с этим баркодом
-          type: string
+          $ref: '#/components/schemas/Detail'
         title:
-          description: Заголовок ошибки
-          example: Invalid sku
-          type: string
+          $ref: '#/components/schemas/Title'
       type: object
     models.DraftCreateResponse:
       type: object
       properties:
         draftId:
-          type: string
-          description: ID черновика
-          example: cd20d135-f13f-47a0-903c-3bd268b92047
+          $ref: '#/components/schemas/DraftId'
     models.DraftDeleteitemsRequest:
       type: object
       required:
@@ -1432,37 +1420,32 @@ components:
           type: string
           description: Ссылка на изображение товара
         nmId:
-          type: integer
-          description: Артикул WB
-          format: int64
+          $ref: '#/components/schemas/NmId'
         subjectName:
           type: string
           description: Предмет
         techSize:
-          type: string
-          description: Размер товара
+          $ref: '#/components/schemas/TechSize'
         title:
           type: string
           description: Название товара
         vendorCode:
-          type: string
-          description: Артикул продавца
+          $ref: '#/components/schemas/VendorCode'
     models.DraftItem:
       type: object
       properties:
         draftId:
-          type: string
-          description: ID черновика
+          $ref: '#/components/schemas/DraftId'
         phone:
           type: string
           description: Телефон пользователя, создавшего черновик
         createdAt:
-          type: string
-          description: Дата и время создания черновика
+          allOf:
+          - $ref: '#/components/schemas/CreatedAt'
           format: ISO 8601
         updatedAt:
-          type: string
-          description: Дата и время последнего обновления черновика
+          allOf:
+          - $ref: '#/components/schemas/UpdatedAt'
           format: ISO 8601
         skuQuantity:
           type: integer
@@ -1492,9 +1475,7 @@ components:
       type: object
       properties:
         total:
-          type: integer
-          description: Общее количество черновиков
-          format: int64
+          $ref: '#/components/schemas/Total'
         drafts:
           type: array
           items:
@@ -1607,18 +1588,11 @@ components:
           description: Баркод товара
           type: string
         vendorCode:
-          type: string
-          description: Артикул продавца
+          $ref: '#/components/schemas/VendorCode'
         nmID:
-          type: integer
-          description: Артикул WB
-          format: int64
+          $ref: '#/components/schemas/NmId'
         needKiz:
-          description: |
-            Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:
-              - `false` — не нужен
-              - `true` — нужен
-          type: boolean
+          $ref: '#/components/schemas/NeedKiz'
         tnved:
           type: string
           description: |-
@@ -1680,12 +1654,12 @@ components:
     models.DateFilterRequest:
       properties:
         from:
-          type: string
-          description: Дата начала периода
+          allOf:
+          - $ref: '#/components/schemas/DateFrom'
           format: ISO 8601
         till:
-          type: string
-          description: Дата окончания периода
+          allOf:
+          - $ref: '#/components/schemas/DateTo'
           format: ISO 8601
         type:
           type: string
@@ -1710,23 +1684,15 @@ components:
           description: Телефон пользователя, создавшего поставку
           type: string
         statusID:
-          description: |
-            ID статуса поставки:
-              - `1` — Не запланировано
-              - `2` — Запланировано
-              - `3` — Отгрузка разрешена
-              - `4` — Идёт приёмка
-              - `5` — Принято
-              - `6` — Отгружено на воротах
-          enum:
-          - 1
-          - 2
-          - 3
-          - 4
-          - 5
-          - 6
-          type: integer
-          format: int64
+          allOf:
+          - $ref: '#/components/schemas/StatusId'
+          - enum:
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            - 6
         virtualTypeID:
           description: |
             ID типа виртуальной поставки. Отображается только для поставок с `"boxTypeID":0`.
@@ -1738,14 +1704,7 @@ components:
           type: integer
           format: int64
         boxTypeID:
-          description: |
-            ID типа поставки:
-              - `0` — Без коробов (виртуальная поставка)
-              - `1` и `2` — Короба
-              - `5` — Монопаллеты
-              - `6` — Суперсейф
-          type: integer
-          format: int64
+          $ref: '#/components/schemas/BoxTypeId'
         createDate:
           description: Дата и время создания поставки
           type: string
@@ -1801,9 +1760,7 @@ components:
           description: Краткое название продавца
           type: string
         storageCoef:
-          description: Коэффициент хранения
-          type: string
-          nullable: true
+          $ref: '#/components/schemas/StorageCoef'
         deliveryCoef:
           description: Коэффициент логистики
           type: string
@@ -1930,30 +1887,17 @@ components:
           type: string
           nullable: true
         statusID:
-          description: |
-            ID статуса поставки:
-              - `1` — Не запланировано
-              - `2` — Запланировано
-              - `3` — Отгрузка разрешена
-              - `4` — Идёт приёмка
-              - `5` — Принято
-              - `6` — Отгружено на воротах
-          enum:
-          - 1
-          - 2
-          - 3
-          - 4
-          - 5
-          - 6
-          type: integer
-          format: int64
+          allOf:
+          - $ref: '#/components/schemas/StatusId'
+          - enum:
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            - 6
         boxTypeID:
-          description: |
-            ID типа поставки:
-              - `0` — Без коробов (виртуальная поставка)
-              - `1` и `2` — Короба
-              - `5` — Монопаллеты
-              - `6` — Суперсейф
+          $ref: '#/components/schemas/BoxTypeId'
         isBoxOnPallet:
           type: boolean
           description: |
@@ -2016,21 +1960,15 @@ components:
       type: object
       properties:
         status:
-          type: integer
-          description: HTTP статус-код
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: ID ошибки
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Описание ошибки
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: ID запроса
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: Сервис, вернувший ошибку
+          $ref: '#/components/schemas/Origin'
     models.OptionsResultModel:
       type: object
       properties:
@@ -2047,11 +1985,9 @@ components:
                 description: Данные ошибки. При наличии
                 properties:
                   title:
-                    type: string
-                    description: ID ошибки
+                    $ref: '#/components/schemas/Title'
                   detail:
-                    type: string
-                    description: Описание ошибки
+                    $ref: '#/components/schemas/Detail'
               isError:
                 type: boolean
                 description: |
@@ -2094,27 +2030,110 @@ components:
                           - `true` — доступен
                           - `false` — недоступен
         requestId:
-          type: string
-          description: ID запроса при наличии ошибок
+          $ref: '#/components/schemas/RequestId'
     models.SupplyAcceptedMoreThanYearAgo:
       type: object
       properties:
         status:
-          type: integer
-          description: HTTP-статус код
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Краткое описание ошибки
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Подробное описание ошибки
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: ID запроса
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: Сервис, в котором произошла ошибка
+          $ref: '#/components/schemas/Origin'
+    Title:
+      type: string
+      description: Заголовок ошибки
+      example: Forbidden
+    Detail:
+      type: string
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+    RequestId:
+      type: string
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Status:
+      type: integer
+      description: HTTP статус-код
+      example: 403
+      format: int64
+    Origin:
+      type: string
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+    DateFrom:
+      type: string
+      description: Дата начала периода
+      example: '2024-10-01'
+    DateTo:
+      type: string
+      description: Дата окончания периода
+      example: '2024-10-31'
+    StatusId:
+      type: integer
+      description: |
+        Статус поставки:
+          - `1` — Не запланировано
+          - `2` — Запланировано
+          - `3` — Отгрузка разрешена
+          - `4` — Идёт приёмка
+          - `5` — Принято
+          - `6` — Отгружено на воротах
+      example: 5
+      format: int64
+    BoxTypeId:
+      type: integer
+      description: |
+        ID типа поставки:
+          - `0` — Без коробов (виртуальная поставка)
+          - `1` и `2` — Короба
+          - `5` — Монопаллеты
+          - `6` — Суперсейф
+      example: 2
+      format: int64
+    StorageCoef:
+      type: string
+      nullable: true
+      description: Коэффициент хранения
+      example: '215'
+    VendorCode:
+      type: string
+      description: Артикул продавца
+      example: АртикулПродавца
+    NmId:
+      type: integer
+      description: Артикул WB
+      example: 12345678
+      format: int64
+    NeedKiz:
+      type: boolean
+      description: |
+        Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:
+          - `false` — не требуется
+          - `true` — требуется
+      example: false
+    Total:
+      type: integer
+      description: Количество элементов в ответе
+      example: 1
+      format: int64
+    DraftId:
+      type: string
+      description: ID черновика поставки
+      format: uuid
+      example: cd20d135-f13f-47a0-903c-3bd268b92047
+    CreatedAt:
+      type: string
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Дата и время создания
+    UpdatedAt:
+      type: string
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Дата и время обновления
     Response4XX:
       type: object
       properties:
@@ -2142,6 +2161,10 @@ components:
         timestamp:
           type: string
           description: Дата и время запроса
+    TechSize:
+      type: string
+      description: Размер товара
+      example: XL
     GetV1WarehousesResponse200:
       type: array
       items:
@@ -2458,7 +2481,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -2556,7 +2579,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB

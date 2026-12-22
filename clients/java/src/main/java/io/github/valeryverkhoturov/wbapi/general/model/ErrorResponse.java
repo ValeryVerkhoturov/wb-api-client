@@ -129,7 +129,7 @@ public class ErrorResponse {
   }
 
   /**
-   * Название внутреннего сервиса
+   * ID внутреннего сервиса WB
    *
    * @return origin
    */

@@ -58,7 +58,7 @@ export interface BrandsResponse {
    */
   next?: number;
   /**
-   * Общее количество брендов предмета
+   * Количество элементов в ответе
    * @type {number}
    * @memberof BrandsResponse
    */
@@ -114,7 +114,7 @@ export interface BrandsResponseError {
    */
   origin?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof BrandsResponseError
    */
@@ -133,7 +133,7 @@ export interface BrandsResponseError {
  */
 export interface BrandsResponseErrorErrorsInner {
   /**
-   * Текст ошибки
+   * Описание ошибки
    * @type {string}
    * @memberof BrandsResponseErrorErrorsInner
    */
@@ -251,7 +251,7 @@ export interface GetRecomReq {
    */
   brandNames?: Array<string>;
   /**
-   * Количество товаров в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof GetRecomReq
    */
@@ -468,10 +468,10 @@ export interface GetV2CardsLimitsResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2CardsLimitsResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -518,10 +518,10 @@ export interface GetV2DirectoryColorsResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2DirectoryColorsResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -568,10 +568,10 @@ export interface GetV2DirectoryCountriesResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2DirectoryCountriesResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -624,10 +624,10 @@ export interface GetV2DirectoryKindsResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2DirectoryKindsResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -642,23 +642,23 @@ export interface GetV2DirectoryOkpdAllResponse200 {
    */
   data?: Array<GetV2DirectoryOkpdResponse200DataInner>;
   /**
-   * Флаг наличия ошибки
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV2DirectoryOkpdAllResponse200
    */
   error?: boolean;
   /**
-   * Текст ошибки
+   * Описание ошибки
    * @type {string}
    * @memberof GetV2DirectoryOkpdAllResponse200
    */
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2DirectoryOkpdAllResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -673,23 +673,23 @@ export interface GetV2DirectoryOkpdResponse200 {
    */
   data?: Array<GetV2DirectoryOkpdResponse200DataInner>;
   /**
-   * Флаг наличия ошибки
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV2DirectoryOkpdResponse200
    */
   error?: boolean;
   /**
-   * Текст ошибки
+   * Описание ошибки
    * @type {string}
    * @memberof GetV2DirectoryOkpdResponse200
    */
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2DirectoryOkpdResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -736,10 +736,10 @@ export interface GetV2DirectorySeasonsResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2DirectorySeasonsResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -754,23 +754,23 @@ export interface GetV2DirectoryTnvedAllResponse200 {
    */
   data?: Array<GetV2DirectoryTnvedAllResponse200DataInner>;
   /**
-   * Флаг наличия ошибки
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV2DirectoryTnvedAllResponse200
    */
   error?: boolean;
   /**
-   * Текст ошибки
+   * Описание ошибки
    * @type {string}
    * @memberof GetV2DirectoryTnvedAllResponse200
    */
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2DirectoryTnvedAllResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -804,7 +804,7 @@ export interface GetV2DirectoryTnvedResponse200 {
    */
   data?: Array<GetV2DirectoryTnvedResponse200DataInner>;
   /**
-   * Флаг наличия ошибки
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV2DirectoryTnvedResponse200
    */
@@ -817,10 +817,10 @@ export interface GetV2DirectoryTnvedResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2DirectoryTnvedResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -854,7 +854,7 @@ export interface GetV2DirectoryVatResponse200 {
    */
   data?: Array<string>;
   /**
-   * Флаг наличия ошибки
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV2DirectoryVatResponse200
    */
@@ -867,10 +867,10 @@ export interface GetV2DirectoryVatResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2DirectoryVatResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -1008,61 +1008,6 @@ export interface GetV2ListGoodsSizeNm200ResponseData {
 /**
  *
  * @export
- * @interface GetV2ObjectAll403Response
- */
-export interface GetV2ObjectAll403Response {
-  /**
-   * Заголовок ошибки
-   * @type {string}
-   * @memberof GetV2ObjectAll403Response
-   */
-  title?: string;
-  /**
-   * Детали ошибки
-   * @type {string}
-   * @memberof GetV2ObjectAll403Response
-   */
-  detail?: string;
-  /**
-   * Внутренний код ошибки
-   * @type {string}
-   * @memberof GetV2ObjectAll403Response
-   */
-  code?: string;
-  /**
-   * ID запроса
-   * @type {string}
-   * @memberof GetV2ObjectAll403Response
-   */
-  requestId?: string;
-  /**
-   * ID внутреннего сервиса WB
-   * @type {string}
-   * @memberof GetV2ObjectAll403Response
-   */
-  origin?: string;
-  /**
-   * HTTP статус-код
-   * @type {number}
-   * @memberof GetV2ObjectAll403Response
-   */
-  status?: number;
-  /**
-   * Расшифровка HTTP статус-кода
-   * @type {string}
-   * @memberof GetV2ObjectAll403Response
-   */
-  statusText?: string;
-  /**
-   * Дата и время запроса
-   * @type {string}
-   * @memberof GetV2ObjectAll403Response
-   */
-  timestamp?: string;
-}
-/**
- *
- * @export
  * @interface GetV2ObjectAllResponse200
  */
 export interface GetV2ObjectAllResponse200 {
@@ -1073,7 +1018,7 @@ export interface GetV2ObjectAllResponse200 {
    */
   data?: Array<GetV2ObjectAllResponse200DataInner>;
   /**
-   * Флаг наличия ошибки
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV2ObjectAllResponse200
    */
@@ -1086,10 +1031,10 @@ export interface GetV2ObjectAllResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2ObjectAllResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -1143,7 +1088,7 @@ export interface GetV2ObjectCharcsSubjectIdResponse200 {
    */
   data?: Array<GetV2ObjectCharcsSubjectIdResponse200DataInner>;
   /**
-   * Флаг наличия ошибки
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV2ObjectCharcsSubjectIdResponse200
    */
@@ -1156,10 +1101,10 @@ export interface GetV2ObjectCharcsSubjectIdResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2ObjectCharcsSubjectIdResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -1265,7 +1210,7 @@ export interface GetV2ObjectParentAll401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV2ObjectParentAll401Response
    */
@@ -1308,7 +1253,7 @@ export interface GetV2ObjectParentAllResponse200 {
    */
   data?: Array<GetV2ObjectParentAllResponse200DataInner>;
   /**
-   * Флаг наличия ошибки
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV2ObjectParentAllResponse200
    */
@@ -1321,10 +1266,10 @@ export interface GetV2ObjectParentAllResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2ObjectParentAllResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -1434,10 +1379,10 @@ export interface GetV2TagsResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof GetV2TagsResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -1807,16 +1752,16 @@ export interface ItemsListSizesInner {
 export interface MediaErrors {
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof MediaErrors
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
   /**
-   * Данные ошибки
-   * @type {object}
+   * Данные ответа
+   * @type {any}
    * @memberof MediaErrors
    */
-  data?: object | null;
+  data?: any | null;
   /**
    * Флаг ошибки
    * @type {boolean}
@@ -2148,7 +2093,7 @@ export interface PostV1UploadTaskB2bWholesale208Response {
    */
   title: string;
   /**
-   * Детали ответа
+   * Детали ошибки
    * @type {string}
    * @memberof PostV1UploadTaskB2bWholesale208Response
    */
@@ -2237,10 +2182,10 @@ export interface PostV2BarcodesResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof PostV2BarcodesResponse200
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -2281,10 +2226,10 @@ export interface PostV2CardsDeleteTrashResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {object}
+   * @type {any}
    * @memberof PostV2CardsDeleteTrashResponse200
    */
-  additionalErrors?: object | null;
+  additionalErrors?: any | null;
 }
 /**
  * @type PostV2CardsMoveNm400Response
@@ -2328,10 +2273,10 @@ export interface PostV2CardsRecoverResponse200 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {object}
+   * @type {any}
    * @memberof PostV2CardsRecoverResponse200
    */
-  additionalErrors?: object | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -2598,7 +2543,7 @@ export interface PostV2CardsUpdateResponse413 {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof PostV2CardsUpdateResponse413
    */
@@ -2820,7 +2765,7 @@ export interface PostV2CardsUploadAddResponse413 {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof PostV2CardsUploadAddResponse413
    */
@@ -3061,7 +3006,7 @@ export interface PostV2CardsUploadResponse413 {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof PostV2CardsUploadResponse413
    */
@@ -3373,7 +3318,7 @@ export interface PostV2GetCardsListResponse200CardsInner {
    */
   createdAt?: string;
   /**
-   * Дата и время изменения
+   * Дата и время обновления
    * @type {string}
    * @memberof PostV2GetCardsListResponse200CardsInner
    */
@@ -3627,10 +3572,10 @@ export interface PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict 
   reason?: string | null;
   /**
    * Дата и время проверки карточки товара
-   * @type {string}
+   * @type {any}
    * @memberof PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict
    */
-  createdAt?: string;
+  createdAt?: any;
 }
 /**
  *
@@ -3950,7 +3895,7 @@ export interface PostV2GetCardsTrashResponse200CardsInner {
    */
   characteristics?: Array<PostV2GetCardsListResponse200CardsInnerCharacteristicsInner> | null;
   /**
-   * Date and time the item was listed
+   * Дата и время создания
    * @type {string}
    * @memberof PostV2GetCardsTrashResponse200CardsInner
    */
@@ -4312,7 +4257,7 @@ export interface PutV3StocksWarehouseIdResponse409Inner {
    */
   code?: string;
   /**
-   * Детали ошибки
+   * Описание ошибки
    * @type {string}
    * @memberof PutV3StocksWarehouseIdResponse409Inner
    */
@@ -4543,7 +4488,7 @@ export interface Response208SetRecom {
    */
   title?: string;
   /**
-   * Детали ответа
+   * Детали ошибки
    * @type {string}
    * @memberof Response208SetRecom
    */
@@ -4673,11 +4618,11 @@ export interface Response4XX {
  */
 export interface ResponseBodyContentError400 {
   /**
-   * Данные ошибки
-   * @type {object}
+   * Данные ответа
+   * @type {any}
    * @memberof ResponseBodyContentError400
    */
-  data?: object | null;
+  data?: any | null;
   /**
    * Флаг ошибки
    * @type {boolean}
@@ -4692,10 +4637,10 @@ export interface ResponseBodyContentError400 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {object}
+   * @type {any}
    * @memberof ResponseBodyContentError400
    */
-  additionalErrors?: object | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -4704,11 +4649,11 @@ export interface ResponseBodyContentError400 {
  */
 export interface ResponseBodyContentError403 {
   /**
-   * Данные ошибки
-   * @type {object}
+   * Данные ответа
+   * @type {any}
    * @memberof ResponseBodyContentError403
    */
-  data?: object | null;
+  data?: any | null;
   /**
    * Флаг ошибки
    * @type {boolean}
@@ -4723,10 +4668,10 @@ export interface ResponseBodyContentError403 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof ResponseBodyContentError403
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -4735,11 +4680,11 @@ export interface ResponseBodyContentError403 {
  */
 export interface ResponseContentError {
   /**
-   * Данные ошибки
-   * @type {object}
+   * Данные ответа
+   * @type {any}
    * @memberof ResponseContentError
    */
-  data?: object | null;
+  data?: any | null;
   /**
    * Флаг ошибки
    * @type {boolean}
@@ -4754,10 +4699,10 @@ export interface ResponseContentError {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {string}
+   * @type {any}
    * @memberof ResponseContentError
    */
-  additionalErrors?: string | null;
+  additionalErrors?: any | null;
 }
 /**
  *
@@ -4766,11 +4711,11 @@ export interface ResponseContentError {
  */
 export interface ResponseError {
   /**
-   * Данные ошибки
-   * @type {object}
+   * Данные ответа
+   * @type {any}
    * @memberof ResponseError
    */
-  data?: object | null;
+  data?: any | null;
   /**
    * Флаг ошибки
    * @type {boolean}
@@ -4842,10 +4787,10 @@ export interface ResponseIncorrectDate {
 export interface ResponseItemList {
   /**
    * Данные ответа
-   * @type {object}
+   * @type {any}
    * @memberof ResponseItemList
    */
-  data?: object | null;
+  data?: any | null;
   /**
    * Флаг ошибки
    * @type {boolean}
@@ -4927,10 +4872,10 @@ export interface ResponsePublicViewerPublicErrorsTableListV2 {
   errorText?: string;
   /**
    * Дополнительные ошибки
-   * @type {object}
+   * @type {any}
    * @memberof ResponsePublicViewerPublicErrorsTableListV2
    */
-  additionalErrors?: object | null;
+  additionalErrors?: any | null;
 }
 /**
  * Данные ответа
@@ -5113,7 +5058,7 @@ export interface SetRecomResErrorsInner {
    */
   recomNm?: string;
   /**
-   * Сообщение об ошибке
+   * Описание ошибки
    * @type {string}
    * @memberof SetRecomResErrorsInner
    */
@@ -5344,7 +5289,7 @@ export interface UpdateBlocked {
    */
   code?: string;
   /**
-   * Детали ошибки
+   * Описание ошибки
    * @type {string}
    * @memberof UpdateBlocked
    */
@@ -8366,7 +8311,7 @@ export const ItemsApiAxiosParamCreator = function (
       };
     },
     /**
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      * @summary Получить остатки товаров
      * @param {number} warehouseId ID склада продавца
      * @param {PostV3StocksWarehouseIdRequest} postV3StocksWarehouseIdRequest
@@ -8559,7 +8504,7 @@ export const ItemsApiAxiosParamCreator = function (
       };
     },
     /**
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      * @summary Обновить остатки товаров
      * @param {number} warehouseId ID склада продавца
      * @param {PutV3StocksWarehouseIdRequest} [putV3StocksWarehouseIdRequest]
@@ -10434,7 +10379,7 @@ export const ItemsApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      * @summary Получить остатки товаров
      * @param {number} warehouseId ID склада продавца
      * @param {PostV3StocksWarehouseIdRequest} postV3StocksWarehouseIdRequest
@@ -10539,7 +10484,7 @@ export const ItemsApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      * @summary Обновить остатки товаров
      * @param {number} warehouseId ID склада продавца
      * @param {PutV3StocksWarehouseIdRequest} [putV3StocksWarehouseIdRequest]
@@ -11446,7 +11391,7 @@ export const ItemsApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
-     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+     * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
      * @summary Получить остатки товаров
      * @param {number} warehouseId ID склада продавца
      * @param {PostV3StocksWarehouseIdRequest} postV3StocksWarehouseIdRequest
@@ -11503,7 +11448,7 @@ export const ItemsApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
-     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+     * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
      * @summary Обновить остатки товаров
      * @param {number} warehouseId ID склада продавца
      * @param {PutV3StocksWarehouseIdRequest} [putV3StocksWarehouseIdRequest]
@@ -12263,7 +12208,7 @@ export interface ItemsApiInterface {
   ): AxiosPromise<PostV3MediaFile200Response>;
 
   /**
-   * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+   * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
    * @summary Получить остатки товаров
    * @param {number} warehouseId ID склада продавца
    * @param {PostV3StocksWarehouseIdRequest} postV3StocksWarehouseIdRequest
@@ -12306,7 +12251,7 @@ export interface ItemsApiInterface {
   ): AxiosPromise<void>;
 
   /**
-   * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+   * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
    * @summary Обновить остатки товаров
    * @param {number} warehouseId ID склада продавца
    * @param {PutV3StocksWarehouseIdRequest} [putV3StocksWarehouseIdRequest]
@@ -13250,7 +13195,7 @@ export class ItemsApi extends BaseAPI implements ItemsApiInterface {
   }
 
   /**
-   * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
+   * Метод возвращает данные об остатках товаров на [складах продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses).  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
    * @summary Получить остатки товаров
    * @param {number} warehouseId ID склада продавца
    * @param {PostV3StocksWarehouseIdRequest} postV3StocksWarehouseIdRequest
@@ -13313,7 +13258,7 @@ export class ItemsApi extends BaseAPI implements ItemsApiInterface {
   }
 
   /**
-   * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек | 2 запроса | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
+   * Метод обновляет количество остатков товаров продавца [в списке](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).  Названия параметров запроса не валидируются. При отправке некорректных названий вы получите успешный ответ (`204`), но остатки не обновятся.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId): | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов | Один запрос с кодами ответов `4XX` учитывается как 10 запросов  ---  В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Маркетплейса**.  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
    * @summary Обновить остатки товаров
    * @param {number} warehouseId ID склада продавца
    * @param {PutV3StocksWarehouseIdRequest} [putV3StocksWarehouseIdRequest]

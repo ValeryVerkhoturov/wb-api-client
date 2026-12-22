@@ -34,23 +34,23 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ApiOrdersResponses" /> class.
         /// </summary>
-        /// <param name="requestId">Уникальный ID запроса.</param>
+        /// <param name="requestId">ID запроса.</param>
         /// <param name="results">results.</param>
-        public ApiOrdersResponses(Object requestId = default(Object), List<ApiOrdersResponse> results = default(List<ApiOrdersResponse>))
+        public ApiOrdersResponses(string requestId = default(string), List<ApiOrdersResponse> results = default(List<ApiOrdersResponse>))
         {
             this.RequestId = requestId;
             this.Results = results;
         }
 
         /// <summary>
-        /// Уникальный ID запроса
+        /// ID запроса
         /// </summary>
-        /// <value>Уникальный ID запроса</value>
+        /// <value>ID запроса</value>
         /*
-        <example>f1787bd2d1fdс35d6f537316514у4a05</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
-        [DataMember(Name = "requestId", EmitDefaultValue = true)]
-        public Object RequestId { get; set; }
+        [DataMember(Name = "requestId", EmitDefaultValue = false)]
+        public string RequestId { get; set; }
 
         /// <summary>
         /// Gets or Sets Results

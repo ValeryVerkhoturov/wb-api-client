@@ -87,7 +87,7 @@ public class GetV1QuestionResponse200 {
   }
 
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    *
    * @return error
    */

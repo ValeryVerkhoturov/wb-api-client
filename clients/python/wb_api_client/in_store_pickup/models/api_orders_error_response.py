@@ -28,10 +28,8 @@ class ApiOrdersErrorResponse(BaseModel):
     ApiOrdersErrorResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = Field(default=None, description="Код ошибки")
-    detail: Optional[StrictStr] = Field(
-        default=None, description="- `NotFound` — сборочное задание не найдено "
-    )
+    code: Optional[StrictInt] = Field(default=None, description="Внутренний код ошибки")
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     __properties: ClassVar[List[str]] = ["code", "detail"]
 
     model_config = ConfigDict(

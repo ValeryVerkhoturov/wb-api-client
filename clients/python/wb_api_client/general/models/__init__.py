@@ -24,7 +24,6 @@ from wb_api_client.general.models.create_invite_request_invite import (
 from wb_api_client.general.models.create_invite_response import CreateInviteResponse
 from wb_api_client.general.models.error_response import ErrorResponse
 from wb_api_client.general.models.get_ping401_response import GetPing401Response
-from wb_api_client.general.models.get_ping403_response import GetPing403Response
 from wb_api_client.general.models.get_ping_response200 import GetPingResponse200
 from wb_api_client.general.models.get_users_response import GetUsersResponse
 from wb_api_client.general.models.get_users_response_users_inner import (

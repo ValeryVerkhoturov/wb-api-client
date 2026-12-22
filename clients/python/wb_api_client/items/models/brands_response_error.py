@@ -37,7 +37,7 @@ class BrandsResponseError(BaseModel):
         default=None, description="ID внутреннего сервиса WB"
     )
     request_id: Optional[StrictStr] = Field(
-        default=None, description="Уникальный ID запроса", alias="requestId"
+        default=None, description="ID запроса", alias="requestId"
     )
     errors: Optional[List[BrandsResponseErrorErrorsInner]] = None
     __properties: ClassVar[List[str]] = [

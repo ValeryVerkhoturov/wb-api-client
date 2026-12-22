@@ -30,15 +30,13 @@ class PostV3DbwOrdersClientResponse400(BaseModel):
 
     code: Optional[StrictStr] = Field(default=None, description="Код ошибки")
     message: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
-    data: Optional[Dict[str, Any]] = Field(
-        default=None, description="Дополнительные данные ошибки"
-    )
+    data: Optional[Any] = Field(default=None, description="Дополнительные ошибки")
     detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     origin: Optional[StrictStr] = Field(
         default=None, description="ID внутреннего сервиса WB"
     )
     request_id: Optional[StrictStr] = Field(
-        default=None, description="Уникальный ID запроса", alias="requestId"
+        default=None, description="ID запроса", alias="requestId"
     )
     title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки")
     __properties: ClassVar[List[str]] = [

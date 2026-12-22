@@ -45,7 +45,7 @@ public class GetRecomReq {
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Long limit = 20l;
+  private Long limit = 20;
 
   public static final String SERIALIZED_NAME_NEXT = "next";
 
@@ -100,7 +100,7 @@ public class GetRecomReq {
   }
 
   /**
-   * Количество товаров в ответе minimum: 0 maximum: 5000
+   * Количество элементов на одной странице (пагинация) minimum: 0.0 maximum: 5000.0
    *
    * @return limit
    */

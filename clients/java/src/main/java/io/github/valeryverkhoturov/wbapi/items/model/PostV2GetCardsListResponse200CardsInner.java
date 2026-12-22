@@ -647,7 +647,7 @@ public class PostV2GetCardsListResponse200CardsInner {
   }
 
   /**
-   * Дата и время изменения
+   * Дата и время обновления
    *
    * @return updatedAt
    */

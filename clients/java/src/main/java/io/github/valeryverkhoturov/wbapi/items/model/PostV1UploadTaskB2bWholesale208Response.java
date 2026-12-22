@@ -109,7 +109,7 @@ public class PostV1UploadTaskB2bWholesale208Response {
   }
 
   /**
-   * Детали ответа
+   * Детали ошибки
    *
    * @return detail
    */

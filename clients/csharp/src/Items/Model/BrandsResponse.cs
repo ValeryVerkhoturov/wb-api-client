@@ -36,7 +36,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <param name="brands">brands.</param>
         /// <param name="next">Параметр пагинации. Укажите это значение в запросе, чтобы получить следующий пакет данных. Если поле отсутствует, вы получили все данные.</param>
-        /// <param name="total">Общее количество брендов предмета.</param>
+        /// <param name="total">Количество элементов в ответе.</param>
         public BrandsResponse(List<BrandsResponseBrandsInner> brands = default(List<BrandsResponseBrandsInner>), long next = default(long), long total = default(long))
         {
             this.Brands = brands;
@@ -61,11 +61,11 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public long Next { get; set; }
 
         /// <summary>
-        /// Общее количество брендов предмета
+        /// Количество элементов в ответе
         /// </summary>
-        /// <value>Общее количество брендов предмета</value>
+        /// <value>Количество элементов в ответе</value>
         /*
-        <example>344534</example>
+        <example>1</example>
         */
         [DataMember(Name = "total", EmitDefaultValue = false)]
         public long Total { get; set; }

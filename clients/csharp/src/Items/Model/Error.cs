@@ -53,6 +53,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Детали ошибки
         /// </summary>
         /// <value>Детали ошибки</value>
+        /*
+        <example>scope is not allowed for this resource</example>
+        */
         [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }
 

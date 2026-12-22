@@ -124,7 +124,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// <param name="article">Артикул продавца.</param>
         /// <param name="colorCode">Код цвета (только для колеруемых товаров).</param>
         /// <param name="rid">Уникальный ID заказа. Примечание: &#x60;rid&#x60; — это &#x60;srid&#x60; в ответах методов: - [Заявки покупателей на возврат](./customer-communication#tag/buyersReturns/operation/getV1Claims) - [Лента заказов](./analytics#tag/orderFeed/operation/postV1OrderFeed) - [Заказы](./reports#tag/mainReports/operation/getV1SupplierOrders) - [Продажи](./reports#tag/mainReports/operation/getV1SupplierSales) - [Отчёт о возвратах и перемещении товаров](./reports#tag/returnsAndItemMovementReport) - [Детализации к отчётам реализации по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailedReportId) - [Детализации к отчётам реализации за период](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailed) - [Детализации к отчётам об издержках на приём платежей по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailedReportId) - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed).</param>
-        /// <param name="createdAt">Дата создания сборочного задания (RFC3339).</param>
+        /// <param name="createdAt">Дата и время создания.</param>
         /// <param name="offices">Список офисов, куда следует привезти товар.</param>
         /// <param name="skus">Список баркодов.</param>
         /// <param name="id">ID сборочного задания.</param>
@@ -295,11 +295,11 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         public string Rid { get; set; }
 
         /// <summary>
-        /// Дата создания сборочного задания (RFC3339)
+        /// Дата и время создания
         /// </summary>
-        /// <value>Дата создания сборочного задания (RFC3339)</value>
+        /// <value>Дата и время создания</value>
         /*
-        <example>2022-05-04T07:56:29Z</example>
+        <example>2026-05-28T18:10:43.375306+03:00</example>
         */
         [DataMember(Name = "createdAt", EmitDefaultValue = false)]
         public string CreatedAt { get; set; }

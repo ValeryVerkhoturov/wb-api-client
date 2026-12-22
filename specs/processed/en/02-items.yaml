@@ -5171,7 +5171,7 @@ paths:
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for all **inventory** methods except for the [deleting inventory](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId) method:
         | Period | Limit | Interval | Burst |
         | --- | --- | --- | --- |
-        | 1 min | 3 requests | 20 s | 2 requests |
+        | 1 min | 300 requests | 200 ms | 20 requests |
         One request with `4XX` response codes is counted as 10 requests.
 
         ---
@@ -5406,7 +5406,7 @@ paths:
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for all **inventory** methods except for the [deleting inventory](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId) method:
         | Period | Limit | Interval | Burst |
         | --- | --- | --- | --- |
-        | 1 min | 3 requests | 20 s | 2 requests |
+        | 1 min | 300 requests | 200 ms | 20 requests |
         One request with `4XX` response codes is counted as 10 requests.
 
         ---
@@ -6039,33 +6039,25 @@ components:
           example: 1212
           format: int64
         total:
-          type: integer
-          description: Total number of brands of the subcategory
-          example: 344534
-          format: int64
+          $ref: '#/components/schemas/Total'
     BrandsResponseError:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         errors:
           type: array
           items:
             type: object
             properties:
               message:
-                type: string
-                description: Error text
+                $ref: '#/components/schemas/Message'
               location:
                 type: string
                 description: Parameter where the error occurred
@@ -6102,16 +6094,14 @@ components:
       type: object
       properties:
         data:
-          type: object
+          allOf:
+          - $ref: '#/components/schemas/Data'
           nullable: true
-          example:
-          description: Response data
+          type: object
         error:
-          description: Error flag
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Any additional errors
           oneOf:
@@ -6179,23 +6169,19 @@ components:
       type: object
       properties:
         data:
+          allOf:
+          - $ref: '#/components/schemas/Data'
           type: object
-          example: {}
           nullable: true
-          description: Error data
         error:
-          description: Error flag
-          type: boolean
-          example: true
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
-          example: Bad request
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
-          description: Additional errors
           type: object
-          example: {}
     responseBodyContentError400InvalidSyntax:
       type: string
       example: 'path arguments could not be decoded: strconv.Atoi: parsing "%D1%82": invalid syntax'
@@ -6203,18 +6189,18 @@ components:
       type: object
       properties:
         data:
+          allOf:
+          - $ref: '#/components/schemas/Data'
+          nullable: true
           type: object
-          nullable: true
-          description: Error data
         error:
-          description: Error flag
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
-          description: Additional errors
           type: string
       example:
         data:
@@ -6225,19 +6211,19 @@ components:
       type: object
       properties:
         data:
+          allOf:
+          - $ref: '#/components/schemas/Data'
+          nullable: true
           type: object
-          nullable: true
-          description: Error data
         error:
-          description: Error flag
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
-          description: Additional errors
-          type: string
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
+          type: string
       example:
         data:
         error: false
@@ -6247,56 +6233,49 @@ components:
       type: object
       properties:
         additionalErrors:
-          type: string
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
-          description: Additional errors
+          type: string
         data:
-          type: object
+          allOf:
+          - $ref: '#/components/schemas/Data'
           nullable: true
-          description: Error data
+          type: object
         error:
-          type: boolean
-          description: Error flag
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/ErrorText'
+      example:
+        additionalErrors:
+        data:
+        error: true
+        errorText: Failed to deserialize the JSON body into the target type
     ResponseError:
       type: object
       properties:
         data:
-          type: object
+          allOf:
+          - $ref: '#/components/schemas/Data'
           nullable: true
-          description: Error data
+          type: object
         error:
-          type: boolean
-          description: Error flag
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/ErrorText'
     ResponseErrorV3:
       type: object
       properties:
         status:
-          type: integer
-          description: HTTP status code
-          example: 400
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Error title
-          example: Bad Request
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
-          example: Invalid data format
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Request ID
-          example: 4b387d2e-13b0-4be7-a34c-be01fb35fd2d
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: WB internal service ID
-          example: discounts-prices
+          $ref: '#/components/schemas/Origin'
     RequestAlreadyExistsError:
       type: object
       properties:
@@ -6312,11 +6291,9 @@ components:
               description: "Upload duplication: `true` — upload already exists\n"
               type: boolean
         error:
-          description: Error flag
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
+          $ref: '#/components/schemas/ErrorText'
     UpdateBlocked:
       type: object
       properties:
@@ -6324,8 +6301,7 @@ components:
           type: string
           description: Error code
         message:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Message'
     TaskCreated:
       type: object
       properties:
@@ -6342,13 +6318,9 @@ components:
               description: "Upload duplication: `true` — upload already exists\n"
               example: false
         error:
-          description: Error flag
-          type: boolean
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
     Item:
       type: object
       required:
@@ -6626,9 +6598,9 @@ components:
         status:
           $ref: '#/components/schemas/ItemStatusBuffer'
         errorText:
+          allOf:
+          - $ref: '#/components/schemas/ErrorText'
           type: string
-          example:
-          description: Error description
           nullable: true
     GoodHistory:
       type: object
@@ -6767,8 +6739,7 @@ components:
           type: string
           description: Error code
         message:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
     QuarantineItems:
       type: object
       properties:
@@ -6969,14 +6940,13 @@ components:
         data:
           $ref: '#/components/schemas/models.ErrorTableListPublicRespV2'
         error:
-          description: Error flag
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
-          description: Additional errors
           type: object
     models.ErrorTableListPublicRespV2:
       type: object
@@ -7105,12 +7075,11 @@ components:
           example:
           - Comma
         limit:
-          description: Number of items in the response
-          type: integer
+          allOf:
+          - $ref: '#/components/schemas/Limit'
           default: 20
           maximum: 5000
           minimum: 0
-          format: int64
         next:
           description: Cursor. The last `nmId` in the response
           type: integer
@@ -7218,21 +7187,13 @@ components:
       type: object
       properties:
         requestId:
-          description: Request ID
-          type: string
-          example: a03341a9-7b2c-41fd-9902-12a2705f0d24
+          $ref: '#/components/schemas/RequestId'
         origin:
-          description: WB internal service ID
-          type: string
-          example: recoms
+          $ref: '#/components/schemas/Origin'
         title:
-          description: Error title
-          type: string
-          example: Bad Request
+          $ref: '#/components/schemas/Title'
         detail:
-          description: Error details
-          type: string
-          example: Search string length limit exceeded, maximum 72 required
+          $ref: '#/components/schemas/Detail'
     SetRecomReq:
       type: object
       description: Request to add or replace recommendations
@@ -7323,47 +7284,31 @@ components:
                 type: string
                 example: '5870244'
               message:
-                description: Error message
-                type: string
-                example: The item has no photo
+                $ref: '#/components/schemas/Message'
     response208SetRecom:
       type: object
       properties:
         requestId:
-          description: Request ID
-          type: string
-          example: a03341a9-7b2c-41fd-9902-12a2705f0d24
+          $ref: '#/components/schemas/RequestId'
         origin:
-          description: WB internal service ID
-          type: string
-          example: recoms
+          $ref: '#/components/schemas/Origin'
         title:
           description: Response title
           type: string
           example: Already Reported
         detail:
-          description: Response details
-          type: string
-          example: Recommendations already set
+          $ref: '#/components/schemas/Detail'
     response400SetRecom:
       type: object
       properties:
         requestId:
-          description: Request ID
-          type: string
-          example: a03341a9-7b2c-41fd-9902-12a2705f0d24
+          $ref: '#/components/schemas/RequestId'
         origin:
-          description: WB internal service ID
-          type: string
-          example: recoms
+          $ref: '#/components/schemas/Origin'
         title:
-          description: Error title
-          type: string
-          example: Bad Request
+          $ref: '#/components/schemas/Title'
         detail:
-          description: Error details
-          type: string
-          example: incorrect request body format
+          $ref: '#/components/schemas/Detail'
     documentsRequest:
       type: object
       properties:
@@ -7435,6 +7380,19 @@ components:
         - `product\_group\_not\_registered` — You haven't added the required item type in the labeling system
         - `kiz\_required` — Labeling code [Chestny ZNAK](https://chestnyznak.ru/en) is required to sell this item in Russia
         - `kiz\_certificate\_missing` — Confirmation is required that the labeling has been applied to the item
+    fieldsErrors_Error:
+      type: boolean
+      description: Error flag
+      example: false
+    ErrorText:
+      type: string
+      description: Error description
+      example: Error text
+    AdditionalErrors:
+      description: Additional errors
+      example: Additional errors
+    Data:
+      description: Response data
     Response4XX:
       type: object
       properties:
@@ -7462,6 +7420,53 @@ components:
         timestamp:
           type: string
           description: Request date and time
+    Total:
+      type: integer
+      description: Number of elements in the response
+      example: 1
+      format: int64
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
+    Detail:
+      type: string
+      description: Error description
+      example: scope is not allowed for this resource
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Message:
+      type: string
+      description: Error description
+      example: Error description
+    CreatedAt:
+      type: string
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Creation date and time
+    UpdatedAt:
+      type: string
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Update date and time
+    StatusText:
+      type: string
+      description: Text of the HTTP status code
+      example: Forbidden
+    Limit:
+      type: integer
+      description: Number of elements per page (pagination)
+      example: 1000
+      format: int64
+    Status:
+      type: integer
+      description: HTTP status code
+      example: 403
+      format: int64
     GetV2ObjectParentAllResponse200:
       type: object
       properties:
@@ -7483,18 +7488,14 @@ components:
                 type: boolean
                 example: true
         error:
-          description: Error flag
-          type: boolean
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
-          description: Additional errors
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
           type: string
-          example: ''
     GetV2ObjectAllResponse200:
       type: object
       properties:
@@ -7519,14 +7520,13 @@ components:
                 type: string
                 description: Parent category name
         error:
-          type: boolean
-          description: Error flag
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
-          description: Additional errors
           type: string
     GetV2ObjectCharcsSubjectIdResponse200:
       type: object
@@ -7595,15 +7595,14 @@ components:
                 type: boolean
                 description: "How to transfer a characteristic in requests for [creating](./item-management#tag/listingItems/operation/postV2CardsUpload), [creating with merge](./item-management#tag/listingItems/operation/postV2CardsUploadAdd), and [editing](./item-management#tag/listings/operation/postV2CardsUpdate) listings:\n  - `true` — as a separate parameter in the request\n  - `false` — in the `characteristics` array\n"
         error:
-          type: boolean
-          description: Error flag
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
-          type: string
-          description: Additional errors
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
+          type: string
       example:
         data:
         - charcID: 54337
@@ -7637,18 +7636,14 @@ components:
                 type: string
                 example: оранжевый
         error:
-          description: Error flag
-          type: boolean
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
-          description: Additional errors
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
           type: string
-          example: ''
     GetV2DirectoryKindsResponse200:
       type: object
       properties:
@@ -7659,18 +7654,14 @@ components:
             type: string
             example: Мужской
         error:
-          description: Error flag
-          type: boolean
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
-          description: Additional errors
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
           type: string
-          example: ''
     GetV2DirectoryCountriesResponse200:
       type: object
       properties:
@@ -7692,18 +7683,14 @@ components:
                 type: string
                 example: Китайская Народная Республика
         error:
-          description: Error flag
-          type: boolean
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
-          description: Additional errors
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
           type: string
-          example: ''
     GetV2DirectorySeasonsResponse200:
       type: object
       properties:
@@ -7714,18 +7701,14 @@ components:
             type: string
             example: демисезон
         error:
-          description: Error flag
-          type: boolean
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
-          description: Additional errors
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
           type: string
-          example: ''
     GetV2DirectoryVatResponse200:
       type: object
       properties:
@@ -7734,15 +7717,14 @@ components:
           items:
             type: string
         error:
-          type: boolean
-          description: Error flag
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
           type: string
-          description: Additional errors
     GetV2DirectoryTnvedResponse200:
       type: object
       properties:
@@ -7761,16 +7743,14 @@ components:
                   - `true` — [Chestny ZNAK](https://chestnyznak.ru/en) labeling code is required
                   - `false` — labeling code [Chestny ZNAK](https://chestnyznak.ru/en) is not required
         error:
-          type: boolean
-          description: Error flag
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
           type: string
-          description: Additional errors
     GetV2DirectoryTnvedAllResponse200:
       type: object
       properties:
@@ -7789,18 +7769,14 @@ components:
                 description: Description of the items included in the group
                 example: Бумага для офисной техники прочая
         error:
-          type: boolean
-          description: Error flag
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          type: string
-          description: Error description
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
           type: string
-          example:
-          description: Additional errors
     GetV2DirectoryOkpdResponse200:
       type: object
       properties:
@@ -7819,18 +7795,14 @@ components:
                 description: Description of the items included in the group
                 example: Бумага для офисной техники прочая
         error:
-          type: boolean
-          description: Error flag
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          type: string
-          description: Error description
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
           type: string
-          example:
-          description: Additional errors
     GetV2DirectoryOkpdAllResponse200:
       type: object
       properties:
@@ -7849,18 +7821,14 @@ components:
                 description: Description of the items included in the group
                 example: Бумага для офисной техники прочая
         error:
-          type: boolean
-          description: Error flag
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          type: string
-          description: Error description
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
           type: string
-          example:
-          description: Additional errors
     GetV2TagsResponse200:
       type: object
       properties:
@@ -7877,18 +7845,14 @@ components:
               description: Label name
               type: string
         error:
-          description: Error flag
-          type: boolean
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
-          description: Additional errors
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
           type: string
-          example: ''
     PostV2GetCardsListResponse200:
       type: object
       properties:
@@ -8120,7 +8084,6 @@ components:
                       reason:
                         $ref: '#/components/schemas/reasonListing'
                       createdAt:
-                        type: string
                         description: Listing validation date and time
                   issues:
                     type: array
@@ -8215,11 +8178,9 @@ components:
                           - `DEF1DD` — green
                           - `FFECC7` — yellow
               createdAt:
-                type: string
-                description: Creation date and time
+                $ref: '#/components/schemas/CreatedAt'
               updatedAt:
-                type: string
-                description: Update date and time
+                $ref: '#/components/schemas/UpdatedAt'
         cursor:
           type: object
           description: Paginator
@@ -8239,26 +8200,21 @@ components:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         code:
           type: string
           description: Internal error code
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         status:
           type: number
           description: HTTP status code
         statusText:
-          type: string
-          description: Text of the HTTP status code
+          $ref: '#/components/schemas/StatusText'
     PostV2CardsDeleteTrashResponse200:
       type: object
       properties:
@@ -8266,14 +8222,13 @@ components:
           type: object
           nullable: true
         error:
-          description: Error flag
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
-          description: Any additional errors
           type: object
     PostV2CardsRecoverResponse200:
       type: object
@@ -8282,14 +8237,13 @@ components:
           type: object
           nullable: true
         error:
-          description: Error flag
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
-          description: Additional errors
           type: object
     PostV2GetCardsTrashResponse200:
       type: object
@@ -8428,8 +8382,7 @@ components:
                     value:
                       description: Characteristic value
               createdAt:
-                type: string
-                description: Characteristics
+                $ref: '#/components/schemas/CreatedAt'
               trashedAt:
                 type: string
                 description: Date and time the listing was transferred to the trash
@@ -8463,15 +8416,14 @@ components:
               type: integer
               format: int64
         error:
-          description: Error flag
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
-          description: Additional errors
-          type: string
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
+          type: string
     PostV2BarcodesResponse200:
       type: object
       properties:
@@ -8482,66 +8434,52 @@ components:
             type: string
             example: '5032781145187'
         error:
-          description: Error flag
-          type: boolean
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Error description
-          type: string
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
-          description: Any additional errors
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
           type: string
-          example: ''
     PostV2CardsUploadResponse413:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         code:
           type: string
           description: Internal error code
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         status:
           type: number
           description: HTTP status code
         statusText:
-          type: string
-          description: Text of the HTTP status code
+          $ref: '#/components/schemas/StatusText'
     PostV2CardsUploadAddResponse413:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         code:
           type: string
           description: Internal error code
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         status:
           type: number
           description: HTTP status code
         statusText:
-          type: string
-          description: Text of the HTTP status code
+          $ref: '#/components/schemas/StatusText'
     PutV3StocksWarehouseIdResponse409:
       type: array
       items:
@@ -8568,8 +8506,7 @@ components:
             description: Error code
             type: string
           message:
-            description: Error details
-            type: string
+            $ref: '#/components/schemas/Message'
     PostV3StocksWarehouseIdResponse200:
       type: object
       properties:
@@ -8852,7 +8789,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -8950,7 +8887,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -9075,13 +9012,9 @@ components:
                     items:
                       $ref: '#/components/schemas/ItemsList'
               error:
-                type: boolean
-                description: Error flag
-                example: false
+                $ref: '#/components/schemas/fieldsErrors_Error'
               errorText:
-                type: string
-                description: Error description
-                example: ''
+                $ref: '#/components/schemas/ErrorText'
     ResponseGoodHistories:
       description: Success
       content:
@@ -9129,13 +9062,9 @@ components:
                     items:
                       $ref: '#/components/schemas/GoodBufferHistory'
               error:
-                type: boolean
-                description: Error flag
-                example: false
+                $ref: '#/components/schemas/fieldsErrors_Error'
               errorText:
-                type: string
-                description: Error description
-                example: ''
+                $ref: '#/components/schemas/ErrorText'
     ResponseTaskHistory:
       description: Success
       content:
@@ -9146,13 +9075,9 @@ components:
               data:
                 $ref: '#/components/schemas/SellerTaskMetadata'
               error:
-                type: boolean
-                description: Error flag
-                example: false
+                $ref: '#/components/schemas/fieldsErrors_Error'
               errorText:
-                description: Error description
-                type: string
-                example: ''
+                $ref: '#/components/schemas/ErrorText'
     ResponseTaskBuffer:
       description: Success
       content:
@@ -9163,13 +9088,9 @@ components:
               data:
                 $ref: '#/components/schemas/SellerTaskMetadataBuffer'
               error:
-                type: boolean
-                description: Error flag
-                example: false
+                $ref: '#/components/schemas/fieldsErrors_Error'
               errorText:
-                type: string
-                description: Error description
-                example: ''
+                $ref: '#/components/schemas/ErrorText'
     ResponseSizeLists:
       description: Success
       content:
@@ -9188,12 +9109,9 @@ components:
                     items:
                       $ref: '#/components/schemas/SizeGood'
               error:
-                description: Error flag
-                type: boolean
-                example: false
+                $ref: '#/components/schemas/fieldsErrors_Error'
               errorText:
-                description: Error description
-                type: string
+                $ref: '#/components/schemas/ErrorText'
     SuccessTaskResponse:
       description: Success
       content:
@@ -9298,13 +9216,9 @@ components:
                     items:
                       $ref: '#/components/schemas/QuarantineItems'
               error:
-                description: Error flag
-                type: boolean
-                example: false
+                $ref: '#/components/schemas/fieldsErrors_Error'
               errorText:
-                description: Error description
-                type: string
-                example: ''
+                $ref: '#/components/schemas/ErrorText'
     Response208:
       description: Upload already exists
       content:
@@ -9334,26 +9248,17 @@ components:
             - origin
             properties:
               status:
-                type: integer
-                description: HTTP status code
-                example: 208
-                format: int64
+                $ref: '#/components/schemas/Status'
               title:
                 type: string
                 description: Response title
                 example: Already Reported
               detail:
-                type: string
-                description: Response details
-                example: This task already exists
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: Request ID
-                example: 4b387d2e-13b0-4be7-a34c-be01fb35fd2d
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: WB internal service ID
-                example: discounts-prices
+                $ref: '#/components/schemas/Origin'
           examples:
             Result208:
               $ref: '#/components/examples/Result208V3'

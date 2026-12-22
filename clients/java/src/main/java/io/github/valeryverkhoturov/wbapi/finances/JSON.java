@@ -139,23 +139,14 @@ public class JSON {
         new io.github.valeryverkhoturov.wbapi.finances.model.GetV1AccountBalance402Response
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.finances.model.GetV1AccountBalance403Response
+        new io.github.valeryverkhoturov.wbapi.finances.model.GetV1AccountBalanceResponse200
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.finances.model.GetV1AccountBalanceResponse200
+        new io.github.valeryverkhoturov.wbapi.finances.model.GetV1DocumentsDownload400Response
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.finances.model.GetV1DocumentsList400Response
             .CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.finances.model
-            .PostV1AcquiringDetailedReportId404Response.CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.finances.model.PostV1AcquiringList400Response
-            .CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.finances.model
-            .PostV1SalesReportsDetailedReportId404Response.CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.finances.model.PostV1SalesReportsList400Response
             .CustomTypeAdapterFactory());

@@ -35,7 +35,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Initializes a new instance of the <see cref="UpdateBlocked" /> class.
         /// </summary>
         /// <param name="code">Код ошибки.</param>
-        /// <param name="message">Детали ошибки.</param>
+        /// <param name="message">Описание ошибки.</param>
         public UpdateBlocked(string code = default(string), string message = default(string))
         {
             this.Code = code;
@@ -50,9 +50,12 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public string Code { get; set; }
 
         /// <summary>
-        /// Детали ошибки
+        /// Описание ошибки
         /// </summary>
-        /// <value>Детали ошибки</value>
+        /// <value>Описание ошибки</value>
+        /*
+        <example>Error description</example>
+        */
         [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }
 

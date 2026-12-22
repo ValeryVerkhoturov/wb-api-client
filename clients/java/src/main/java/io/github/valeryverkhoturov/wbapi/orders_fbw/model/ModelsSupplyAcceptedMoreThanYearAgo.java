@@ -71,7 +71,7 @@ public class ModelsSupplyAcceptedMoreThanYearAgo {
   }
 
   /**
-   * HTTP-статус код
+   * HTTP статус-код
    *
    * @return status
    */
@@ -90,7 +90,7 @@ public class ModelsSupplyAcceptedMoreThanYearAgo {
   }
 
   /**
-   * Краткое описание ошибки
+   * Заголовок ошибки
    *
    * @return title
    */
@@ -109,7 +109,7 @@ public class ModelsSupplyAcceptedMoreThanYearAgo {
   }
 
   /**
-   * Подробное описание ошибки
+   * Детали ошибки
    *
    * @return detail
    */
@@ -148,7 +148,7 @@ public class ModelsSupplyAcceptedMoreThanYearAgo {
   }
 
   /**
-   * Сервис, в котором произошла ошибка
+   * ID внутреннего сервиса WB
    *
    * @return origin
    */

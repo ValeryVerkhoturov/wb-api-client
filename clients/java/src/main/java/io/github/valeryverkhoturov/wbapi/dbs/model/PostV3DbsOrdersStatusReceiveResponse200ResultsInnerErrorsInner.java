@@ -54,7 +54,7 @@ public class PostV3DbsOrdersStatusReceiveResponse200ResultsInnerErrorsInner {
   }
 
   /**
-   * Код ошибки
+   * Внутренний код ошибки
    *
    * @return code
    */

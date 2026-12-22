@@ -531,7 +531,7 @@ public class OrderNewDBS {
   }
 
   /**
-   * Дата создания сборочного задания
+   * Дата и время создания
    *
    * @return createdAt
    */

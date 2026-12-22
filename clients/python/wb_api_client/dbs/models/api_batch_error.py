@@ -33,7 +33,7 @@ class ApiBatchError(BaseModel):
         default=None, description="ID внутреннего сервиса WB"
     )
     request_id: Optional[StrictStr] = Field(
-        default=None, description="Уникальный ID запроса", alias="requestId"
+        default=None, description="ID запроса", alias="requestId"
     )
     title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки")
     __properties: ClassVar[List[str]] = ["detail", "origin", "requestId", "title"]

@@ -38,8 +38,8 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// <param name="detail">Детали ошибки.</param>
         /// <param name="errors">Информация об ошибке.</param>
         /// <param name="origin">ID внутреннего сервиса WB.</param>
-        /// <param name="requestId">Уникальный ID запроса.</param>
-        /// <param name="status">HTTP статус-код ответа.</param>
+        /// <param name="requestId">ID запроса.</param>
+        /// <param name="status">HTTP статус-код.</param>
         /// <param name="title">Заголовок ошибки.</param>
         public ArhiveOrderError400(string code = default(string), string detail = default(string), List<ArhiveOrderError400ErrorsInner> errors = default(List<ArhiveOrderError400ErrorsInner>), string origin = default(string), string requestId = default(string), long status = default(long), string title = default(string))
         {
@@ -63,6 +63,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// Детали ошибки
         /// </summary>
         /// <value>Детали ошибки</value>
+        /*
+        <example>scope is not allowed for this resource</example>
+        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 
@@ -77,20 +80,29 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// ID внутреннего сервиса WB
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
+        /*
+        <example>ag-marketplace</example>
+        */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }
 
         /// <summary>
-        /// Уникальный ID запроса
+        /// ID запроса
         /// </summary>
-        /// <value>Уникальный ID запроса</value>
+        /// <value>ID запроса</value>
+        /*
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
+        */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
 
         /// <summary>
-        /// HTTP статус-код ответа
+        /// HTTP статус-код
         /// </summary>
-        /// <value>HTTP статус-код ответа</value>
+        /// <value>HTTP статус-код</value>
+        /*
+        <example>403</example>
+        */
         [DataMember(Name = "status", EmitDefaultValue = false)]
         public long Status { get; set; }
 
@@ -98,6 +110,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// Заголовок ошибки
         /// </summary>
         /// <value>Заголовок ошибки</value>
+        /*
+        <example>Forbidden</example>
+        */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
 

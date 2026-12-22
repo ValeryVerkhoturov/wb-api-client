@@ -112,7 +112,7 @@ public class PutV3StocksWarehouseIdResponse409Inner {
   }
 
   /**
-   * Детали ошибки
+   * Описание ошибки
    *
    * @return message
    */

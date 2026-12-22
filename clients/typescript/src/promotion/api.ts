@@ -1310,7 +1310,7 @@ export type GetV1CalendarPromotions200ResponseDataPromotionsInnerTypeEnum =
  */
 export interface GetV1CalendarPromotions400Response {
   /**
-   * Текст ошибки
+   * Описание ошибки
    * @type {string}
    * @memberof GetV1CalendarPromotions400Response
    */
@@ -1516,32 +1516,6 @@ export interface GetV1CalendarPromotionsNomenclatures200ResponseData {
 /**
  *
  * @export
- * @interface GetV1CalendarPromotionsNomenclatures400Response
- */
-export interface GetV1CalendarPromotionsNomenclatures400Response {
-  /**
-   * Текст ошибки
-   * @type {string}
-   * @memberof GetV1CalendarPromotionsNomenclatures400Response
-   */
-  errorText?: string;
-}
-/**
- *
- * @export
- * @interface GetV1CalendarPromotionsNomenclatures422Response
- */
-export interface GetV1CalendarPromotionsNomenclatures422Response {
-  /**
-   * Текст ошибки
-   * @type {string}
-   * @memberof GetV1CalendarPromotionsNomenclatures422Response
-   */
-  errorText?: string;
-}
-/**
- *
- * @export
  * @interface GetV1CountResponse200
  */
 export interface GetV1CountResponse200 {
@@ -1657,88 +1631,33 @@ export interface GetV1PromotionCount401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
-   * @type {string}
-   * @memberof GetV1PromotionCount401Response
-   */
-  requestId?: string;
-  /**
-   * ID внутреннего сервиса WB
-   * @type {string}
-   * @memberof GetV1PromotionCount401Response
-   */
-  origin?: string;
-  /**
-   * HTTP статус-код
-   * @type {number}
-   * @memberof GetV1PromotionCount401Response
-   */
-  status?: number;
-  /**
-   * Расшифровка HTTP статус-кода
-   * @type {string}
-   * @memberof GetV1PromotionCount401Response
-   */
-  statusText?: string;
-  /**
-   * Дата и время запроса
-   * @type {string}
-   * @memberof GetV1PromotionCount401Response
-   */
-  timestamp?: string;
-}
-/**
- *
- * @export
- * @interface GetV1PromotionCount403Response
- */
-export interface GetV1PromotionCount403Response {
-  /**
-   * Заголовок ошибки
-   * @type {string}
-   * @memberof GetV1PromotionCount403Response
-   */
-  title?: string;
-  /**
-   * Детали ошибки
-   * @type {string}
-   * @memberof GetV1PromotionCount403Response
-   */
-  detail?: string;
-  /**
-   * Внутренний код ошибки
-   * @type {string}
-   * @memberof GetV1PromotionCount403Response
-   */
-  code?: string;
-  /**
    * ID запроса
    * @type {string}
-   * @memberof GetV1PromotionCount403Response
+   * @memberof GetV1PromotionCount401Response
    */
   requestId?: string;
   /**
    * ID внутреннего сервиса WB
    * @type {string}
-   * @memberof GetV1PromotionCount403Response
+   * @memberof GetV1PromotionCount401Response
    */
   origin?: string;
   /**
    * HTTP статус-код
    * @type {number}
-   * @memberof GetV1PromotionCount403Response
+   * @memberof GetV1PromotionCount401Response
    */
   status?: number;
   /**
    * Расшифровка HTTP статус-кода
    * @type {string}
-   * @memberof GetV1PromotionCount403Response
+   * @memberof GetV1PromotionCount401Response
    */
   statusText?: string;
   /**
    * Дата и время запроса
    * @type {string}
-   * @memberof GetV1PromotionCount403Response
+   * @memberof GetV1PromotionCount401Response
    */
   timestamp?: string;
 }
@@ -2442,19 +2361,6 @@ export interface PostV1CalendarPromotionsUpload200ResponseData {
 /**
  *
  * @export
- * @interface PostV1CalendarPromotionsUpload422Response
- */
-export interface PostV1CalendarPromotionsUpload422Response {
-  /**
-   * Текст ошибки
-   * @type {string}
-   * @memberof PostV1CalendarPromotionsUpload422Response
-   */
-  errorText?: string;
-}
-/**
- *
- * @export
  * @interface PostV1CalendarPromotionsUploadRequest
  */
 export interface PostV1CalendarPromotionsUploadRequest {
@@ -3109,7 +3015,7 @@ export interface Response400 {
    */
   origin?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof Response400
    */
@@ -3233,7 +3139,7 @@ export interface StandardizedBatchError {
    */
   origin?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof StandardizedBatchError
    */
@@ -3812,7 +3718,7 @@ export interface StatsErrorErrorsInner {
    */
   location?: string;
   /**
-   * Текст ошибки
+   * Описание ошибки
    * @type {string}
    * @memberof StatsErrorErrorsInner
    */

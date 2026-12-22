@@ -78,7 +78,7 @@ public class ArhiveOrderError400ErrorsInner {
   }
 
   /**
-   * Текст ошибки
+   * Описание ошибки
    *
    * @return message
    */

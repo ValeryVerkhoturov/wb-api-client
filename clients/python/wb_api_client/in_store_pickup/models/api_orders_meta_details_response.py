@@ -32,7 +32,7 @@ class ApiOrdersMetaDetailsResponse(BaseModel):
     """  # noqa: E501
 
     request_id: Optional[StrictStr] = Field(
-        default=None, description="Уникальный ID запроса", alias="requestId"
+        default=None, description="ID запроса", alias="requestId"
     )
     orders: Optional[List[ApiOrdersMetaDetailsResponseOrdersInner]] = Field(
         default=None,

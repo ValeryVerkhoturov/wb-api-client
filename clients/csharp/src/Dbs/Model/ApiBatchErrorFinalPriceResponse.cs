@@ -34,7 +34,7 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ApiBatchErrorFinalPriceResponse" /> class.
         /// </summary>
-        /// <param name="code">Код ошибки:   - &#x60;404&#x60; — &#x60;NotFound&#x60;   - &#x60;400&#x60; — &#x60;StatusMismatch&#x60;   - &#x60;422&#x60; — &#x60;PriceNotCalculated&#x60; .</param>
+        /// <param name="code">Внутренний код ошибки.</param>
         /// <param name="detail">- &#x60;NotFound&#x60; — сборочное задание не найдено (&#x60;404&#x60;) - &#x60;StatusMismatch&#x60; — операция невозможна для этого статуса сборочного задания (&#x60;400&#x60;) - &#x60;PriceNotCalculated&#x60; — операция невозможна для сборочных заданий, созданных ранее 23.07.2026 (&#x60;422&#x60;) .</param>
         public ApiBatchErrorFinalPriceResponse(long code = default(long), string detail = default(string))
         {
@@ -43,9 +43,9 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         }
 
         /// <summary>
-        /// Код ошибки:   - &#x60;404&#x60; — &#x60;NotFound&#x60;   - &#x60;400&#x60; — &#x60;StatusMismatch&#x60;   - &#x60;422&#x60; — &#x60;PriceNotCalculated&#x60; 
+        /// Внутренний код ошибки
         /// </summary>
-        /// <value>Код ошибки:   - &#x60;404&#x60; — &#x60;NotFound&#x60;   - &#x60;400&#x60; — &#x60;StatusMismatch&#x60;   - &#x60;422&#x60; — &#x60;PriceNotCalculated&#x60; </value>
+        /// <value>Внутренний код ошибки</value>
         /*
         <example>404</example>
         */

@@ -69,7 +69,7 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         /// <param name="article">Артикул продавца.</param>
         /// <param name="cargoType">Тип товара:   - &#x60;1&#x60; — малогабаритный товар (МГТ)   - &#x60;2&#x60; — сверхгабаритный товар (СГТ)   - &#x60;3&#x60; — крупногабаритный товар (КГТ+) .</param>
         /// <param name="chrtId">ID размера товара в системе WB.</param>
-        /// <param name="createdAt">Дата и время создания сборочного задания.</param>
+        /// <param name="createdAt">Дата и время создания.</param>
         /// <param name="price">Цена в валюте продажи с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле &#x60;currencyCode&#x60;. Предоставляется в информационных целях .</param>
         /// <param name="finalPrice">Сумма к оплате покупателем в валюте продажи с учётом всех скидок, умноженная на 100.  Код валюты продажи указан в поле &#x60;currencyCode&#x60;.  Предоставляется в информационных целях.  Используйте значение поля &#x60;finalPrice&#x60;, только если в ответе метода получения [цены продавца и суммы к оплате](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersFinalPrice) вернулось &#x60;\&quot;data\&quot;: null&#x60;. Во всех остальных случаях используйте значение поля &#x60;originalFinalPrice&#x60; из ответа указанного метода.</param>
         /// <param name="convertedPrice">Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле &#x60;currencyCode&#x60;. Предоставляется в информационных целях.</param>
@@ -133,11 +133,11 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         public long ChrtId { get; set; }
 
         /// <summary>
-        /// Дата и время создания сборочного задания
+        /// Дата и время создания
         /// </summary>
-        /// <value>Дата и время создания сборочного задания</value>
+        /// <value>Дата и время создания</value>
         /*
-        <example>2025-03-21T09:53:31Z</example>
+        <example>2026-05-28T18:10:43.375306+03:00</example>
         */
         [DataMember(Name = "createdAt", EmitDefaultValue = false)]
         public string CreatedAt { get; set; }

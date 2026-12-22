@@ -46,6 +46,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// Заголовок ошибки
         /// </summary>
         /// <value>Заголовок ошибки</value>
+        /*
+        <example>Forbidden</example>
+        */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
 
@@ -53,6 +56,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// Детали ошибки
         /// </summary>
         /// <value>Детали ошибки</value>
+        /*
+        <example>scope is not allowed for this resource</example>
+        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 

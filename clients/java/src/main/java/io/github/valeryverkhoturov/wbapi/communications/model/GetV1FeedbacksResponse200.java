@@ -87,7 +87,7 @@ public class GetV1FeedbacksResponse200 {
   }
 
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    *
    * @return error
    */

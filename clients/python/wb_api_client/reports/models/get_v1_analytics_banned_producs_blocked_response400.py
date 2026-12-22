@@ -34,7 +34,7 @@ class GetV1AnalyticsBannedProducsBlockedResponse400(BaseModel):
     )
     detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     request_id: Optional[StrictStr] = Field(
-        default=None, description="Уникальный ID запроса", alias="requestId"
+        default=None, description="ID запроса", alias="requestId"
     )
     origin: Optional[StrictStr] = Field(
         default=None, description="ID внутреннего сервиса WB"

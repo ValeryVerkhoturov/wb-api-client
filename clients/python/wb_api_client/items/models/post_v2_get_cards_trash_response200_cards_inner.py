@@ -73,7 +73,7 @@ class PostV2GetCardsTrashResponse200CardsInner(BaseModel):
         List[PostV2GetCardsListResponse200CardsInnerCharacteristicsInner]
     ] = Field(default=None, description="Характеристики")
     created_at: Optional[StrictStr] = Field(
-        default=None, description="Date and time the item was listed", alias="createdAt"
+        default=None, description="Дата и время создания", alias="createdAt"
     )
     trashed_at: Optional[StrictStr] = Field(
         default=None, description="Дата и время помещения в корзину", alias="trashedAt"

@@ -32,9 +32,7 @@ class PostV3DbwOrdersMetaDeleteResponse200(BaseModel):
     """  # noqa: E501
 
     request_id: Optional[StrictStr] = Field(
-        default=None,
-        description="Уникальный ID запроса. Отображается для ответов с ошибками",
-        alias="requestId",
+        default=None, description="ID запроса", alias="requestId"
     )
     results: Optional[List[ApiMetaDeleteResponsesResultsInner]] = None
     __properties: ClassVar[List[str]] = ["requestId", "results"]

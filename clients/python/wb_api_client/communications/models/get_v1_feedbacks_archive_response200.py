@@ -32,7 +32,7 @@ class GetV1FeedbacksArchiveResponse200(BaseModel):
     """  # noqa: E501
 
     data: Optional[GetV1FeedbacksArchiveResponse200Data] = None
-    error: Optional[StrictBool] = Field(default=None, description="Есть ли ошибка")
+    error: Optional[StrictBool] = Field(default=None, description="Флаг ошибки")
     error_text: Optional[StrictStr] = Field(
         default=None, description="Описание ошибки", alias="errorText"
     )

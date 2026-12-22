@@ -35,10 +35,10 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// Initializes a new instance of the <see cref="ModelsErrorModel" /> class.
         /// </summary>
         /// <param name="status">HTTP статус-код.</param>
-        /// <param name="title">ID ошибки.</param>
-        /// <param name="detail">Описание ошибки.</param>
+        /// <param name="title">Заголовок ошибки.</param>
+        /// <param name="detail">Детали ошибки.</param>
         /// <param name="requestId">ID запроса.</param>
-        /// <param name="origin">Сервис, вернувший ошибку.</param>
+        /// <param name="origin">ID внутреннего сервиса WB.</param>
         public ModelsErrorModel(long status = default(long), string title = default(string), string detail = default(string), string requestId = default(string), string origin = default(string))
         {
             this.Status = status;
@@ -52,20 +52,29 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// HTTP статус-код
         /// </summary>
         /// <value>HTTP статус-код</value>
+        /*
+        <example>403</example>
+        */
         [DataMember(Name = "status", EmitDefaultValue = false)]
         public long Status { get; set; }
 
         /// <summary>
-        /// ID ошибки
+        /// Заголовок ошибки
         /// </summary>
-        /// <value>ID ошибки</value>
+        /// <value>Заголовок ошибки</value>
+        /*
+        <example>Forbidden</example>
+        */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
 
         /// <summary>
-        /// Описание ошибки
+        /// Детали ошибки
         /// </summary>
-        /// <value>Описание ошибки</value>
+        /// <value>Детали ошибки</value>
+        /*
+        <example>scope is not allowed for this resource</example>
+        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 
@@ -73,13 +82,19 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// ID запроса
         /// </summary>
         /// <value>ID запроса</value>
+        /*
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
+        */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
 
         /// <summary>
-        /// Сервис, вернувший ошибку
+        /// ID внутреннего сервиса WB
         /// </summary>
-        /// <value>Сервис, вернувший ошибку</value>
+        /// <value>ID внутреннего сервиса WB</value>
+        /*
+        <example>ag-marketplace</example>
+        */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }
 

@@ -131,7 +131,7 @@ public class BrandsResponseError {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

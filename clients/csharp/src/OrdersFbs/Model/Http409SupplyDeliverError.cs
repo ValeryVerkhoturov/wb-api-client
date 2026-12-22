@@ -55,6 +55,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// Описание ошибки
         /// </summary>
         /// <value>Описание ошибки</value>
+        /*
+        <example>Error description</example>
+        */
         [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }
 

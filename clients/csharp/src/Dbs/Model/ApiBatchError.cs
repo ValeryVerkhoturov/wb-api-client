@@ -36,7 +36,7 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// </summary>
         /// <param name="detail">Детали ошибки.</param>
         /// <param name="origin">ID внутреннего сервиса WB.</param>
-        /// <param name="requestId">Уникальный ID запроса.</param>
+        /// <param name="requestId">ID запроса.</param>
         /// <param name="title">Заголовок ошибки.</param>
         public ApiBatchError(Object detail = default(Object), string origin = default(string), string requestId = default(string), string title = default(string))
         {
@@ -50,9 +50,6 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// Детали ошибки
         /// </summary>
         /// <value>Детали ошибки</value>
-        /*
-        <example>{}</example>
-        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public Object Detail { get; set; }
 
@@ -61,17 +58,17 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
         /*
-        <example>dbs-public-api</example>
+        <example>ag-marketplace</example>
         */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }
 
         /// <summary>
-        /// Уникальный ID запроса
+        /// ID запроса
         /// </summary>
-        /// <value>Уникальный ID запроса</value>
+        /// <value>ID запроса</value>
         /*
-        <example>f1787bd2d1fdс35d6f537316514у4a05</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
@@ -81,7 +78,7 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// </summary>
         /// <value>Заголовок ошибки</value>
         /*
-        <example>IncorrectRequest</example>
+        <example>Forbidden</example>
         */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }

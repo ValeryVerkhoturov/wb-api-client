@@ -518,7 +518,7 @@ class Configuration:
             "OS: {env}\n"
             "Python Version: {pyversion}\n"
             "Version of the API: rates\n"
-            "SDK Package Version: 11.0.0".format(
+            "SDK Package Version: 11.0.1".format(
                 env=sys.platform, pyversion=sys.version
             )
         )

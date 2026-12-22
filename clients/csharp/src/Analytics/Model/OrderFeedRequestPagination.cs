@@ -35,9 +35,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// Initializes a new instance of the <see cref="OrderFeedRequestPagination" /> class.
         /// </summary>
         /// <param name="snapshotTime">Метка снимка данных, в рамках которого выполняется пагинация. Данные отчёта обновляются асинхронно. Чтобы не пропускать и не дублировать заказы, запросы одной выборки должны быть с одним и тем же &#x60;snapshotTime&#x60;. В первом запросе выборки (&#x60;\&quot;offset\&quot;:0&#x60;) параметр не указывается, в каждом последующем запросе (&#x60;offset&#x60;&gt;&#x60;0&#x60;) указывайте значение поля &#x60;snapshotTime&#x60; из ответа на **первый** запрос. При изменении значений периода и фильтров начинайте выборку заново с &#x60;\&quot;offset\&quot;:0&#x60; и без &#x60;snapshotTime&#x60;.</param>
-        /// <param name="offset">Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента (default to 0).</param>
-        /// <param name="limit">Количество заказов в ответе (default to 50).</param>
-        public OrderFeedRequestPagination(string snapshotTime = default(string), int offset = 0, int limit = 50)
+        /// <param name="offset">Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента.</param>
+        /// <param name="limit">Количество элементов на одной странице (пагинация).</param>
+        public OrderFeedRequestPagination(string snapshotTime = default(string), long offset = default(long), long limit = default(long))
         {
             this.SnapshotTime = snapshotTime;
             this.Offset = offset;
@@ -55,24 +55,24 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public string SnapshotTime { get; set; }
 
         /// <summary>
-        /// Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента
+        /// Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента
         /// </summary>
-        /// <value>Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента</value>
+        /// <value>Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента</value>
         /*
-        <example>211</example>
+        <example>10</example>
         */
         [DataMember(Name = "offset", EmitDefaultValue = false)]
-        public int Offset { get; set; }
+        public long Offset { get; set; }
 
         /// <summary>
-        /// Количество заказов в ответе
+        /// Количество элементов на одной странице (пагинация)
         /// </summary>
-        /// <value>Количество заказов в ответе</value>
+        /// <value>Количество элементов на одной странице (пагинация)</value>
         /*
-        <example>4030</example>
+        <example>1000</example>
         */
         [DataMember(Name = "limit", EmitDefaultValue = false)]
-        public int Limit { get; set; }
+        public long Limit { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -105,12 +105,6 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Limit (int) maximum
-            if (this.Limit > (int)10000)
-            {
-                yield return new ValidationResult("Invalid value for Limit, must be a value less than or equal to 10000.", new[] { "Limit" });
-            }
-
             yield break;
         }
     }

@@ -57,7 +57,7 @@ public class PostV3DbsOrdersStatusReceiveResponse200 {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

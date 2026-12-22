@@ -61,11 +61,11 @@ class ItemRatingRequest(BaseModel):
         alias="onlyShadowedNms",
     )
     order_by: OrderByItemRating = Field(alias="orderBy")
-    limit: Optional[Annotated[int, Field(le=1000, strict=True)]] = Field(
-        default=100, description="Количество товаров в ответе"
+    limit: Optional[StrictInt] = Field(
+        default=None, description="Количество элементов на одной странице (пагинация)"
     )
     offset: StrictInt = Field(
-        description="Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента"
+        description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента"
     )
     __properties: ClassVar[List[str]] = [
         "currentPeriod",
@@ -169,7 +169,7 @@ class ItemRatingRequest(BaseModel):
                     if obj.get("orderBy") is not None
                     else None
                 ),
-                "limit": obj.get("limit") if obj.get("limit") is not None else 100,
+                "limit": obj.get("limit"),
                 "offset": obj.get("offset"),
             }
         )

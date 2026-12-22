@@ -12140,10 +12140,10 @@ public class ItemsApi {
    * на один профиль продавца для всех методов **остатков на складах продавца** кроме метода
    * [удаления
    * остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
-   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек
-   * | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов --- В
-   * [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех
-   * методов **Маркетплейса**. Library doc:
+   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200
+   * мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов ---
+   * В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для
+   * всех методов **Маркетплейса**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
    *
    * @param warehouseId ID склада продавца (required)
@@ -12179,10 +12179,10 @@ public class ItemsApi {
    * на один профиль продавца для всех методов **остатков на складах продавца** кроме метода
    * [удаления
    * остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
-   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек
-   * | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов --- В
-   * [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех
-   * методов **Маркетплейса**. Library doc:
+   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200
+   * мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов ---
+   * В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для
+   * всех методов **Маркетплейса**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
    *
    * @param warehouseId ID склада продавца (required)
@@ -12221,10 +12221,10 @@ public class ItemsApi {
    * на один профиль продавца для всех методов **остатков на складах продавца** кроме метода
    * [удаления
    * остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
-   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек
-   * | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов --- В
-   * [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех
-   * методов **Маркетплейса**. Library doc:
+   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200
+   * мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов ---
+   * В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для
+   * всех методов **Маркетплейса**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-api-v3-stocks-warehouseid
    *
    * @param warehouseId ID склада продавца (required)
@@ -12803,10 +12803,10 @@ public class ItemsApi {
    * на один профиль продавца для всех методов **остатков на складах продавца** кроме метода
    * [удаления
    * остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
-   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек
-   * | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов --- В
-   * [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех
-   * методов **Маркетплейса**. Library doc:
+   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200
+   * мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов ---
+   * В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для
+   * всех методов **Маркетплейса**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
    *
    * @param warehouseId ID склада продавца (required)
@@ -12843,10 +12843,10 @@ public class ItemsApi {
    * на один профиль продавца для всех методов **остатков на складах продавца** кроме метода
    * [удаления
    * остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
-   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек
-   * | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов --- В
-   * [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех
-   * методов **Маркетплейса**. Library doc:
+   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200
+   * мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов ---
+   * В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для
+   * всех методов **Маркетплейса**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
    *
    * @param warehouseId ID склада продавца (required)
@@ -12887,10 +12887,10 @@ public class ItemsApi {
    * на один профиль продавца для всех методов **остатков на складах продавца** кроме метода
    * [удаления
    * остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
-   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 3 запроса | 20 сек
-   * | 2 запроса | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов --- В
-   * [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех
-   * методов **Маркетплейса**. Library doc:
+   * | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200
+   * мс | 20 запросов | Один запрос с кодами ответов &#x60;4XX&#x60; учитывается как 10 запросов ---
+   * В [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для
+   * всех методов **Маркетплейса**. Library doc:
    * https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/put-api-v3-stocks-warehouseid
    *
    * @param warehouseId ID склада продавца (required)

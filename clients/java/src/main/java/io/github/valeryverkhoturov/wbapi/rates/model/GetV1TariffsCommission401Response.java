@@ -148,7 +148,7 @@ public class GetV1TariffsCommission401Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

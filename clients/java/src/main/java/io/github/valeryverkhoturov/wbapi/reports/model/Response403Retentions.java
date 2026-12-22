@@ -128,7 +128,7 @@ public class Response403Retentions {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

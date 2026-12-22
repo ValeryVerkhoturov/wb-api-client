@@ -34,11 +34,11 @@ class GetV2DirectoryOkpdAllResponse200(BaseModel):
     data: Optional[List[GetV2DirectoryOkpdResponse200DataInner]] = Field(
         default=None, description="Данные"
     )
-    error: Optional[StrictBool] = Field(default=None, description="Флаг наличия ошибки")
+    error: Optional[StrictBool] = Field(default=None, description="Флаг ошибки")
     error_text: Optional[StrictStr] = Field(
-        default=None, description="Текст ошибки", alias="errorText"
+        default=None, description="Описание ошибки", alias="errorText"
     )
-    additional_errors: Optional[StrictStr] = Field(
+    additional_errors: Optional[Any] = Field(
         default=None, description="Дополнительные ошибки", alias="additionalErrors"
     )
     __properties: ClassVar[List[str]] = [

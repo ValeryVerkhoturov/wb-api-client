@@ -27,7 +27,6 @@ from pydantic import (
     field_validator,
 )
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from wb_api_client.analytics.models.period_inv import PeriodInv
 from wb_api_client.analytics.models.stock_type import StockType
 from wb_api_client.analytics.models.table_order_by import TableOrderBy
@@ -62,10 +61,12 @@ class TableItemRequest(BaseModel):
         description="Доступность товара:   - `deficient` — Дефицит   - `actual` — Актуальный   - `balanced` — Баланс   - `nonActual` — Неактуальный   - `nonLiquid` — Неликвид   - `invalidData` — Не рассчитано ",
         alias="availabilityFilters",
     )
-    limit: Optional[Annotated[int, Field(le=1000, strict=True)]] = Field(
-        default=100, description="Количество товаров в ответе"
+    limit: Optional[StrictInt] = Field(
+        default=None, description="Количество элементов на одной странице (пагинация)"
     )
-    offset: StrictInt = Field(description="После какого элемента выдавать данные")
+    offset: StrictInt = Field(
+        description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента"
+    )
     __properties: ClassVar[List[str]] = [
         "nmIDs",
         "subjectID",
@@ -172,7 +173,7 @@ class TableItemRequest(BaseModel):
                     else None
                 ),
                 "availabilityFilters": obj.get("availabilityFilters"),
-                "limit": obj.get("limit") if obj.get("limit") is not None else 100,
+                "limit": obj.get("limit"),
                 "offset": obj.get("offset"),
             }
         )

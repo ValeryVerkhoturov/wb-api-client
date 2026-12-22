@@ -36,7 +36,7 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         /// </summary>
         /// <param name="code">Код ошибки.</param>
         /// <param name="message">Описание ошибки.</param>
-        /// <param name="data">Дополнительные данные, обогащающие ошибку.</param>
+        /// <param name="data">Дополнительные ошибки.</param>
         public Error(string code = default(string), string message = default(string), Object data = default(Object))
         {
             this.Code = code;
@@ -55,13 +55,19 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         /// Описание ошибки
         /// </summary>
         /// <value>Описание ошибки</value>
+        /*
+        <example>Error description</example>
+        */
         [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }
 
         /// <summary>
-        /// Дополнительные данные, обогащающие ошибку
+        /// Дополнительные ошибки
         /// </summary>
-        /// <value>Дополнительные данные, обогащающие ошибку</value>
+        /// <value>Дополнительные ошибки</value>
+        /*
+        <example>Additional errors</example>
+        */
         [DataMember(Name = "data", EmitDefaultValue = true)]
         public Object Data { get; set; }
 

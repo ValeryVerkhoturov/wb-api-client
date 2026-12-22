@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from wb_api_client.analytics.models.table_dispatch_office_metrics import (
     TableDispatchOfficeMetrics,
@@ -33,18 +33,38 @@ class TableDispatchOfficeItemOfficesInner(BaseModel):
 
     office_id: Optional[StrictInt] = Field(
         default=None,
-        description="[ID склада](https://dev.wildberries.ru/release-notes?id=605) ",
+        description="[ID склада](https://dev.wildberries.ru/release-notes?id=628) ",
         alias="officeID",
     )
     office_name: Optional[StrictStr] = Field(
         default=None,
-        description="[Название склада](https://dev.wildberries.ru/release-notes?id=605) ",
+        description="[Название склада](https://dev.wildberries.ru/release-notes?id=628) ",
         alias="officeName",
+    )
+    cargo_type: Optional[StrictStr] = Field(
+        default=None,
+        description='Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `""` — другие товары, кроме СГТ ',
+        alias="cargoType",
     )
     metrics: Optional[TableDispatchOfficeMetrics] = Field(
         default=None, description="Метрики по складу"
     )
-    __properties: ClassVar[List[str]] = ["officeID", "officeName", "metrics"]
+    __properties: ClassVar[List[str]] = [
+        "officeID",
+        "officeName",
+        "cargoType",
+        "metrics",
+    ]
+
+    @field_validator("cargo_type")
+    def cargo_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(["XLRG", ""]):
+            raise ValueError("must be one of enum values ('XLRG', '')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,6 +121,7 @@ class TableDispatchOfficeItemOfficesInner(BaseModel):
             {
                 "officeID": obj.get("officeID"),
                 "officeName": obj.get("officeName"),
+                "cargoType": obj.get("cargoType"),
                 "metrics": (
                     TableDispatchOfficeMetrics.from_dict(obj["metrics"])
                     if obj.get("metrics") is not None

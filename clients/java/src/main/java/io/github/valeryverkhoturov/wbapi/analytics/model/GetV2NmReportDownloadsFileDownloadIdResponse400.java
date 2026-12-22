@@ -106,7 +106,7 @@ public class GetV2NmReportDownloadsFileDownloadIdResponse400 {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

@@ -53,8 +53,7 @@ public class ApiBatchErrorFinalPriceResponse {
   }
 
   /**
-   * Код ошибки: - &#x60;404&#x60; — &#x60;NotFound&#x60; - &#x60;400&#x60; —
-   * &#x60;StatusMismatch&#x60; - &#x60;422&#x60; — &#x60;PriceNotCalculated&#x60;
+   * Внутренний код ошибки
    *
    * @return code
    */

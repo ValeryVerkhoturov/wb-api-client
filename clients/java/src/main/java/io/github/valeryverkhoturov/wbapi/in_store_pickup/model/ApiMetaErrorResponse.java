@@ -53,7 +53,7 @@ public class ApiMetaErrorResponse {
   }
 
   /**
-   * Код ошибки
+   * Внутренний код ошибки
    *
    * @return code
    */
@@ -72,8 +72,7 @@ public class ApiMetaErrorResponse {
   }
 
   /**
-   * - &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;IncorrectRequestBody&#x60; —
-   * неправильный запрос - &#x60;IncorrectRequest&#x60; — передан некорректный параметр
+   * Детали ошибки
    *
    * @return detail
    */

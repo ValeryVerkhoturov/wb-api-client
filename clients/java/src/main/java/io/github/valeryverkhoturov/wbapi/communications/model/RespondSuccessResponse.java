@@ -47,7 +47,7 @@ public class RespondSuccessResponse {
   }
 
   /**
-   * Get data
+   * Данные ответа
    *
    * @return data
    */

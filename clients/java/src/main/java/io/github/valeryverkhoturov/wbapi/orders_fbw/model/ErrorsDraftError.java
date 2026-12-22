@@ -128,7 +128,7 @@ public class ErrorsDraftError {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

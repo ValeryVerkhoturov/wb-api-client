@@ -390,7 +390,7 @@ public class Supply {
   }
 
   /**
-   * Дата создания поставки (RFC3339)
+   * Дата и время создания
    *
    * @return createdAt
    */

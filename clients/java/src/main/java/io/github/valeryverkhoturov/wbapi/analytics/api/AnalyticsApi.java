@@ -2860,11 +2860,13 @@ public class AnalyticsApi {
   }
 
   /**
-   * Данные по складам Метод формирует набор данных об остатках по складам. Данные по складам
-   * продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи
-   * будут с &#x60;\&quot;regionName\&quot;:\&quot;Свой склад\&quot;&#x60; или
+   * Данные по складам Метод формирует набор данных об остатках по складам. Данные возвращаются без
+   * детализации по конкретным складам: - по складам продавца —
+   * &#x60;\&quot;regionName\&quot;:\&quot;Свой склад\&quot;&#x60; или
    * &#x60;\&quot;regionName\&quot;:\&quot;Свой склад СГТ\&quot;&#x60; и
-   * &#x60;\&quot;offices\&quot;:[]&#x60;. Данные отчёта обновляются 1 раз в 2 часа. [Лимит
+   * &#x60;\&quot;offices\&quot;:[]&#x60; - по ПФЦ — &#x60;\&quot;regionName\&quot;:\&quot;Склад
+   * ПФЦ\&quot;&#x60; и &#x60;\&quot;offices\&quot;:[]&#x60; Данные отчёта обновляются 1 раз в 2
+   * часа. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | ---
    * | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3
@@ -2896,11 +2898,13 @@ public class AnalyticsApi {
   }
 
   /**
-   * Данные по складам Метод формирует набор данных об остатках по складам. Данные по складам
-   * продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи
-   * будут с &#x60;\&quot;regionName\&quot;:\&quot;Свой склад\&quot;&#x60; или
+   * Данные по складам Метод формирует набор данных об остатках по складам. Данные возвращаются без
+   * детализации по конкретным складам: - по складам продавца —
+   * &#x60;\&quot;regionName\&quot;:\&quot;Свой склад\&quot;&#x60; или
    * &#x60;\&quot;regionName\&quot;:\&quot;Свой склад СГТ\&quot;&#x60; и
-   * &#x60;\&quot;offices\&quot;:[]&#x60;. Данные отчёта обновляются 1 раз в 2 часа. [Лимит
+   * &#x60;\&quot;offices\&quot;:[]&#x60; - по ПФЦ — &#x60;\&quot;regionName\&quot;:\&quot;Склад
+   * ПФЦ\&quot;&#x60; и &#x60;\&quot;offices\&quot;:[]&#x60; Данные отчёта обновляются 1 раз в 2
+   * часа. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | ---
    * | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3
@@ -2934,10 +2938,12 @@ public class AnalyticsApi {
 
   /**
    * Данные по складам (asynchronously) Метод формирует набор данных об остатках по складам. Данные
-   * по складам продавца приходят в агрегированном виде — без детализации по конкретным складам —
-   * эти записи будут с &#x60;\&quot;regionName\&quot;:\&quot;Свой склад\&quot;&#x60; или
+   * возвращаются без детализации по конкретным складам: - по складам продавца —
+   * &#x60;\&quot;regionName\&quot;:\&quot;Свой склад\&quot;&#x60; или
    * &#x60;\&quot;regionName\&quot;:\&quot;Свой склад СГТ\&quot;&#x60; и
-   * &#x60;\&quot;offices\&quot;:[]&#x60;. Данные отчёта обновляются 1 раз в 2 часа. [Лимит
+   * &#x60;\&quot;offices\&quot;:[]&#x60; - по ПФЦ — &#x60;\&quot;regionName\&quot;:\&quot;Склад
+   * ПФЦ\&quot;&#x60; и &#x60;\&quot;offices\&quot;:[]&#x60; Данные отчёта обновляются 1 раз в 2
+   * часа. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | ---
    * | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3
@@ -3465,12 +3471,13 @@ public class AnalyticsApi {
    * размера, если у него единственный размер с &#x60;\&quot;techSize\&quot;:\&quot;0\&quot;&#x60;.
    * В ответах метода получения данных по
    * [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts)
-   * у таких товаров &#x60;\&quot;hasSizes\&quot;:false&#x60;. Данные по складам продавца приходят в
-   * агрегированном виде — без детализации по конкретным складам — эти записи будут с
-   * &#x60;\&quot;regionName\&quot;:\&quot;Свой склад\&quot;&#x60; или
-   * &#x60;\&quot;regionName\&quot;:\&quot;Свой склад СГТ\&quot;&#x60; и
-   * &#x60;\&quot;officeName\&quot;:\&quot;\&quot;&#x60;. Данные отчёта обновляются 1 раз в 2 часа.
-   * [Лимит
+   * у таких товаров &#x60;\&quot;hasSizes\&quot;:false&#x60;. Данные возвращаются без детализации
+   * по конкретным складам: - по складам продавца — &#x60;\&quot;regionName\&quot;:\&quot;Свой
+   * склад\&quot;&#x60; или &#x60;\&quot;regionName\&quot;:\&quot;Свой склад СГТ\&quot;&#x60; и
+   * &#x60;\&quot;officeName\&quot;:\&quot;\&quot;&#x60; - по ПФЦ —
+   * &#x60;\&quot;regionName\&quot;:\&quot;Склад ПФЦ\&quot;&#x60; и
+   * &#x60;\&quot;officeName\&quot;:\&quot;Склад ПФЦ\&quot;&#x60; Данные отчёта обновляются 1 раз в
+   * 2 часа. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | ---
    * | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3
@@ -3513,12 +3520,13 @@ public class AnalyticsApi {
    * размера, если у него единственный размер с &#x60;\&quot;techSize\&quot;:\&quot;0\&quot;&#x60;.
    * В ответах метода получения данных по
    * [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts)
-   * у таких товаров &#x60;\&quot;hasSizes\&quot;:false&#x60;. Данные по складам продавца приходят в
-   * агрегированном виде — без детализации по конкретным складам — эти записи будут с
-   * &#x60;\&quot;regionName\&quot;:\&quot;Свой склад\&quot;&#x60; или
-   * &#x60;\&quot;regionName\&quot;:\&quot;Свой склад СГТ\&quot;&#x60; и
-   * &#x60;\&quot;officeName\&quot;:\&quot;\&quot;&#x60;. Данные отчёта обновляются 1 раз в 2 часа.
-   * [Лимит
+   * у таких товаров &#x60;\&quot;hasSizes\&quot;:false&#x60;. Данные возвращаются без детализации
+   * по конкретным складам: - по складам продавца — &#x60;\&quot;regionName\&quot;:\&quot;Свой
+   * склад\&quot;&#x60; или &#x60;\&quot;regionName\&quot;:\&quot;Свой склад СГТ\&quot;&#x60; и
+   * &#x60;\&quot;officeName\&quot;:\&quot;\&quot;&#x60; - по ПФЦ —
+   * &#x60;\&quot;regionName\&quot;:\&quot;Склад ПФЦ\&quot;&#x60; и
+   * &#x60;\&quot;officeName\&quot;:\&quot;Склад ПФЦ\&quot;&#x60; Данные отчёта обновляются 1 раз в
+   * 2 часа. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | ---
    * | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3
@@ -3564,12 +3572,13 @@ public class AnalyticsApi {
    * не имеет размера, если у него единственный размер с
    * &#x60;\&quot;techSize\&quot;:\&quot;0\&quot;&#x60;. В ответах метода получения данных по
    * [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts)
-   * у таких товаров &#x60;\&quot;hasSizes\&quot;:false&#x60;. Данные по складам продавца приходят в
-   * агрегированном виде — без детализации по конкретным складам — эти записи будут с
-   * &#x60;\&quot;regionName\&quot;:\&quot;Свой склад\&quot;&#x60; или
-   * &#x60;\&quot;regionName\&quot;:\&quot;Свой склад СГТ\&quot;&#x60; и
-   * &#x60;\&quot;officeName\&quot;:\&quot;\&quot;&#x60;. Данные отчёта обновляются 1 раз в 2 часа.
-   * [Лимит
+   * у таких товаров &#x60;\&quot;hasSizes\&quot;:false&#x60;. Данные возвращаются без детализации
+   * по конкретным складам: - по складам продавца — &#x60;\&quot;regionName\&quot;:\&quot;Свой
+   * склад\&quot;&#x60; или &#x60;\&quot;regionName\&quot;:\&quot;Свой склад СГТ\&quot;&#x60; и
+   * &#x60;\&quot;officeName\&quot;:\&quot;\&quot;&#x60; - по ПФЦ —
+   * &#x60;\&quot;regionName\&quot;:\&quot;Склад ПФЦ\&quot;&#x60; и
+   * &#x60;\&quot;officeName\&quot;:\&quot;Склад ПФЦ\&quot;&#x60; Данные отчёта обновляются 1 раз в
+   * 2 часа. [Лимит
    * запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov)
    * на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | ---
    * | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3

@@ -35,7 +35,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// Initializes a new instance of the <see cref="GetV1Claims400Response" /> class.
         /// </summary>
         /// <param name="title">ID ошибки.</param>
-        /// <param name="detail">Описание ошибки.</param>
+        /// <param name="detail">Детали ошибки.</param>
         /// <param name="requestId">ID запроса.</param>
         public GetV1Claims400Response(string title = default(string), string detail = default(string), string requestId = default(string))
         {
@@ -55,11 +55,11 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         public string Title { get; set; }
 
         /// <summary>
-        /// Описание ошибки
+        /// Детали ошибки
         /// </summary>
-        /// <value>Описание ошибки</value>
+        /// <value>Детали ошибки</value>
         /*
-        <example>Failed to deserialize query string: missing field &#x60;is_archive&#x60;</example>
+        <example>scope is not allowed for this resource</example>
         */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
@@ -69,7 +69,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// </summary>
         /// <value>ID запроса</value>
         /*
-        <example>e0aedc10-9789-49c1-9a83-d8422b4703dc</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }

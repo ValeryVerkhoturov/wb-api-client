@@ -55,7 +55,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// <param name="sizes">Размеры товара.</param>
         /// <param name="tags">Ярлыки.</param>
         /// <param name="createdAt">Дата и время создания.</param>
-        /// <param name="updatedAt">Дата и время изменения.</param>
+        /// <param name="updatedAt">Дата и время обновления.</param>
         public PostV2GetCardsListResponse200CardsInner(long nmID = default(long), long imtID = default(long), Guid nmUUID = default(Guid), long subjectID = default(long), string subjectName = default(string), string vendorCode = default(string), string brand = default(string), string title = default(string), string gtin = default(string), string description = default(string), bool needKiz = default(bool), bool kizMarked = false, List<PostV2GetCardsListResponse200CardsInnerPhotosInner> photos = default(List<PostV2GetCardsListResponse200CardsInnerPhotosInner>), string video = default(string), PostV2GetCardsListResponse200CardsInnerWholesale wholesale = default(PostV2GetCardsListResponse200CardsInnerWholesale), PostV2GetCardsListResponse200CardsInnerDimensions dimensions = default(PostV2GetCardsListResponse200CardsInnerDimensions), PostV2GetCardsListResponse200CardsInnerDocuments documents = default(PostV2GetCardsListResponse200CardsInnerDocuments), List<PostV2GetCardsListResponse200CardsInnerCharacteristicsInner> characteristics = default(List<PostV2GetCardsListResponse200CardsInnerCharacteristicsInner>), List<PostV2GetCardsListResponse200CardsInnerSizesInner> sizes = default(List<PostV2GetCardsListResponse200CardsInnerSizesInner>), List<PostV2GetCardsListResponse200CardsInnerTagsInner> tags = default(List<PostV2GetCardsListResponse200CardsInnerTagsInner>), string createdAt = default(string), string updatedAt = default(string))
         {
             this.NmID = nmID;
@@ -223,13 +223,19 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Дата и время создания
         /// </summary>
         /// <value>Дата и время создания</value>
+        /*
+        <example>2026-05-28T18:10:43.375306+03:00</example>
+        */
         [DataMember(Name = "createdAt", EmitDefaultValue = false)]
         public string CreatedAt { get; set; }
 
         /// <summary>
-        /// Дата и время изменения
+        /// Дата и время обновления
         /// </summary>
-        /// <value>Дата и время изменения</value>
+        /// <value>Дата и время обновления</value>
+        /*
+        <example>2026-05-28T18:10:43.375306+03:00</example>
+        */
         [DataMember(Name = "updatedAt", EmitDefaultValue = false)]
         public string UpdatedAt { get; set; }
 

@@ -103,7 +103,7 @@ public class Http4XXResponse {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

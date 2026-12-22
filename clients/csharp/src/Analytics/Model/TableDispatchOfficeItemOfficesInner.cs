@@ -32,34 +32,63 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
     public partial class TableDispatchOfficeItemOfficesInner : IValidatableObject
     {
         /// <summary>
+        /// Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ 
+        /// </summary>
+        /// <value>Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ </value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum CargoTypeEnum
+        {
+            /// <summary>
+            /// Enum XLRG for value: XLRG
+            /// </summary>
+            [EnumMember(Value = "XLRG")]
+            XLRG = 1,
+
+            /// <summary>
+            /// Enum Empty for value: 
+            /// </summary>
+            [EnumMember(Value = "")]
+            Empty = 2
+        }
+
+
+        /// <summary>
+        /// Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ 
+        /// </summary>
+        /// <value>Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ </value>
+        [DataMember(Name = "cargoType", EmitDefaultValue = false)]
+        public CargoTypeEnum? CargoType { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="TableDispatchOfficeItemOfficesInner" /> class.
         /// </summary>
-        /// <param name="officeID">[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
-        /// <param name="officeName">[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
+        /// <param name="officeID">[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) .</param>
+        /// <param name="officeName">[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) .</param>
+        /// <param name="cargoType">Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ .</param>
         /// <param name="metrics">Метрики по складу.</param>
-        public TableDispatchOfficeItemOfficesInner(long officeID = default(long), string officeName = default(string), TableDispatchOfficeMetrics metrics = default(TableDispatchOfficeMetrics))
+        public TableDispatchOfficeItemOfficesInner(long officeID = default(long), string officeName = default(string), CargoTypeEnum? cargoType = default(CargoTypeEnum?), TableDispatchOfficeMetrics metrics = default(TableDispatchOfficeMetrics))
         {
             this.OfficeID = officeID;
             this.OfficeName = officeName;
+            this.CargoType = cargoType;
             this.Metrics = metrics;
         }
 
         /// <summary>
-        /// [ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) 
+        /// [ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) 
         /// </summary>
-        /// <value>[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) </value>
+        /// <value>[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) </value>
         /*
-        <example>-999999</example>
+        <example>-1000075</example>
         */
         [DataMember(Name = "officeID", EmitDefaultValue = false)]
         public long OfficeID { get; set; }
 
         /// <summary>
-        /// [Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) 
+        /// [Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) 
         /// </summary>
-        /// <value>[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) </value>
+        /// <value>[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) </value>
         /*
-        <example>Склад WB РФ</example>
+        <example>Склад WB</example>
         */
         [DataMember(Name = "officeName", EmitDefaultValue = false)]
         public string OfficeName { get; set; }
@@ -81,6 +110,7 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
             sb.Append("class TableDispatchOfficeItemOfficesInner {\n");
             sb.Append("  OfficeID: ").Append(OfficeID).Append("\n");
             sb.Append("  OfficeName: ").Append(OfficeName).Append("\n");
+            sb.Append("  CargoType: ").Append(CargoType).Append("\n");
             sb.Append("  Metrics: ").Append(Metrics).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

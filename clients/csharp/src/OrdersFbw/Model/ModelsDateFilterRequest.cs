@@ -92,6 +92,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// Дата начала периода
         /// </summary>
         /// <value>Дата начала периода</value>
+        /*
+        <example>2024-10-01</example>
+        */
         [DataMember(Name = "from", EmitDefaultValue = false)]
         public string From { get; set; }
 
@@ -99,6 +102,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// Дата окончания периода
         /// </summary>
         /// <value>Дата окончания периода</value>
+        /*
+        <example>2024-10-31</example>
+        */
         [DataMember(Name = "till", EmitDefaultValue = false)]
         public string Till { get; set; }
 

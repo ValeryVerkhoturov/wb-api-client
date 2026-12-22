@@ -180,7 +180,7 @@ export interface ErrorResponse {
    */
   requestId?: string;
   /**
-   * Название внутреннего сервиса
+   * ID внутреннего сервиса WB
    * @type {string}
    * @memberof ErrorResponse
    */
@@ -217,88 +217,33 @@ export interface GetPing401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
-   * @type {string}
-   * @memberof GetPing401Response
-   */
-  requestId?: string;
-  /**
-   * ID внутреннего сервиса WB
-   * @type {string}
-   * @memberof GetPing401Response
-   */
-  origin?: string;
-  /**
-   * HTTP статус-код
-   * @type {number}
-   * @memberof GetPing401Response
-   */
-  status?: number;
-  /**
-   * Расшифровка HTTP статус-кода
-   * @type {string}
-   * @memberof GetPing401Response
-   */
-  statusText?: string;
-  /**
-   * Дата и время запроса
-   * @type {string}
-   * @memberof GetPing401Response
-   */
-  timestamp?: string;
-}
-/**
- *
- * @export
- * @interface GetPing403Response
- */
-export interface GetPing403Response {
-  /**
-   * Заголовок ошибки
-   * @type {string}
-   * @memberof GetPing403Response
-   */
-  title?: string;
-  /**
-   * Детали ошибки
-   * @type {string}
-   * @memberof GetPing403Response
-   */
-  detail?: string;
-  /**
-   * Внутренний код ошибки
-   * @type {string}
-   * @memberof GetPing403Response
-   */
-  code?: string;
-  /**
    * ID запроса
    * @type {string}
-   * @memberof GetPing403Response
+   * @memberof GetPing401Response
    */
   requestId?: string;
   /**
    * ID внутреннего сервиса WB
    * @type {string}
-   * @memberof GetPing403Response
+   * @memberof GetPing401Response
    */
   origin?: string;
   /**
    * HTTP статус-код
    * @type {number}
-   * @memberof GetPing403Response
+   * @memberof GetPing401Response
    */
   status?: number;
   /**
    * Расшифровка HTTP статус-кода
    * @type {string}
-   * @memberof GetPing403Response
+   * @memberof GetPing401Response
    */
   statusText?: string;
   /**
    * Дата и время запроса
    * @type {string}
-   * @memberof GetPing403Response
+   * @memberof GetPing401Response
    */
   timestamp?: string;
 }
@@ -685,7 +630,7 @@ export interface PlanBuilderErrors {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof PlanBuilderErrors
    */

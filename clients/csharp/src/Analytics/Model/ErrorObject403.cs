@@ -36,7 +36,7 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// </summary>
         /// <param name="title">Заголовок ошибки.</param>
         /// <param name="detail">Детали ошибки.</param>
-        /// <param name="requestId">Уникальный ID запроса.</param>
+        /// <param name="requestId">ID запроса.</param>
         /// <param name="origin">ID внутреннего сервиса WB.</param>
         public ErrorObject403(string title = default(string), string detail = default(string), string requestId = default(string), string origin = default(string))
         {
@@ -51,7 +51,7 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// </summary>
         /// <value>Заголовок ошибки</value>
         /*
-        <example>Authorization error</example>
+        <example>Forbidden</example>
         */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
@@ -61,17 +61,17 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// </summary>
         /// <value>Детали ошибки</value>
         /*
-        <example>Authorization error</example>
+        <example>scope is not allowed for this resource</example>
         */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 
         /// <summary>
-        /// Уникальный ID запроса
+        /// ID запроса
         /// </summary>
-        /// <value>Уникальный ID запроса</value>
+        /// <value>ID запроса</value>
         /*
-        <example>fb25c9e9-cae8-52db-b68e-736c1466a3f5</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
@@ -81,7 +81,7 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
         /*
-        <example>analytic-open-api</example>
+        <example>ag-marketplace</example>
         */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }

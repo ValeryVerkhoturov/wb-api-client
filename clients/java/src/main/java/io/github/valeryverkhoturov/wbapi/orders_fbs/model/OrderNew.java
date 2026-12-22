@@ -692,7 +692,7 @@ public class OrderNew {
   }
 
   /**
-   * Дата создания сборочного задания (RFC3339)
+   * Дата и время создания
    *
    * @return createdAt
    */

@@ -36,7 +36,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         /// </summary>
         /// <param name="detail">Детали ошибки.</param>
         /// <param name="origin">ID внутреннего сервиса WB.</param>
-        /// <param name="requestId">Уникальный ID запроса.</param>
+        /// <param name="requestId">ID запроса.</param>
         /// <param name="status">HTTP статус-код.</param>
         /// <param name="title">Заголовок ошибки.</param>
         public StandardizedBatchError(string detail = default(string), string origin = default(string), string requestId = default(string), long status = default(long), string title = default(string))
@@ -53,7 +53,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         /// </summary>
         /// <value>Детали ошибки</value>
         /*
-        <example>some nms are not belong to advert</example>
+        <example>scope is not allowed for this resource</example>
         */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
@@ -63,17 +63,17 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
         /*
-        <example>camp-api-public-cache</example>
+        <example>ag-marketplace</example>
         */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }
 
         /// <summary>
-        /// Уникальный ID запроса
+        /// ID запроса
         /// </summary>
-        /// <value>Уникальный ID запроса</value>
+        /// <value>ID запроса</value>
         /*
-        <example>123e4567-e89b-12d3-a456-426614174000</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
         [DataMember(Name = "request_id", EmitDefaultValue = false)]
         public string RequestId { get; set; }
@@ -83,7 +83,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         /// </summary>
         /// <value>HTTP статус-код</value>
         /*
-        <example>400</example>
+        <example>403</example>
         */
         [DataMember(Name = "status", EmitDefaultValue = false)]
         public long Status { get; set; }
@@ -93,7 +93,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         /// </summary>
         /// <value>Заголовок ошибки</value>
         /*
-        <example>Invalid Params</example>
+        <example>Forbidden</example>
         */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }

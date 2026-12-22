@@ -97,9 +97,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <param name="skipDeletedNm">Скрыть удалённые товары (required).</param>
         /// <param name="availabilityFilters">Доступность товара:   - &#x60;deficient&#x60; — Дефицит   - &#x60;actual&#x60; — Актуальный   - &#x60;balanced&#x60; — Баланс   - &#x60;nonActual&#x60; — Неактуальный   - &#x60;nonLiquid&#x60; — Неликвид   - &#x60;invalidData&#x60; — Не рассчитано  (required).</param>
         /// <param name="orderBy">orderBy (required).</param>
-        /// <param name="limit">Количество групп в ответе (default to 100).</param>
-        /// <param name="offset">После какого элемента выдавать данные (required).</param>
-        public TableGroupRequestSt(List<long> nmIDs = default(List<long>), List<int> subjectIDs = default(List<int>), List<string> brandNames = default(List<string>), List<long> tagIDs = default(List<long>), PeriodInv currentPeriod = default(PeriodInv), StockType stockType = default(StockType), bool skipDeletedNm = default(bool), List<AvailabilityFiltersEnum> availabilityFilters = default(List<AvailabilityFiltersEnum>), TableOrderBy orderBy = default(TableOrderBy), long limit = 100, long offset = default(long))
+        /// <param name="limit">Количество элементов на одной странице (пагинация).</param>
+        /// <param name="offset">Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента (required).</param>
+        public TableGroupRequestSt(List<long> nmIDs = default(List<long>), List<int> subjectIDs = default(List<int>), List<string> brandNames = default(List<string>), List<long> tagIDs = default(List<long>), PeriodInv currentPeriod = default(PeriodInv), StockType stockType = default(StockType), bool skipDeletedNm = default(bool), List<AvailabilityFiltersEnum> availabilityFilters = default(List<AvailabilityFiltersEnum>), TableOrderBy orderBy = default(TableOrderBy), long limit = default(long), long offset = default(long))
         {
             // to ensure "currentPeriod" is required (not null)
             if (currentPeriod == null)
@@ -202,21 +202,21 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public TableOrderBy OrderBy { get; set; }
 
         /// <summary>
-        /// Количество групп в ответе
+        /// Количество элементов на одной странице (пагинация)
         /// </summary>
-        /// <value>Количество групп в ответе</value>
+        /// <value>Количество элементов на одной странице (пагинация)</value>
         /*
-        <example>150</example>
+        <example>1000</example>
         */
         [DataMember(Name = "limit", EmitDefaultValue = false)]
         public long Limit { get; set; }
 
         /// <summary>
-        /// После какого элемента выдавать данные
+        /// Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента
         /// </summary>
-        /// <value>После какого элемента выдавать данные</value>
+        /// <value>Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента</value>
         /*
-        <example>100</example>
+        <example>10</example>
         */
         [DataMember(Name = "offset", IsRequired = true, EmitDefaultValue = true)]
         public long Offset { get; set; }
@@ -260,12 +260,6 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Limit (long) maximum
-            if (this.Limit > (long)1000)
-            {
-                yield return new ValidationResult("Invalid value for Limit, must be a value less than or equal to 1000.", new[] { "Limit" });
-            }
-
             yield break;
         }
     }

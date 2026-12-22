@@ -52,7 +52,7 @@ class Supply(BaseModel):
         description="Флаг закрытия поставки:   - `true` — закрыта   - `false` — открыта ",
     )
     created_at: Optional[StrictStr] = Field(
-        default=None, description="Дата создания поставки (RFC3339)", alias="createdAt"
+        default=None, description="Дата и время создания", alias="createdAt"
     )
     closed_at: Optional[StrictStr] = Field(
         default=None, description="Дата закрытия поставки (RFC3339)", alias="closedAt"

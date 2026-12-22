@@ -110,9 +110,6 @@ public class JSON {
         new io.github.valeryverkhoturov.wbapi.general.model.GetPing401Response
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.general.model.GetPing403Response
-            .CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.general.model.GetPingResponse200
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(

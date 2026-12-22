@@ -26,81 +26,53 @@ using OpenAPIDateConverter = ValeryVerkhoturov.WbApiClient.Finances.Client.OpenA
 namespace ValeryVerkhoturov.WbApiClient.Finances.Model
 {
     /// <summary>
-    /// PostV1SalesReportsDetailedReportId404Response
+    /// GetV1DocumentsDownload400Response
     /// </summary>
-    [DataContract(Name = "postV1SalesReportsDetailedReportId_404_response")]
-    public partial class PostV1SalesReportsDetailedReportId404Response : IValidatableObject
+    [DataContract(Name = "getV1DocumentsDownload_400_response")]
+    public partial class GetV1DocumentsDownload400Response : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="PostV1SalesReportsDetailedReportId404Response" /> class.
+        /// Initializes a new instance of the <see cref="GetV1DocumentsDownload400Response" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected PostV1SalesReportsDetailedReportId404Response() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostV1SalesReportsDetailedReportId404Response" /> class.
-        /// </summary>
-        /// <param name="status">HTTP статус-код (required).</param>
-        /// <param name="title">Заголовок ошибки (required).</param>
-        /// <param name="detail">Детали ошибки (required).</param>
-        /// <param name="requestId">ID запроса (required).</param>
-        /// <param name="origin">ID внутреннего сервиса WB (required).</param>
-        public PostV1SalesReportsDetailedReportId404Response(long status = default(long), string title = default(string), string detail = default(string), string requestId = default(string), string origin = default(string))
+        /// <param name="title">Заголовок ошибки.</param>
+        /// <param name="status">HTTP статус-код.</param>
+        /// <param name="detail">Детали ошибки.</param>
+        /// <param name="requestId">ID запроса.</param>
+        /// <param name="origin">ID внутреннего сервиса WB.</param>
+        public GetV1DocumentsDownload400Response(string title = default(string), decimal status = default(decimal), string detail = default(string), string requestId = default(string), string origin = default(string))
         {
-            this.Status = status;
-            // to ensure "title" is required (not null)
-            if (title == null)
-            {
-                throw new ArgumentNullException("title is a required property for PostV1SalesReportsDetailedReportId404Response and cannot be null");
-            }
             this.Title = title;
-            // to ensure "detail" is required (not null)
-            if (detail == null)
-            {
-                throw new ArgumentNullException("detail is a required property for PostV1SalesReportsDetailedReportId404Response and cannot be null");
-            }
+            this.Status = status;
             this.Detail = detail;
-            // to ensure "requestId" is required (not null)
-            if (requestId == null)
-            {
-                throw new ArgumentNullException("requestId is a required property for PostV1SalesReportsDetailedReportId404Response and cannot be null");
-            }
             this.RequestId = requestId;
-            // to ensure "origin" is required (not null)
-            if (origin == null)
-            {
-                throw new ArgumentNullException("origin is a required property for PostV1SalesReportsDetailedReportId404Response and cannot be null");
-            }
             this.Origin = origin;
         }
-
-        /// <summary>
-        /// HTTP статус-код
-        /// </summary>
-        /// <value>HTTP статус-код</value>
-        /*
-        <example>404</example>
-        */
-        [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
-        public long Status { get; set; }
 
         /// <summary>
         /// Заголовок ошибки
         /// </summary>
         /// <value>Заголовок ошибки</value>
         /*
-        <example>GetDetailsByReportID error</example>
+        <example>Forbidden</example>
         */
-        [DataMember(Name = "title", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
+
+        /// <summary>
+        /// HTTP статус-код
+        /// </summary>
+        /// <value>HTTP статус-код</value>
+        [DataMember(Name = "status", EmitDefaultValue = false)]
+        public decimal Status { get; set; }
 
         /// <summary>
         /// Детали ошибки
         /// </summary>
         /// <value>Детали ошибки</value>
         /*
-        <example>GetDetailsByReportID error: generate meta key: get report data: report id not found</example>
+        <example>scope is not allowed for this resource</example>
         */
-        [DataMember(Name = "detail", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 
         /// <summary>
@@ -108,9 +80,9 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// </summary>
         /// <value>ID запроса</value>
         /*
-        <example>4565feab-860b-493c-ad8d-6eda4d1902db</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
-        [DataMember(Name = "requestId", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
 
         /// <summary>
@@ -118,9 +90,9 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
         /*
-        <example>open-api-finreports</example>
+        <example>ag-marketplace</example>
         */
-        [DataMember(Name = "origin", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }
 
         /// <summary>
@@ -130,9 +102,9 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class PostV1SalesReportsDetailedReportId404Response {\n");
-            sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("class GetV1DocumentsDownload400Response {\n");
             sb.Append("  Title: ").Append(Title).Append("\n");
+            sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  Detail: ").Append(Detail).Append("\n");
             sb.Append("  RequestId: ").Append(RequestId).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");

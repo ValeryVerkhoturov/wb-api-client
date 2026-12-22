@@ -148,7 +148,7 @@ public class GetV1NewFeedbacksQuestions401Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

@@ -29,7 +29,7 @@ class PatchV1Claim400Response(BaseModel):
     """  # noqa: E501
 
     title: Optional[StrictStr] = Field(default=None, description="ID ошибки")
-    detail: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     request_id: Optional[StrictStr] = Field(
         default=None, description="ID запроса", alias="requestId"
     )

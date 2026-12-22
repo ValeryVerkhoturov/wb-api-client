@@ -44,7 +44,7 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// Данные ответа
         /// </summary>
         /// <value>Данные ответа</value>
-        [DataMember(Name = "data", EmitDefaultValue = false)]
+        [DataMember(Name = "data", EmitDefaultValue = true)]
         public Object Data { get; set; }
 
         /// <summary>

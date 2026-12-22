@@ -37,7 +37,7 @@ public class ApiError {
 
   @SerializedName(SERIALIZED_NAME_DETAIL)
   @jakarta.annotation.Nullable
-  private Object detail;
+  private String detail;
 
   public static final String SERIALIZED_NAME_ORIGIN = "origin";
 
@@ -59,7 +59,7 @@ public class ApiError {
 
   public ApiError() {}
 
-  public ApiError detail(@jakarta.annotation.Nullable Object detail) {
+  public ApiError detail(@jakarta.annotation.Nullable String detail) {
     this.detail = detail;
     return this;
   }
@@ -70,11 +70,11 @@ public class ApiError {
    * @return detail
    */
   @jakarta.annotation.Nullable
-  public Object getDetail() {
+  public String getDetail() {
     return detail;
   }
 
-  public void setDetail(@jakarta.annotation.Nullable Object detail) {
+  public void setDetail(@jakarta.annotation.Nullable String detail) {
     this.detail = detail;
   }
 
@@ -103,7 +103,7 @@ public class ApiError {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */
@@ -220,6 +220,13 @@ public class ApiError {
       }
     }
     JsonObject jsonObj = jsonElement.getAsJsonObject();
+    if ((jsonObj.get("detail") != null && !jsonObj.get("detail").isJsonNull())
+        && !jsonObj.get("detail").isJsonPrimitive()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `detail` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("detail").toString()));
+    }
     if ((jsonObj.get("origin") != null && !jsonObj.get("origin").isJsonNull())
         && !jsonObj.get("origin").isJsonPrimitive()) {
       throw new IllegalArgumentException(

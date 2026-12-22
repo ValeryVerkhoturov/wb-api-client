@@ -34,7 +34,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersDbw.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ApiBatchErrorResponse" /> class.
         /// </summary>
-        /// <param name="code">Код ошибки:   - &#x60;404&#x60;   - &#x60;409&#x60; .</param>
+        /// <param name="code">Внутренний код ошибки.</param>
         /// <param name="detail">- &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция невозможна для этого [статуса](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) сборочного задания .</param>
         public ApiBatchErrorResponse(long code = default(long), string detail = default(string))
         {
@@ -43,9 +43,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersDbw.Model
         }
 
         /// <summary>
-        /// Код ошибки:   - &#x60;404&#x60;   - &#x60;409&#x60; 
+        /// Внутренний код ошибки
         /// </summary>
-        /// <value>Код ошибки:   - &#x60;404&#x60;   - &#x60;409&#x60; </value>
+        /// <value>Внутренний код ошибки</value>
         /*
         <example>404</example>
         */

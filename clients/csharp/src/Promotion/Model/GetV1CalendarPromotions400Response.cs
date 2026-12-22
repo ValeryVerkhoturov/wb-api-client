@@ -34,18 +34,18 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GetV1CalendarPromotions400Response" /> class.
         /// </summary>
-        /// <param name="errorText">Текст ошибки.</param>
+        /// <param name="errorText">Описание ошибки.</param>
         public GetV1CalendarPromotions400Response(string errorText = default(string))
         {
             this.ErrorText = errorText;
         }
 
         /// <summary>
-        /// Текст ошибки
+        /// Описание ошибки
         /// </summary>
-        /// <value>Текст ошибки</value>
+        /// <value>Описание ошибки</value>
         /*
-        <example>Failed to parse data</example>
+        <example>Error text</example>
         */
         [DataMember(Name = "errorText", EmitDefaultValue = false)]
         public string ErrorText { get; set; }

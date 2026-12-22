@@ -47,9 +47,7 @@ class ApiOrder(BaseModel):
         default=None, description="ID размера товара в системе WB", alias="chrtId"
     )
     created_at: Optional[StrictStr] = Field(
-        default=None,
-        description="Дата и время создания сборочного задания",
-        alias="createdAt",
+        default=None, description="Дата и время создания", alias="createdAt"
     )
     price: Optional[StrictInt] = Field(
         default=None,

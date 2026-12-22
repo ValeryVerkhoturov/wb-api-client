@@ -310,7 +310,7 @@ export interface GetV1AnalyticsBannedProducsBlockedResponse400 {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV1AnalyticsBannedProducsBlockedResponse400
    */
@@ -780,7 +780,7 @@ export interface GetV1SupplierOrders401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV1SupplierOrders401Response
    */
@@ -828,61 +828,6 @@ export interface GetV1SupplierOrders402Response {
    * @memberof GetV1SupplierOrders402Response
    */
   detail?: string;
-}
-/**
- *
- * @export
- * @interface GetV1SupplierOrders403Response
- */
-export interface GetV1SupplierOrders403Response {
-  /**
-   * Заголовок ошибки
-   * @type {string}
-   * @memberof GetV1SupplierOrders403Response
-   */
-  title?: string;
-  /**
-   * Детали ошибки
-   * @type {string}
-   * @memberof GetV1SupplierOrders403Response
-   */
-  detail?: string;
-  /**
-   * Внутренний код ошибки
-   * @type {string}
-   * @memberof GetV1SupplierOrders403Response
-   */
-  code?: string;
-  /**
-   * ID запроса
-   * @type {string}
-   * @memberof GetV1SupplierOrders403Response
-   */
-  requestId?: string;
-  /**
-   * ID внутреннего сервиса WB
-   * @type {string}
-   * @memberof GetV1SupplierOrders403Response
-   */
-  origin?: string;
-  /**
-   * HTTP статус-код
-   * @type {number}
-   * @memberof GetV1SupplierOrders403Response
-   */
-  status?: number;
-  /**
-   * Расшифровка HTTP статус-кода
-   * @type {string}
-   * @memberof GetV1SupplierOrders403Response
-   */
-  statusText?: string;
-  /**
-   * Дата и время запроса
-   * @type {string}
-   * @memberof GetV1SupplierOrders403Response
-   */
-  timestamp?: string;
 }
 /**
  *
@@ -977,7 +922,7 @@ export interface Http4XXResponse {
    */
   origin?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof Http4XXResponse
    */
@@ -1595,7 +1540,7 @@ export interface Response400Retentions {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof Response400Retentions
    */
@@ -1632,7 +1577,7 @@ export interface Response403Retentions {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof Response403Retentions
    */

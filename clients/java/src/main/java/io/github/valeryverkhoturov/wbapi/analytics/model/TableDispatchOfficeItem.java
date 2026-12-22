@@ -42,6 +42,12 @@ public class TableDispatchOfficeItem {
   @jakarta.annotation.Nullable
   private String regionName;
 
+  public static final String SERIALIZED_NAME_COUNTRY_NAME = "countryName";
+
+  @SerializedName(SERIALIZED_NAME_COUNTRY_NAME)
+  @jakarta.annotation.Nullable
+  private String countryName;
+
   public static final String SERIALIZED_NAME_METRICS = "metrics";
 
   @SerializedName(SERIALIZED_NAME_METRICS)
@@ -62,7 +68,7 @@ public class TableDispatchOfficeItem {
   }
 
   /**
-   * [Страна отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;605)
+   * [Регион отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;628)
    *
    * @return regionName
    */
@@ -73,6 +79,25 @@ public class TableDispatchOfficeItem {
 
   public void setRegionName(@jakarta.annotation.Nullable String regionName) {
     this.regionName = regionName;
+  }
+
+  public TableDispatchOfficeItem countryName(@jakarta.annotation.Nullable String countryName) {
+    this.countryName = countryName;
+    return this;
+  }
+
+  /**
+   * Страна отгрузки
+   *
+   * @return countryName
+   */
+  @jakarta.annotation.Nullable
+  public String getCountryName() {
+    return countryName;
+  }
+
+  public void setCountryName(@jakarta.annotation.Nullable String countryName) {
+    this.countryName = countryName;
   }
 
   public TableDispatchOfficeItem metrics(
@@ -110,7 +135,7 @@ public class TableDispatchOfficeItem {
   }
 
   /**
-   * [Данные по складам](https://dev.wildberries.ru/release-notes?id&#x3D;605)
+   * [Данные по складам](https://dev.wildberries.ru/release-notes?id&#x3D;628)
    *
    * @return offices
    */
@@ -134,13 +159,14 @@ public class TableDispatchOfficeItem {
     }
     TableDispatchOfficeItem tableDispatchOfficeItem = (TableDispatchOfficeItem) o;
     return Objects.equals(this.regionName, tableDispatchOfficeItem.regionName)
+        && Objects.equals(this.countryName, tableDispatchOfficeItem.countryName)
         && Objects.equals(this.metrics, tableDispatchOfficeItem.metrics)
         && Objects.equals(this.offices, tableDispatchOfficeItem.offices);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(regionName, metrics, offices);
+    return Objects.hash(regionName, countryName, metrics, offices);
   }
 
   @Override
@@ -148,6 +174,7 @@ public class TableDispatchOfficeItem {
     StringBuilder sb = new StringBuilder();
     sb.append("class TableDispatchOfficeItem {\n");
     sb.append("    regionName: ").append(toIndentedString(regionName)).append("\n");
+    sb.append("    countryName: ").append(toIndentedString(countryName)).append("\n");
     sb.append("    metrics: ").append(toIndentedString(metrics)).append("\n");
     sb.append("    offices: ").append(toIndentedString(offices)).append("\n");
     sb.append("}");
@@ -171,6 +198,7 @@ public class TableDispatchOfficeItem {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("regionName");
+    openapiFields.add("countryName");
     openapiFields.add("metrics");
     openapiFields.add("offices");
 
@@ -212,6 +240,13 @@ public class TableDispatchOfficeItem {
           String.format(
               "Expected the field `regionName` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("regionName").toString()));
+    }
+    if ((jsonObj.get("countryName") != null && !jsonObj.get("countryName").isJsonNull())
+        && !jsonObj.get("countryName").isJsonPrimitive()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `countryName` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("countryName").toString()));
     }
     // validate the optional field `metrics`
     if (jsonObj.get("metrics") != null && !jsonObj.get("metrics").isJsonNull()) {

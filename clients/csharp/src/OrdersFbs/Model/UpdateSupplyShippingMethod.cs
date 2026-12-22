@@ -70,7 +70,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// Initializes a new instance of the <see cref="UpdateSupplyShippingMethod" /> class.
         /// </summary>
         /// <param name="shippingDt">Планируемая дата отгрузки поставки, формат &#x60;YYYY-MM-DD&#x60;. Обязательно для заказов МГТ (\&quot;cargoType\&quot;:1) и КГТ+ (\&quot;cargoType\&quot;:3).</param>
-        /// <param name="shippingPointId">ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints) (required).</param>
+        /// <param name="shippingPointId">ID пункта отгрузки. Можно получить в [списке пунктов отгрузки поставки](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints) (required).</param>
         /// <param name="shippingType">Способ доставки до пункта отгрузки:   - &#x60;selfShipping&#x60; — доставка силами продавца   - &#x60;transportCompany&#x60; — доставка через транспортную компанию. Для этого способа обязательно [укажите ID ЭТрН](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) — электронной транспортной накладной — в поле &#x60;waybillUuid&#x60;  (required).</param>
         /// <param name="supplyId">ID поставки (required).</param>
         public UpdateSupplyShippingMethod(string shippingDt = default(string), long shippingPointId = default(long), ShippingTypeEnum shippingType = default(ShippingTypeEnum), string supplyId = default(string))
@@ -97,9 +97,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         public string ShippingDt { get; set; }
 
         /// <summary>
-        /// ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
+        /// ID пункта отгрузки. Можно получить в [списке пунктов отгрузки поставки](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints)
         /// </summary>
-        /// <value>ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)</value>
+        /// <value>ID пункта отгрузки. Можно получить в [списке пунктов отгрузки поставки](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints)</value>
         /*
         <example>100</example>
         */

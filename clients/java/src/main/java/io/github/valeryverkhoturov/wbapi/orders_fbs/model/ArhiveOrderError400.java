@@ -171,7 +171,7 @@ public class ArhiveOrderError400 {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */
@@ -190,7 +190,7 @@ public class ArhiveOrderError400 {
   }
 
   /**
-   * HTTP статус-код ответа
+   * HTTP статус-код
    *
    * @return status
    */

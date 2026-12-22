@@ -90,7 +90,7 @@ public class ModelsErrorModel {
   }
 
   /**
-   * ID ошибки
+   * Заголовок ошибки
    *
    * @return title
    */
@@ -109,7 +109,7 @@ public class ModelsErrorModel {
   }
 
   /**
-   * Описание ошибки
+   * Детали ошибки
    *
    * @return detail
    */
@@ -147,7 +147,7 @@ public class ModelsErrorModel {
   }
 
   /**
-   * Сервис, вернувший ошибку
+   * ID внутреннего сервиса WB
    *
    * @return origin
    */

@@ -36,7 +36,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <param name="data">Дополнительная информация об ошибке.</param>
         /// <param name="code">Код ошибки.</param>
-        /// <param name="message">Детали ошибки.</param>
+        /// <param name="message">Описание ошибки.</param>
         public PutV3StocksWarehouseIdResponse409Inner(List<PutV3StocksWarehouseIdResponse409InnerDataInner> data = default(List<PutV3StocksWarehouseIdResponse409InnerDataInner>), string code = default(string), string message = default(string))
         {
             this.Data = data;
@@ -59,9 +59,12 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public string Code { get; set; }
 
         /// <summary>
-        /// Детали ошибки
+        /// Описание ошибки
         /// </summary>
-        /// <value>Детали ошибки</value>
+        /// <value>Описание ошибки</value>
+        /*
+        <example>Error description</example>
+        */
         [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }
 

@@ -58,13 +58,13 @@ export interface AcquiringReportListReq {
    */
   dateTo: string;
   /**
-   * Количество отчётов в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof AcquiringReportListReq
    */
   limit?: number;
   /**
-   * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+   * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
    * @type {number}
    * @memberof AcquiringReportListReq
    */
@@ -144,7 +144,7 @@ export interface AcquiringReportsDetailedReq {
    */
   dateTo: string;
   /**
-   * Количество строк в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof AcquiringReportsDetailedReq
    */
@@ -278,7 +278,7 @@ export interface AcquiringReportsDetailedRes {
  */
 export interface FinancialReportsDetailedReportIdReq {
   /**
-   * Количество строк в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof FinancialReportsDetailedReportIdReq
    */
@@ -511,7 +511,7 @@ export interface GetV1AccountBalance401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV1AccountBalance401Response
    */
@@ -563,61 +563,6 @@ export interface GetV1AccountBalance402Response {
 /**
  *
  * @export
- * @interface GetV1AccountBalance403Response
- */
-export interface GetV1AccountBalance403Response {
-  /**
-   * Заголовок ошибки
-   * @type {string}
-   * @memberof GetV1AccountBalance403Response
-   */
-  title?: string;
-  /**
-   * Детали ошибки
-   * @type {string}
-   * @memberof GetV1AccountBalance403Response
-   */
-  detail?: string;
-  /**
-   * Внутренний код ошибки
-   * @type {string}
-   * @memberof GetV1AccountBalance403Response
-   */
-  code?: string;
-  /**
-   * ID запроса
-   * @type {string}
-   * @memberof GetV1AccountBalance403Response
-   */
-  requestId?: string;
-  /**
-   * ID внутреннего сервиса WB
-   * @type {string}
-   * @memberof GetV1AccountBalance403Response
-   */
-  origin?: string;
-  /**
-   * HTTP статус-код
-   * @type {number}
-   * @memberof GetV1AccountBalance403Response
-   */
-  status?: number;
-  /**
-   * Расшифровка HTTP статус-кода
-   * @type {string}
-   * @memberof GetV1AccountBalance403Response
-   */
-  statusText?: string;
-  /**
-   * Дата и время запроса
-   * @type {string}
-   * @memberof GetV1AccountBalance403Response
-   */
-  timestamp?: string;
-}
-/**
- *
- * @export
  * @interface GetV1AccountBalanceResponse200
  */
 export interface GetV1AccountBalanceResponse200 {
@@ -643,6 +588,43 @@ export interface GetV1AccountBalanceResponse200 {
 /**
  *
  * @export
+ * @interface GetV1DocumentsDownload400Response
+ */
+export interface GetV1DocumentsDownload400Response {
+  /**
+   * Заголовок ошибки
+   * @type {string}
+   * @memberof GetV1DocumentsDownload400Response
+   */
+  title?: string;
+  /**
+   * HTTP статус-код
+   * @type {number}
+   * @memberof GetV1DocumentsDownload400Response
+   */
+  status?: number;
+  /**
+   * Детали ошибки
+   * @type {string}
+   * @memberof GetV1DocumentsDownload400Response
+   */
+  detail?: string;
+  /**
+   * ID запроса
+   * @type {string}
+   * @memberof GetV1DocumentsDownload400Response
+   */
+  requestId?: string;
+  /**
+   * ID внутреннего сервиса WB
+   * @type {string}
+   * @memberof GetV1DocumentsDownload400Response
+   */
+  origin?: string;
+}
+/**
+ *
+ * @export
  * @interface GetV1DocumentsList400Response
  */
 export interface GetV1DocumentsList400Response {
@@ -659,13 +641,13 @@ export interface GetV1DocumentsList400Response {
    */
   status?: number;
   /**
-   * Детализация ошибки
+   * Детали ошибки
    * @type {string}
    * @memberof GetV1DocumentsList400Response
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV1DocumentsList400Response
    */
@@ -676,117 +658,6 @@ export interface GetV1DocumentsList400Response {
    * @memberof GetV1DocumentsList400Response
    */
   origin?: string;
-}
-/**
- *
- * @export
- * @interface PostV1AcquiringDetailedReportId404Response
- */
-export interface PostV1AcquiringDetailedReportId404Response {
-  /**
-   * HTTP статус-код
-   * @type {number}
-   * @memberof PostV1AcquiringDetailedReportId404Response
-   */
-  status: number;
-  /**
-   * Заголовок ошибки
-   * @type {string}
-   * @memberof PostV1AcquiringDetailedReportId404Response
-   */
-  title: string;
-  /**
-   * Детали ошибки
-   * @type {string}
-   * @memberof PostV1AcquiringDetailedReportId404Response
-   */
-  detail: string;
-  /**
-   * ID запроса
-   * @type {string}
-   * @memberof PostV1AcquiringDetailedReportId404Response
-   */
-  requestId: string;
-  /**
-   * ID внутреннего сервиса WB
-   * @type {string}
-   * @memberof PostV1AcquiringDetailedReportId404Response
-   */
-  origin: string;
-}
-/**
- *
- * @export
- * @interface PostV1AcquiringList400Response
- */
-export interface PostV1AcquiringList400Response {
-  /**
-   * HTTP статус-код
-   * @type {number}
-   * @memberof PostV1AcquiringList400Response
-   */
-  status: number;
-  /**
-   * Заголовок ошибки
-   * @type {string}
-   * @memberof PostV1AcquiringList400Response
-   */
-  title: string;
-  /**
-   * Детали ошибки
-   * @type {string}
-   * @memberof PostV1AcquiringList400Response
-   */
-  detail: string;
-  /**
-   * ID запроса
-   * @type {string}
-   * @memberof PostV1AcquiringList400Response
-   */
-  requestId: string;
-  /**
-   * ID внутреннего сервиса WB
-   * @type {string}
-   * @memberof PostV1AcquiringList400Response
-   */
-  origin: string;
-}
-/**
- *
- * @export
- * @interface PostV1SalesReportsDetailedReportId404Response
- */
-export interface PostV1SalesReportsDetailedReportId404Response {
-  /**
-   * HTTP статус-код
-   * @type {number}
-   * @memberof PostV1SalesReportsDetailedReportId404Response
-   */
-  status: number;
-  /**
-   * Заголовок ошибки
-   * @type {string}
-   * @memberof PostV1SalesReportsDetailedReportId404Response
-   */
-  title: string;
-  /**
-   * Детали ошибки
-   * @type {string}
-   * @memberof PostV1SalesReportsDetailedReportId404Response
-   */
-  detail: string;
-  /**
-   * ID запроса
-   * @type {string}
-   * @memberof PostV1SalesReportsDetailedReportId404Response
-   */
-  requestId: string;
-  /**
-   * ID внутреннего сервиса WB
-   * @type {string}
-   * @memberof PostV1SalesReportsDetailedReportId404Response
-   */
-  origin: string;
 }
 /**
  *
@@ -931,13 +802,13 @@ export interface SalesReportListReq {
    */
   dateTo: string;
   /**
-   * Количество отчётов в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof SalesReportListReq
    */
   limit?: number;
   /**
-   * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+   * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
    * @type {number}
    * @memberof SalesReportListReq
    */
@@ -1119,7 +990,7 @@ export interface SalesReportsDetailedReq {
    */
   dateTo: string;
   /**
-   * Количество строк в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof SalesReportsDetailedReq
    */

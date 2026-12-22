@@ -102,13 +102,13 @@ export interface ApiB2bClientInfoResponse {
  */
 export interface ApiB2bClientInfoResponseErrorsInner {
   /**
-   * Код ошибки
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiB2bClientInfoResponseErrorsInner
    */
   code?: number;
   /**
-   * Описание ошибки
+   * Детали ошибки
    * @type {string}
    * @memberof ApiB2bClientInfoResponseErrorsInner
    */
@@ -121,7 +121,7 @@ export interface ApiB2bClientInfoResponseErrorsInner {
  */
 export interface ApiB2bClientInfoResponses {
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiB2bClientInfoResponses
    */
@@ -152,7 +152,7 @@ export interface ApiBatchError {
    */
   origin?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiBatchError
    */
@@ -171,7 +171,7 @@ export interface ApiBatchError {
  */
 export interface ApiBatchErrorDeliverResponse {
   /**
-   * Код ошибки:   - `404`   - `409`
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiBatchErrorDeliverResponse
    */
@@ -221,7 +221,7 @@ export interface ApiBatchErrorDeliverResponseMetaDetailsInner {
  */
 export interface ApiBatchErrorFinalPriceResponse {
   /**
-   * Код ошибки:   - `404` — `NotFound`   - `400` — `StatusMismatch`   - `422` — `PriceNotCalculated`
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiBatchErrorFinalPriceResponse
    */
@@ -240,7 +240,7 @@ export interface ApiBatchErrorFinalPriceResponse {
  */
 export interface ApiBatchErrorResponse {
   /**
-   * Код ошибки:   - `404`   - `409`   - `400`
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiBatchErrorResponse
    */
@@ -260,10 +260,10 @@ export interface ApiBatchErrorResponse {
 export interface ApiError {
   /**
    * Детали ошибки
-   * @type {object}
+   * @type {string}
    * @memberof ApiError
    */
-  detail?: object;
+  detail?: string;
   /**
    * ID внутреннего сервиса WB
    * @type {string}
@@ -271,7 +271,7 @@ export interface ApiError {
    */
   origin?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiError
    */
@@ -491,7 +491,7 @@ export interface ApiOrdersCodeRequest {
  */
 export interface ApiOrdersFinalPriceResponse {
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiOrdersFinalPriceResponse
    */
@@ -567,7 +567,7 @@ export type ApiOrdersMetaDeleteRequestKeyEnum =
  */
 export interface ApiOrdersMetaDetailsResponse {
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiOrdersMetaDetailsResponse
    */
@@ -744,7 +744,7 @@ export interface ApiStatusSetDeliverResponse {
  */
 export interface ApiStatusSetDeliverResponses {
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiStatusSetDeliverResponses
    */
@@ -788,7 +788,7 @@ export interface ApiStatusSetResponse {
  */
 export interface ApiStatusSetResponses {
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiStatusSetResponses
    */
@@ -1005,7 +1005,7 @@ export interface GetV3DbsOrdersNew401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV3DbsOrdersNew401Response
    */
@@ -1105,11 +1105,11 @@ export interface ModelError {
    */
   message?: string;
   /**
-   * Дополнительные данные ошибки
-   * @type {object}
+   * Данные ответа
+   * @type {any}
    * @memberof ModelError
    */
-  data?: object | null;
+  data?: any | null;
 }
 /**
  *
@@ -1166,7 +1166,7 @@ export interface OrderDBS {
    */
   rid?: any;
   /**
-   * Дата создания сборочного задания
+   * Дата и время создания
    * @type {string}
    * @memberof OrderDBS
    */
@@ -1370,7 +1370,7 @@ export interface OrderNewDBS {
    */
   rid?: any;
   /**
-   * Дата создания сборочного задания
+   * Дата и время создания
    * @type {string}
    * @memberof OrderNewDBS
    */
@@ -1617,7 +1617,7 @@ export interface PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInner {
  */
 export interface PostV3DbsOrdersStatusReceiveResponse200 {
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof PostV3DbsOrdersStatusReceiveResponse200
    */
@@ -1661,7 +1661,7 @@ export interface PostV3DbsOrdersStatusReceiveResponse200ResultsInner {
  */
 export interface PostV3DbsOrdersStatusReceiveResponse200ResultsInnerErrorsInner {
   /**
-   * Код ошибки
+   * Внутренний код ошибки
    * @type {number}
    * @memberof PostV3DbsOrdersStatusReceiveResponse200ResultsInnerErrorsInner
    */

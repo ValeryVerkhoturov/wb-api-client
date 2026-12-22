@@ -708,21 +708,16 @@ components:
       type: object
       properties:
         status:
-          type: integer
-          description: HTTP status code
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
           type: string
           description: Error ID
         detail:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: Service that returned the error
+          $ref: '#/components/schemas/Origin'
     models.AcceptanceCoefficient:
       type: object
       properties:
@@ -760,28 +755,19 @@ components:
             For the \*\*QR-delivery with boxes\*\* supply type the field is not returned
           format: int64
         storageCoef:
-          type: string
-          nullable: true
-          description: Storage coefficient
+          $ref: '#/components/schemas/StorageCoef'
         deliveryCoef:
           type: string
           nullable: true
           description: Logistic coefficient
         deliveryBaseLiter:
-          type: string
-          nullable: true
-          description: Cost of logistic for the first liter
+          $ref: '#/components/schemas/DeliveryBaseLiter'
         deliveryAdditionalLiter:
           type: string
           nullable: true
           description: Cost of logistic for each additional liter
         storageBaseLiter:
-          type: string
-          nullable: true
-          description: |
-            Storage cost:
-              - for pallets — cost per pallet
-              - for boxes — storage cost for the first liter
+          $ref: '#/components/schemas/StorageBaseLiter'
         storageAdditionalLiter:
           type: string
           nullable: true
@@ -848,8 +834,7 @@ components:
                 description: Subcategory ID
                 format: int64
               subjectName:
-                type: string
-                description: Subcategory name
+                $ref: '#/components/schemas/SubjectName'
     FeeChina:
       type: object
       properties:
@@ -874,8 +859,7 @@ components:
                 description: Subcategory ID
                 format: int64
               subjectName:
-                type: string
-                description: Subcategory name
+                $ref: '#/components/schemas/SubjectName'
     FeeTurkey:
       type: object
       properties:
@@ -900,8 +884,7 @@ components:
                 description: Subcategory ID
                 format: int64
               subjectName:
-                type: string
-                description: Subcategory name
+                $ref: '#/components/schemas/SubjectName'
     FeeUzbekistan:
       type: object
       properties:
@@ -932,8 +915,7 @@ components:
                 description: Subcategory ID
                 format: int64
               subjectName:
-                type: string
-                description: Subcategory name
+                $ref: '#/components/schemas/SubjectName'
     FeeUAE:
       type: object
       properties:
@@ -958,23 +940,61 @@ components:
                 description: Subcategory ID
                 format: int64
               subjectName:
-                type: string
-                description: Subcategory name
+                $ref: '#/components/schemas/SubjectName'
     BadRequest:
       type: object
       properties:
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
+    SubjectName:
+      type: string
+      description: Subcategory name
+      example: Пазлы
+    Detail:
+      type: string
+      description: Error description
+      example: scope is not allowed for this resource
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
+    StorageCoef:
+      type: string
+      nullable: true
+      description: Storage coefficient
+      example: '215'
+    DeliveryBaseLiter:
+      type: string
+      nullable: true
+      description: Logistics cost per first liter
+      example: '12.5'
+    StorageBaseLiter:
+      type: string
+      nullable: true
+      description: |
+        Storage cost:
+          - **For pallets** — cost per one pallet
+          - **For boxes** — storage cost per first liter
+      example: '0.35'
+    Status:
+      type: integer
+      description: HTTP status code
+      example: 403
+      format: int64
     GetV1AcceptanceCoefficientsResponse200:
       type: array
       items:
@@ -998,7 +1018,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -1054,7 +1074,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID

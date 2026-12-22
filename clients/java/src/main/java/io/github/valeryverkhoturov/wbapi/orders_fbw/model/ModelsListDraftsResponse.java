@@ -56,7 +56,7 @@ public class ModelsListDraftsResponse {
   }
 
   /**
-   * Общее количество черновиков
+   * Количество элементов в ответе
    *
    * @return total
    */

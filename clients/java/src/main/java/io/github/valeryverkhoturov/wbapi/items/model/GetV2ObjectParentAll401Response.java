@@ -147,7 +147,7 @@ public class GetV2ObjectParentAll401Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

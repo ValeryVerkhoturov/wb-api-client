@@ -2293,9 +2293,9 @@ paths:
                   description: |
                     Chat signature. Can be obtained from [chat information](./customer-communication#tag/buyersChat/operation/getV1SellerChats) or [event data](./customer-communication#tag/buyersChat/operation/getV1SellerEvents) if the event contains the `"isNewChat": true` field.
                 message:
-                  maxLength: 1000
                   type: string
                   description: Message text. Maximum of 1000 symbols.
+                  maxLength: 1000
                 file:
                   type: array
                   description: |
@@ -2702,17 +2702,13 @@ components:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
     responseFeedbackQuestionErr:
       type: object
       properties:
@@ -2720,11 +2716,9 @@ components:
           type: object
           nullable: true
         error:
-          description: Error flag
-          type: boolean
+          $ref: '#/components/schemas/Error'
         errorText:
-          description: Error description
-          type: string
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
@@ -2732,8 +2726,7 @@ components:
           items:
             type: string
         requestId:
-          description: ''
-          type: string
+          $ref: '#/components/schemas/RequestId'
     Chat:
       type: object
       properties:
@@ -3181,15 +3174,11 @@ components:
       type: object
       properties:
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         detail:
-          type: string
-          description: Error detail
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          example: req-12345
-          description: Request ID
+          $ref: '#/components/schemas/RequestId'
         status:
           type: string
           example: feedbackNotFound
@@ -3208,9 +3197,7 @@ components:
           - bodyNotValid
           description: Status
         title:
-          type: string
-          example: feedbackNotFound
-          description: Error title
+          $ref: '#/components/schemas/Title'
     openapi.SellerLimit:
       properties:
         perUnitLimit:
@@ -3262,26 +3249,34 @@ components:
       type: object
       properties:
         detail:
-          type: string
-          description: Error detail
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Request ID
+          $ref: '#/components/schemas/RequestId'
         status:
-          type: integer
-          description: HTTP status code
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
     respond.SuccessResponse:
       type: object
       properties:
         data:
+          allOf:
+          - $ref: '#/components/schemas/Data'
           type: object
+    Error:
+      type: boolean
+      description: Error flag
+      example: false
+    ErrorText:
+      type: string
+      description: Error description
+      example: Error text
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
     Response4XX:
       type: object
       properties:
@@ -3309,6 +3304,30 @@ components:
         timestamp:
           type: string
           description: Request date and time
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
+    Detail:
+      type: string
+      description: Error description
+      example: scope is not allowed for this resource
+    Data:
+      description: Response data
+    Status:
+      type: integer
+      description: HTTP status code
+      example: 403
+      format: int64
+    Total:
+      type: integer
+      description: Number of elements in the response
+      example: 1
+      format: int64
     GetV1NewFeedbacksQuestionsResponse200:
       type: object
       properties:
@@ -3330,13 +3349,9 @@ components:
                   - `false` — no
               example: false
         error:
-          type: boolean
-          description: Error presence
-          example: false
+          $ref: '#/components/schemas/Error'
         errorText:
-          type: string
-          description: Error description
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
@@ -3361,13 +3376,9 @@ components:
               example: 0
               format: int64
         error:
-          type: boolean
-          description: Error presence
-          example: false
+          $ref: '#/components/schemas/Error'
         errorText:
-          type: string
-          description: Error description
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
@@ -3384,13 +3395,9 @@ components:
           example: 77
           format: int64
         error:
-          type: boolean
-          description: Error presence
-          example: false
+          $ref: '#/components/schemas/Error'
         errorText:
-          type: string
-          description: Error description
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
@@ -3482,19 +3489,16 @@ components:
                       Suspicious question indicator.
                       If `true`, the question is published, but on the seller portal, you will see a banner saying \*\*Suspicious message\*\*
         error:
-          type: boolean
-          description: Error presence
-          example: false
+          $ref: '#/components/schemas/Error'
         errorText:
-          type: string
-          description: Error description
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
           type: array
           items:
             type: string
+          example:
     PatchV1QuestionsResponse200:
       type: object
       properties:
@@ -3502,17 +3506,16 @@ components:
           type: object
           nullable: true
         error:
-          type: boolean
-          description: Error flag
+          $ref: '#/components/schemas/Error'
         errorText:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
           type: array
           items:
             type: string
+          example:
     GetV1QuestionResponse200:
       type: object
       properties:
@@ -3583,13 +3586,9 @@ components:
                 Suspicious question indicator.
                 If `true`, the question is published, but on the seller portal, you will see a banner saying \*\*Suspicious message\*\*
         error:
-          type: boolean
-          description: Error presence
-          example: false
+          $ref: '#/components/schemas/Error'
         errorText:
-          type: string
-          description: Error description
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
@@ -3614,13 +3613,9 @@ components:
               example: 0
               format: int64
         error:
-          type: boolean
-          description: Error presence
-          example: false
+          $ref: '#/components/schemas/Error'
         errorText:
-          type: string
-          description: Error description
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
@@ -3637,13 +3632,9 @@ components:
           example: 724583
           format: int64
         error:
-          type: boolean
-          description: Error presence
-          example: false
+          $ref: '#/components/schemas/Error'
         errorText:
-          type: string
-          description: Error description
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
@@ -3849,17 +3840,16 @@ components:
                     nullable: true
                     description: ID of the updated feedback (`null` if this feedback is updated)
         error:
-          type: boolean
-          description: Error presence
+          $ref: '#/components/schemas/Error'
         errorText:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
           type: array
           items:
             type: string
+          example:
     PostV1FeedbacksOrderReturnResponse200:
       type: object
       properties:
@@ -3867,17 +3857,16 @@ components:
           type: object
           nullable: true
         error:
-          type: boolean
-          description: Error presence
+          $ref: '#/components/schemas/Error'
         errorText:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
           type: array
           items:
             type: string
+          example:
     GetV1FeedbackResponse200:
       type: object
       properties:
@@ -4078,17 +4067,16 @@ components:
               nullable: true
               description: ID of the updated feedback (`null` if this feedback is updated)
         error:
-          type: boolean
-          description: Error presence
+          $ref: '#/components/schemas/Error'
         errorText:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
           type: array
           items:
             type: string
+          example:
     GetV1FeedbacksArchiveResponse200:
       type: object
       properties:
@@ -4279,17 +4267,16 @@ components:
                     nullable: true
                     description: ID of the updated feedback (`null` if this feedback is updated)
         error:
-          type: boolean
-          description: Error presence
+          $ref: '#/components/schemas/Error'
         errorText:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Additional errors
           nullable: true
           type: array
           items:
             type: string
+          example:
     GetV1PinsResponse200:
       allOf:
       - $ref: '#/components/schemas/respond.SuccessResponse'
@@ -4343,17 +4330,13 @@ components:
           type: number
           description: HTTP status code
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         error:
           type: string
           description: Error text
@@ -4364,17 +4347,13 @@ components:
           type: number
           description: HTTP status code
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         error:
           type: string
           description: Error text
@@ -4397,17 +4376,13 @@ components:
           type: number
           description: HTTP status code
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         error:
           type: string
           description: Error text
@@ -4415,26 +4390,15 @@ components:
       type: object
       properties:
         status:
-          type: integer
-          description: HTTP status code
-          example: 451
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Error title
-          example: Unavailable for Legal Reasons
+          $ref: '#/components/schemas/Title'
         origin:
-          type: string
-          description: WB internal service ID
-          example: proxy-chats
+          $ref: '#/components/schemas/Origin'
         detail:
-          type: string
-          description: Error detail
-          example: moderation error
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Request ID
-          example: 62f59a4ce21064f20b1bbc28c85f38d8
+          $ref: '#/components/schemas/RequestId'
   responses:
     '401':
       description: Unauthorized
@@ -4454,7 +4418,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -4552,7 +4516,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -4730,9 +4694,7 @@ components:
                       type: string
                       description: Date and time the buyer received the order
               total:
-                type: integer
-                description: Number of applications matching the query parameters. Except `limit` and `offset`
-                format: int64
+                $ref: '#/components/schemas/Total'
     Error400GetClaims:
       description: Bad request
       content:
@@ -4745,13 +4707,9 @@ components:
                 description: Error ID
                 example: Invalid query params
               detail:
-                description: Error description
-                type: string
-                example: 'Failed to deserialize query string: missing field `is_archive`'
+                $ref: '#/components/schemas/Detail'
               requestId:
-                description: Request ID
-                type: string
-                example: e0aedc10-9789-49c1-9a83-d8422b4703dc
+                $ref: '#/components/schemas/RequestId'
     Error400PatchClaim:
       description: Bad request
       content:
@@ -4764,13 +4722,9 @@ components:
                 description: Error ID
                 example: Validation error
               detail:
-                description: Error description
-                type: string
-                example: 'Input model is not valid; Details: The Action field is required.'
+                $ref: '#/components/schemas/Detail'
               requestId:
-                description: Request ID
-                type: string
-                example: 0HN3PI6JUGFSL:00000004
+                $ref: '#/components/schemas/RequestId'
   requestBodies:
     PatchClaimReq:
       required: true

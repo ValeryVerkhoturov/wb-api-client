@@ -53,7 +53,7 @@ public class ApiBatchCustomsDeclarationErrorResponse {
   }
 
   /**
-   * Код ошибки: - &#x60;404&#x60; - &#x60;409&#x60; - &#x60;400&#x60;
+   * Внутренний код ошибки
    *
    * @return code
    */

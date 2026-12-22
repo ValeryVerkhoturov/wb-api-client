@@ -147,7 +147,7 @@ public class GetV3PassesOffices401Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

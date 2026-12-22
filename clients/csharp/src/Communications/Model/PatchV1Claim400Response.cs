@@ -35,7 +35,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// Initializes a new instance of the <see cref="PatchV1Claim400Response" /> class.
         /// </summary>
         /// <param name="title">ID ошибки.</param>
-        /// <param name="detail">Описание ошибки.</param>
+        /// <param name="detail">Детали ошибки.</param>
         /// <param name="requestId">ID запроса.</param>
         public PatchV1Claim400Response(string title = default(string), string detail = default(string), string requestId = default(string))
         {
@@ -55,11 +55,11 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         public string Title { get; set; }
 
         /// <summary>
-        /// Описание ошибки
+        /// Детали ошибки
         /// </summary>
-        /// <value>Описание ошибки</value>
+        /// <value>Детали ошибки</value>
         /*
-        <example>Input model is not valid; Details: The Action field is required.</example>
+        <example>scope is not allowed for this resource</example>
         */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
@@ -69,7 +69,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// </summary>
         /// <value>ID запроса</value>
         /*
-        <example>0HN3PI6JUGFSL:00000004</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }

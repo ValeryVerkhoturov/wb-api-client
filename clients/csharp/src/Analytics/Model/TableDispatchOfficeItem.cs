@@ -34,25 +34,37 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="TableDispatchOfficeItem" /> class.
         /// </summary>
-        /// <param name="regionName">[Страна отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
+        /// <param name="regionName">[Регион отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;628) .</param>
+        /// <param name="countryName">Страна отгрузки.</param>
         /// <param name="metrics">Метрики по региону.</param>
-        /// <param name="offices">[Данные по складам](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
-        public TableDispatchOfficeItem(string regionName = default(string), TableDispatchOfficeMetrics metrics = default(TableDispatchOfficeMetrics), List<TableDispatchOfficeItemOfficesInner> offices = default(List<TableDispatchOfficeItemOfficesInner>))
+        /// <param name="offices">[Данные по складам](https://dev.wildberries.ru/release-notes?id&#x3D;628) .</param>
+        public TableDispatchOfficeItem(string regionName = default(string), string countryName = default(string), TableDispatchOfficeMetrics metrics = default(TableDispatchOfficeMetrics), List<TableDispatchOfficeItemOfficesInner> offices = default(List<TableDispatchOfficeItemOfficesInner>))
         {
             this.RegionName = regionName;
+            this.CountryName = countryName;
             this.Metrics = metrics;
             this.Offices = offices;
         }
 
         /// <summary>
-        /// [Страна отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;605) 
+        /// [Регион отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;628) 
         /// </summary>
-        /// <value>[Страна отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;605) </value>
+        /// <value>[Регион отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;628) </value>
         /*
-        <example>Россия</example>
+        <example>Уральский</example>
         */
         [DataMember(Name = "regionName", EmitDefaultValue = false)]
         public string RegionName { get; set; }
+
+        /// <summary>
+        /// Страна отгрузки
+        /// </summary>
+        /// <value>Страна отгрузки</value>
+        /*
+        <example>Россия</example>
+        */
+        [DataMember(Name = "countryName", EmitDefaultValue = false)]
+        public string CountryName { get; set; }
 
         /// <summary>
         /// Метрики по региону
@@ -62,9 +74,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public TableDispatchOfficeMetrics Metrics { get; set; }
 
         /// <summary>
-        /// [Данные по складам](https://dev.wildberries.ru/release-notes?id&#x3D;605) 
+        /// [Данные по складам](https://dev.wildberries.ru/release-notes?id&#x3D;628) 
         /// </summary>
-        /// <value>[Данные по складам](https://dev.wildberries.ru/release-notes?id&#x3D;605) </value>
+        /// <value>[Данные по складам](https://dev.wildberries.ru/release-notes?id&#x3D;628) </value>
         [DataMember(Name = "offices", EmitDefaultValue = false)]
         public List<TableDispatchOfficeItemOfficesInner> Offices { get; set; }
 
@@ -77,6 +89,7 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class TableDispatchOfficeItem {\n");
             sb.Append("  RegionName: ").Append(RegionName).Append("\n");
+            sb.Append("  CountryName: ").Append(CountryName).Append("\n");
             sb.Append("  Metrics: ").Append(Metrics).Append("\n");
             sb.Append("  Offices: ").Append(Offices).Append("\n");
             sb.Append("}\n");

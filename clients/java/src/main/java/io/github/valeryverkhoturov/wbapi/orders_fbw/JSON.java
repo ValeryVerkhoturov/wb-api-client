@@ -200,9 +200,6 @@ public class JSON {
         new io.github.valeryverkhoturov.wbapi.orders_fbw.model.PostV1AcceptanceOptions402Response
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.orders_fbw.model.PostV1AcceptanceOptions403Response
-            .CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.orders_fbw.model.Response4XX
             .CustomTypeAdapterFactory());
     gson = gsonBuilder.create();

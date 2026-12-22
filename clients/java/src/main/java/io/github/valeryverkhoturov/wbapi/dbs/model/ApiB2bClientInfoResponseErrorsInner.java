@@ -53,7 +53,7 @@ public class ApiB2bClientInfoResponseErrorsInner {
   }
 
   /**
-   * Код ошибки
+   * Внутренний код ошибки
    *
    * @return code
    */
@@ -72,7 +72,7 @@ public class ApiB2bClientInfoResponseErrorsInner {
   }
 
   /**
-   * Описание ошибки
+   * Детали ошибки
    *
    * @return detail
    */

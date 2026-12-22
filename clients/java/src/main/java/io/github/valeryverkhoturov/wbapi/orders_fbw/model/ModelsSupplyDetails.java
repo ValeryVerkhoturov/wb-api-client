@@ -17,7 +17,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
-import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
@@ -41,74 +40,11 @@ public class ModelsSupplyDetails {
   @jakarta.annotation.Nullable
   private String phone;
 
-  /**
-   * ID статуса поставки: - &#x60;1&#x60; — Не запланировано - &#x60;2&#x60; — Запланировано -
-   * &#x60;3&#x60; — Отгрузка разрешена - &#x60;4&#x60; — Идёт приёмка - &#x60;5&#x60; — Принято -
-   * &#x60;6&#x60; — Отгружено на воротах
-   */
-  @JsonAdapter(StatusIDEnum.Adapter.class)
-  public enum StatusIDEnum {
-    NUMBER_1(1l),
-
-    NUMBER_2(2l),
-
-    NUMBER_3(3l),
-
-    NUMBER_4(4l),
-
-    NUMBER_5(5l),
-
-    NUMBER_6(6l);
-
-    private Long value;
-
-    StatusIDEnum(Long value) {
-      this.value = value;
-    }
-
-    public Long getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static StatusIDEnum fromValue(Long value) {
-      for (StatusIDEnum b : StatusIDEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<StatusIDEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final StatusIDEnum enumeration)
-          throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public StatusIDEnum read(final JsonReader jsonReader) throws IOException {
-        Long value = jsonReader.nextLong();
-        return StatusIDEnum.fromValue(value);
-      }
-    }
-
-    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-      Long value = jsonElement.getAsLong();
-      StatusIDEnum.fromValue(value);
-    }
-  }
-
   public static final String SERIALIZED_NAME_STATUS_I_D = "statusID";
 
   @SerializedName(SERIALIZED_NAME_STATUS_I_D)
   @jakarta.annotation.Nullable
-  private StatusIDEnum statusID;
+  private Long statusID;
 
   public static final String SERIALIZED_NAME_VIRTUAL_TYPE_I_D = "virtualTypeID";
 
@@ -288,24 +224,22 @@ public class ModelsSupplyDetails {
     this.phone = phone;
   }
 
-  public ModelsSupplyDetails statusID(@jakarta.annotation.Nullable StatusIDEnum statusID) {
+  public ModelsSupplyDetails statusID(@jakarta.annotation.Nullable Long statusID) {
     this.statusID = statusID;
     return this;
   }
 
   /**
-   * ID статуса поставки: - &#x60;1&#x60; — Не запланировано - &#x60;2&#x60; — Запланировано -
-   * &#x60;3&#x60; — Отгрузка разрешена - &#x60;4&#x60; — Идёт приёмка - &#x60;5&#x60; — Принято -
-   * &#x60;6&#x60; — Отгружено на воротах
+   * Get statusID
    *
    * @return statusID
    */
   @jakarta.annotation.Nullable
-  public StatusIDEnum getStatusID() {
+  public Long getStatusID() {
     return statusID;
   }
 
-  public void setStatusID(@jakarta.annotation.Nullable StatusIDEnum statusID) {
+  public void setStatusID(@jakarta.annotation.Nullable Long statusID) {
     this.statusID = statusID;
   }
 
@@ -1029,7 +963,7 @@ public class ModelsSupplyDetails {
     }
     // validate the optional field `statusID`
     if (jsonObj.get("statusID") != null && !jsonObj.get("statusID").isJsonNull()) {
-      StatusIDEnum.validateJsonElement(jsonObj.get("statusID"));
+      Long.validateJsonElement(jsonObj.get("statusID"));
     }
     if ((jsonObj.get("createDate") != null && !jsonObj.get("createDate").isJsonNull())
         && !jsonObj.get("createDate").isJsonPrimitive()) {

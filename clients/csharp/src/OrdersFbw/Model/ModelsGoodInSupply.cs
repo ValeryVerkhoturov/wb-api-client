@@ -37,7 +37,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// <param name="barcode">Баркод товара.</param>
         /// <param name="vendorCode">Артикул продавца.</param>
         /// <param name="nmID">Артикул WB.</param>
-        /// <param name="needKiz">Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - &#x60;false&#x60; — не нужен   - &#x60;true&#x60; — нужен .</param>
+        /// <param name="needKiz">Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:   - &#x60;false&#x60; — не требуется   - &#x60;true&#x60; — требуется .</param>
         /// <param name="tnved">Код ТНВЭД.  Если &#x60;\&quot;needKiz\&quot;:true&#x60;, а &#x60;\&quot;tnved\&quot;:null&#x60;, нужно заполнить характеристику товара \\*\\*ТН ВЭД\\*\\* в [личном кабинете](https://seller.wildberries.ru/new-goods) или по [API](./item-management#tag/listings/operation/postV2CardsUpdate).</param>
         /// <param name="techSize">Размер товара, указанный продавцом.</param>
         /// <param name="color">Цвет товара.</param>
@@ -75,6 +75,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// Артикул продавца
         /// </summary>
         /// <value>Артикул продавца</value>
+        /*
+        <example>АртикулПродавца</example>
+        */
         [DataMember(Name = "vendorCode", EmitDefaultValue = false)]
         public string VendorCode { get; set; }
 
@@ -82,13 +85,19 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// Артикул WB
         /// </summary>
         /// <value>Артикул WB</value>
+        /*
+        <example>12345678</example>
+        */
         [DataMember(Name = "nmID", EmitDefaultValue = false)]
         public long NmID { get; set; }
 
         /// <summary>
-        /// Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - &#x60;false&#x60; — не нужен   - &#x60;true&#x60; — нужен 
+        /// Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:   - &#x60;false&#x60; — не требуется   - &#x60;true&#x60; — требуется 
         /// </summary>
-        /// <value>Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - &#x60;false&#x60; — не нужен   - &#x60;true&#x60; — нужен </value>
+        /// <value>Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:   - &#x60;false&#x60; — не требуется   - &#x60;true&#x60; — требуется </value>
+        /*
+        <example>false</example>
+        */
         [DataMember(Name = "needKiz", EmitDefaultValue = true)]
         public bool NeedKiz { get; set; }
 

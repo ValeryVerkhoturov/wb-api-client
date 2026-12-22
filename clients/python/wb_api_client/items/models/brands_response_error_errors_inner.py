@@ -28,7 +28,7 @@ class BrandsResponseErrorErrorsInner(BaseModel):
     BrandsResponseErrorErrorsInner
     """  # noqa: E501
 
-    message: Optional[StrictStr] = Field(default=None, description="Текст ошибки")
+    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
     location: Optional[StrictStr] = Field(
         default=None, description="Параметр, где произошла ошибка"
     )

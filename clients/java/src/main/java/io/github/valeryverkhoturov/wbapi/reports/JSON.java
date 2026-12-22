@@ -170,9 +170,6 @@ public class JSON {
         new io.github.valeryverkhoturov.wbapi.reports.model.GetV1SupplierOrders402Response
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.reports.model.GetV1SupplierOrders403Response
-            .CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.reports.model
             .GetV1WarehouseRemainsTasksTaskIdDownloadResponse200Inner.CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(

@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -37,12 +36,12 @@ class AcquiringReportListReq(BaseModel):
         description="Конечная дата отчёта. Дата в формате [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339). Можно передать дату или дату со временем. Время можно указывать с точностью до секунд или миллисекунд. Время передаётся в часовом поясе Москва `UTC+3`. Примеры: - `2025-06-20` - `2025-06-20T23:59:59` - `2025-06-20T00:00:00.12345` - `2025-06-20T00:00:00`",
         alias="dateTo",
     )
-    limit: Optional[Annotated[int, Field(le=1000, strict=True)]] = Field(
-        default=1000, description="Количество отчётов в ответе"
+    limit: Optional[StrictInt] = Field(
+        default=None, description="Количество элементов на одной странице (пагинация)"
     )
     offset: Optional[StrictInt] = Field(
-        default=0,
-        description="Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента",
+        default=None,
+        description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента",
     )
     __properties: ClassVar[List[str]] = ["dateFrom", "dateTo", "limit", "offset"]
 
@@ -98,8 +97,8 @@ class AcquiringReportListReq(BaseModel):
             {
                 "dateFrom": obj.get("dateFrom"),
                 "dateTo": obj.get("dateTo"),
-                "limit": obj.get("limit") if obj.get("limit") is not None else 1000,
-                "offset": obj.get("offset") if obj.get("offset") is not None else 0,
+                "limit": obj.get("limit"),
+                "offset": obj.get("offset"),
             }
         )
         return _obj

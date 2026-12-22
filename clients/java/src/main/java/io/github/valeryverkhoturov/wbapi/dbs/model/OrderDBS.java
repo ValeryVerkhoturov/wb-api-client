@@ -420,7 +420,7 @@ public class OrderDBS {
   }
 
   /**
-   * Дата создания сборочного задания
+   * Дата и время создания
    *
    * @return createdAt
    */

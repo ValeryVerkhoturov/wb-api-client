@@ -48,7 +48,7 @@ public class GetV1CalendarPromotions400Response {
   }
 
   /**
-   * Текст ошибки
+   * Описание ошибки
    *
    * @return errorText
    */

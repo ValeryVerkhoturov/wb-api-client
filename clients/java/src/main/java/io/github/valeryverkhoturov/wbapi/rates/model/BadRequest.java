@@ -103,7 +103,7 @@ public class BadRequest {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

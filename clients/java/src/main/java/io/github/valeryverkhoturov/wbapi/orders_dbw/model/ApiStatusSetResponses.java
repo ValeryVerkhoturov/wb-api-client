@@ -56,7 +56,7 @@ public class ApiStatusSetResponses {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

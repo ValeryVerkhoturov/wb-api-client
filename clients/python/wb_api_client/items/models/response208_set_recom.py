@@ -35,7 +35,7 @@ class Response208SetRecom(BaseModel):
         default=None, description="ID внутреннего сервиса WB"
     )
     title: Optional[StrictStr] = Field(default=None, description="Заголовок ответа")
-    detail: Optional[StrictStr] = Field(default=None, description="Детали ответа")
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     __properties: ClassVar[List[str]] = ["requestId", "origin", "title", "detail"]
 
     model_config = ConfigDict(

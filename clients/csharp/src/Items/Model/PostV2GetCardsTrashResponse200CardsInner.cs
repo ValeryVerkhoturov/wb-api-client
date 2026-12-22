@@ -45,7 +45,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// <param name="sizes">Массив размеров.</param>
         /// <param name="dimensions">dimensions.</param>
         /// <param name="characteristics">Характеристики.</param>
-        /// <param name="createdAt">Date and time the item was listed.</param>
+        /// <param name="createdAt">Дата и время создания.</param>
         /// <param name="trashedAt">Дата и время помещения в корзину.</param>
         public PostV2GetCardsTrashResponse200CardsInner(long nmID = default(long), string vendorCode = default(string), bool kizMarked = false, long subjectID = default(long), string subjectName = default(string), List<PostV2GetCardsListResponse200CardsInnerPhotosInner> photos = default(List<PostV2GetCardsListResponse200CardsInnerPhotosInner>), string video = default(string), PostV2GetCardsListResponse200CardsInnerWholesale wholesale = default(PostV2GetCardsListResponse200CardsInnerWholesale), List<PostV2GetCardsTrashResponse200CardsInnerSizesInner> sizes = default(List<PostV2GetCardsTrashResponse200CardsInnerSizesInner>), PostV2GetCardsListResponse200CardsInnerDimensions dimensions = default(PostV2GetCardsListResponse200CardsInnerDimensions), List<PostV2GetCardsListResponse200CardsInnerCharacteristicsInner> characteristics = default(List<PostV2GetCardsListResponse200CardsInnerCharacteristicsInner>), string createdAt = default(string), string trashedAt = default(string))
         {
@@ -140,9 +140,12 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public List<PostV2GetCardsListResponse200CardsInnerCharacteristicsInner> Characteristics { get; set; }
 
         /// <summary>
-        /// Date and time the item was listed
+        /// Дата и время создания
         /// </summary>
-        /// <value>Date and time the item was listed</value>
+        /// <value>Дата и время создания</value>
+        /*
+        <example>2026-05-28T18:10:43.375306+03:00</example>
+        */
         [DataMember(Name = "createdAt", EmitDefaultValue = false)]
         public string CreatedAt { get; set; }
 

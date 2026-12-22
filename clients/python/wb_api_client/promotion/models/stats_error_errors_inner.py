@@ -31,7 +31,7 @@ class StatsErrorErrorsInner(BaseModel):
     location: Optional[StrictStr] = Field(
         default=None, description="Параметр, где произошла ошибка"
     )
-    message: Optional[StrictStr] = Field(default=None, description="Текст ошибки")
+    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
     value: Optional[Any] = Field(
         default=None, description="Значение параметра, где произошла ошибка"
     )

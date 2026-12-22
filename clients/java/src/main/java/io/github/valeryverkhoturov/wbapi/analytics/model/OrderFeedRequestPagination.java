@@ -43,13 +43,13 @@ public class OrderFeedRequestPagination {
 
   @SerializedName(SERIALIZED_NAME_OFFSET)
   @jakarta.annotation.Nullable
-  private Integer offset = 0;
+  private Long offset = 0;
 
   public static final String SERIALIZED_NAME_LIMIT = "limit";
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Integer limit = 50;
+  private Long limit = 50;
 
   public OrderFeedRequestPagination() {}
 
@@ -78,42 +78,42 @@ public class OrderFeedRequestPagination {
     this.snapshotTime = snapshotTime;
   }
 
-  public OrderFeedRequestPagination offset(@jakarta.annotation.Nullable Integer offset) {
+  public OrderFeedRequestPagination offset(@jakarta.annotation.Nullable Long offset) {
     this.offset = offset;
     return this;
   }
 
   /**
-   * Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11
+   * Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11
    * элемента
    *
    * @return offset
    */
   @jakarta.annotation.Nullable
-  public Integer getOffset() {
+  public Long getOffset() {
     return offset;
   }
 
-  public void setOffset(@jakarta.annotation.Nullable Integer offset) {
+  public void setOffset(@jakarta.annotation.Nullable Long offset) {
     this.offset = offset;
   }
 
-  public OrderFeedRequestPagination limit(@jakarta.annotation.Nullable Integer limit) {
+  public OrderFeedRequestPagination limit(@jakarta.annotation.Nullable Long limit) {
     this.limit = limit;
     return this;
   }
 
   /**
-   * Количество заказов в ответе maximum: 10000
+   * Количество элементов на одной странице (пагинация) maximum: 10000.0
    *
    * @return limit
    */
   @jakarta.annotation.Nullable
-  public Integer getLimit() {
+  public Long getLimit() {
     return limit;
   }
 
-  public void setLimit(@jakarta.annotation.Nullable Integer limit) {
+  public void setLimit(@jakarta.annotation.Nullable Long limit) {
     this.limit = limit;
   }
 

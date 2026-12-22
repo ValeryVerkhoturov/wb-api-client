@@ -51,7 +51,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>ID запроса</value>
         /*
-        <example>a03341a9-7b2c-41fd-9902-12a2705f0d24</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
@@ -61,7 +61,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
         /*
-        <example>recoms</example>
+        <example>ag-marketplace</example>
         */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }
@@ -71,7 +71,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>Заголовок ошибки</value>
         /*
-        <example>Bad Request</example>
+        <example>Forbidden</example>
         */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
@@ -81,7 +81,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>Детали ошибки</value>
         /*
-        <example>Search string length limit exceeded, maximum 72 required</example>
+        <example>scope is not allowed for this resource</example>
         */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }

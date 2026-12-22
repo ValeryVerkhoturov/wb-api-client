@@ -80,6 +80,9 @@ namespace ValeryVerkhoturov.WbApiClient.Rates.Model
         /// Название предмета
         /// </summary>
         /// <value>Название предмета</value>
+        /*
+        <example>Пазлы</example>
+        */
         [DataMember(Name = "subjectName", EmitDefaultValue = false)]
         public string SubjectName { get; set; }
 

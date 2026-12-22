@@ -1838,17 +1838,13 @@ components:
         - status
       properties:
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: Internal service name
+          $ref: '#/components/schemas/Origin'
         status:
           type: number
           description: HTTP status code
@@ -2092,20 +2088,16 @@ components:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         code:
           type: string
           description: Internal error code
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         status:
           type: number
           description: HTTP status code
@@ -2164,17 +2156,13 @@ components:
         - requestId
       properties:
         status:
-          type: integer
-          description: HTTP status code
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         errors:
           type: array
           description: Errors list
@@ -2189,15 +2177,36 @@ components:
                 description: Request parameter that caused the error
                 example: body.name
               message:
-                type: string
-                description: Error description
-                example: expected string
+                $ref: '#/components/schemas/Message'
         code:
           type: string
           description: Internal error code
         requestId:
-          type: string
-          description: Request ID
+          $ref: '#/components/schemas/RequestId'
+    Status:
+      type: integer
+      description: HTTP status code
+      example: 403
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
+    Detail:
+      type: string
+      description: Error description
+      example: scope is not allowed for this resource
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
+    Message:
+      type: string
+      description: Error description
+      example: Error description
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
     Response4XX:
       type: object
       required:
@@ -2370,7 +2379,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -2470,7 +2479,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID

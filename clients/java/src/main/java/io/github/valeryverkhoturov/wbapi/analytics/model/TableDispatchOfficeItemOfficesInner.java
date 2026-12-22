@@ -17,6 +17,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
@@ -45,6 +46,66 @@ public class TableDispatchOfficeItemOfficesInner {
   @jakarta.annotation.Nullable
   private String officeName;
 
+  /**
+   * Тип товара: - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ) - &#x60;\&quot;\&quot;&#x60; —
+   * другие товары, кроме СГТ
+   */
+  @JsonAdapter(CargoTypeEnum.Adapter.class)
+  public enum CargoTypeEnum {
+    XLRG("XLRG"),
+
+    EMPTY("");
+
+    private String value;
+
+    CargoTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static CargoTypeEnum fromValue(String value) {
+      for (CargoTypeEnum b : CargoTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<CargoTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final CargoTypeEnum enumeration)
+          throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public CargoTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value = jsonReader.nextString();
+        return CargoTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      CargoTypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_CARGO_TYPE = "cargoType";
+
+  @SerializedName(SERIALIZED_NAME_CARGO_TYPE)
+  @jakarta.annotation.Nullable
+  private CargoTypeEnum cargoType;
+
   public static final String SERIALIZED_NAME_METRICS = "metrics";
 
   @SerializedName(SERIALIZED_NAME_METRICS)
@@ -59,7 +120,7 @@ public class TableDispatchOfficeItemOfficesInner {
   }
 
   /**
-   * [ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;605)
+   * [ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;628)
    *
    * @return officeID
    */
@@ -79,7 +140,7 @@ public class TableDispatchOfficeItemOfficesInner {
   }
 
   /**
-   * [Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;605)
+   * [Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;628)
    *
    * @return officeName
    */
@@ -90,6 +151,27 @@ public class TableDispatchOfficeItemOfficesInner {
 
   public void setOfficeName(@jakarta.annotation.Nullable String officeName) {
     this.officeName = officeName;
+  }
+
+  public TableDispatchOfficeItemOfficesInner cargoType(
+      @jakarta.annotation.Nullable CargoTypeEnum cargoType) {
+    this.cargoType = cargoType;
+    return this;
+  }
+
+  /**
+   * Тип товара: - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ) - &#x60;\&quot;\&quot;&#x60; —
+   * другие товары, кроме СГТ
+   *
+   * @return cargoType
+   */
+  @jakarta.annotation.Nullable
+  public CargoTypeEnum getCargoType() {
+    return cargoType;
+  }
+
+  public void setCargoType(@jakarta.annotation.Nullable CargoTypeEnum cargoType) {
+    this.cargoType = cargoType;
   }
 
   public TableDispatchOfficeItemOfficesInner metrics(
@@ -124,12 +206,13 @@ public class TableDispatchOfficeItemOfficesInner {
         (TableDispatchOfficeItemOfficesInner) o;
     return Objects.equals(this.officeID, tableDispatchOfficeItemOfficesInner.officeID)
         && Objects.equals(this.officeName, tableDispatchOfficeItemOfficesInner.officeName)
+        && Objects.equals(this.cargoType, tableDispatchOfficeItemOfficesInner.cargoType)
         && Objects.equals(this.metrics, tableDispatchOfficeItemOfficesInner.metrics);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(officeID, officeName, metrics);
+    return Objects.hash(officeID, officeName, cargoType, metrics);
   }
 
   @Override
@@ -138,6 +221,7 @@ public class TableDispatchOfficeItemOfficesInner {
     sb.append("class TableDispatchOfficeItemOfficesInner {\n");
     sb.append("    officeID: ").append(toIndentedString(officeID)).append("\n");
     sb.append("    officeName: ").append(toIndentedString(officeName)).append("\n");
+    sb.append("    cargoType: ").append(toIndentedString(cargoType)).append("\n");
     sb.append("    metrics: ").append(toIndentedString(metrics)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -161,6 +245,7 @@ public class TableDispatchOfficeItemOfficesInner {
     openapiFields = new HashSet<String>();
     openapiFields.add("officeID");
     openapiFields.add("officeName");
+    openapiFields.add("cargoType");
     openapiFields.add("metrics");
 
     // a set of required properties/fields (JSON key names)
@@ -202,6 +287,17 @@ public class TableDispatchOfficeItemOfficesInner {
           String.format(
               "Expected the field `officeName` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("officeName").toString()));
+    }
+    if ((jsonObj.get("cargoType") != null && !jsonObj.get("cargoType").isJsonNull())
+        && !jsonObj.get("cargoType").isJsonPrimitive()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `cargoType` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("cargoType").toString()));
+    }
+    // validate the optional field `cargoType`
+    if (jsonObj.get("cargoType") != null && !jsonObj.get("cargoType").isJsonNull()) {
+      CargoTypeEnum.validateJsonElement(jsonObj.get("cargoType"));
     }
     // validate the optional field `metrics`
     if (jsonObj.get("metrics") != null && !jsonObj.get("metrics").isJsonNull()) {

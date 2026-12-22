@@ -386,7 +386,7 @@ public class PostV2GetCardsTrashResponse200CardsInner {
   }
 
   /**
-   * Date and time the item was listed
+   * Дата и время создания
    *
    * @return createdAt
    */

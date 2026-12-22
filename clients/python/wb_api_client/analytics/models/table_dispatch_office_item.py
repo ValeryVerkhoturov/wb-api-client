@@ -36,17 +36,25 @@ class TableDispatchOfficeItem(BaseModel):
 
     region_name: Optional[StrictStr] = Field(
         default=None,
-        description="[Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605) ",
+        description="[Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628) ",
         alias="regionName",
+    )
+    country_name: Optional[StrictStr] = Field(
+        default=None, description="Страна отгрузки", alias="countryName"
     )
     metrics: Optional[TableDispatchOfficeMetrics] = Field(
         default=None, description="Метрики по региону"
     )
     offices: Optional[List[TableDispatchOfficeItemOfficesInner]] = Field(
         default=None,
-        description="[Данные по складам](https://dev.wildberries.ru/release-notes?id=605) ",
+        description="[Данные по складам](https://dev.wildberries.ru/release-notes?id=628) ",
     )
-    __properties: ClassVar[List[str]] = ["regionName", "metrics", "offices"]
+    __properties: ClassVar[List[str]] = [
+        "regionName",
+        "countryName",
+        "metrics",
+        "offices",
+    ]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -109,6 +117,7 @@ class TableDispatchOfficeItem(BaseModel):
         _obj = cls.model_validate(
             {
                 "regionName": obj.get("regionName"),
+                "countryName": obj.get("countryName"),
                 "metrics": (
                     TableDispatchOfficeMetrics.from_dict(obj["metrics"])
                     if obj.get("metrics") is not None

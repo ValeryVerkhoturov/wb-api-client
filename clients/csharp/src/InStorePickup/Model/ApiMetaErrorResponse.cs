@@ -34,8 +34,8 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ApiMetaErrorResponse" /> class.
         /// </summary>
-        /// <param name="code">Код ошибки.</param>
-        /// <param name="detail">- &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;IncorrectRequestBody&#x60; — неправильный запрос - &#x60;IncorrectRequest&#x60; — передан некорректный параметр .</param>
+        /// <param name="code">Внутренний код ошибки.</param>
+        /// <param name="detail">Детали ошибки.</param>
         public ApiMetaErrorResponse(long code = default(long), string detail = default(string))
         {
             this.Code = code;
@@ -43,9 +43,9 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         }
 
         /// <summary>
-        /// Код ошибки
+        /// Внутренний код ошибки
         /// </summary>
-        /// <value>Код ошибки</value>
+        /// <value>Внутренний код ошибки</value>
         /*
         <example>404</example>
         */
@@ -53,11 +53,11 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         public long Code { get; set; }
 
         /// <summary>
-        /// - &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;IncorrectRequestBody&#x60; — неправильный запрос - &#x60;IncorrectRequest&#x60; — передан некорректный параметр 
+        /// Детали ошибки
         /// </summary>
-        /// <value>- &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;IncorrectRequestBody&#x60; — неправильный запрос - &#x60;IncorrectRequest&#x60; — передан некорректный параметр </value>
+        /// <value>Детали ошибки</value>
         /*
-        <example>NotFound</example>
+        <example>scope is not allowed for this resource</example>
         */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }

@@ -92,7 +92,7 @@ public class ResponseFeedbackQuestionErr {
   }
 
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    *
    * @return error
    */
@@ -158,6 +158,8 @@ public class ResponseFeedbackQuestionErr {
   }
 
   /**
+   * ID запроса
+   *
    * @return requestId
    */
   @jakarta.annotation.Nullable

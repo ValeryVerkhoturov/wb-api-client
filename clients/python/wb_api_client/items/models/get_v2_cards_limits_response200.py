@@ -36,7 +36,7 @@ class GetV2CardsLimitsResponse200(BaseModel):
     error_text: Optional[StrictStr] = Field(
         default=None, description="Описание ошибки", alias="errorText"
     )
-    additional_errors: Optional[StrictStr] = Field(
+    additional_errors: Optional[Any] = Field(
         default=None, description="Дополнительные ошибки", alias="additionalErrors"
     )
     __properties: ClassVar[List[str]] = [

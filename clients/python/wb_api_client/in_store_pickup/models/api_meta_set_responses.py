@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from wb_api_client.in_store_pickup.models.api_meta_set_response import (
     ApiMetaSetResponse,
@@ -31,8 +31,8 @@ class ApiMetaSetResponses(BaseModel):
     ApiMetaSetResponses
     """  # noqa: E501
 
-    request_id: Optional[Any] = Field(
-        default=None, description="Уникальный ID запроса", alias="requestId"
+    request_id: Optional[StrictStr] = Field(
+        default=None, description="ID запроса", alias="requestId"
     )
     results: Optional[List[ApiMetaSetResponse]] = None
     __properties: ClassVar[List[str]] = ["requestId", "results"]
@@ -81,11 +81,6 @@ class ApiMetaSetResponses(BaseModel):
                 if _item_results:
                     _items.append(_item_results.to_dict())
             _dict["results"] = _items
-        # set to None if request_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.request_id is None and "request_id" in self.model_fields_set:
-            _dict["requestId"] = None
-
         return _dict
 
     @classmethod

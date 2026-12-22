@@ -664,17 +664,13 @@ paths:
                 type: object
                 properties:
                   title:
-                    type: string
-                    description: Error title
+                    $ref: '#/components/schemas/Title'
                   detail:
-                    type: string
-                    description: Error details
+                    $ref: '#/components/schemas/Detail'
                   requestId:
-                    type: string
-                    description: Unique request ID
+                    $ref: '#/components/schemas/RequestId'
                   origin:
-                    type: string
-                    description: WB internal service ID
+                    $ref: '#/components/schemas/Origin'
                 required:
                   - title
                   - detail
@@ -762,17 +758,13 @@ paths:
                 type: object
                 properties:
                   title:
-                    type: string
-                    description: Error title
+                    $ref: '#/components/schemas/Title'
                   detail:
-                    type: string
-                    description: Error details
+                    $ref: '#/components/schemas/Detail'
                   requestId:
-                    type: string
-                    description: Unique request ID
+                    $ref: '#/components/schemas/RequestId'
                   origin:
-                    type: string
-                    description: WB internal service ID
+                    $ref: '#/components/schemas/Origin'
                 required:
                   - title
                   - detail
@@ -852,17 +844,13 @@ paths:
                 type: object
                 properties:
                   title:
-                    type: string
-                    description: Error title
+                    $ref: '#/components/schemas/Title'
                   detail:
-                    type: string
-                    description: Error details
+                    $ref: '#/components/schemas/Detail'
                   requestId:
-                    type: string
-                    description: Unique request ID
+                    $ref: '#/components/schemas/RequestId'
                   origin:
-                    type: string
-                    description: WB internal service ID
+                    $ref: '#/components/schemas/Origin'
                 required:
                   - title
                   - detail
@@ -939,7 +927,7 @@ paths:
               schema:
                 type: string
                 format: binary
-                description: "Fields description in the CSV file:\n<br>\n<br>\n**Sales funnel reports** — `DETAIL_HISTORY_REPORT` by WB item numbers and `GROUPED_HISTORY_REPORT` by categories, brands and labels\n\n| Name | Type | Format | Description |\n|-----------------| --- | --- | --- |\n| nmID (only `DETAIL_HISTORY_REPORT`) | integer | int32 | WB item number |\n| dt | string | date | Date |\n| openCardCount | integer | int32 | Click-throughs |\n| addToCartCount | integer | int32 | Adds-to-Cart |\n| ordersCount | integer | int32 | Items ordered |\n| ordersSumRub | integer | int32 | Total order value |\n| buyoutsCount | integer | int32 | Items purchased |\n| buyoutsSumRub | integer | int32 | Total purchase value |\n| cancelCount | integer | int32 | Items canceled and returned |\n| cancelSumRub | integer | int32 | Canceled and returned item value |\n| addToCartConversion | number | int32 | Conversion to Cart, % (Percentage of visitors who added the item to the cart after opening the item page) |\n| cartToOrderConversion | integer | int32 | Conversion to order, % (Percentage of visitors who made an order after adding the item to the cart) |\n| buyoutPercent | integer | int32 | Purchase rate, % (Percentage of visitors who ordered the item and purchased it. Excluding items still being delivered to the buyer) |\n| addToWishlist | integer | int32 | Adds-to-Favorites |\n| currency | string | string | Report currency |\n\n\n**Search parameters report. By categories, brands, and labels** — `SEARCH_QUERIES_PREMIUM_REPORT_GROUP`\n\n| Name | Type | Format | Description |\n|-----------------| --- | --- | --- |\n| SubjectName |\tstring | string | Subcategory name |\n| SubjectID | integer | int32 | Subcategory ID |\n| BrandName | string | string | Brand |\n| TagID | integer | int64 | Label ID |\n| AveragePosition | integer | uint64 | Average item position in search results in the current period |\n| OpenCard | integer | uint64 | Click-throughs from search in the current period |\n| AddToCart | integer | uint64 | Adds-to-Cart from search in the current period |\n| OpenToCart | integer | uint64\t| Conversion to cart from search in the current period |\n| Orders | integer | uint64 | Items ordered from search in the current period |\n| CartToOrder | integer | uint64 | Conversion to order from search in the current period |\n| Visibility  |integer | uint64 | Visibility in search results in the current period. Probability percentage that a buyer will see the listing. Depends on the average position |\n| AveragePositionPast | integer | uint64 | Average item position in search results in the past period (filled in if the previous period is specified) |\n| OpenCardPast | integer | uint64 | Click-throughs from search in the past period (filled in if the previous period is specified) |\n| AddToCartPast | integer | uint64 | Adds-to-Cart from search in the past period (filled in if the previous period is specified) |\n| OpenToCartPast | integer | uint64 | Conversion to cart from search in the past period filled in if the previous period is specified) |\n| OrdersPast | integer | uint64 | Items ordered from search in the past period (filled in if the previous period is specified) |\n| CartToOrderPast | integer | uint64 | Conversion to order from search in the past period (filled in if the previous period is specified) |\n| VisibilityPast | integer | uint64 | Visibility in search results in the past period. Probability percentage that a buyer will see the listing. Depends on the average position (filled in if the previous period is specified) |\n\n\n**Search parameters report. By WB item numbers** — `SEARCH_QUERIES_PREMIUM_REPORT_PRODUCT`\n\n| Name | Type | Format | Description |\n|-----------------| --- | --- | --- |\n| NmID | integer | int64 | WB item number |\n| VendorCode | string | string | Seller item number |\n| Name | string\t| string | Item name |\n| SubjectName | string\t| string | Subcategory name |\n| BrandName | string | string  | Brand |\n| IsAdvertised | boolean | bool\t| Is the item being promoted in search results |\n| IsRated | boolean | bool | Is there an opportunity to rate the listing quality |\n| Rating | float | float64 | Listing rating |\n| FeedbackRating | float | float64 | Feedbacks rating |\n| MinPrice | integer | uint64 | Minimal seller price with seller discount (excluding WB Club discount) |\n| MaxPrice | integer | uint64 | Maximal seller price with seller discount (excluding WB Club discount) |\n| AveragePosition | integer | uint64 | Average item position in search results in the current period |\n| OpenCard | integer | uint64 | Click-throughs from search in the current period |\n| AddToCart | integer | uint64 | Adds-to-Cart from search in the current period |\n| OpenToCart | integer | uint64\t| Conversion to cart from search in the current period |\n| Orders | integer | uint64 | Items ordered from search in the current period |\n| CartToOrder | integer | uint64 | Conversion to order from search in the current period |\n| Visibility  |integer | uint64 | Visibility in search results in the current period. Probability percentage that a buyer will see the listing. Depends on the average position |\n| AveragePositionPast | integer | uint64 | Average item search results in the past period (filled in if the previous period is specified) |\n| OpenCardPast | integer | uint64 | Click-throughs from search in the past period (filled in if the previous period is specified) |\n| AddToCartPast | integer | uint64 | Adds-to-Cart from search in the past period (filled in if the previous period is specified) |\n| OpenToCartPast | integer | uint64 | Conversion to cart from search in the past period (filled in if the previous period is specified) |\n| OrdersPast | integer | uint64 | Items ordered from search in the past period (filled in if the previous period is specified) |\n| CartToOrderPast | integer | uint64 | Conversion to order from search in the past period (filled in if the previous period is specified) |\n| VisibilityPast | integer | uint64 | Visibility in search results in the past period. Probability percentage that a buyer will see the listing. Depends on the average position (filled in if the previous period is specified) |\n| IsSubstitutedSKU | boolean | bool | If the item was searched by the promo item. This will be in the response if the request contains `includeSubstitutedSKUs` and/or `includeSearchTexts` |\n| Currency | string | string | Report currency |\n\n\n**Search texts report** — `SEARCH_QUERIES_PREMIUM_REPORT_TEXT`\n\n| Name | Type | Format | Description |\n|-----------------| --- | --- | --- |\n| Text | string\t| string | Search text |\n| NmID | integer | int64 | WB item number |\n| SubjectName | string\t| string | Subcategory name |\n| BrandName | string | string  | Brand |\n| VendorCode | string | string | Seller item number |\n| Name | string\t| string | Item name |\n| Rating | float | float64 | Listing rating. If there is no rating, the value will be `no rating` |\n| FeedbackRating | float | float64 | Feedbacks rating |\n| MinPrice | integer | uint64 | Minimal seller price with seller discount (excluding WB Club discount) |\n| MaxPrice | integer | uint64 | Maximal seller price with seller discount (excluding WB Club discount) |\n| Frequency | integer | uint64 | Number of the search text requests in the current period |\n| MedianPosition | float | float64 | Median position of the item search in the current period. Only positions from which buyers added the proitem the cart or visited its page are considered. It is the middle value of the position in search results, which excludes significant deviations from the average |\n| AveragePosition | integer | uint64 | Average item position in search results in the current period. Only positions from which buyers added the item to the cart or visited its page are considered |\n| OpenCard | integer | uint64 | Click-throughs from search in the current period |\n| AddToCart | integer | uint64 | Adds-to-Cart in search results in the current period |\n| OpenToCart | integer | uint64\t| Conversion to cart from search in the current period, % |\n| Orders | integer | uint64 | Items ordered from search in the current period |\n| CartToOrder | integer | uint64 | Conversion to order from search in the current period, % |\n| Visibility  |integer | uint64 | Visibility in search results in the current period. Probability percentage that a buyer will see the listing. Depends on the average position |\n| FrequencyPast | integer | uint64 | Number of the search text requests in the past period (filled in if the previous period is specified) |\n| MedianPositionPast | float | float64 | Median position of the item in search in the past period (filled in if the previous period is specified) |\n| AveragePositionPast | integer | uint64 | Average item position in search results in the past period (filled in if the previous period is specified) |\n| OpenCardPast | integer | uint64 | Click-throughs from search in the past period (filled in if the previous period is specified) |\n| AddToCartPast | integer | uint64 | Adds-to-Cart from search in the past period (filled in if the previous period is specified) |\n| OpenToCartPast | integer | uint64 | Conversion to cart from search in the past period (filled in if the previous period is specified) |\n| OrdersPast | integer | uint64 | Items ordered from search in the past period (filled in if the previous period is specified) |\n| CartToOrderPast | integer | uint64 | Conversion to order from search in the past period (filled in if the previous period is specified), % |\n| VisibilityPast | integer | uint64 | Visibility in search results in the past period. Probability percentage that a buyer will see the listing. Depends on the average position (filled in if the previous period is specified) |\n| Currency | string | string | Report currency |\n\n\n**Inventory metrics report** — `STOCK_HISTORY_REPORT_CSV`\n\n| Name | Type | Format | Description |\n|-----------------| --- | --- | --- |\n| VendorCode | string | string | Seller item number |\n| Name | string\t| string | Item name |\n| NmID | integer | int64 | WB item number |\n| SubjectName | string\t| string | Subcategory name |\n| BrandName | string | string  | Brand |\n| SizeName | string\t| string | Size name |\n| ChrtID | integer | uint64 | Size ID |\n| RegionName | string\t| string | [Country name](/en/release-notes?id=605) |\n| OfficeName | string\t| string | [Warehouse name](/en/release-notes?id=605) |\n| Availability | string\t| enum | Item availability status |\n| OrdersCount | integer\t| uint64 | Items ordered |\n| OrdersSum | integer\t| uint64 | Total order value |\n| BuyoutCount | integer\t| uint64 | Items purchased |\n| BuyoutSum | integer\t| uint64 | Total purchase value |\n| BuyoutPercent | integer\t| uint32 | Purchase rate |\n| AvgOrders | number\t| float64 | Average daily orders |\n| StockCount | integer\t| uint64 | Current inventory |\n| StockSum | integer\t| uint64 | Current inventory value |\n| SaleRate | integer\t| int32 |  Current DSI in hours |\n| AvgStockTurnover | integer\t| int32 | Average DSI in hours |\n| ToClientCount | integer\t| uint64 | On the way to buyer |\n| FromClientCount | integer\t| uint64 | On the way from buyer |\n| Price | integer\t| uint64 | Current seller price with seller discount (excluding WB Club discount) |\n| OfficeMissingTime | integer\t| int32 | Out-of-stock time in hours |\n| LostOrdersCount | number\t| float64 | Lost orders |\n| LostOrdersSum | number\t| float64 | Lost order value |\n| LostBuyoutsCount | number\t| float64 | Lost sales |\n| LostBuyoutsSum | number\t| float64 | Lost sale value |\n| AvgOrdersByMonth_MM.YYYY | number\t| float64 | The average number of orders by month. The columns are formed dynamically depending on the current period transmitted in the request. Each month of the current period has one column. If the item did not exist at the time of a particular month, the value will be skipped |\n| Currency | string | string | Report currency |\n\n\n**Inventory history report** — `STOCK_HISTORY_DAILY_CSV `\n\n| Name | Type | Format | Description |\n|-----------------| --- | --- | --- |\n| VendorCode | string | string | Seller item number |\n| Name | string\t| string | Item name |\n| NmID | integer | int64 | WB item number |\n| SubjectName | string\t| string | Subcategory name |\n| BrandName | string | string  | Brand |\n| SizeName | string\t| string | Size name |\n| ChrtID | integer | uint64 | Size ID |\n| OfficeName | string\t| string | [Warehouse name](/en/release-notes?id=605) |\n| DD.MM.YYYY | integer | uint64 | Inventory as of 23:59 p.m. in the header. The columns are formed dynamically depending on the period transmitted in the request. Each day of the period has one column. If the item was not available on a particular day, the value will be skipped |\n"
+                description: "Fields description in the CSV file:\n<br>\n<br>\n**Sales funnel reports** — `DETAIL_HISTORY_REPORT` by WB item numbers and `GROUPED_HISTORY_REPORT` by categories, brands and labels\n\n| Name | Type | Format | Description |\n|-----------------| --- | --- | --- |\n| nmID (only `DETAIL_HISTORY_REPORT`) | integer | int32 | WB item number |\n| dt | string | date | Date |\n| openCardCount | integer | int32 | Click-throughs |\n| addToCartCount | integer | int32 | Adds-to-Cart |\n| ordersCount | integer | int32 | Items ordered |\n| ordersSumRub | integer | int32 | Total order value |\n| buyoutsCount | integer | int32 | Items purchased |\n| buyoutsSumRub | integer | int32 | Total purchase value |\n| cancelCount | integer | int32 | Items canceled and returned |\n| cancelSumRub | integer | int32 | Canceled and returned item value |\n| addToCartConversion | number | int32 | Conversion to Cart, % (Percentage of visitors who added the item to the cart after opening the item page) |\n| cartToOrderConversion | integer | int32 | Conversion to order, % (Percentage of visitors who made an order after adding the item to the cart) |\n| buyoutPercent | integer | int32 | Purchase rate, % (Percentage of visitors who ordered the item and purchased it. Excluding items still being delivered to the buyer) |\n| addToWishlist | integer | int32 | Adds-to-Favorites |\n| currency | string | string | Report currency |\n\n\n**Search parameters report. By categories, brands, and labels** — `SEARCH_QUERIES_PREMIUM_REPORT_GROUP`\n\n| Name | Type | Format | Description |\n|-----------------| --- | --- | --- |\n| SubjectName |\tstring | string | Subcategory name |\n| SubjectID | integer | int32 | Subcategory ID |\n| BrandName | string | string | Brand |\n| TagID | integer | int64 | Label ID |\n| AveragePosition | integer | uint64 | Average item position in search results in the current period |\n| OpenCard | integer | uint64 | Click-throughs from search in the current period |\n| AddToCart | integer | uint64 | Adds-to-Cart from search in the current period |\n| OpenToCart | integer | uint64\t| Conversion to cart from search in the current period |\n| Orders | integer | uint64 | Items ordered from search in the current period |\n| CartToOrder | integer | uint64 | Conversion to order from search in the current period |\n| Visibility  |integer | uint64 | Visibility in search results in the current period. Probability percentage that a buyer will see the listing. Depends on the average position |\n| AveragePositionPast | integer | uint64 | Average item position in search results in the past period (filled in if the previous period is specified) |\n| OpenCardPast | integer | uint64 | Click-throughs from search in the past period (filled in if the previous period is specified) |\n| AddToCartPast | integer | uint64 | Adds-to-Cart from search in the past period (filled in if the previous period is specified) |\n| OpenToCartPast | integer | uint64 | Conversion to cart from search in the past period filled in if the previous period is specified) |\n| OrdersPast | integer | uint64 | Items ordered from search in the past period (filled in if the previous period is specified) |\n| CartToOrderPast | integer | uint64 | Conversion to order from search in the past period (filled in if the previous period is specified) |\n| VisibilityPast | integer | uint64 | Visibility in search results in the past period. Probability percentage that a buyer will see the listing. Depends on the average position (filled in if the previous period is specified) |\n\n\n**Search parameters report. By WB item numbers** — `SEARCH_QUERIES_PREMIUM_REPORT_PRODUCT`\n\n| Name | Type | Format | Description |\n|-----------------| --- | --- | --- |\n| NmID | integer | int64 | WB item number |\n| VendorCode | string | string | Seller item number |\n| Name | string\t| string | Item name |\n| SubjectName | string\t| string | Subcategory name |\n| BrandName | string | string  | Brand |\n| IsAdvertised | boolean | bool\t| Is the item being promoted in search results |\n| IsRated | boolean | bool | Is there an opportunity to rate the listing quality |\n| Rating | float | float64 | Listing rating |\n| FeedbackRating | float | float64 | Feedbacks rating |\n| MinPrice | integer | uint64 | Minimal seller price with seller discount (excluding WB Club discount) |\n| MaxPrice | integer | uint64 | Maximal seller price with seller discount (excluding WB Club discount) |\n| AveragePosition | integer | uint64 | Average item position in search results in the current period |\n| OpenCard | integer | uint64 | Click-throughs from search in the current period |\n| AddToCart | integer | uint64 | Adds-to-Cart from search in the current period |\n| OpenToCart | integer | uint64\t| Conversion to cart from search in the current period |\n| Orders | integer | uint64 | Items ordered from search in the current period |\n| CartToOrder | integer | uint64 | Conversion to order from search in the current period |\n| Visibility  |integer | uint64 | Visibility in search results in the current period. Probability percentage that a buyer will see the listing. Depends on the average position |\n| AveragePositionPast | integer | uint64 | Average item search results in the past period (filled in if the previous period is specified) |\n| OpenCardPast | integer | uint64 | Click-throughs from search in the past period (filled in if the previous period is specified) |\n| AddToCartPast | integer | uint64 | Adds-to-Cart from search in the past period (filled in if the previous period is specified) |\n| OpenToCartPast | integer | uint64 | Conversion to cart from search in the past period (filled in if the previous period is specified) |\n| OrdersPast | integer | uint64 | Items ordered from search in the past period (filled in if the previous period is specified) |\n| CartToOrderPast | integer | uint64 | Conversion to order from search in the past period (filled in if the previous period is specified) |\n| VisibilityPast | integer | uint64 | Visibility in search results in the past period. Probability percentage that a buyer will see the listing. Depends on the average position (filled in if the previous period is specified) |\n| IsSubstitutedSKU | boolean | bool | If the item was searched by the promo item. This will be in the response if the request contains `includeSubstitutedSKUs` and/or `includeSearchTexts` |\n| Currency | string | string | Report currency |\n\n\n**Search texts report** — `SEARCH_QUERIES_PREMIUM_REPORT_TEXT`\n\n| Name | Type | Format | Description |\n|-----------------| --- | --- | --- |\n| Text | string\t| string | Search text |\n| NmID | integer | int64 | WB item number |\n| SubjectName | string\t| string | Subcategory name |\n| BrandName | string | string  | Brand |\n| VendorCode | string | string | Seller item number |\n| Name | string\t| string | Item name |\n| Rating | float | float64 | Listing rating. If there is no rating, the value will be `no rating` |\n| FeedbackRating | float | float64 | Feedbacks rating |\n| MinPrice | integer | uint64 | Minimal seller price with seller discount (excluding WB Club discount) |\n| MaxPrice | integer | uint64 | Maximal seller price with seller discount (excluding WB Club discount) |\n| Frequency | integer | uint64 | Number of the search text requests in the current period |\n| MedianPosition | float | float64 | Median position of the item search in the current period. Only positions from which buyers added the proitem the cart or visited its page are considered. It is the middle value of the position in search results, which excludes significant deviations from the average |\n| AveragePosition | integer | uint64 | Average item position in search results in the current period. Only positions from which buyers added the item to the cart or visited its page are considered |\n| OpenCard | integer | uint64 | Click-throughs from search in the current period |\n| AddToCart | integer | uint64 | Adds-to-Cart in search results in the current period |\n| OpenToCart | integer | uint64\t| Conversion to cart from search in the current period, % |\n| Orders | integer | uint64 | Items ordered from search in the current period |\n| CartToOrder | integer | uint64 | Conversion to order from search in the current period, % |\n| Visibility  |integer | uint64 | Visibility in search results in the current period. Probability percentage that a buyer will see the listing. Depends on the average position |\n| FrequencyPast | integer | uint64 | Number of the search text requests in the past period (filled in if the previous period is specified) |\n| MedianPositionPast | float | float64 | Median position of the item in search in the past period (filled in if the previous period is specified) |\n| AveragePositionPast | integer | uint64 | Average item position in search results in the past period (filled in if the previous period is specified) |\n| OpenCardPast | integer | uint64 | Click-throughs from search in the past period (filled in if the previous period is specified) |\n| AddToCartPast | integer | uint64 | Adds-to-Cart from search in the past period (filled in if the previous period is specified) |\n| OpenToCartPast | integer | uint64 | Conversion to cart from search in the past period (filled in if the previous period is specified) |\n| OrdersPast | integer | uint64 | Items ordered from search in the past period (filled in if the previous period is specified) |\n| CartToOrderPast | integer | uint64 | Conversion to order from search in the past period (filled in if the previous period is specified), % |\n| VisibilityPast | integer | uint64 | Visibility in search results in the past period. Probability percentage that a buyer will see the listing. Depends on the average position (filled in if the previous period is specified) |\n| Currency | string | string | Report currency |\n\n\n**Inventory metrics report** — `STOCK_HISTORY_REPORT_CSV`\n\n| Name | Type | Format | Description |\n|-----------------| --- | --- | --- |\n| VendorCode | string | string | Seller item number |\n| Name | string\t| string | Item name |\n| NmID | integer | int64 | WB item number |\n| SubjectName | string\t| string | Subcategory name |\n| BrandName | string | string  | Brand |\n| SizeName | string\t| string | Size name |\n| ChrtID | integer | uint64 | Size ID |\n| RegionName | string\t| string | [Country name](/en/release-notes?id=628) |\n| OfficeName | string\t| string | [Warehouse name](/en/release-notes?id=628) |\n| Availability | string\t| enum | Item availability status |\n| OrdersCount | integer\t| uint64 | Items ordered |\n| OrdersSum | integer\t| uint64 | Total order value |\n| BuyoutCount | integer\t| uint64 | Items purchased |\n| BuyoutSum | integer\t| uint64 | Total purchase value |\n| BuyoutPercent | integer\t| uint32 | Purchase rate |\n| AvgOrders | number\t| float64 | Average daily orders |\n| StockCount | integer\t| uint64 | Current inventory |\n| StockSum | integer\t| uint64 | Current inventory value |\n| SaleRate | integer\t| int32 |  Current DSI in hours |\n| AvgStockTurnover | integer\t| int32 | Average DSI in hours |\n| ToClientCount | integer\t| uint64 | On the way to buyer |\n| FromClientCount | integer\t| uint64 | On the way from buyer |\n| Price | integer\t| uint64 | Current seller price with seller discount (excluding WB Club discount) |\n| OfficeMissingTime | integer\t| int32 | Out-of-stock time in hours |\n| LostOrdersCount | number\t| float64 | Lost orders |\n| LostOrdersSum | number\t| float64 | Lost order value |\n| LostBuyoutsCount | number\t| float64 | Lost sales |\n| LostBuyoutsSum | number\t| float64 | Lost sale value |\n| AvgOrdersByMonth_MM.YYYY | number\t| float64 | The average number of orders by month. The columns are formed dynamically depending on the current period transmitted in the request. Each month of the current period has one column. If the item did not exist at the time of a particular month, the value will be skipped |\n| Currency | string | string | Report currency |\n\n\n**Inventory history report** — `STOCK_HISTORY_DAILY_CSV `\n\n| Name | Type | Format | Description |\n|-----------------| --- | --- | --- |\n| VendorCode | string | string | Seller item number |\n| Name | string\t| string | Item name |\n| NmID | integer | int64 | WB item number |\n| SubjectName | string\t| string | Subcategory name |\n| BrandName | string | string  | Brand |\n| SizeName | string\t| string | Size name |\n| ChrtID | integer | uint64 | Size ID |\n| OfficeName | string\t| string | [Warehouse name](/en/release-notes?id=628) |\n| DD.MM.YYYY | integer | uint64 | Inventory as of 23:59 p.m. in the header. The columns are formed dynamically depending on the period transmitted in the request. Each day of the period has one column. If the item was not available on a particular day, the value will be skipped |\n"
               examples:
                 SalesFunnelItemRes:
                   $ref: '#/components/examples/SalesFunnelItemRes'
@@ -963,17 +951,13 @@ paths:
                 type: object
                 properties:
                   title:
-                    type: string
-                    description: Error title
+                    $ref: '#/components/schemas/Title'
                   detail:
-                    type: string
-                    description: Error details
+                    $ref: '#/components/schemas/Detail'
                   requestId:
-                    type: string
-                    description: Unique request ID
+                    $ref: '#/components/schemas/RequestId'
                   origin:
-                    type: string
-                    description: WB internal service ID
+                    $ref: '#/components/schemas/Origin'
                 required:
                   - title
                   - detail
@@ -1728,10 +1712,13 @@ paths:
         1. The item has dimensions and `"includeOffice":true`, then the response body will contain data on the inventory for each of the sizes with nested details by warehouse.
         2. The item has dimensions and `"includeOffice":false`, then the response body will contain data on the inventory for each of the sizes without nested details by warehouse.
         3. The item has no size and `"include Office":true`, then the response body will contain details by warehouse without data on the inventory for each of the sizes.
-        4. The item has no size and `"include Office":false`, then the response body will be empty.<br></br>
-        `The item has no size` means the size of the item is the same and has `"techSize":"0"`. In responses of the method for getting data on [items](/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts), such items have `hasSizes':false`.
+        4. The item has no size and `"include Office":false`, then the response body will be empty.
         <br><br>
-        The data on the seller warehouses are in an aggregated form — without detailing specific warehouses —  and responses contain `"regionName":"Свой склад"` or `"regionName":"Свой склад СГТ"` and `"officeName":""` in such cases.<br><br>
+        `The item has no size` means the size of the item is the same and has `"techSize":"0"`. In responses of the method for getting data on [items](/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts), such items have `"hasSizes":false`.
+
+        The data returns without detailing specific warehouses:
+          - on seller warehouses — `"regionName":"Свой склад"` or `"regionName":"Свой склад СГТ"` and `"officeName":""`
+          - on PFC — `"regionName":"Склад ПФЦ"` and `"officeName":"Склад ПФЦ"`
 
         The report data is updated once every 2 hours.
 
@@ -1802,7 +1789,9 @@ paths:
       description: |
         Forms a dataset for inventory by warehouses.
         <br><br>
-        The data on the seller warehouses are in an aggregated form — without detailing specific warehouses —  and responses contain `"regionName":"Свой склад"` or `"regionName":"Свой склад СГТ"` and `"offices":[]` in such cases.<br><br>
+        The data returns without detailing specific warehouses:
+          - on seller warehouses — `"regionName":"Свой склад"` or `"regionName":"Свой склад СГТ"` and `"offices":[]`
+          - on PFC — `"regionName":"Склад ПФЦ"` and `"offices":[]`
 
         The report data is updated once every 2 hours.
 
@@ -2080,15 +2069,13 @@ components:
           example: false
           description: Show data for search queries without promo items
         limit:
-          example: 130
-          type: integer
-          description: Number of item groups in the response
+          allOf:
+            - $ref: '#/components/schemas/Limit'
           format: uint32
           maximum: 1000
         offset:
-          example: 50
-          type: integer
-          description: From which element to start outputting data
+          allOf:
+            - $ref: '#/components/schemas/Offset'
           format: uint32
       required:
         - currentPeriod
@@ -2777,15 +2764,13 @@ components:
           example: false
           description: Show data for search queries without promo items
         limit:
-          example: 130
-          type: integer
-          description: Number of item groups in the response
+          allOf:
+            - $ref: '#/components/schemas/Limit'
           format: uint32
           maximum: 1000
         offset:
-          example: 50
-          type: integer
-          description: From which element to start outputting data
+          allOf:
+            - $ref: '#/components/schemas/Offset'
           format: uint32
       required:
         - currentPeriod
@@ -2868,15 +2853,13 @@ components:
           example: false
           description: Show data for search queries without promo items
         limit:
-          example: 150
-          description: Number of items in the response
-          type: integer
+          allOf:
+            - $ref: '#/components/schemas/Limit'
           format: uint32
           maximum: 1000
         offset:
-          example: 100
-          description: From which element to start outputting data
-          type: integer
+          allOf:
+            - $ref: '#/components/schemas/Offset'
           format: uint32
       required:
         - currentPeriod
@@ -3463,51 +3446,39 @@ components:
       type: object
       properties:
         data:
-          type: object
-          description: Response data
+          $ref: '#/components/schemas/Data'
     ErrorObject400:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
-          example: Invalid request body
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
-          example: 'code=400, message=invalid: positionCluster (field required), limit (field required), offset (field required), internal=invalid: positionCluster (field required), limit (field required), offset (field required'
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Unique request ID
-          example: fb25c9e9-cae8-52db-b68e-736c1466a3f5
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: Internal WB service ID
-          example: analytic-open-api
+          $ref: '#/components/schemas/Origin'
       required:
         - title
         - detail
         - requestId
         - origin
+      example:
+        title: Invalid request body
+        detail: 'code=400, message=invalid: positionCluster (field required), limit (field required), offset (field required), internal=invalid: positionCluster (field required), limit (field required), offset (field required'
+        requestId: fb25c9e9-cae8-52db-b68e-736c1466a3f5
+        origin: analytic-open-api
     ErrorObject403:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
-          example: Authorization error
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
-          example: Authorization error
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Unique request ID
-          example: fb25c9e9-cae8-52db-b68e-736c1466a3f5
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: Internal WB service ID
-          example: analytic-open-api
+          $ref: '#/components/schemas/Origin'
       required:
         - title
         - detail
@@ -3788,7 +3759,7 @@ components:
               $ref: '#/components/schemas/pastPeriod'
             subjectId:
               example: 132
-              description: Subcategory ID
+              description: Subcategory ID. Use the `0` value to get the report on all subcategories
               type: integer
               format: int32
             brandName:
@@ -4093,30 +4064,23 @@ components:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         code:
           type: string
           description: Internal error code
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         status:
           type: number
           description: HTTP status code
         statusText:
-          type: string
-          description: Text of the HTTP status code
+          $ref: '#/components/schemas/StatusText'
         timestamp:
-          type: string
-          format: date-time
-          description: Request date and time
+          $ref: '#/components/schemas/Timestamp'
       example:
         title: too many requests
         detail: limited by c122a060-a7fb-4bb4-abb0-32fd4e18d489
@@ -4130,17 +4094,13 @@ components:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
       required:
         - title
         - detail
@@ -4157,16 +4117,14 @@ components:
         - type: object
           properties:
             limit:
-              example: 150
-              description: Number of groups in the response
-              type: integer
+              allOf:
+                - $ref: '#/components/schemas/Limit'
+              default: 100
               format: uint32
               maximum: 1000
-              default: 100
             offset:
-              example: 100
-              description: From which element to start outputting data
-              type: integer
+              allOf:
+                - $ref: '#/components/schemas/Offset'
               format: uint32
           required:
             - offset
@@ -4697,16 +4655,14 @@ components:
         - type: object
           properties:
             limit:
-              example: 150
-              description: Number of groups in the response
-              type: integer
+              allOf:
+                - $ref: '#/components/schemas/Limit'
+              default: 100
               format: uint32
               maximum: 1000
-              default: 100
             offset:
-              example: 100
-              description: From which element to start outputting data
-              type: integer
+              allOf:
+                - $ref: '#/components/schemas/Offset'
               format: uint32
           required:
             - offset
@@ -4859,34 +4815,49 @@ components:
         currency:
           $ref: '#/components/schemas/Currency'
     TableOfficeItem:
+      required:
+        - regionName
+        - countryName
+        - officeID
+        - officeName
+        - cargoType
+        - metrics
       type: object
       description: Warehouse data
       properties:
         regionName:
           type: string
           description: |
-            [Dispatch country](/en/release-notes?id=605)
+            [Dispatch region](/en/release-notes?id=628)
+          example: Центральный
+        countryName:
+          type: string
+          description: Dispatch country
           example: Россия
         officeID:
           type: integer
           format: int64
           description: |
-            [Warehouse ID](/en/release-notes?id=605)
-          example: -999999
+            [Warehouse ID](/en/release-notes?id=628)
+          example: -1000070
         officeName:
           type: string
           description: |
-            [Warehouse name](/en/release-notes?id=605)
-          example: Склад WB РФ
+            [Warehouse name](/en/release-notes?id=628)
+          example: Склад WB
+        cargoType:
+          type: string
+          description: |
+            Type of cargo:
+              - `XLRG` — over dimensional cargo (ODC)
+              - `""` — other items, except for ODC
+          enum:
+            - XLRG
+            - ''
         metrics:
           description: Warehouse metrics
           allOf:
             - $ref: '#/components/schemas/TableCommonMetrics'
-      required:
-        - regionName
-        - officeID
-        - officeName
-        - metrics
     TableDispatchOfficeRequest:
       allOf:
         - $ref: '#/components/schemas/CommonDispatchOfficeFilters'
@@ -4959,13 +4930,22 @@ components:
         currency:
           $ref: '#/components/schemas/Currency'
     TableDispatchOfficeItem:
+      required:
+        - regionName
+        - countryName
+        - metrics
+        - offices
       type: object
       description: Dispatch region data
       properties:
         regionName:
           type: string
           description: |
-            [Dispatch country](/release-notes?id=605)
+            [Dispatch region](/release-notes?id=628)
+          example: Уральский
+        countryName:
+          type: string
+          description: Dispatch country
           example: Россия
         metrics:
           description: Metrics by region
@@ -4974,33 +4954,39 @@ components:
         offices:
           type: array
           description: |
-            [Warehouse data](/en/release-notes?id=605)
+            [Warehouse data](/en/release-notes?id=628)
           items:
+            required:
+              - officeID
+              - officeName
+              - cargoType
+              - metrics
             type: object
             properties:
               officeID:
                 type: integer
                 format: int64
                 description: |
-                  [Warehouse ID](/en/release-notes?id=605)
-                example: -999999
+                  [Warehouse ID](/en/release-notes?id=628)
+                example: -1000075
               officeName:
                 type: string
                 description: |
-                  [Warehouse name](/en/release-notes?id=605)
-                example: Склад WB РФ
+                  [Warehouse name](/en/release-notes?id=628)
+                example: Склад WB
+              cargoType:
+                type: string
+                description: |
+                  Type of cargo:
+                    - `XLRG` — over dimensional cargo (ODC)
+                    - `""` — other items, except for ODC
+                enum:
+                  - XLRG
+                  - ''
               metrics:
                 description: Warehouse metrics
                 allOf:
                   - $ref: '#/components/schemas/TableDispatchOfficeMetrics'
-            required:
-              - officeID
-              - officeName
-              - metrics
-      required:
-        - regionName
-        - metrics
-        - offices
     TableDispatchOfficeMetrics:
       type: object
       description: General metrics by region/dispatch warehouses
@@ -5109,18 +5095,16 @@ components:
         orderBy:
           $ref: '#/components/schemas/OrderBy'
         limit:
-          type: integer
+          allOf:
+            - $ref: '#/components/schemas/Limit'
+          default: 50
           format: uint32
           maximum: 1000
-          default: 50
-          example: 231
-          description: Number of listings in the response
         offset:
-          type: integer
-          format: uint32
+          allOf:
+            - $ref: '#/components/schemas/Offset'
           default: 0
-          example: 10
-          description: How many results to skip. For example, with value `10`, the response will start with the 11 element
+          format: uint32
       required:
         - selectedPeriod
     ItemHistoryRequest:
@@ -5950,18 +5934,16 @@ components:
             type: integer
             format: uint64
         limit:
-          example: 250000
-          description: Number of rows in the response
-          type: integer
+          allOf:
+            - $ref: '#/components/schemas/Limit'
+          default: 250000
           format: uint32
           maximum: 250000
-          default: 250000
         offset:
-          example: 0
-          description: How many results to skip. For example, with value `10`, the response will start with the 11 element
-          type: integer
-          format: uint32
+          allOf:
+            - $ref: '#/components/schemas/Offset'
           default: 0
+          format: uint32
     InventoryWbResponse:
       description: Current WB warehouses inventory
       type: object
@@ -5972,6 +5954,17 @@ components:
           description: WB warehouses inventory by size
           type: array
           items:
+            required:
+              - nmId
+              - chrtId
+              - warehouseId
+              - warehouseName
+              - regionName
+              - countryName
+              - cargoType
+              - quantity
+              - inWayToClient
+              - inWayFromClient
             type: object
             properties:
               nmId:
@@ -5987,19 +5980,32 @@ components:
               warehouseId:
                 type: integer
                 description: |
-                  [Warehouse ID](/en/release-notes?id=605)
-                example: -999999
+                  [Warehouse ID](/en/release-notes?id=628)
+                example: -1000071
                 format: int64
               warehouseName:
                 type: string
                 description: |
-                  [Warehouse name](/en/release-notes?id=605)
-                example: Склад WB РФ
+                  [Warehouse name](/en/release-notes?id=628)
+                example: Склад WB
               regionName:
                 type: string
                 description: |
-                  [Dispatch country](/en/release-notes?id=605)
+                  [Dispatch region](/en/release-notes?id=628)
+                example: Приволжский
+              countryName:
+                type: string
+                description: Dispatch country
                 example: Россия
+              cargoType:
+                type: string
+                description: |
+                  Type of cargo:
+                    - `XLRG` — over dimensional cargo (ODC)
+                    - `""` — other items, except for ODC
+                enum:
+                  - XLRG
+                  - ''
               quantity:
                 type: integer
                 description: Warehouse inventory available to buyers to add to cart
@@ -6015,15 +6021,6 @@ components:
                 description: On way from buyer
                 example: 11
                 format: uint64
-            required:
-              - nmId
-              - chrtId
-              - warehouseId
-              - warehouseName
-              - regionName
-              - quantity
-              - inWayToClient
-              - inWayFromClient
     InventorySellerResponse:
       description: Current seller warehouses inventory
       type: object
@@ -6035,6 +6032,15 @@ components:
           type: array
           items:
             type: object
+            required:
+              - nmId
+              - chrtId
+              - warehouseId
+              - warehouseName
+              - regionName
+              - countryName
+              - cargoType
+              - quantity
             properties:
               nmId:
                 type: integer
@@ -6058,19 +6064,25 @@ components:
               regionName:
                 type: string
                 description: Dispatch region
-                example: Дальневосточный и Сибирский
+                example: Сибирский
+              countryName:
+                type: string
+                description: Dispatch country
+                example: Россия
+              cargoType:
+                type: string
+                description: |
+                  Type of cargo:
+                    - `XLRG` — over dimensional cargo (ODC)
+                    - `""` — other items, except for ODC
+                enum:
+                  - XLRG
+                  - ''
               quantity:
                 type: integer
                 description: Warehouse inventory available to buyers to add to cart
                 example: 43
                 format: uint64
-            required:
-              - nmId
-              - chrtId
-              - warehouseId
-              - warehouseName
-              - regionName
-              - quantity
     ItemRatingRequest:
       type: object
       required:
@@ -6142,17 +6154,15 @@ components:
         orderBy:
           $ref: '#/components/schemas/OrderByItemRating'
         limit:
-          example: 130
-          type: integer
-          format: uint32
+          allOf:
+            - $ref: '#/components/schemas/Limit'
           default: 100
-          maximum: 1000
-          description: Number of items in the response
-        offset:
-          example: 50
-          type: integer
           format: uint32
-          description: How many results to skip. For example, with value `10`, the response will start with the 11 element
+          maximum: 1000
+        offset:
+          allOf:
+            - $ref: '#/components/schemas/Offset'
+          format: uint32
     PeriodItemRating:
       type: object
       required:
@@ -6564,21 +6574,13 @@ components:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
-          example: SKU not found
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
-          example: SKU xxx doesn't exist
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Unique request ID
-          example: fb25c9e9-cae8-52db-b68e-736c1466a3f5
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: WB internal service ID
-          example: analytic-open-api
+          $ref: '#/components/schemas/Origin'
       required:
         - title
         - detail
@@ -6659,18 +6661,16 @@ components:
               description: Data snapshot timestamp within which pagination is performed.<br>The report data is updated asynchronously. In order not to skip or duplicate orders, requests for the same data selection must have the same `snapshotTime`.<br>In the first data selection request (`"offset":0`) the parameter is not specified. In every subsequent request (`offset`>`0`), specify the value of the `snapshotTime` field from the response to the first request.<br>When changing the values of the period and filters, start selecting again with `"offset":0` and without `snapshotTime`
               example: '2026-07-28T15:04:05Z'
             offset:
-              type: integer
-              format: int32
-              description: How many results to skip. For example, with value `10`, the response will start with the 11 element
+              allOf:
+                - $ref: '#/components/schemas/Offset'
               default: 0
-              example: 211
-            limit:
-              type: integer
               format: int32
-              description: Number of orders in the response
-              maximum: 10000
+            limit:
+              allOf:
+                - $ref: '#/components/schemas/Limit'
               default: 50
-              example: 4030
+              format: int32
+              maximum: 10000
     OrderFeedResponse:
       type: object
       required:
@@ -6798,6 +6798,30 @@ components:
               - `true` — B2B
               - `false` — B2C
           example: false
+    Limit:
+      type: integer
+      description: Number of elements per page (pagination)
+      example: 1000
+    Offset:
+      type: integer
+      description: How many results to skip. For example, for the value `10`, the response will start with the 11 element
+      example: 10
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
+    Detail:
+      type: string
+      description: Error description
+      example: scope is not allowed for this resource
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
     Response4XX:
       type: object
       required:
@@ -6834,6 +6858,17 @@ components:
           type: string
           format: date-time
           description: Request date and time
+    StatusText:
+      type: string
+      description: Text of the HTTP status code
+      example: Forbidden
+    Timestamp:
+      type: string
+      format: date-time
+      description: Request date and time
+      example: '2024-09-30T06:52:38Z'
+    Data:
+      description: Response data
   examples:
     SalesFunnelItemRes:
       description: ''
@@ -6878,8 +6913,8 @@ components:
       description: ''
       value: |
         VendorCode,Name,NmID,SubjectName,BrandName,SizeName,ChrtID,RegionName,OfficeName,Availability,OrdersCount,OrdersSum,BuyoutCount,BuyoutSum,BuyoutPercent,AvgOrders,StockCount,StockSum,SaleRate,AvgStockTurnover,ToClientCount,FromClientCount,Price,OfficeMissingTime,LostOrdersCount,LostOrdersSum,LostBuyoutsCount,LostBuyoutsSum,AvgOrdersByMonth_11.2013,AvgOrdersByMonth_12.2013,AvgOrdersByMonth_01.2014,AvgOrdersByMonth_02.2014,AvgOrdersByMonth_03.2014,AvgOrdersByMonth_04.2014,AvgOrdersByMonth_05.2014,AvgOrdersByMonth_06.2014,AvgOrdersByMonth_07.2014,Currency
-        037456337500,Robust High-Performance Robot,1031126854494603033,Термокомплекты,Amazon Web Services,67-69,987654321,Россия,Склад WB СГТ РФ,nonLiquid,521124,521124000,123,123000,10,0.57,20,20000,-3,5,111,222,14008,-3,0.71,0.77,0.93,0.68,74067.12,29935.79,8895.27,37019.65,37934.89,62412.64,29857.97,0.00,72465.85,RUB
-        089201683406,Luxe Blender Nexus,8904325039176595105,Термокомплекты,iRecycle,54-56,987654071,Россия,Склад WB РФ,nonLiquid,1231,1231000,456,456000,20,0.71,30,30000,2,-3,333,444,85162,-2,0.90,0.96,0.31,0.93,,,,,,2628.77,0.00,70534.86,0.00,RUB
+        037456337500,Robust High-Performance Robot,1031126854494603033,Термокомплекты,Amazon Web Services,67-69,987654321,Россия,Склад ПФЦ РФ,nonLiquid,521124,521124000,123,123000,10,0.57,20,20000,-3,5,111,222,14008,-3,0.71,0.77,0.93,0.68,74067.12,29935.79,8895.27,37019.65,37934.89,62412.64,29857.97,0.00,72465.85,RUB
+        089201683406,Luxe Blender Nexus,8904325039176595105,Термокомплекты,iRecycle,54-56,987654071,Россия,Склад WB РФ ЦФО,nonLiquid,1231,1231000,456,456000,20,0.71,30,30000,2,-3,333,444,85162,-2,0.90,0.96,0.31,0.93,,,,,,2628.77,0.00,70534.86,0.00,RUB
         059509746730,Pure Quartz Speaker,6780550382946145952,Термокомплекты,Next Step Living,60-62,984574321,Свой склад,Свой склад,balanced,3214,3214000,789,789000,30,0.30,40,40000,1,11,555,666,66484,-3,0.03,0.08,0.71,0.48,,,47297.22,55308.71,6463.43,48664.95,0.00,0.00,74502.72,RUB
         058266400986,Modular Stainless Monitor,3475827302459171321,Термокомплекты,TagniFi,65-67,926554321,Свой склад СГТ,Свой склад СГТ,nonActual,312,312000,123,123000,40,0.71,50,50000,13,-2,666,888,53254,-3,0.96,0.01,0.97,0.92,,67227.50,4608.98,90300.06,15890.52,0.00,0.00,41891.11,0.00,RUB
         070198970053,Microwave Quick Eco-Friendly,4734922922328623947,Термокомплекты,Boston Consulting Group,46-48,983234321,Армения,СЦ Ереван,nonLiquid,343,343000,456,456000,50,0.92,60,60000,17,-2,777,101010,43823,-1,0.84,0.14,0.26,0.75,30463.57,8073.43,26678.35,0.00,339.99,56237.24,2172.75,74665.30,14296.76,RUB
@@ -6887,16 +6922,16 @@ components:
       description: ''
       value: |
         VendorCode,Name,NmID,SubjectName,BrandName,SizeName,ChrtID,OfficeName,13.12.2025,14.12.2025,15.12.2025
-        41058/прозрачный,Чехол для телефона прозрачный111,5870243,Чехлы для телефонов,Arizona.kz,-,20964883,Склад WB РФ,1,1,1
+        41058/прозрачный,Чехол для телефона прозрачный111,5870243,Чехлы для телефонов,Arizona.kz,-,20964883,Склад WB РФ ЦФО,1,1,1
         41058/прозрачный,Чехол для телефона прозрачный111,5870243,Чехлы для телефонов,Arizona.kz,-,20964883,Свой склад СГТ,1000,997,923
         wb59toaotq,Брюки,12862180,Болеро,,O,39533928,Свой склад,6,8,4
         451263124,Брюки 123,12862181,Брюки,DUB,A,39533929,Свой склад,11,10,11
         wb33q6504x,ПАЗЛ,13088345,Пазлы,CoolPuzzles,-,40030565,Свой склад,2,28,54
         4854554654/0,Альбом,13480414,Альбомы для коллекционирования,Эконом,-,40873579,Свой склад СГТ,25,20,19
         14053651Черный,Дубленка 333334,14652473,Дубленки,SARTORI DODICI,48,43253666,Свой склад,30,30,30
-        HGF56X,Чай,14986284,Чай,Lipton,-,43804848,Склад WB СГТ РФ,154,254,223
+        HGF56X,Чай,14986284,Чай,Lipton,-,43804848,Склад WB РФ ЦФО СГТ,154,254,223
         123401,Кроссовки,14917832,Кофе молотый,,-,43807552,СЦ Ереван,0,0,0
-        123401,Кроссовки,14917832,Кофе молотый,,-,43807553,Склад WB РФ,4,0,23
+        123401,Кроссовки,14917832,Кофе молотый,,-,43807553,Склад WB РФ ЦФО,4,0,23
     AuthorizationErrorResponse:
       value:
         title: Authorization error
@@ -6943,7 +6978,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -7000,7 +7035,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID

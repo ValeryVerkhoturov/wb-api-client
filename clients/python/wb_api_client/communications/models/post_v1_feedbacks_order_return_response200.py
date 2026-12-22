@@ -29,7 +29,7 @@ class PostV1FeedbacksOrderReturnResponse200(BaseModel):
     """  # noqa: E501
 
     data: Optional[Dict[str, Any]] = None
-    error: Optional[StrictBool] = Field(default=None, description="Есть ли ошибка")
+    error: Optional[StrictBool] = Field(default=None, description="Флаг ошибки")
     error_text: Optional[StrictStr] = Field(
         default=None, description="Описание ошибки", alias="errorText"
     )

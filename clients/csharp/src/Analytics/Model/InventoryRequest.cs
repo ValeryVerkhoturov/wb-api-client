@@ -36,9 +36,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// </summary>
         /// <param name="nmIds">Артикулы WB.</param>
         /// <param name="chrtIds">ID размеров. Используется только для указанных в массиве &#x60;nmIds&#x60; артикулов.</param>
-        /// <param name="limit">Количество строк в ответе (default to 250000).</param>
-        /// <param name="offset">Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента (default to 0).</param>
-        public InventoryRequest(List<long> nmIds = default(List<long>), List<long> chrtIds = default(List<long>), long limit = 250000, long offset = 0)
+        /// <param name="limit">Количество элементов на одной странице (пагинация).</param>
+        /// <param name="offset">Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента.</param>
+        public InventoryRequest(List<long> nmIds = default(List<long>), List<long> chrtIds = default(List<long>), long limit = default(long), long offset = default(long))
         {
             this.NmIds = nmIds;
             this.ChrtIds = chrtIds;
@@ -67,21 +67,21 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public List<long> ChrtIds { get; set; }
 
         /// <summary>
-        /// Количество строк в ответе
+        /// Количество элементов на одной странице (пагинация)
         /// </summary>
-        /// <value>Количество строк в ответе</value>
+        /// <value>Количество элементов на одной странице (пагинация)</value>
         /*
-        <example>250000</example>
+        <example>1000</example>
         */
         [DataMember(Name = "limit", EmitDefaultValue = false)]
         public long Limit { get; set; }
 
         /// <summary>
-        /// Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента
+        /// Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента
         /// </summary>
-        /// <value>Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента</value>
+        /// <value>Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента</value>
         /*
-        <example>0</example>
+        <example>10</example>
         */
         [DataMember(Name = "offset", EmitDefaultValue = false)]
         public long Offset { get; set; }
@@ -118,12 +118,6 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Limit (long) maximum
-            if (this.Limit > (long)250000)
-            {
-                yield return new ValidationResult("Invalid value for Limit, must be a value less than or equal to 250000.", new[] { "Limit" });
-            }
-
             yield break;
         }
     }

@@ -35,10 +35,10 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Initializes a new instance of the <see cref="GetV2DirectoryVatResponse200" /> class.
         /// </summary>
         /// <param name="data">data.</param>
-        /// <param name="error">Флаг наличия ошибки.</param>
+        /// <param name="error">Флаг ошибки.</param>
         /// <param name="errorText">Описание ошибки.</param>
         /// <param name="additionalErrors">Дополнительные ошибки.</param>
-        public GetV2DirectoryVatResponse200(List<string> data = default(List<string>), bool error = default(bool), string errorText = default(string), string additionalErrors = default(string))
+        public GetV2DirectoryVatResponse200(List<string> data = default(List<string>), bool error = default(bool), string errorText = default(string), Object additionalErrors = default(Object))
         {
             this.Data = data;
             this.Error = error;
@@ -53,9 +53,12 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public List<string> Data { get; set; }
 
         /// <summary>
-        /// Флаг наличия ошибки
+        /// Флаг ошибки
         /// </summary>
-        /// <value>Флаг наличия ошибки</value>
+        /// <value>Флаг ошибки</value>
+        /*
+        <example>false</example>
+        */
         [DataMember(Name = "error", EmitDefaultValue = true)]
         public bool Error { get; set; }
 
@@ -63,6 +66,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Описание ошибки
         /// </summary>
         /// <value>Описание ошибки</value>
+        /*
+        <example>Error text</example>
+        */
         [DataMember(Name = "errorText", EmitDefaultValue = false)]
         public string ErrorText { get; set; }
 
@@ -70,8 +76,11 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Дополнительные ошибки
         /// </summary>
         /// <value>Дополнительные ошибки</value>
+        /*
+        <example>Additional errors</example>
+        */
         [DataMember(Name = "additionalErrors", EmitDefaultValue = true)]
-        public string AdditionalErrors { get; set; }
+        public Object AdditionalErrors { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

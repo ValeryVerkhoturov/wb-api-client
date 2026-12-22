@@ -44,7 +44,7 @@ namespace ValeryVerkhoturov.WbApiClient.Rates.Model
         /// <param name="deliveryCoef">Коэффициент логистики.</param>
         /// <param name="deliveryBaseLiter">Стоимость логистики первого литра.</param>
         /// <param name="deliveryAdditionalLiter">Стоимость логистики каждого следующего литра.</param>
-        /// <param name="storageBaseLiter">Стоимость хранения:   - для паллет — стоимость за одну паллету   - для коробов — стоимость хранения за первый литр .</param>
+        /// <param name="storageBaseLiter">Стоимость хранения:   - **Для паллет** — стоимость за одну паллету   - **Для коробов** — стоимость хранения за первый литр .</param>
         /// <param name="storageAdditionalLiter">Стоимость хранения каждого последующего литра:   - для паллет — всегда будет &#x60;null&#x60;, т.к. стоимость хранения за единицу паллеты определяется в &#x60;StorageBaseLiter&#x60;   - для коробов — стоимость хранения за каждый последующий литр .</param>
         /// <param name="isSortingCenter">Тип склада:   - &#x60;true&#x60; — сортировочный центр (СЦ)  - &#x60;false&#x60; — обычный .</param>
         public ModelsAcceptanceCoefficient(string date = default(string), decimal coefficient = default(decimal), long warehouseID = default(long), string warehouseName = default(string), bool allowUnload = default(bool), long boxTypeID = default(long), string storageCoef = default(string), string deliveryCoef = default(string), string deliveryBaseLiter = default(string), string deliveryAdditionalLiter = default(string), string storageBaseLiter = default(string), string storageAdditionalLiter = default(string), bool isSortingCenter = default(bool))
@@ -110,6 +110,9 @@ namespace ValeryVerkhoturov.WbApiClient.Rates.Model
         /// Коэффициент хранения
         /// </summary>
         /// <value>Коэффициент хранения</value>
+        /*
+        <example>215</example>
+        */
         [DataMember(Name = "storageCoef", EmitDefaultValue = true)]
         public string StorageCoef { get; set; }
 
@@ -124,6 +127,9 @@ namespace ValeryVerkhoturov.WbApiClient.Rates.Model
         /// Стоимость логистики первого литра
         /// </summary>
         /// <value>Стоимость логистики первого литра</value>
+        /*
+        <example>12.5</example>
+        */
         [DataMember(Name = "deliveryBaseLiter", EmitDefaultValue = true)]
         public string DeliveryBaseLiter { get; set; }
 
@@ -135,9 +141,12 @@ namespace ValeryVerkhoturov.WbApiClient.Rates.Model
         public string DeliveryAdditionalLiter { get; set; }
 
         /// <summary>
-        /// Стоимость хранения:   - для паллет — стоимость за одну паллету   - для коробов — стоимость хранения за первый литр 
+        /// Стоимость хранения:   - **Для паллет** — стоимость за одну паллету   - **Для коробов** — стоимость хранения за первый литр 
         /// </summary>
-        /// <value>Стоимость хранения:   - для паллет — стоимость за одну паллету   - для коробов — стоимость хранения за первый литр </value>
+        /// <value>Стоимость хранения:   - **Для паллет** — стоимость за одну паллету   - **Для коробов** — стоимость хранения за первый литр </value>
+        /*
+        <example>0.35</example>
+        */
         [DataMember(Name = "storageBaseLiter", EmitDefaultValue = true)]
         public string StorageBaseLiter { get; set; }
 

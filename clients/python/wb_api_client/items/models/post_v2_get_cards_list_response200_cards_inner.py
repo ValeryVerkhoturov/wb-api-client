@@ -110,7 +110,7 @@ class PostV2GetCardsListResponse200CardsInner(BaseModel):
         default=None, description="Дата и время создания", alias="createdAt"
     )
     updated_at: Optional[StrictStr] = Field(
-        default=None, description="Дата и время изменения", alias="updatedAt"
+        default=None, description="Дата и время обновления", alias="updatedAt"
     )
     __properties: ClassVar[List[str]] = [
         "nmID",

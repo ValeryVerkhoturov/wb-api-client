@@ -946,18 +946,14 @@ components:
             - `2025-06-20T00:00:00`
           example: '2026-03-20'
         limit:
-          type: integer
-          maximum: 1000
+          allOf:
+          - $ref: '#/components/schemas/Limit'
           default: 1000
-          description: Number of reports in the response
-          example: 211
-          format: int64
+          maximum: 1000
         offset:
-          type: integer
+          allOf:
+          - $ref: '#/components/schemas/Offset'
           default: 0
-          description: How many results to skip. For example, with value `10`, the response will start with the 11 element
-          example: 345
-          format: int64
         period:
           type: string
           enum:
@@ -1067,12 +1063,10 @@ components:
       description: Request parameters
       properties:
         limit:
-          type: integer
-          maximum: 100000
+          allOf:
+          - $ref: '#/components/schemas/Limit'
           default: 100000
-          description: Number of rows in the response
-          example: 21100
-          format: int64
+          maximum: 100000
         rrdId:
           type: integer
           default: 0
@@ -1125,12 +1119,10 @@ components:
             - `2025-06-20T00:00:00`
           example: '2026-03-20'
         limit:
-          type: integer
-          maximum: 100000
+          allOf:
+          - $ref: '#/components/schemas/Limit'
           default: 100000
-          description: Number of rows in the response
-          example: 21100
-          format: int64
+          maximum: 100000
         rrdId:
           type: integer
           default: 0
@@ -1601,18 +1593,14 @@ components:
             - `2025-06-20T00:00:00`
           example: '2026-03-20'
         limit:
-          type: integer
-          maximum: 1000
+          allOf:
+          - $ref: '#/components/schemas/Limit'
           default: 1000
-          description: Number of reports in the response
-          example: 211
-          format: int64
+          maximum: 1000
         offset:
-          type: integer
+          allOf:
+          - $ref: '#/components/schemas/Offset'
           default: 0
-          description: How many results to skip. For example, with value `10`, the response will start with the 11 element
-          example: 345
-          format: int64
     AcquiringReportListRes:
       type: object
       description: Acquiring expenses reports list
@@ -1682,12 +1670,10 @@ components:
             - `2025-06-20T00:00:00`
           example: '2026-03-20'
         limit:
-          type: integer
-          maximum: 100000
+          allOf:
+          - $ref: '#/components/schemas/Limit'
           default: 100000
-          description: Number of rows in the response
-          example: 21100
-          format: int64
+          maximum: 100000
         rrdId:
           type: integer
           default: 0
@@ -1786,6 +1772,37 @@ components:
           type: string
           description: Report currency
           example: RUB
+    Limit:
+      type: integer
+      description: Number of elements per page (pagination)
+      example: 1000
+      format: int64
+    Offset:
+      type: integer
+      description: How many results to skip. For example, for the value `10`, the response will start with the 11 element
+      example: 10
+      format: int64
+    Status:
+      type: integer
+      description: HTTP status code
+      example: 403
+      format: int64
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
+    Detail:
+      type: string
+      description: Error description
+      example: scope is not allowed for this resource
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
     Response4XX:
       type: object
       properties:
@@ -1871,7 +1888,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -1969,7 +1986,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -2005,26 +2022,21 @@ components:
             type: object
             properties:
               status:
-                type: integer
-                description: HTTP status code
-                example: 400
-                format: int64
+                $ref: '#/components/schemas/Status'
               title:
-                type: string
-                description: Error title
-                example: GetReportDetailByPeriodNBAndNNB decode error
+                $ref: '#/components/schemas/Title'
               detail:
-                type: string
-                description: Error details
-                example: 'GetReportDetailByPeriodNBAndNNB decode error: Key: ''FinancialDetailedByPeriodRequestV4.DateTo'' Error:Field validation for ''DateTo'' failed on the ''required'' tag'
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: Request ID
-                example: b065c204-c5f7-431b-b12c-d4c2cc6347ec
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: WB internal service ID
-                example: open-api-finreports
+                $ref: '#/components/schemas/Origin'
+          example:
+            status: 400
+            title: GetReportDetailByPeriodNBAndNNB decode error
+            detail: 'GetReportDetailByPeriodNBAndNNB decode error: Key: ''FinancialDetailedByPeriodRequestV4.DateTo'' Error:Field validation for ''DateTo'' failed on the ''required'' tag'
+            requestId: b065c204-c5f7-431b-b12c-d4c2cc6347ec
+            origin: open-api-finreports
     response400AcquiringReports:
       description: Bad request
       content:
@@ -2039,26 +2051,21 @@ components:
             type: object
             properties:
               status:
-                type: integer
-                description: HTTP status code
-                example: 400
-                format: int64
+                $ref: '#/components/schemas/Status'
               title:
-                type: string
-                description: Error title
-                example: GetAcquiringGeneralReport decode error
+                $ref: '#/components/schemas/Title'
               detail:
-                type: string
-                description: Error details
-                example: 'GetAcquiringGeneralReport decode error: Key: ''AcquiringGeneralReportRequestV2.DateTo'' Error:Field validation for ''DateTo'' failed on the ''required'' tag'
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: Request ID
-                example: 4950c661-9056-4baa-a0ed-c7e498c4a557
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: WB internal service ID
-                example: open-api-finreports
+                $ref: '#/components/schemas/Origin'
+          example:
+            status: 400
+            title: GetAcquiringGeneralReport decode error
+            detail: 'GetAcquiringGeneralReport decode error: Key: ''AcquiringGeneralReportRequestV2.DateTo'' Error:Field validation for ''DateTo'' failed on the ''required'' tag'
+            requestId: 4950c661-9056-4baa-a0ed-c7e498c4a557
+            origin: open-api-finreports
     response404SalesReports:
       description: Not found
       content:
@@ -2073,26 +2080,21 @@ components:
             type: object
             properties:
               status:
-                type: integer
-                description: HTTP status code
-                example: 404
-                format: int64
+                $ref: '#/components/schemas/Status'
               title:
-                type: string
-                description: Error title
-                example: GetDetailsByReportID error
+                $ref: '#/components/schemas/Title'
               detail:
-                type: string
-                description: Error details
-                example: 'GetDetailsByReportID error: generate meta key: get report data: report id not found'
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: Request ID
-                example: 4565feab-860b-493c-ad8d-6eda4d1902db
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: WB internal service ID
-                example: open-api-finreports
+                $ref: '#/components/schemas/Origin'
+          example:
+            status: 404
+            title: GetDetailsByReportID error
+            detail: 'GetDetailsByReportID error: generate meta key: get report data: report id not found'
+            requestId: 4565feab-860b-493c-ad8d-6eda4d1902db
+            origin: open-api-finreports
     response404AcquiringReports:
       description: Not found
       content:
@@ -2107,26 +2109,21 @@ components:
             type: object
             properties:
               status:
-                type: integer
-                description: HTTP status code
-                example: 404
-                format: int64
+                $ref: '#/components/schemas/Status'
               title:
-                type: string
-                description: Error title
-                example: GetAcquiringReportByReportID usecase error
+                $ref: '#/components/schemas/Title'
               detail:
-                type: string
-                description: Error details
-                example: 'GetAcquiringReportByReportID usecase error: generate meta key: get report data: report id not found'
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: Request ID
-                example: b8c4a3db-2860-4df6-99dc-10602ddbc003
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: WB internal service ID
-                example: open-api-finreports
+                $ref: '#/components/schemas/Origin'
+          example:
+            status: 404
+            title: GetAcquiringReportByReportID usecase error
+            detail: 'GetAcquiringReportByReportID usecase error: generate meta key: get report data: report id not found'
+            requestId: b8c4a3db-2860-4df6-99dc-10602ddbc003
+            origin: open-api-finreports
     Responses400List:
       description: Bad request
       content:
@@ -2135,20 +2132,15 @@ components:
             type: object
             properties:
               title:
-                type: string
-                description: Error title
+                $ref: '#/components/schemas/Title'
               status:
-                type: number
-                description: HTTP status code
+                $ref: '#/components/schemas/Status'
               detail:
-                type: string
-                description: Error details
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: Unique request ID
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: WB internal service ID
+                $ref: '#/components/schemas/Origin'
           examples:
             BadSort&Orders:
               description: Parameters sort and order cannot be specified separately
@@ -2174,20 +2166,16 @@ components:
             type: object
             properties:
               title:
-                type: string
-                description: Error title
+                $ref: '#/components/schemas/Title'
               status:
                 type: number
                 description: HTTP status code
               detail:
-                type: string
-                description: Error details
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: Unique request ID
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: WB internal service ID
+                $ref: '#/components/schemas/Origin'
           example:
             title: Bad Request
             status: 400
@@ -2202,20 +2190,16 @@ components:
             type: object
             properties:
               title:
-                type: string
-                description: Error title
+                $ref: '#/components/schemas/Title'
               status:
                 type: number
                 description: HTTP status code
               detail:
-                type: string
-                description: Error details
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: Unique request ID
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: WB internal service ID
+                $ref: '#/components/schemas/Origin'
           examples:
             badRequestBodyElement:
               description: Incorrect request body

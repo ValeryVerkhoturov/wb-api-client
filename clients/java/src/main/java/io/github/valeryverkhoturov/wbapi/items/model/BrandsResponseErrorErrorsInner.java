@@ -59,7 +59,7 @@ public class BrandsResponseErrorErrorsInner {
   }
 
   /**
-   * Текст ошибки
+   * Описание ошибки
    *
    * @return message
    */

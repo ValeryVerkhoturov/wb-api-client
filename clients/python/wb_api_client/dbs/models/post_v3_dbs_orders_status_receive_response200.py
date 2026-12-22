@@ -32,7 +32,7 @@ class PostV3DbsOrdersStatusReceiveResponse200(BaseModel):
     """  # noqa: E501
 
     request_id: Optional[StrictStr] = Field(
-        default=None, description="Уникальный ID запроса", alias="requestId"
+        default=None, description="ID запроса", alias="requestId"
     )
     results: Optional[List[PostV3DbsOrdersStatusReceiveResponse200ResultsInner]] = None
     __properties: ClassVar[List[str]] = ["requestId", "results"]

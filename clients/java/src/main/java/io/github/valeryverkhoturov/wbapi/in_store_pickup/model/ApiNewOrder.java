@@ -362,7 +362,7 @@ public class ApiNewOrder {
   }
 
   /**
-   * Дата и время создания сборочного задания
+   * Дата и время создания
    *
    * @return createdAt
    */

@@ -34,7 +34,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersDbw.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ApiMetaDeleteResponses" /> class.
         /// </summary>
-        /// <param name="requestId">Уникальный ID запроса. Отображается для ответов с ошибками.</param>
+        /// <param name="requestId">ID запроса.</param>
         /// <param name="results">results.</param>
         public ApiMetaDeleteResponses(string requestId = default(string), List<ApiMetaDeleteResponsesResultsInner> results = default(List<ApiMetaDeleteResponsesResultsInner>))
         {
@@ -43,9 +43,12 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersDbw.Model
         }
 
         /// <summary>
-        /// Уникальный ID запроса. Отображается для ответов с ошибками
+        /// ID запроса
         /// </summary>
-        /// <value>Уникальный ID запроса. Отображается для ответов с ошибками</value>
+        /// <value>ID запроса</value>
+        /*
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
+        */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
 

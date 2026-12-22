@@ -56,7 +56,7 @@ public class ApiMetaDeleteResponses {
   }
 
   /**
-   * Уникальный ID запроса. Отображается для ответов с ошибками
+   * ID запроса
    *
    * @return requestId
    */

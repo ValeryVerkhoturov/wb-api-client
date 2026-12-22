@@ -29,7 +29,7 @@ class GetV1CalendarPromotions400Response(BaseModel):
     """  # noqa: E501
 
     error_text: Optional[StrictStr] = Field(
-        default=None, description="Текст ошибки", alias="errorText"
+        default=None, description="Описание ошибки", alias="errorText"
     )
     __properties: ClassVar[List[str]] = ["errorText"]
 

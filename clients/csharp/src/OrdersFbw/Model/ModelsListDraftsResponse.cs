@@ -34,7 +34,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ModelsListDraftsResponse" /> class.
         /// </summary>
-        /// <param name="total">Общее количество черновиков.</param>
+        /// <param name="total">Количество элементов в ответе.</param>
         /// <param name="drafts">Список черновиков.</param>
         public ModelsListDraftsResponse(long total = default(long), List<ModelsDraftItem> drafts = default(List<ModelsDraftItem>))
         {
@@ -43,9 +43,12 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         }
 
         /// <summary>
-        /// Общее количество черновиков
+        /// Количество элементов в ответе
         /// </summary>
-        /// <value>Общее количество черновиков</value>
+        /// <value>Количество элементов в ответе</value>
+        /*
+        <example>1</example>
+        */
         [DataMember(Name = "total", EmitDefaultValue = false)]
         public long Total { get; set; }
 

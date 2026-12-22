@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,8 +28,8 @@ class FinancialReportsDetailedReportIdReq(BaseModel):
     Параметры запроса
     """  # noqa: E501
 
-    limit: Optional[Annotated[int, Field(le=100000, strict=True)]] = Field(
-        default=100000, description="Количество строк в ответе"
+    limit: Optional[StrictInt] = Field(
+        default=None, description="Количество элементов на одной странице (пагинация)"
     )
     rrd_id: Optional[StrictInt] = Field(
         default=0,
@@ -93,7 +92,7 @@ class FinancialReportsDetailedReportIdReq(BaseModel):
 
         _obj = cls.model_validate(
             {
-                "limit": obj.get("limit") if obj.get("limit") is not None else 100000,
+                "limit": obj.get("limit"),
                 "rrdId": obj.get("rrdId") if obj.get("rrdId") is not None else 0,
                 "fields": obj.get("fields"),
             }

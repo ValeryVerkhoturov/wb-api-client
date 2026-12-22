@@ -349,7 +349,7 @@ export interface GetV1Claims200Response {
    */
   claims?: Array<GetV1Claims200ResponseClaimsInner>;
   /**
-   * Количество заявок, соответствующих параметрам запроса. Без учёта `limit` и `offset`
+   * Количество элементов в ответе
    * @type {number}
    * @memberof GetV1Claims200Response
    */
@@ -489,7 +489,7 @@ export interface GetV1Claims400Response {
    */
   title?: string;
   /**
-   * Описание ошибки
+   * Детали ошибки
    * @type {string}
    * @memberof GetV1Claims400Response
    */
@@ -514,7 +514,7 @@ export interface GetV1FeedbackResponse200 {
    */
   data?: GetV1FeedbackResponse200Data;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV1FeedbackResponse200
    */
@@ -594,10 +594,10 @@ export interface GetV1FeedbackResponse200Data {
   state?: string;
   /**
    *
-   * @type {GetV1FeedbackResponse200DataProductDetails}
+   * @type {GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails}
    * @memberof GetV1FeedbackResponse200Data
    */
-  productDetails?: GetV1FeedbackResponse200DataProductDetails;
+  productDetails?: GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails;
   /**
    * Массив структур фотографий
    * @type {Array<GetV1FeedbacksResponse200DataFeedbacksInnerPhotoLinksInner>}
@@ -739,55 +739,6 @@ export interface GetV1FeedbackResponse200DataAnswer {
   editable?: boolean;
 }
 /**
- * Item information
- * @export
- * @interface GetV1FeedbackResponse200DataProductDetails
- */
-export interface GetV1FeedbackResponse200DataProductDetails {
-  /**
-   * Артикул WB
-   * @type {number}
-   * @memberof GetV1FeedbackResponse200DataProductDetails
-   */
-  nmId?: number;
-  /**
-   * ID для [объединённых](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров
-   * @type {number}
-   * @memberof GetV1FeedbackResponse200DataProductDetails
-   */
-  imtId?: number;
-  /**
-   * Название товара
-   * @type {string}
-   * @memberof GetV1FeedbackResponse200DataProductDetails
-   */
-  productName?: string;
-  /**
-   * Артикул продавца
-   * @type {string}
-   * @memberof GetV1FeedbackResponse200DataProductDetails
-   */
-  supplierArticle?: string | null;
-  /**
-   * Имя продавца
-   * @type {string}
-   * @memberof GetV1FeedbackResponse200DataProductDetails
-   */
-  supplierName?: string | null;
-  /**
-   * Бренд товара
-   * @type {string}
-   * @memberof GetV1FeedbackResponse200DataProductDetails
-   */
-  brandName?: string | null;
-  /**
-   * Размер товара (`techSize` в КТ)
-   * @type {string}
-   * @memberof GetV1FeedbackResponse200DataProductDetails
-   */
-  size?: string;
-}
-/**
  * Структура видео
  * @export
  * @interface GetV1FeedbackResponse200DataVideo
@@ -825,7 +776,7 @@ export interface GetV1FeedbacksArchiveResponse200 {
    */
   data?: GetV1FeedbacksArchiveResponse200Data;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV1FeedbacksArchiveResponse200
    */
@@ -869,7 +820,7 @@ export interface GetV1FeedbacksCountResponse200 {
    */
   data?: number;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV1FeedbacksCountResponse200
    */
@@ -900,7 +851,7 @@ export interface GetV1FeedbacksCountUnansweredResponse200 {
    */
   data?: GetV1FeedbacksCountUnansweredResponse200Data;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV1FeedbacksCountUnansweredResponse200
    */
@@ -950,7 +901,7 @@ export interface GetV1FeedbacksResponse200 {
    */
   data?: GetV1FeedbacksResponse200Data;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV1FeedbacksResponse200
    */
@@ -1317,7 +1268,7 @@ export interface GetV1NewFeedbacksQuestions401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV1NewFeedbacksQuestions401Response
    */
@@ -1379,7 +1330,7 @@ export interface GetV1NewFeedbacksQuestionsResponse200 {
    */
   data?: GetV1NewFeedbacksQuestionsResponse200Data;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV1NewFeedbacksQuestionsResponse200
    */
@@ -1474,7 +1425,7 @@ export interface GetV1QuestionResponse200 {
    */
   data?: GetV1QuestionResponse200Data;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV1QuestionResponse200
    */
@@ -1628,7 +1579,7 @@ export interface GetV1QuestionsCountResponse200 {
    */
   data?: number;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV1QuestionsCountResponse200
    */
@@ -1659,7 +1610,7 @@ export interface GetV1QuestionsCountUnansweredResponse200 {
    */
   data?: GetV1QuestionsCountUnansweredResponse200Data;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV1QuestionsCountUnansweredResponse200
    */
@@ -1709,7 +1660,7 @@ export interface GetV1QuestionsResponse200 {
    */
   data?: GetV1QuestionsResponse200Data;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof GetV1QuestionsResponse200
    */
@@ -1925,7 +1876,7 @@ export interface GetV1SellerDownloadIdResponse400 {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV1SellerDownloadIdResponse400
    */
@@ -2005,7 +1956,7 @@ export interface GetV1SellerEventsResponse400 {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV1SellerEventsResponse400
    */
@@ -2582,7 +2533,7 @@ export interface PatchV1Claim400Response {
    */
   title?: string;
   /**
-   * Описание ошибки
+   * Детали ошибки
    * @type {string}
    * @memberof PatchV1Claim400Response
    */
@@ -2716,7 +2667,7 @@ export interface PatchV1QuestionsResponse200 {
    */
   data?: object | null;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof PatchV1QuestionsResponse200
    */
@@ -2733,61 +2684,6 @@ export interface PatchV1QuestionsResponse200 {
    * @memberof PatchV1QuestionsResponse200
    */
   additionalErrors?: Array<string> | null;
-}
-/**
- *
- * @export
- * @interface PostV1FeedbacksAnswer403Response
- */
-export interface PostV1FeedbacksAnswer403Response {
-  /**
-   * Заголовок ошибки
-   * @type {string}
-   * @memberof PostV1FeedbacksAnswer403Response
-   */
-  title?: string;
-  /**
-   * Детали ошибки
-   * @type {string}
-   * @memberof PostV1FeedbacksAnswer403Response
-   */
-  detail?: string;
-  /**
-   * Внутренний код ошибки
-   * @type {string}
-   * @memberof PostV1FeedbacksAnswer403Response
-   */
-  code?: string;
-  /**
-   * ID запроса
-   * @type {string}
-   * @memberof PostV1FeedbacksAnswer403Response
-   */
-  requestId?: string;
-  /**
-   * ID внутреннего сервиса WB
-   * @type {string}
-   * @memberof PostV1FeedbacksAnswer403Response
-   */
-  origin?: string;
-  /**
-   * HTTP статус-код
-   * @type {number}
-   * @memberof PostV1FeedbacksAnswer403Response
-   */
-  status?: number;
-  /**
-   * Расшифровка HTTP статус-кода
-   * @type {string}
-   * @memberof PostV1FeedbacksAnswer403Response
-   */
-  statusText?: string;
-  /**
-   * Дата и время запроса
-   * @type {string}
-   * @memberof PostV1FeedbacksAnswer403Response
-   */
-  timestamp?: string;
 }
 /**
  *
@@ -2834,7 +2730,7 @@ export interface PostV1FeedbacksOrderReturnResponse200 {
    */
   data?: object | null;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof PostV1FeedbacksOrderReturnResponse200
    */
@@ -2921,7 +2817,7 @@ export interface PostV1SellerMessageResponse400 {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof PostV1SellerMessageResponse400
    */
@@ -2977,11 +2873,11 @@ export interface RespondResultErr {
  */
 export interface RespondSuccessResponse {
   /**
-   *
-   * @type {object}
+   * Данные ответа
+   * @type {any}
    * @memberof RespondSuccessResponse
    */
-  data?: object;
+  data?: any;
 }
 /**
  *
@@ -3051,7 +2947,7 @@ export interface ResponseFeedbackQuestionErr {
    */
   data?: object | null;
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    * @type {boolean}
    * @memberof ResponseFeedbackQuestionErr
    */
@@ -3069,7 +2965,7 @@ export interface ResponseFeedbackQuestionErr {
    */
   additionalErrors?: Array<string> | null;
   /**
-   *
+   * ID запроса
    * @type {string}
    * @memberof ResponseFeedbackQuestionErr
    */
@@ -3102,7 +2998,7 @@ export interface StandardizedFQError {
    */
   title?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof StandardizedFQError
    */

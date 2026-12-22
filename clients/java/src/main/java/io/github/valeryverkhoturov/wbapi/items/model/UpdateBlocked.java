@@ -72,7 +72,7 @@ public class UpdateBlocked {
   }
 
   /**
-   * Детали ошибки
+   * Описание ошибки
    *
    * @return message
    */

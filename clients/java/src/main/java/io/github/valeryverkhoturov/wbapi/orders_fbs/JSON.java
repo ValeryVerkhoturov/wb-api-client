@@ -118,6 +118,9 @@ public class JSON {
         new io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetSuppliesWaybillStatusResponse
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
+        new io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3FbsOrdersArchive401Response
+            .CustomTypeAdapterFactory());
+    gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3FbsOrdersArchive403Response
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
@@ -131,9 +134,6 @@ public class JSON {
         new io.github.valeryverkhoturov.wbapi.orders_fbs.model
             .GetV3FbsSettingsAutoreturnsSubcategoriesRestrictedResponse200DataInner
             .CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.orders_fbs.model
-            .GetV3FbsSuppliesSupplyIdShippingPoints403Response.CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.orders_fbs.model.GetV3OrdersNewResponse200
             .CustomTypeAdapterFactory());

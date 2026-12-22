@@ -97,7 +97,7 @@ public class SetRecomResErrorsInner {
   }
 
   /**
-   * Сообщение об ошибке
+   * Описание ошибки
    *
    * @return message
    */

@@ -58,7 +58,7 @@ export interface BadRequest {
    */
   origin?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof BadRequest
    */
@@ -398,7 +398,7 @@ export interface GetV1TariffsCommission401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV1TariffsCommission401Response
    */
@@ -514,7 +514,7 @@ export interface ModelsAcceptanceCoefficient {
    */
   deliveryAdditionalLiter?: string | null;
   /**
-   * Стоимость хранения:   - для паллет — стоимость за одну паллету   - для коробов — стоимость хранения за первый литр
+   * Стоимость хранения:   - **Для паллет** — стоимость за одну паллету   - **Для коробов** — стоимость хранения за первый литр
    * @type {string}
    * @memberof ModelsAcceptanceCoefficient
    */
@@ -551,7 +551,7 @@ export interface ModelsErrorModel {
    */
   title?: string;
   /**
-   * Описание ошибки
+   * Детали ошибки
    * @type {string}
    * @memberof ModelsErrorModel
    */
@@ -563,7 +563,7 @@ export interface ModelsErrorModel {
    */
   requestId?: string;
   /**
-   * Сервис, вернувший ошибку
+   * ID внутреннего сервиса WB
    * @type {string}
    * @memberof ModelsErrorModel
    */

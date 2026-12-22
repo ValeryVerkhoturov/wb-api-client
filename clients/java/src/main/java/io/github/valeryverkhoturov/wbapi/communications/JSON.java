@@ -133,9 +133,6 @@ public class JSON {
         new io.github.valeryverkhoturov.wbapi.communications.model
             .GetV1FeedbackResponse200DataAnswer.CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.communications.model
-            .GetV1FeedbackResponse200DataProductDetails.CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.communications.model.GetV1FeedbackResponse200DataVideo
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
@@ -314,9 +311,6 @@ public class JSON {
             .PatchV1QuestionsRequestOneOf1Answer.CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.communications.model.PatchV1QuestionsResponse200
-            .CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.communications.model.PostV1FeedbacksAnswer403Response
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.communications.model.PostV1FeedbacksAnswerRequest

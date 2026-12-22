@@ -46,7 +46,7 @@ import {
  */
 export interface ApiBatchCustomsDeclarationErrorResponse {
   /**
-   * Код ошибки:   - `404`   - `409`   - `400`
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiBatchCustomsDeclarationErrorResponse
    */
@@ -77,7 +77,7 @@ export interface ApiBatchError {
    */
   origin?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiBatchError
    */
@@ -96,7 +96,7 @@ export interface ApiBatchError {
  */
 export interface ApiBatchErrorFinalPriceResponse {
   /**
-   * Код ошибки:   - `404` — `NotFound`   - `400` — `StatusMismatch`   - `422` — `PriceNotCalculated`
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiBatchErrorFinalPriceResponse
    */
@@ -115,7 +115,7 @@ export interface ApiBatchErrorFinalPriceResponse {
  */
 export interface ApiBatchErrorResponse {
   /**
-   * Код ошибки:   - `404`   - `409`   - `400`
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiBatchErrorResponse
    */
@@ -166,11 +166,11 @@ export interface ApiCheckedIdentity {
  */
 export interface ApiCustomsDeclarationSetResponse {
   /**
-   * Уникальный ID запроса
-   * @type {any}
+   * ID запроса
+   * @type {string}
    * @memberof ApiCustomsDeclarationSetResponse
    */
-  requestId?: any;
+  requestId?: string;
   /**
    *
    * @type {Array<ApiStatusSetCustomsDeclarationResponse>}
@@ -191,13 +191,13 @@ export interface ApiError {
    */
   code?: string;
   /**
-   *
-   * @type {object}
+   * Данные ответа
+   * @type {any}
    * @memberof ApiError
    */
-  data?: object;
+  data?: any;
   /**
-   *
+   * Описание ошибки
    * @type {string}
    * @memberof ApiError
    */
@@ -248,11 +248,11 @@ export interface ApiIMEI {
  */
 export interface ApiMetaDetailsResponse {
   /**
-   * Уникальный ID запроса
-   * @type {any}
+   * ID запроса
+   * @type {string}
    * @memberof ApiMetaDetailsResponse
    */
-  requestId?: any;
+  requestId?: string;
   /**
    *
    * @type {Array<ApiMetaDetailsResponseResultsInner>}
@@ -292,7 +292,7 @@ export interface ApiMetaDetailsResponseResultsInner {
  */
 export interface ApiMetaDetailsResponseResultsInnerErrorsInner {
   /**
-   * Код ошибки
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiMetaDetailsResponseResultsInnerErrorsInner
    */
@@ -342,13 +342,13 @@ export interface ApiMetaDetailsResponseResultsInnerErrorsInnerMetaDetailsInner {
  */
 export interface ApiMetaErrorResponse {
   /**
-   * Код ошибки
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiMetaErrorResponse
    */
   code?: number;
   /**
-   * - `NotFound` — сборочное задание не найдено - `IncorrectRequestBody` — неправильный запрос - `IncorrectRequest` — передан некорректный параметр
+   * Детали ошибки
    * @type {string}
    * @memberof ApiMetaErrorResponse
    */
@@ -386,11 +386,11 @@ export interface ApiMetaSetResponse {
  */
 export interface ApiMetaSetResponses {
   /**
-   * Уникальный ID запроса
-   * @type {any}
+   * ID запроса
+   * @type {string}
    * @memberof ApiMetaSetResponses
    */
-  requestId?: any;
+  requestId?: string;
   /**
    *
    * @type {Array<ApiMetaSetResponse>}
@@ -435,7 +435,7 @@ export interface ApiNewOrder {
    */
   rid?: string;
   /**
-   * Дата и время создания сборочного задания
+   * Дата и время создания
    * @type {string}
    * @memberof ApiNewOrder
    */
@@ -610,7 +610,7 @@ export interface ApiOrder {
    */
   chrtId?: number;
   /**
-   * Дата и время создания сборочного задания
+   * Дата и время создания
    * @type {string}
    * @memberof ApiOrder
    */
@@ -929,13 +929,13 @@ export interface ApiOrders {
  */
 export interface ApiOrdersErrorResponse {
   /**
-   * Код ошибки
+   * Внутренний код ошибки
    * @type {number}
    * @memberof ApiOrdersErrorResponse
    */
   code?: number;
   /**
-   * - `NotFound` — сборочное задание не найдено
+   * Детали ошибки
    * @type {string}
    * @memberof ApiOrdersErrorResponse
    */
@@ -948,7 +948,7 @@ export interface ApiOrdersErrorResponse {
  */
 export interface ApiOrdersFinalPriceResponse {
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiOrdersFinalPriceResponse
    */
@@ -1024,7 +1024,7 @@ export type ApiOrdersMetaDeleteRequestKeyEnum =
  */
 export interface ApiOrdersMetaDetailsResponse {
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ApiOrdersMetaDetailsResponse
    */
@@ -1169,11 +1169,11 @@ export interface ApiOrdersResponse {
  */
 export interface ApiOrdersResponses {
   /**
-   * Уникальный ID запроса
-   * @type {any}
+   * ID запроса
+   * @type {string}
    * @memberof ApiOrdersResponses
    */
-  requestId?: any;
+  requestId?: string;
   /**
    *
    * @type {Array<ApiOrdersResponse>}
@@ -1283,11 +1283,11 @@ export interface ApiStatusSetResponse {
  */
 export interface ApiStatusSetResponses {
   /**
-   * Уникальный ID запроса
-   * @type {any}
+   * ID запроса
+   * @type {string}
    * @memberof ApiStatusSetResponses
    */
-  requestId?: any;
+  requestId?: string;
   /**
    *
    * @type {Array<ApiStatusSetResponse>}
@@ -1339,7 +1339,7 @@ export interface GetV3ClickCollectOrdersNew401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV3ClickCollectOrdersNew401Response
    */
@@ -1407,11 +1407,11 @@ export interface ModelError {
    */
   message?: string;
   /**
-   * Дополнительные данные, обогащающие ошибку
-   * @type {object}
+   * Дополнительные ошибки
+   * @type {any}
    * @memberof ModelError
    */
-  data?: object | null;
+  data?: any | null;
 }
 /**
  *

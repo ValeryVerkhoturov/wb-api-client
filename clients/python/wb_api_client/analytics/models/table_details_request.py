@@ -71,10 +71,12 @@ class TableDetailsRequest(BaseModel):
         description="Показать данные по поисковым запросам без учёта подменного артикула",
         alias="includeSearchTexts",
     )
-    limit: Annotated[int, Field(le=1000, strict=True)] = Field(
-        description="Количество товаров в ответе"
+    limit: StrictInt = Field(
+        description="Количество элементов на одной странице (пагинация)"
     )
-    offset: StrictInt = Field(description="После какого элемента выдавать данные")
+    offset: StrictInt = Field(
+        description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента"
+    )
     __properties: ClassVar[List[str]] = [
         "currentPeriod",
         "pastPeriod",

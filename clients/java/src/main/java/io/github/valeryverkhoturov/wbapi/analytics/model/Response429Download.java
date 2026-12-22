@@ -147,7 +147,7 @@ public class Response429Download {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

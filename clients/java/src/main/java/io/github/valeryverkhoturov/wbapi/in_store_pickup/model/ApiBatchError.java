@@ -103,7 +103,7 @@ public class ApiBatchError {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

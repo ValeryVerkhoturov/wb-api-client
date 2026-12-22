@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -43,6 +43,14 @@ class InventorySellerResponseItemsInner(BaseModel):
     region_name: Optional[StrictStr] = Field(
         default=None, description="Регион отгрузки", alias="regionName"
     )
+    country_name: Optional[StrictStr] = Field(
+        default=None, description="Страна отгрузки", alias="countryName"
+    )
+    cargo_type: Optional[StrictStr] = Field(
+        default=None,
+        description='Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `""` — другие товары, кроме СГТ ',
+        alias="cargoType",
+    )
     quantity: Optional[StrictInt] = Field(
         default=None,
         description="Количество товара на складе, доступное покупателям для добавления в корзину",
@@ -53,8 +61,20 @@ class InventorySellerResponseItemsInner(BaseModel):
         "warehouseId",
         "warehouseName",
         "regionName",
+        "countryName",
+        "cargoType",
         "quantity",
     ]
+
+    @field_validator("cargo_type")
+    def cargo_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(["XLRG", ""]):
+            raise ValueError("must be one of enum values ('XLRG', '')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -111,6 +131,8 @@ class InventorySellerResponseItemsInner(BaseModel):
                 "warehouseId": obj.get("warehouseId"),
                 "warehouseName": obj.get("warehouseName"),
                 "regionName": obj.get("regionName"),
+                "countryName": obj.get("countryName"),
+                "cargoType": obj.get("cargoType"),
                 "quantity": obj.get("quantity"),
             }
         )

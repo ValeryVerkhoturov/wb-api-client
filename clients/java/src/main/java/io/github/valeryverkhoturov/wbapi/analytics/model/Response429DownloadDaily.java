@@ -103,7 +103,7 @@ public class Response429DownloadDaily {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

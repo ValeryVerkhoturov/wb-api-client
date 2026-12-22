@@ -141,7 +141,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -218,7 +218,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -295,7 +295,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -423,7 +423,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -494,7 +494,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -565,7 +565,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -685,7 +685,7 @@ class ReportsApi:
             "200": "GetTasksResponse",
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -754,7 +754,7 @@ class ReportsApi:
             "200": "GetTasksResponse",
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -823,7 +823,7 @@ class ReportsApi:
             "200": "GetTasksResponse",
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -949,7 +949,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -1023,7 +1023,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -1097,7 +1097,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -1233,7 +1233,7 @@ class ReportsApi:
             "400": "GetV1AnalyticsBannedProducsBlockedResponse400",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -1316,7 +1316,7 @@ class ReportsApi:
             "400": "GetV1AnalyticsBannedProducsBlockedResponse400",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -1399,7 +1399,7 @@ class ReportsApi:
             "400": "GetV1AnalyticsBannedProducsBlockedResponse400",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -1542,7 +1542,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -1627,7 +1627,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -1712,7 +1712,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -1844,7 +1844,7 @@ class ReportsApi:
             "200": "GetV1AnalyticsBrandShareBrands200Response",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -1908,7 +1908,7 @@ class ReportsApi:
             "200": "GetV1AnalyticsBrandShareBrands200Response",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -1972,7 +1972,7 @@ class ReportsApi:
             "200": "GetV1AnalyticsBrandShareBrands200Response",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -2110,7 +2110,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -2200,7 +2200,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -2290,7 +2290,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -2435,7 +2435,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -2512,7 +2512,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -2589,7 +2589,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -3905,7 +3905,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -3988,7 +3988,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -4071,7 +4071,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -4199,7 +4199,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -4270,7 +4270,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -4341,7 +4341,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -4461,7 +4461,7 @@ class ReportsApi:
             "200": "GetTasksResponse",
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -4530,7 +4530,7 @@ class ReportsApi:
             "200": "GetTasksResponse",
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -4599,7 +4599,7 @@ class ReportsApi:
             "200": "GetTasksResponse",
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -4734,7 +4734,7 @@ class ReportsApi:
             "400": "GetV1SupplierOrders400Response",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -4817,7 +4817,7 @@ class ReportsApi:
             "400": "GetV1SupplierOrders400Response",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -4900,7 +4900,7 @@ class ReportsApi:
             "400": "GetV1SupplierOrders400Response",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -5041,7 +5041,7 @@ class ReportsApi:
             "400": "GetV1SupplierOrders400Response",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -5124,7 +5124,7 @@ class ReportsApi:
             "400": "GetV1SupplierOrders400Response",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -5207,7 +5207,7 @@ class ReportsApi:
             "400": "GetV1SupplierOrders400Response",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -5743,7 +5743,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -5874,7 +5874,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -6005,7 +6005,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -6168,7 +6168,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -6239,7 +6239,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -6310,7 +6310,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -6430,7 +6430,7 @@ class ReportsApi:
             "200": "GetTasksResponse",
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -6499,7 +6499,7 @@ class ReportsApi:
             "200": "GetTasksResponse",
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -6568,7 +6568,7 @@ class ReportsApi:
             "200": "GetTasksResponse",
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "404": "Http4XXResponse",
             "429": "GetV1SupplierOrders401Response",
         }
@@ -6701,7 +6701,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -6782,7 +6782,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(
@@ -6863,7 +6863,7 @@ class ReportsApi:
             "400": "Http4XXResponse",
             "401": "GetV1SupplierOrders401Response",
             "402": "GetV1SupplierOrders402Response",
-            "403": "GetV1SupplierOrders403Response",
+            "403": "GetV1SupplierOrders401Response",
             "429": "GetV1SupplierOrders401Response",
         }
         response_data = self.api_client.call_api(

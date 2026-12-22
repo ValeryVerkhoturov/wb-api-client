@@ -154,7 +154,7 @@ public class PostV1SellerMessageResponse400 {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

@@ -308,10 +308,10 @@ export type CommonReportFiltersAvailabilityFiltersEnum =
 export interface CommonResponseProperties {
   /**
    * Данные ответа
-   * @type {object}
+   * @type {any}
    * @memberof CommonResponseProperties
    */
-  data?: object;
+  data?: any;
 }
 /**
  * Общие фильтры по размеру
@@ -863,7 +863,7 @@ export interface ErrorObject {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ErrorObject
    */
@@ -894,7 +894,7 @@ export interface ErrorObject400 {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ErrorObject400
    */
@@ -925,7 +925,7 @@ export interface ErrorObject403 {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ErrorObject403
    */
@@ -1161,7 +1161,7 @@ export interface GetV2NmReportDownloadsFileDownloadIdResponse400 {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV2NmReportDownloadsFileDownloadIdResponse400
    */
@@ -1192,7 +1192,7 @@ export interface GetV2NmReportDownloadsResponse400 {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV2NmReportDownloadsResponse400
    */
@@ -1495,13 +1495,13 @@ export interface InventoryRequest {
    */
   chrtIds?: Array<number>;
   /**
-   * Количество строк в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof InventoryRequest
    */
   limit?: number;
   /**
-   * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+   * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
    * @type {number}
    * @memberof InventoryRequest
    */
@@ -1557,12 +1557,33 @@ export interface InventorySellerResponseItemsInner {
    */
   regionName?: string;
   /**
+   * Страна отгрузки
+   * @type {string}
+   * @memberof InventorySellerResponseItemsInner
+   */
+  countryName?: string;
+  /**
+   * Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+   * @type {string}
+   * @memberof InventorySellerResponseItemsInner
+   */
+  cargoType?: InventorySellerResponseItemsInnerCargoTypeEnum;
+  /**
    * Количество товара на складе, доступное покупателям для добавления в корзину
    * @type {number}
    * @memberof InventorySellerResponseItemsInner
    */
   quantity?: number;
 }
+
+export const InventorySellerResponseItemsInnerCargoTypeEnum = {
+  Xlrg: "XLRG",
+  Empty: "",
+} as const;
+
+export type InventorySellerResponseItemsInnerCargoTypeEnum =
+  (typeof InventorySellerResponseItemsInnerCargoTypeEnum)[keyof typeof InventorySellerResponseItemsInnerCargoTypeEnum];
+
 /**
  * Текущие остатки товаров на складах WB
  * @export
@@ -1595,23 +1616,35 @@ export interface InventoryWbResponseItemsInner {
    */
   chrtId?: number;
   /**
-   * [ID склада](https://dev.wildberries.ru/release-notes?id=605)
+   * [ID склада](https://dev.wildberries.ru/release-notes?id=628)
    * @type {number}
    * @memberof InventoryWbResponseItemsInner
    */
   warehouseId?: number;
   /**
-   * [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+   * [Название склада](https://dev.wildberries.ru/release-notes?id=628)
    * @type {string}
    * @memberof InventoryWbResponseItemsInner
    */
   warehouseName?: string;
   /**
-   * [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+   * [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
    * @type {string}
    * @memberof InventoryWbResponseItemsInner
    */
   regionName?: string;
+  /**
+   * Страна отгрузки
+   * @type {string}
+   * @memberof InventoryWbResponseItemsInner
+   */
+  countryName?: string;
+  /**
+   * Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+   * @type {string}
+   * @memberof InventoryWbResponseItemsInner
+   */
+  cargoType?: InventoryWbResponseItemsInnerCargoTypeEnum;
   /**
    * Количество товара на складе, доступное покупателям для добавления в корзину
    * @type {number}
@@ -1631,6 +1664,15 @@ export interface InventoryWbResponseItemsInner {
    */
   inWayFromClient?: number;
 }
+
+export const InventoryWbResponseItemsInnerCargoTypeEnum = {
+  Xlrg: "XLRG",
+  Empty: "",
+} as const;
+
+export type InventoryWbResponseItemsInnerCargoTypeEnum =
+  (typeof InventoryWbResponseItemsInnerCargoTypeEnum)[keyof typeof InventoryWbResponseItemsInnerCargoTypeEnum];
+
 /**
  *
  * @export
@@ -1885,13 +1927,13 @@ export interface ItemRatingRequest {
    */
   orderBy: OrderByItemRating;
   /**
-   * Количество товаров в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof ItemRatingRequest
    */
   limit?: number;
   /**
-   * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+   * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
    * @type {number}
    * @memberof ItemRatingRequest
    */
@@ -2088,13 +2130,13 @@ export interface ItemsRequest {
    */
   orderBy?: OrderBy;
   /**
-   * Количество карточек товара в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof ItemsRequest
    */
   limit?: number;
   /**
-   * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+   * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
    * @type {number}
    * @memberof ItemsRequest
    */
@@ -2348,13 +2390,13 @@ export interface MainRequest {
    */
   includeSearchTexts?: boolean;
   /**
-   * Количество групп товаров в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof MainRequest
    */
   limit: number;
   /**
-   * После какого элемента выдавать данные
+   * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
    * @type {number}
    * @memberof MainRequest
    */
@@ -2860,13 +2902,13 @@ export interface OrderFeedRequestPagination {
    */
   snapshotTime?: string;
   /**
-   * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+   * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
    * @type {number}
    * @memberof OrderFeedRequestPagination
    */
   offset?: number;
   /**
-   * Количество заказов в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof OrderFeedRequestPagination
    */
@@ -3211,7 +3253,7 @@ export interface PostV2NmReportDownloadsResponse400 {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof PostV2NmReportDownloadsResponse400
    */
@@ -3242,7 +3284,7 @@ export interface PostV2NmReportDownloadsRetryResponse400 {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof PostV2NmReportDownloadsRetryResponse400
    */
@@ -3409,7 +3451,7 @@ export interface PostV3SalesFunnelProducts401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof PostV3SalesFunnelProducts401Response
    */
@@ -3583,7 +3625,7 @@ export interface Response429Download {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof Response429Download
    */
@@ -3632,7 +3674,7 @@ export interface Response429DownloadDaily {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof Response429DownloadDaily
    */
@@ -5146,13 +5188,13 @@ export interface TableDetailsRequest {
    */
   includeSearchTexts?: boolean;
   /**
-   * Количество товаров в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof TableDetailsRequest
    */
   limit: number;
   /**
-   * После какого элемента выдавать данные
+   * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
    * @type {number}
    * @memberof TableDetailsRequest
    */
@@ -5195,11 +5237,17 @@ export interface TableDetailsResponse {
  */
 export interface TableDispatchOfficeItem {
   /**
-   * [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+   * [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
    * @type {string}
    * @memberof TableDispatchOfficeItem
    */
   regionName?: string;
+  /**
+   * Страна отгрузки
+   * @type {string}
+   * @memberof TableDispatchOfficeItem
+   */
+  countryName?: string;
   /**
    * Метрики по региону
    * @type {TableDispatchOfficeMetrics}
@@ -5207,7 +5255,7 @@ export interface TableDispatchOfficeItem {
    */
   metrics?: TableDispatchOfficeMetrics;
   /**
-   * [Данные по складам](https://dev.wildberries.ru/release-notes?id=605)
+   * [Данные по складам](https://dev.wildberries.ru/release-notes?id=628)
    * @type {Array<TableDispatchOfficeItemOfficesInner>}
    * @memberof TableDispatchOfficeItem
    */
@@ -5220,17 +5268,23 @@ export interface TableDispatchOfficeItem {
  */
 export interface TableDispatchOfficeItemOfficesInner {
   /**
-   * [ID склада](https://dev.wildberries.ru/release-notes?id=605)
+   * [ID склада](https://dev.wildberries.ru/release-notes?id=628)
    * @type {number}
    * @memberof TableDispatchOfficeItemOfficesInner
    */
   officeID?: number;
   /**
-   * [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+   * [Название склада](https://dev.wildberries.ru/release-notes?id=628)
    * @type {string}
    * @memberof TableDispatchOfficeItemOfficesInner
    */
   officeName?: string;
+  /**
+   * Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+   * @type {string}
+   * @memberof TableDispatchOfficeItemOfficesInner
+   */
+  cargoType?: TableDispatchOfficeItemOfficesInnerCargoTypeEnum;
   /**
    * Метрики по складу
    * @type {TableDispatchOfficeMetrics}
@@ -5238,6 +5292,15 @@ export interface TableDispatchOfficeItemOfficesInner {
    */
   metrics?: TableDispatchOfficeMetrics;
 }
+
+export const TableDispatchOfficeItemOfficesInnerCargoTypeEnum = {
+  Xlrg: "XLRG",
+  Empty: "",
+} as const;
+
+export type TableDispatchOfficeItemOfficesInnerCargoTypeEnum =
+  (typeof TableDispatchOfficeItemOfficesInnerCargoTypeEnum)[keyof typeof TableDispatchOfficeItemOfficesInnerCargoTypeEnum];
+
 /**
  * Общие метрики по регионам/складам отгрузки
  * @export
@@ -5703,13 +5766,13 @@ export interface TableGroupRequest {
    */
   includeSearchTexts?: boolean;
   /**
-   * Количество групп товаров в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof TableGroupRequest
    */
   limit: number;
   /**
-   * После какого элемента выдавать данные
+   * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
    * @type {number}
    * @memberof TableGroupRequest
    */
@@ -5777,13 +5840,13 @@ export interface TableGroupRequestSt {
    */
   orderBy: TableOrderBy;
   /**
-   * Количество групп в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof TableGroupRequestSt
    */
   limit?: number;
   /**
-   * После какого элемента выдавать данные
+   * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
    * @type {number}
    * @memberof TableGroupRequestSt
    */
@@ -6060,13 +6123,13 @@ export interface TableItemRequest {
    */
   availabilityFilters: Array<TableItemRequestAvailabilityFiltersEnum>;
   /**
-   * Количество товаров в ответе
+   * Количество элементов на одной странице (пагинация)
    * @type {number}
    * @memberof TableItemRequest
    */
   limit?: number;
   /**
-   * После какого элемента выдавать данные
+   * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
    * @type {number}
    * @memberof TableItemRequest
    */
@@ -6331,23 +6394,35 @@ export interface TableItemStMetricsAllOfCurrentPrice {
  */
 export interface TableOfficeItem {
   /**
-   * [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+   * [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
    * @type {string}
    * @memberof TableOfficeItem
    */
   regionName?: string;
   /**
-   * [ID склада](https://dev.wildberries.ru/release-notes?id=605)
+   * Страна отгрузки
+   * @type {string}
+   * @memberof TableOfficeItem
+   */
+  countryName?: string;
+  /**
+   * [ID склада](https://dev.wildberries.ru/release-notes?id=628)
    * @type {number}
    * @memberof TableOfficeItem
    */
   officeID?: number;
   /**
-   * [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+   * [Название склада](https://dev.wildberries.ru/release-notes?id=628)
    * @type {string}
    * @memberof TableOfficeItem
    */
   officeName?: string;
+  /**
+   * Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+   * @type {string}
+   * @memberof TableOfficeItem
+   */
+  cargoType?: TableOfficeItemCargoTypeEnum;
   /**
    * Метрики склада
    * @type {TableCommonMetrics}
@@ -6355,6 +6430,15 @@ export interface TableOfficeItem {
    */
   metrics?: TableCommonMetrics;
 }
+
+export const TableOfficeItemCargoTypeEnum = {
+  Xlrg: "XLRG",
+  Empty: "",
+} as const;
+
+export type TableOfficeItemCargoTypeEnum =
+  (typeof TableOfficeItemCargoTypeEnum)[keyof typeof TableOfficeItemCargoTypeEnum];
+
 /**
  * Вид сортировки данных
  * @export
@@ -7907,7 +7991,7 @@ export const AnalyticsApiAxiosParamCreator = function (
       };
     },
     /**
-     * Метод формирует набор данных об остатках по складам.  Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"offices\":[]`.  Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-offices
+     * Метод формирует набор данных об остатках по складам.  Данные возвращаются без детализации по конкретным складам: - по складам продавца — `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"offices\":[]` - по ПФЦ — `\"regionName\":\"Склад ПФЦ\"` и `\"offices\":[]` Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-offices
      * @summary Данные по складам
      * @param {TableDispatchOfficeRequest} tableDispatchOfficeRequest
      * @param {*} [options] Override http request option.
@@ -8081,7 +8165,7 @@ export const AnalyticsApiAxiosParamCreator = function (
       };
     },
     /**
-     * Метод формирует набор данных об остатках по размерам товара.  Возможны случаи: 1. Товар имеет размеры и `\"includeOffice\":true`, тогда в ответе будут данные об остатках по каждому из размеров с вложенной детализацией по складам. 2. Товар имеет размеры и `\"includeOffice\":false`, тогда в ответе будут данные об остатках по каждому из размеров без вложенной детализации по складам. 3. Товар не имеет размера и `\"includeOffice\":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров. 4. Товар не имеет размера и `\"includeOffice\":false`, тогда тело ответа будет пустым. Товар не имеет размера, если у него единственный размер с `\"techSize\":\"0\"`. В ответах метода получения данных по [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `\"hasSizes\":false`. Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"officeName\":\"\"`.  Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-products-sizes
+     * Метод формирует набор данных об остатках по размерам товара.  Возможны случаи: 1. Товар имеет размеры и `\"includeOffice\":true`, тогда в ответе будут данные об остатках по каждому из размеров с вложенной детализацией по складам. 2. Товар имеет размеры и `\"includeOffice\":false`, тогда в ответе будут данные об остатках по каждому из размеров без вложенной детализации по складам. 3. Товар не имеет размера и `\"includeOffice\":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров. 4. Товар не имеет размера и `\"includeOffice\":false`, тогда тело ответа будет пустым.  Товар не имеет размера, если у него единственный размер с `\"techSize\":\"0\"`. В ответах метода получения данных по [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `\"hasSizes\":false`. Данные возвращаются без детализации по конкретным складам: - по складам продавца — `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"officeName\":\"\"` - по ПФЦ — `\"regionName\":\"Склад ПФЦ\"` и `\"officeName\":\"Склад ПФЦ\"` Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-products-sizes
      * @summary Данные по размерам
      * @param {TableSizeRequest} tableSizeRequest
      * @param {*} [options] Override http request option.
@@ -8762,7 +8846,7 @@ export const AnalyticsApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
-     * Метод формирует набор данных об остатках по складам.  Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"offices\":[]`.  Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-offices
+     * Метод формирует набор данных об остатках по складам.  Данные возвращаются без детализации по конкретным складам: - по складам продавца — `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"offices\":[]` - по ПФЦ — `\"regionName\":\"Склад ПФЦ\"` и `\"offices\":[]` Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-offices
      * @summary Данные по складам
      * @param {TableDispatchOfficeRequest} tableDispatchOfficeRequest
      * @param {*} [options] Override http request option.
@@ -8864,7 +8948,7 @@ export const AnalyticsApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath);
     },
     /**
-     * Метод формирует набор данных об остатках по размерам товара.  Возможны случаи: 1. Товар имеет размеры и `\"includeOffice\":true`, тогда в ответе будут данные об остатках по каждому из размеров с вложенной детализацией по складам. 2. Товар имеет размеры и `\"includeOffice\":false`, тогда в ответе будут данные об остатках по каждому из размеров без вложенной детализации по складам. 3. Товар не имеет размера и `\"includeOffice\":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров. 4. Товар не имеет размера и `\"includeOffice\":false`, тогда тело ответа будет пустым. Товар не имеет размера, если у него единственный размер с `\"techSize\":\"0\"`. В ответах метода получения данных по [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `\"hasSizes\":false`. Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"officeName\":\"\"`.  Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-products-sizes
+     * Метод формирует набор данных об остатках по размерам товара.  Возможны случаи: 1. Товар имеет размеры и `\"includeOffice\":true`, тогда в ответе будут данные об остатках по каждому из размеров с вложенной детализацией по складам. 2. Товар имеет размеры и `\"includeOffice\":false`, тогда в ответе будут данные об остатках по каждому из размеров без вложенной детализации по складам. 3. Товар не имеет размера и `\"includeOffice\":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров. 4. Товар не имеет размера и `\"includeOffice\":false`, тогда тело ответа будет пустым.  Товар не имеет размера, если у него единственный размер с `\"techSize\":\"0\"`. В ответах метода получения данных по [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `\"hasSizes\":false`. Данные возвращаются без детализации по конкретным складам: - по складам продавца — `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"officeName\":\"\"` - по ПФЦ — `\"regionName\":\"Склад ПФЦ\"` и `\"officeName\":\"Склад ПФЦ\"` Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-products-sizes
      * @summary Данные по размерам
      * @param {TableSizeRequest} tableSizeRequest
      * @param {*} [options] Override http request option.
@@ -9209,7 +9293,7 @@ export const AnalyticsApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
-     * Метод формирует набор данных об остатках по складам.  Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"offices\":[]`.  Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-offices
+     * Метод формирует набор данных об остатках по складам.  Данные возвращаются без детализации по конкретным складам: - по складам продавца — `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"offices\":[]` - по ПФЦ — `\"regionName\":\"Склад ПФЦ\"` и `\"offices\":[]` Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-offices
      * @summary Данные по складам
      * @param {TableDispatchOfficeRequest} tableDispatchOfficeRequest
      * @param {*} [options] Override http request option.
@@ -9254,7 +9338,7 @@ export const AnalyticsApiFactory = function (
         .then((request) => request(axios, basePath));
     },
     /**
-     * Метод формирует набор данных об остатках по размерам товара.  Возможны случаи: 1. Товар имеет размеры и `\"includeOffice\":true`, тогда в ответе будут данные об остатках по каждому из размеров с вложенной детализацией по складам. 2. Товар имеет размеры и `\"includeOffice\":false`, тогда в ответе будут данные об остатках по каждому из размеров без вложенной детализации по складам. 3. Товар не имеет размера и `\"includeOffice\":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров. 4. Товар не имеет размера и `\"includeOffice\":false`, тогда тело ответа будет пустым. Товар не имеет размера, если у него единственный размер с `\"techSize\":\"0\"`. В ответах метода получения данных по [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `\"hasSizes\":false`. Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"officeName\":\"\"`.  Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-products-sizes
+     * Метод формирует набор данных об остатках по размерам товара.  Возможны случаи: 1. Товар имеет размеры и `\"includeOffice\":true`, тогда в ответе будут данные об остатках по каждому из размеров с вложенной детализацией по складам. 2. Товар имеет размеры и `\"includeOffice\":false`, тогда в ответе будут данные об остатках по каждому из размеров без вложенной детализации по складам. 3. Товар не имеет размера и `\"includeOffice\":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров. 4. Товар не имеет размера и `\"includeOffice\":false`, тогда тело ответа будет пустым.  Товар не имеет размера, если у него единственный размер с `\"techSize\":\"0\"`. В ответах метода получения данных по [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `\"hasSizes\":false`. Данные возвращаются без детализации по конкретным складам: - по складам продавца — `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"officeName\":\"\"` - по ПФЦ — `\"regionName\":\"Склад ПФЦ\"` и `\"officeName\":\"Склад ПФЦ\"` Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-products-sizes
      * @summary Данные по размерам
      * @param {TableSizeRequest} tableSizeRequest
      * @param {*} [options] Override http request option.
@@ -9492,7 +9576,7 @@ export interface AnalyticsApiInterface {
   ): AxiosPromise<PostV2SearchReportTableGroupsResponse200>;
 
   /**
-   * Метод формирует набор данных об остатках по складам.  Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"offices\":[]`.  Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-offices
+   * Метод формирует набор данных об остатках по складам.  Данные возвращаются без детализации по конкретным складам: - по складам продавца — `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"offices\":[]` - по ПФЦ — `\"regionName\":\"Склад ПФЦ\"` и `\"offices\":[]` Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-offices
    * @summary Данные по складам
    * @param {TableDispatchOfficeRequest} tableDispatchOfficeRequest
    * @param {*} [options] Override http request option.
@@ -9531,7 +9615,7 @@ export interface AnalyticsApiInterface {
   ): AxiosPromise<PostV2StocksReportProductsProductsResponse200>;
 
   /**
-   * Метод формирует набор данных об остатках по размерам товара.  Возможны случаи: 1. Товар имеет размеры и `\"includeOffice\":true`, тогда в ответе будут данные об остатках по каждому из размеров с вложенной детализацией по складам. 2. Товар имеет размеры и `\"includeOffice\":false`, тогда в ответе будут данные об остатках по каждому из размеров без вложенной детализации по складам. 3. Товар не имеет размера и `\"includeOffice\":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров. 4. Товар не имеет размера и `\"includeOffice\":false`, тогда тело ответа будет пустым. Товар не имеет размера, если у него единственный размер с `\"techSize\":\"0\"`. В ответах метода получения данных по [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `\"hasSizes\":false`. Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"officeName\":\"\"`.  Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-products-sizes
+   * Метод формирует набор данных об остатках по размерам товара.  Возможны случаи: 1. Товар имеет размеры и `\"includeOffice\":true`, тогда в ответе будут данные об остатках по каждому из размеров с вложенной детализацией по складам. 2. Товар имеет размеры и `\"includeOffice\":false`, тогда в ответе будут данные об остатках по каждому из размеров без вложенной детализации по складам. 3. Товар не имеет размера и `\"includeOffice\":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров. 4. Товар не имеет размера и `\"includeOffice\":false`, тогда тело ответа будет пустым.  Товар не имеет размера, если у него единственный размер с `\"techSize\":\"0\"`. В ответах метода получения данных по [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `\"hasSizes\":false`. Данные возвращаются без детализации по конкретным складам: - по складам продавца — `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"officeName\":\"\"` - по ПФЦ — `\"regionName\":\"Склад ПФЦ\"` и `\"officeName\":\"Склад ПФЦ\"` Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-products-sizes
    * @summary Данные по размерам
    * @param {TableSizeRequest} tableSizeRequest
    * @param {*} [options] Override http request option.
@@ -9812,7 +9896,7 @@ export class AnalyticsApi extends BaseAPI implements AnalyticsApiInterface {
   }
 
   /**
-   * Метод формирует набор данных об остатках по складам.  Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"offices\":[]`.  Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-offices
+   * Метод формирует набор данных об остатках по складам.  Данные возвращаются без детализации по конкретным складам: - по складам продавца — `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"offices\":[]` - по ПФЦ — `\"regionName\":\"Склад ПФЦ\"` и `\"offices\":[]` Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-offices
    * @summary Данные по складам
    * @param {TableDispatchOfficeRequest} tableDispatchOfficeRequest
    * @param {*} [options] Override http request option.
@@ -9863,7 +9947,7 @@ export class AnalyticsApi extends BaseAPI implements AnalyticsApiInterface {
   }
 
   /**
-   * Метод формирует набор данных об остатках по размерам товара.  Возможны случаи: 1. Товар имеет размеры и `\"includeOffice\":true`, тогда в ответе будут данные об остатках по каждому из размеров с вложенной детализацией по складам. 2. Товар имеет размеры и `\"includeOffice\":false`, тогда в ответе будут данные об остатках по каждому из размеров без вложенной детализации по складам. 3. Товар не имеет размера и `\"includeOffice\":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров. 4. Товар не имеет размера и `\"includeOffice\":false`, тогда тело ответа будет пустым. Товар не имеет размера, если у него единственный размер с `\"techSize\":\"0\"`. В ответах метода получения данных по [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `\"hasSizes\":false`. Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"officeName\":\"\"`.  Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-products-sizes
+   * Метод формирует набор данных об остатках по размерам товара.  Возможны случаи: 1. Товар имеет размеры и `\"includeOffice\":true`, тогда в ответе будут данные об остатках по каждому из размеров с вложенной детализацией по складам. 2. Товар имеет размеры и `\"includeOffice\":false`, тогда в ответе будут данные об остатках по каждому из размеров без вложенной детализации по складам. 3. Товар не имеет размера и `\"includeOffice\":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров. 4. Товар не имеет размера и `\"includeOffice\":false`, тогда тело ответа будет пустым.  Товар не имеет размера, если у него единственный размер с `\"techSize\":\"0\"`. В ответах метода получения данных по [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `\"hasSizes\":false`. Данные возвращаются без детализации по конкретным складам: - по складам продавца — `\"regionName\":\"Свой склад\"` или `\"regionName\":\"Свой склад СГТ\"` и `\"officeName\":\"\"` - по ПФЦ — `\"regionName\":\"Склад ПФЦ\"` и `\"officeName\":\"Склад ПФЦ\"` Данные отчёта обновляются 1 раз в 2 часа.  [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца: | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Сервисный | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 3 запроса | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/analytics/post-api-v2-stocks-report-products-sizes
    * @summary Данные по размерам
    * @param {TableSizeRequest} tableSizeRequest
    * @param {*} [options] Override http request option.

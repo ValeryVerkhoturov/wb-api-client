@@ -41,9 +41,9 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// </summary>
         /// <param name="dateFrom">Начальная дата отчёта. Можно передать дату или дату со временем. Время можно указывать с точностью до секунд или миллисекунд. Дата передаётся в формате [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339), время — в часовом поясе Москва &#x60;UTC+3&#x60;. Примеры: - &#x60;2025-06-20&#x60; - &#x60;2025-06-20T23:59:59&#x60; - &#x60;2025-06-20T00:00:00.12345&#x60; - &#x60;2025-06-20T00:00:00&#x60; (required).</param>
         /// <param name="dateTo">Конечная дата отчёта. Дата в формате [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339). Можно передать дату или дату со временем. Время можно указывать с точностью до секунд или миллисекунд. Время передаётся в часовом поясе Москва &#x60;UTC+3&#x60;. Примеры: - &#x60;2025-06-20&#x60; - &#x60;2025-06-20T23:59:59&#x60; - &#x60;2025-06-20T00:00:00.12345&#x60; - &#x60;2025-06-20T00:00:00&#x60; (required).</param>
-        /// <param name="limit">Количество отчётов в ответе (default to 1000).</param>
-        /// <param name="offset">Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента (default to 0).</param>
-        public AcquiringReportListReq(string dateFrom = default(string), string dateTo = default(string), long limit = 1000, long offset = 0)
+        /// <param name="limit">Количество элементов на одной странице (пагинация).</param>
+        /// <param name="offset">Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента.</param>
+        public AcquiringReportListReq(string dateFrom = default(string), string dateTo = default(string), long limit = default(long), long offset = default(long))
         {
             // to ensure "dateFrom" is required (not null)
             if (dateFrom == null)
@@ -82,21 +82,21 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         public string DateTo { get; set; }
 
         /// <summary>
-        /// Количество отчётов в ответе
+        /// Количество элементов на одной странице (пагинация)
         /// </summary>
-        /// <value>Количество отчётов в ответе</value>
+        /// <value>Количество элементов на одной странице (пагинация)</value>
         /*
-        <example>211</example>
+        <example>1000</example>
         */
         [DataMember(Name = "limit", EmitDefaultValue = false)]
         public long Limit { get; set; }
 
         /// <summary>
-        /// Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента
+        /// Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента
         /// </summary>
-        /// <value>Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента</value>
+        /// <value>Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента</value>
         /*
-        <example>345</example>
+        <example>10</example>
         */
         [DataMember(Name = "offset", EmitDefaultValue = false)]
         public long Offset { get; set; }
@@ -133,12 +133,6 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Limit (long) maximum
-            if (this.Limit > (long)1000)
-            {
-                yield return new ValidationResult("Invalid value for Limit, must be a value less than or equal to 1000.", new[] { "Limit" });
-            }
-
             yield break;
         }
     }

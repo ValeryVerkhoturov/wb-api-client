@@ -35,10 +35,10 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// Initializes a new instance of the <see cref="ResponseFeedbackQuestionErr" /> class.
         /// </summary>
         /// <param name="data">data.</param>
-        /// <param name="error">Есть ли ошибка.</param>
+        /// <param name="error">Флаг ошибки.</param>
         /// <param name="errorText">Описание ошибки.</param>
         /// <param name="additionalErrors">Дополнительные ошибки.</param>
-        /// <param name="requestId">requestId.</param>
+        /// <param name="requestId">ID запроса.</param>
         public ResponseFeedbackQuestionErr(Object data = default(Object), bool error = default(bool), string errorText = default(string), List<string> additionalErrors = default(List<string>), string requestId = default(string))
         {
             this.Data = data;
@@ -55,9 +55,12 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         public Object Data { get; set; }
 
         /// <summary>
-        /// Есть ли ошибка
+        /// Флаг ошибки
         /// </summary>
-        /// <value>Есть ли ошибка</value>
+        /// <value>Флаг ошибки</value>
+        /*
+        <example>false</example>
+        */
         [DataMember(Name = "error", EmitDefaultValue = true)]
         public bool Error { get; set; }
 
@@ -65,6 +68,9 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// Описание ошибки
         /// </summary>
         /// <value>Описание ошибки</value>
+        /*
+        <example>Error text</example>
+        */
         [DataMember(Name = "errorText", EmitDefaultValue = false)]
         public string ErrorText { get; set; }
 
@@ -76,8 +82,12 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         public List<string> AdditionalErrors { get; set; }
 
         /// <summary>
-        /// Gets or Sets RequestId
+        /// ID запроса
         /// </summary>
+        /// <value>ID запроса</value>
+        /*
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
+        */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
 

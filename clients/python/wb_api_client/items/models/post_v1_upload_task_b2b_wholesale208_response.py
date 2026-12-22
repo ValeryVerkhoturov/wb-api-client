@@ -30,7 +30,7 @@ class PostV1UploadTaskB2bWholesale208Response(BaseModel):
 
     status: StrictInt = Field(description="HTTP статус-код")
     title: StrictStr = Field(description="Заголовок ответа")
-    detail: StrictStr = Field(description="Детали ответа")
+    detail: StrictStr = Field(description="Детали ошибки")
     request_id: StrictStr = Field(description="ID запроса", alias="requestId")
     origin: StrictStr = Field(description="ID внутреннего сервиса WB")
     __properties: ClassVar[List[str]] = [

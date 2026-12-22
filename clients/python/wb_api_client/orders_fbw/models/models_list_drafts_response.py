@@ -30,7 +30,7 @@ class ModelsListDraftsResponse(BaseModel):
     """  # noqa: E501
 
     total: Optional[StrictInt] = Field(
-        default=None, description="Общее количество черновиков"
+        default=None, description="Количество элементов в ответе"
     )
     drafts: Optional[List[ModelsDraftItem]] = Field(
         default=None, description="Список черновиков"

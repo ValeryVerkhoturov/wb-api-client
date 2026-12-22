@@ -1378,20 +1378,15 @@ components:
       type: object
       properties:
         status:
-          type: integer
-          description: HTTP status code
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: Service name
+          $ref: '#/components/schemas/Origin'
     models.DraftAdditemsRequest:
       type: object
       required:
@@ -1439,13 +1434,9 @@ components:
         - title
       properties:
         detail:
-          description: Error details
-          example: Создайте карточку товара с этим баркодом
-          type: string
+          $ref: '#/components/schemas/Detail'
         title:
-          description: Error title
-          example: Invalid sku
-          type: string
+          $ref: '#/components/schemas/Title'
       type: object
     models.DraftCreateResponse:
       required:
@@ -1453,9 +1444,7 @@ components:
       type: object
       properties:
         draftId:
-          type: string
-          description: Draft ID
-          example: cd20d135-f13f-47a0-903c-3bd268b92047
+          $ref: '#/components/schemas/DraftId'
     models.DraftDeleteitemsRequest:
       type: object
       required:
@@ -1497,20 +1486,17 @@ components:
           type: string
           description: Link to item image
         nmId:
-          type: integer
-          description: WB item number
+          $ref: '#/components/schemas/NmId'
         subjectName:
           type: string
           description: Subcategory
         techSize:
-          type: string
-          description: Item size
+          $ref: '#/components/schemas/TechSize'
         title:
           type: string
           description: Item title
         vendorCode:
-          type: string
-          description: Seller item number
+          $ref: '#/components/schemas/VendorCode'
     models.DraftItem:
       required:
         - draftId
@@ -1522,18 +1508,17 @@ components:
       type: object
       properties:
         draftId:
-          type: string
-          description: Draft ID
+          $ref: '#/components/schemas/DraftId'
         phone:
           type: string
           description: Phone number of the user that created the draft
         createdAt:
-          type: string
-          description: Date and time the draft was created
+          allOf:
+            - $ref: '#/components/schemas/CreatedAt'
           format: ISO 8601
         updatedAt:
-          type: string
-          description: Date and time the draft was updated
+          allOf:
+            - $ref: '#/components/schemas/UpdatedAt'
           format: ISO 8601
         skuQuantity:
           type: integer
@@ -1566,8 +1551,7 @@ components:
       type: object
       properties:
         total:
-          type: integer
-          description: Total number of drafts
+          $ref: '#/components/schemas/Total'
         drafts:
           type: array
           items:
@@ -1698,17 +1682,11 @@ components:
           description: Item barcode
           type: string
         vendorCode:
-          type: string
-          description: Seller item number
+          $ref: '#/components/schemas/VendorCode'
         nmID:
-          type: integer
-          description: WB item number
+          $ref: '#/components/schemas/NmId'
         needKiz:
-          description: |
-            Is a labeling code [Chestny ZNAK](https://chestnyznak.ru/en) required for this item:
-              - `false` — not required
-              - `true` — required
-          type: boolean
+          $ref: '#/components/schemas/NeedKiz'
         tnved:
           type: string
           description: |
@@ -1762,12 +1740,12 @@ components:
     models.DateFilterRequest:
       properties:
         from:
-          type: string
-          description: Period start date
+          allOf:
+            - $ref: '#/components/schemas/DateFrom'
           format: ISO 8601
         till:
-          type: string
-          description: Period end date
+          allOf:
+            - $ref: '#/components/schemas/DateTo'
           format: ISO 8601
         type:
           type: string
@@ -1806,22 +1784,15 @@ components:
           description: Phone number of the user that created the supply
           type: string
         statusID:
-          description: |
-            Supply status ID:
-            - `1` — Not planned
-            - `2` — Planned
-            - `3` — Dispatch allowed
-            - `4` — Accepting
-            - `5` — Accepted
-            - `6` — Unloaded at the gate
-          enum:
-            - 1
-            - 2
-            - 3
-            - 4
-            - 5
-            - 6
-          type: integer
+          allOf:
+            - $ref: '#/components/schemas/StatusId'
+            - enum:
+                - 1
+                - 2
+                - 3
+                - 4
+                - 5
+                - 6
         virtualTypeID:
           description: |
             ID of virtual supply type. Displayed only for supplies with `"boxTypeID":0`.
@@ -1832,13 +1803,7 @@ components:
               - `6` — Scan acceptance
           type: integer
         boxTypeID:
-          description: |
-            Supply type ID:
-              - `0` — Without boxes (virtual supply)
-              - `1` and `2` — Boxes
-              - `5` — Monopallets
-              - `6` — Supersafe
-          type: integer
+          $ref: '#/components/schemas/BoxTypeId'
         createDate:
           description: Date and time the supply was created
           type: string
@@ -1891,9 +1856,7 @@ components:
           description: Short seller's name
           type: string
         storageCoef:
-          description: Storage coefficient
-          type: string
-          nullable: true
+          $ref: '#/components/schemas/StorageCoef'
         deliveryCoef:
           description: Logistics coefficient
           type: string
@@ -2015,29 +1978,17 @@ components:
           type: string
           nullable: true
         statusID:
-          description: |
-            Supply status ID:
-            - `1` — Not planned
-            - `2` — Planned
-            - `3` — Dispatch allowed
-            - `4` — Accepting
-            - `5` — Accepted
-            - `6` — Unloaded at the gate
-          enum:
-            - 1
-            - 2
-            - 3
-            - 4
-            - 5
-            - 6
-          type: integer
+          allOf:
+            - $ref: '#/components/schemas/StatusId'
+            - enum:
+                - 1
+                - 2
+                - 3
+                - 4
+                - 5
+                - 6
         boxTypeID:
-          description: |
-            Supply type ID:
-              - `0` — Without boxes (virtual supply)
-              - `1` and `2` — Boxes
-              - `5` — Monopallets
-              - `6` — Supersafe
+          $ref: '#/components/schemas/BoxTypeId'
         isBoxOnPallet:
           type: boolean
           description: |
@@ -2102,20 +2053,15 @@ components:
       type: object
       properties:
         status:
-          type: integer
-          description: HTTP status code
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Error ID
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: Service that returned the error
+          $ref: '#/components/schemas/Origin'
     models.OptionsResultModel:
       type: object
       required:
@@ -2140,11 +2086,9 @@ components:
                 description: Error data. If an error is present
                 properties:
                   title:
-                    type: string
-                    description: Error ID
+                    $ref: '#/components/schemas/Title'
                   detail:
-                    type: string
-                    description: Error description
+                    $ref: '#/components/schemas/Detail'
               isError:
                 type: boolean
                 description: |
@@ -2192,8 +2136,7 @@ components:
                           - `true` — available
                           - `false` — not available
         requestId:
-          type: string
-          description: Request ID if an error is present
+          $ref: '#/components/schemas/RequestId'
     models.SupplyAcceptedMoreThanYearAgo:
       type: object
       required:
@@ -2204,20 +2147,104 @@ components:
         - origin
       properties:
         status:
-          type: integer
-          description: HTTP status code
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Short error description
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Detailed error description
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: Service where the error occurred
+          $ref: '#/components/schemas/Origin'
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
+    Detail:
+      type: string
+      description: Error description
+      example: scope is not allowed for this resource
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Status:
+      type: integer
+      description: HTTP status code
+      example: 403
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
+    DateFrom:
+      type: string
+      format: date
+      description: Period start date
+      example: '2024-10-01'
+    DateTo:
+      type: string
+      format: date
+      description: Period end date
+      example: '2024-10-31'
+    StatusId:
+      type: integer
+      description: |
+        Supply status:
+          - `1` — Not planned
+          - `2` — Planned
+          - `3` — Dispatch allowed
+          - `4` — Accepting
+          - `5` — Accepted
+          - `6` — Unloaded at the gate
+      example: 5
+    BoxTypeId:
+      type: integer
+      description: |
+        Supply type ID:
+          - `0` — Without boxes (virtual supply)
+          - `1` and `2` — Boxes
+          - `5` — Monopallets
+          - `6` — Supersafe
+      example: 2
+    StorageCoef:
+      type: string
+      nullable: true
+      description: Storage coefficient
+      example: '215'
+    VendorCode:
+      type: string
+      description: Seller item number
+      example: АртикулПродавца
+    NmId:
+      type: integer
+      description: WB item number
+      example: 12345678
+    NeedKiz:
+      type: boolean
+      description: |
+        Is labeling code [Chestny ZNAK](https://chestnyznak.ru/en) required for the item:
+          - `false` — not required
+          - `true` — required
+      example: false
+    Total:
+      type: integer
+      description: Number of elements in the response
+      example: 1
+    DraftId:
+      type: string
+      description: Supply draft ID
+      format: uuid
+      example: cd20d135-f13f-47a0-903c-3bd268b92047
+    CreatedAt:
+      type: string
+      format: date-time
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Creation date and time
+    UpdatedAt:
+      type: string
+      format: date-time
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Update date and time
     Response4XX:
       type: object
       required:
@@ -2254,6 +2281,10 @@ components:
           type: string
           format: date-time
           description: Request date and time
+    TechSize:
+      type: string
+      description: Item size
+      example: XL
   examples:
     SupplyAcceptedMoreThanYearAgo:
       summary: Поставка принята больше года назад
@@ -2546,7 +2577,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -2646,7 +2677,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID

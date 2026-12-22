@@ -68,7 +68,7 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         /// <param name="requiredMeta">Список идентификаторов маркировки, доступных для сборочного задания .</param>
         /// <param name="article">Артикул продавца.</param>
         /// <param name="rid">Уникальный ID заказа. Примечание: &#x60;rid&#x60; — это &#x60;srid&#x60; в ответах методов: - [Заявки покупателей на возврат](./customer-communication#tag/buyersReturns/operation/getV1Claims) - [Лента заказов](./analytics#tag/orderFeed/operation/postV1OrderFeed) - [Заказы](./reports#tag/mainReports/operation/getV1SupplierOrders) - [Продажи](./reports#tag/mainReports/operation/getV1SupplierSales) - [Отчет о возвратах и перемещении товаров](./reports#tag/returnsAndItemMovementReport) - [Детализации к отчётам реализации по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailedReportId) - [Детализации к отчётам реализации за период](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailed) - [Детализации к отчётам об издержках на приём платежей по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailedReportId) - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed).</param>
-        /// <param name="createdAt">Дата и время создания сборочного задания.</param>
+        /// <param name="createdAt">Дата и время создания.</param>
         /// <param name="warehouseAddress">Адрес магазина (склада продавца), на который поступило сборочное задание .</param>
         /// <param name="orderCode">Уникальный ID заказа покупателя .</param>
         /// <param name="payMode">Режим оплаты:   - &#x60;prepaid&#x60; — предоплатный   - &#x60;postpaid&#x60; — постоплатный   - &#x60;unknown&#x60; — неизвестный .</param>
@@ -154,9 +154,12 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         public string Rid { get; set; }
 
         /// <summary>
-        /// Дата и время создания сборочного задания
+        /// Дата и время создания
         /// </summary>
-        /// <value>Дата и время создания сборочного задания</value>
+        /// <value>Дата и время создания</value>
+        /*
+        <example>2026-05-28T18:10:43.375306+03:00</example>
+        */
         [DataMember(Name = "createdAt", EmitDefaultValue = false)]
         public string CreatedAt { get; set; }
 

@@ -94,7 +94,7 @@ public class GetV1FeedbackResponse200Data {
 
   @SerializedName(SERIALIZED_NAME_PRODUCT_DETAILS)
   @jakarta.annotation.Nullable
-  private GetV1FeedbackResponse200DataProductDetails productDetails;
+  private GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails productDetails;
 
   public static final String SERIALIZED_NAME_PHOTO_LINKS = "photoLinks";
 
@@ -394,7 +394,8 @@ public class GetV1FeedbackResponse200Data {
   }
 
   public GetV1FeedbackResponse200Data productDetails(
-      @jakarta.annotation.Nullable GetV1FeedbackResponse200DataProductDetails productDetails) {
+      @jakarta.annotation.Nullable
+          GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails productDetails) {
     this.productDetails = productDetails;
     return this;
   }
@@ -405,12 +406,13 @@ public class GetV1FeedbackResponse200Data {
    * @return productDetails
    */
   @jakarta.annotation.Nullable
-  public GetV1FeedbackResponse200DataProductDetails getProductDetails() {
+  public GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails getProductDetails() {
     return productDetails;
   }
 
   public void setProductDetails(
-      @jakarta.annotation.Nullable GetV1FeedbackResponse200DataProductDetails productDetails) {
+      @jakarta.annotation.Nullable
+          GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails productDetails) {
     this.productDetails = productDetails;
   }
 
@@ -1080,7 +1082,8 @@ public class GetV1FeedbackResponse200Data {
     }
     // validate the optional field `productDetails`
     if (jsonObj.get("productDetails") != null && !jsonObj.get("productDetails").isJsonNull()) {
-      GetV1FeedbackResponse200DataProductDetails.validateJsonElement(jsonObj.get("productDetails"));
+      GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails.validateJsonElement(
+          jsonObj.get("productDetails"));
     }
     if (jsonObj.get("photoLinks") != null && !jsonObj.get("photoLinks").isJsonNull()) {
       JsonArray jsonArrayphotoLinks = jsonObj.getAsJsonArray("photoLinks");

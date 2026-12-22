@@ -37,7 +37,7 @@ class ModelsGoodInSupply(BaseModel):
     )
     need_kiz: Optional[StrictBool] = Field(
         default=None,
-        description="Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не нужен   - `true` — нужен ",
+        description="Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не требуется   - `true` — требуется ",
         alias="needKiz",
     )
     tnved: Optional[StrictStr] = Field(

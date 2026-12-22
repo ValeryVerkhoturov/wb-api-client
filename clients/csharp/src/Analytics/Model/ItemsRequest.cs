@@ -47,9 +47,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <param name="tagIds">Список ID ярлыков для фильтрации.</param>
         /// <param name="skipDeletedNm">Скрыть удалённые товары.</param>
         /// <param name="orderBy">orderBy.</param>
-        /// <param name="limit">Количество карточек товара в ответе (default to 50).</param>
-        /// <param name="offset">Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента (default to 0).</param>
-        public ItemsRequest(ItemsRequestSelectedPeriod selectedPeriod = default(ItemsRequestSelectedPeriod), ItemsRequestPastPeriod pastPeriod = default(ItemsRequestPastPeriod), List<long> nmIds = default(List<long>), List<string> brandNames = default(List<string>), List<long> subjectIds = default(List<long>), List<long> tagIds = default(List<long>), bool skipDeletedNm = default(bool), OrderBy orderBy = default(OrderBy), long limit = 50, long offset = 0)
+        /// <param name="limit">Количество элементов на одной странице (пагинация).</param>
+        /// <param name="offset">Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента.</param>
+        public ItemsRequest(ItemsRequestSelectedPeriod selectedPeriod = default(ItemsRequestSelectedPeriod), ItemsRequestPastPeriod pastPeriod = default(ItemsRequestPastPeriod), List<long> nmIds = default(List<long>), List<string> brandNames = default(List<string>), List<long> subjectIds = default(List<long>), List<long> tagIds = default(List<long>), bool skipDeletedNm = default(bool), OrderBy orderBy = default(OrderBy), long limit = default(long), long offset = default(long))
         {
             // to ensure "selectedPeriod" is required (not null)
             if (selectedPeriod == null)
@@ -137,19 +137,19 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public OrderBy OrderBy { get; set; }
 
         /// <summary>
-        /// Количество карточек товара в ответе
+        /// Количество элементов на одной странице (пагинация)
         /// </summary>
-        /// <value>Количество карточек товара в ответе</value>
+        /// <value>Количество элементов на одной странице (пагинация)</value>
         /*
-        <example>231</example>
+        <example>1000</example>
         */
         [DataMember(Name = "limit", EmitDefaultValue = false)]
         public long Limit { get; set; }
 
         /// <summary>
-        /// Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента
+        /// Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента
         /// </summary>
-        /// <value>Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11 элемента</value>
+        /// <value>Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента</value>
         /*
         <example>10</example>
         */
@@ -194,12 +194,6 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Limit (long) maximum
-            if (this.Limit > (long)1000)
-            {
-                yield return new ValidationResult("Invalid value for Limit, must be a value less than or equal to 1000.", new[] { "Limit" });
-            }
-
             yield break;
         }
     }

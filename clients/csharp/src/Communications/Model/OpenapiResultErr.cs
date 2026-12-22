@@ -142,6 +142,9 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// ID внутреннего сервиса WB
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
+        /*
+        <example>ag-marketplace</example>
+        */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }
 
@@ -149,6 +152,9 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// Детали ошибки
         /// </summary>
         /// <value>Детали ошибки</value>
+        /*
+        <example>scope is not allowed for this resource</example>
+        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 
@@ -157,7 +163,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// </summary>
         /// <value>ID запроса</value>
         /*
-        <example>req-12345</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
@@ -167,7 +173,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// </summary>
         /// <value>Заголовок ошибки</value>
         /*
-        <example>feedbackNotFound</example>
+        <example>Forbidden</example>
         */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }

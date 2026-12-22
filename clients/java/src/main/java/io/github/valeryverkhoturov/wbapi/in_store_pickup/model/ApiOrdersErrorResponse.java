@@ -53,7 +53,7 @@ public class ApiOrdersErrorResponse {
   }
 
   /**
-   * Код ошибки
+   * Внутренний код ошибки
    *
    * @return code
    */
@@ -72,7 +72,7 @@ public class ApiOrdersErrorResponse {
   }
 
   /**
-   * - &#x60;NotFound&#x60; — сборочное задание не найдено
+   * Детали ошибки
    *
    * @return detail
    */

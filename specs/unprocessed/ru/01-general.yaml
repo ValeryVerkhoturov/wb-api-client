@@ -1666,17 +1666,13 @@ components:
         - status
       properties:
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: ID запроса
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: Название внутреннего сервиса
+          $ref: '#/components/schemas/Origin'
         status:
           type: number
           description: HTTP статус-код
@@ -1920,20 +1916,16 @@ components:
       type: object
       properties:
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         code:
           type: string
           description: Внутренний код ошибки
         requestId:
-          type: string
-          description: Уникальный ID запроса
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
+          $ref: '#/components/schemas/Origin'
         status:
           type: number
           description: HTTP статус-код
@@ -1992,17 +1984,13 @@ components:
         - requestId
       properties:
         status:
-          type: integer
-          description: HTTP статус-код
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
+          $ref: '#/components/schemas/Origin'
         errors:
           type: array
           description: Список ошибок
@@ -2017,15 +2005,36 @@ components:
                 description: Параметр запроса, вызвавший ошибку
                 example: body.name
               message:
-                type: string
-                description: Описание ошибки
-                example: expected string
+                $ref: '#/components/schemas/Message'
         code:
           type: string
           description: Внутренний код ошибки
         requestId:
-          type: string
-          description: ID запроса
+          $ref: '#/components/schemas/RequestId'
+    Status:
+      type: integer
+      description: HTTP статус-код
+      example: 403
+    Title:
+      type: string
+      description: Заголовок ошибки
+      example: Forbidden
+    Detail:
+      type: string
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+    Origin:
+      type: string
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+    Message:
+      type: string
+      description: Описание ошибки
+      example: Error description
+    RequestId:
+      type: string
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
     Response4XX:
       type: object
       required:
@@ -2198,7 +2207,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -2298,7 +2307,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB

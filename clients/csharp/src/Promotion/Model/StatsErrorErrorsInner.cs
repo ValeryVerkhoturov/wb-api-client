@@ -35,7 +35,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         /// Initializes a new instance of the <see cref="StatsErrorErrorsInner" /> class.
         /// </summary>
         /// <param name="location">Параметр, где произошла ошибка.</param>
-        /// <param name="message">Текст ошибки.</param>
+        /// <param name="message">Описание ошибки.</param>
         /// <param name="value">Значение параметра, где произошла ошибка.</param>
         public StatsErrorErrorsInner(string location = default(string), string message = default(string), Object value = default(Object))
         {
@@ -52,9 +52,12 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         public string Location { get; set; }
 
         /// <summary>
-        /// Текст ошибки
+        /// Описание ошибки
         /// </summary>
-        /// <value>Текст ошибки</value>
+        /// <value>Описание ошибки</value>
+        /*
+        <example>Error description</example>
+        */
         [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }
 

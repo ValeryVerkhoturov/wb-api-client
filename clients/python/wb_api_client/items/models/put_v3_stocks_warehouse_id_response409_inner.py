@@ -35,7 +35,7 @@ class PutV3StocksWarehouseIdResponse409Inner(BaseModel):
         default=None, description="Дополнительная информация об ошибке"
     )
     code: Optional[StrictStr] = Field(default=None, description="Код ошибки")
-    message: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
+    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
     __properties: ClassVar[List[str]] = ["data", "code", "message"]
 
     model_config = ConfigDict(

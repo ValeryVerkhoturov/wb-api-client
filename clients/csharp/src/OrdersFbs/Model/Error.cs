@@ -36,7 +36,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// </summary>
         /// <param name="code">Код ошибки.</param>
         /// <param name="message">Описание ошибки.</param>
-        /// <param name="data">Дополнительные данные ошибки.</param>
+        /// <param name="data">Данные ответа.</param>
         public Error(string code = default(string), string message = default(string), Object data = default(Object))
         {
             this.Code = code;
@@ -55,13 +55,16 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// Описание ошибки
         /// </summary>
         /// <value>Описание ошибки</value>
+        /*
+        <example>Error description</example>
+        */
         [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }
 
         /// <summary>
-        /// Дополнительные данные ошибки
+        /// Данные ответа
         /// </summary>
-        /// <value>Дополнительные данные ошибки</value>
+        /// <value>Данные ответа</value>
         [DataMember(Name = "data", EmitDefaultValue = true)]
         public Object Data { get; set; }
 

@@ -30,9 +30,7 @@ class Error(BaseModel):
 
     code: Optional[StrictStr] = Field(default=None, description="Код ошибки")
     message: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
-    data: Optional[Dict[str, Any]] = Field(
-        default=None, description="Дополнительные данные ошибки"
-    )
+    data: Optional[Any] = Field(default=None, description="Дополнительные ошибки")
     __properties: ClassVar[List[str]] = ["code", "message", "data"]
 
     model_config = ConfigDict(

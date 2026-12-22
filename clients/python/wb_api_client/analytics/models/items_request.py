@@ -62,12 +62,12 @@ class ItemsRequest(BaseModel):
         default=None, description="Скрыть удалённые товары", alias="skipDeletedNm"
     )
     order_by: Optional[OrderBy] = Field(default=None, alias="orderBy")
-    limit: Optional[Annotated[int, Field(le=1000, strict=True)]] = Field(
-        default=50, description="Количество карточек товара в ответе"
+    limit: Optional[StrictInt] = Field(
+        default=None, description="Количество элементов на одной странице (пагинация)"
     )
     offset: Optional[StrictInt] = Field(
-        default=0,
-        description="Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента",
+        default=None,
+        description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента",
     )
     __properties: ClassVar[List[str]] = [
         "selectedPeriod",
@@ -161,8 +161,8 @@ class ItemsRequest(BaseModel):
                     if obj.get("orderBy") is not None
                     else None
                 ),
-                "limit": obj.get("limit") if obj.get("limit") is not None else 50,
-                "offset": obj.get("offset") if obj.get("offset") is not None else 0,
+                "limit": obj.get("limit"),
+                "offset": obj.get("offset"),
             }
         )
         return _obj

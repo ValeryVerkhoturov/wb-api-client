@@ -109,9 +109,6 @@ from wb_api_client.items.models.get_v2_list_goods_size_nm200_response import (
 from wb_api_client.items.models.get_v2_list_goods_size_nm200_response_data import (
     GetV2ListGoodsSizeNm200ResponseData,
 )
-from wb_api_client.items.models.get_v2_object_all403_response import (
-    GetV2ObjectAll403Response,
-)
 from wb_api_client.items.models.get_v2_object_all_response200 import (
     GetV2ObjectAllResponse200,
 )

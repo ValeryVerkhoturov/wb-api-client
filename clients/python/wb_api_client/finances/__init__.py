@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "11.0.0"
+__version__ = "11.0.1"
 
 # import apis into sdk package
 from wb_api_client.finances.api.finances_api import FinancesApi
@@ -66,23 +66,14 @@ from wb_api_client.finances.models.get_v1_account_balance401_response import (
 from wb_api_client.finances.models.get_v1_account_balance402_response import (
     GetV1AccountBalance402Response,
 )
-from wb_api_client.finances.models.get_v1_account_balance403_response import (
-    GetV1AccountBalance403Response,
-)
 from wb_api_client.finances.models.get_v1_account_balance_response200 import (
     GetV1AccountBalanceResponse200,
 )
+from wb_api_client.finances.models.get_v1_documents_download400_response import (
+    GetV1DocumentsDownload400Response,
+)
 from wb_api_client.finances.models.get_v1_documents_list400_response import (
     GetV1DocumentsList400Response,
-)
-from wb_api_client.finances.models.post_v1_acquiring_detailed_report_id404_response import (
-    PostV1AcquiringDetailedReportId404Response,
-)
-from wb_api_client.finances.models.post_v1_acquiring_list400_response import (
-    PostV1AcquiringList400Response,
-)
-from wb_api_client.finances.models.post_v1_sales_reports_detailed_report_id404_response import (
-    PostV1SalesReportsDetailedReportId404Response,
 )
 from wb_api_client.finances.models.post_v1_sales_reports_list400_response import (
     PostV1SalesReportsList400Response,

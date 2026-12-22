@@ -109,7 +109,7 @@ public class StandardizedBatchError {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

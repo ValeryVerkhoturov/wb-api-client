@@ -51,7 +51,7 @@ public class AcquiringReportsDetailedReq {
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Long limit = 100000l;
+  private Long limit = 100000;
 
   public static final String SERIALIZED_NAME_RRD_ID = "rrdId";
 
@@ -119,7 +119,7 @@ public class AcquiringReportsDetailedReq {
   }
 
   /**
-   * Количество строк в ответе maximum: 100000
+   * Количество элементов на одной странице (пагинация) maximum: 100000.0
    *
    * @return limit
    */

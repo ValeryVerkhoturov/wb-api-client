@@ -797,6 +797,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Response400Retentions'
+              examples:
+                Response400Retentions:
+                  $ref: '#/components/examples/Response400Retentions'
         '401':
           $ref: '#/components/responses/401'
         '402':
@@ -807,6 +810,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Response403Retentions'
+              examples:
+                Response403Retentions:
+                  $ref: '#/components/examples/Response403Retentions'
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Response4XX'
@@ -889,6 +895,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Response400Retentions'
+              examples:
+                Response400Retentions:
+                  $ref: '#/components/examples/Response400Retentions'
         '401':
           $ref: '#/components/responses/401'
         '402':
@@ -899,6 +908,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Response403Retentions'
+              examples:
+                Response403Retentions:
+                  $ref: '#/components/examples/Response403Retentions'
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Response4XX'
@@ -1002,6 +1014,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Response400Retentions'
+              examples:
+                Response400Retentions:
+                  $ref: '#/components/examples/Response400Retentions'
         '401':
           $ref: '#/components/responses/401'
         '402':
@@ -1012,6 +1027,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Response403Retentions'
+              examples:
+                Response403Retentions:
+                  $ref: '#/components/examples/Response403Retentions'
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Response4XX'
@@ -2620,50 +2638,28 @@ components:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
-          example: bad request
+          $ref: '#/components/schemas/Title'
         status:
-          type: integer
-          description: HTTP status code
-          example: 400
-          format: int64
+          $ref: '#/components/schemas/Status'
         detail:
-          type: string
-          description: Error details
-          example: 'invalid parameter: dateTo'
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Unique request ID
-          example: 31db50b5-14c0-4f4e-965e-6e1f9607ee78
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: WB internal service ID
-          example: dimension-penalty
+          $ref: '#/components/schemas/Origin'
     Response403Retentions:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
-          example: access denied
+          $ref: '#/components/schemas/Title'
         status:
-          type: integer
-          description: HTTP status code
-          example: 403
-          format: int64
+          $ref: '#/components/schemas/Status'
         detail:
-          type: string
-          description: Error details
-          example: 'abac: access denied'
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Unique request ID
-          example: 31db50b5-14c0-4f4e-965e-6e1f9607ee78
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: WB internal service ID
-          example: dimension-penalty
+          $ref: '#/components/schemas/Origin'
     GetTasksResponse:
       type: object
       properties:
@@ -2695,6 +2691,27 @@ components:
         taskId:
           type: string
           description: Task ID
+    Detail:
+      type: string
+      description: Error description
+      example: scope is not allowed for this resource
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
+    Status:
+      type: integer
+      description: HTTP status code
+      example: 403
+      format: int64
     Response4XX:
       type: object
       properties:
@@ -2726,17 +2743,13 @@ components:
       type: object
       properties:
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
     GetV1SupplierOrdersResponse200:
       type: array
       items:
@@ -2968,20 +2981,16 @@ components:
       type: object
       properties:
         title:
-          type: string
-          description: Error title
+          $ref: '#/components/schemas/Title'
         status:
           type: number
           description: HTTP status code
         detail:
-          type: string
-          description: Error details
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: WB internal service ID
+          $ref: '#/components/schemas/Origin'
   parameters:
     FlagOrders:
       in: query
@@ -3247,6 +3256,20 @@ components:
             - https://static-basket-03.wb.ru/vol54/handheld-goods-measurements-photo/8906416_ff93b7c4-19d6-e0a2-4dba-7c2f09f06b3.jpg
             dt: '2025-04-01T00:06:00Z'
           total: 2
+    Response403Retentions:
+      value:
+        title: access denied
+        status: 403
+        detail: 'abac: access denied'
+        requestId: 31db50b5-14c0-4f4e-965e-6e1f9607ee78
+        origin: dimension-penalty
+    Response400Retentions:
+      value:
+        title: bad request
+        status: 400
+        detail: 'invalid parameter: dateTo'
+        requestId: 31db50b5-14c0-4f4e-965e-6e1f9607ee78
+        origin: dimension-penalty
     Response403TokenCategory:
       value:
         status: 403
@@ -3276,7 +3299,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -3374,7 +3397,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID

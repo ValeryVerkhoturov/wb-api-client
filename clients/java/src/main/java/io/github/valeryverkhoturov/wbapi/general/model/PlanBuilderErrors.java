@@ -143,7 +143,7 @@ public class PlanBuilderErrors {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

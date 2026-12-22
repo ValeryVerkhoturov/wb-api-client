@@ -23,68 +23,50 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.github.valeryverkhoturov.wbapi.finances.JSON;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/** PostV1AcquiringList400Response */
+/** GetV1DocumentsDownload400Response */
 @jakarta.annotation.Generated(
     value = "org.openapitools.codegen.languages.JavaClientCodegen",
     comments = "Generator version: 7.10.0")
-public class PostV1AcquiringList400Response {
-  public static final String SERIALIZED_NAME_STATUS = "status";
-
-  @SerializedName(SERIALIZED_NAME_STATUS)
-  @jakarta.annotation.Nonnull
-  private Long status;
-
+public class GetV1DocumentsDownload400Response {
   public static final String SERIALIZED_NAME_TITLE = "title";
 
   @SerializedName(SERIALIZED_NAME_TITLE)
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   private String title;
+
+  public static final String SERIALIZED_NAME_STATUS = "status";
+
+  @SerializedName(SERIALIZED_NAME_STATUS)
+  @jakarta.annotation.Nullable
+  private BigDecimal status;
 
   public static final String SERIALIZED_NAME_DETAIL = "detail";
 
   @SerializedName(SERIALIZED_NAME_DETAIL)
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   private String detail;
 
   public static final String SERIALIZED_NAME_REQUEST_ID = "requestId";
 
   @SerializedName(SERIALIZED_NAME_REQUEST_ID)
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   private String requestId;
 
   public static final String SERIALIZED_NAME_ORIGIN = "origin";
 
   @SerializedName(SERIALIZED_NAME_ORIGIN)
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   private String origin;
 
-  public PostV1AcquiringList400Response() {}
+  public GetV1DocumentsDownload400Response() {}
 
-  public PostV1AcquiringList400Response status(@jakarta.annotation.Nonnull Long status) {
-    this.status = status;
-    return this;
-  }
-
-  /**
-   * HTTP статус-код
-   *
-   * @return status
-   */
-  @jakarta.annotation.Nonnull
-  public Long getStatus() {
-    return status;
-  }
-
-  public void setStatus(@jakarta.annotation.Nonnull Long status) {
-    this.status = status;
-  }
-
-  public PostV1AcquiringList400Response title(@jakarta.annotation.Nonnull String title) {
+  public GetV1DocumentsDownload400Response title(@jakarta.annotation.Nullable String title) {
     this.title = title;
     return this;
   }
@@ -94,16 +76,35 @@ public class PostV1AcquiringList400Response {
    *
    * @return title
    */
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public String getTitle() {
     return title;
   }
 
-  public void setTitle(@jakarta.annotation.Nonnull String title) {
+  public void setTitle(@jakarta.annotation.Nullable String title) {
     this.title = title;
   }
 
-  public PostV1AcquiringList400Response detail(@jakarta.annotation.Nonnull String detail) {
+  public GetV1DocumentsDownload400Response status(@jakarta.annotation.Nullable BigDecimal status) {
+    this.status = status;
+    return this;
+  }
+
+  /**
+   * HTTP статус-код
+   *
+   * @return status
+   */
+  @jakarta.annotation.Nullable
+  public BigDecimal getStatus() {
+    return status;
+  }
+
+  public void setStatus(@jakarta.annotation.Nullable BigDecimal status) {
+    this.status = status;
+  }
+
+  public GetV1DocumentsDownload400Response detail(@jakarta.annotation.Nullable String detail) {
     this.detail = detail;
     return this;
   }
@@ -113,16 +114,17 @@ public class PostV1AcquiringList400Response {
    *
    * @return detail
    */
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public String getDetail() {
     return detail;
   }
 
-  public void setDetail(@jakarta.annotation.Nonnull String detail) {
+  public void setDetail(@jakarta.annotation.Nullable String detail) {
     this.detail = detail;
   }
 
-  public PostV1AcquiringList400Response requestId(@jakarta.annotation.Nonnull String requestId) {
+  public GetV1DocumentsDownload400Response requestId(
+      @jakarta.annotation.Nullable String requestId) {
     this.requestId = requestId;
     return this;
   }
@@ -132,16 +134,16 @@ public class PostV1AcquiringList400Response {
    *
    * @return requestId
    */
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public String getRequestId() {
     return requestId;
   }
 
-  public void setRequestId(@jakarta.annotation.Nonnull String requestId) {
+  public void setRequestId(@jakarta.annotation.Nullable String requestId) {
     this.requestId = requestId;
   }
 
-  public PostV1AcquiringList400Response origin(@jakarta.annotation.Nonnull String origin) {
+  public GetV1DocumentsDownload400Response origin(@jakarta.annotation.Nullable String origin) {
     this.origin = origin;
     return this;
   }
@@ -151,12 +153,12 @@ public class PostV1AcquiringList400Response {
    *
    * @return origin
    */
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public String getOrigin() {
     return origin;
   }
 
-  public void setOrigin(@jakarta.annotation.Nonnull String origin) {
+  public void setOrigin(@jakarta.annotation.Nullable String origin) {
     this.origin = origin;
   }
 
@@ -168,26 +170,26 @@ public class PostV1AcquiringList400Response {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    PostV1AcquiringList400Response postV1AcquiringList400Response =
-        (PostV1AcquiringList400Response) o;
-    return Objects.equals(this.status, postV1AcquiringList400Response.status)
-        && Objects.equals(this.title, postV1AcquiringList400Response.title)
-        && Objects.equals(this.detail, postV1AcquiringList400Response.detail)
-        && Objects.equals(this.requestId, postV1AcquiringList400Response.requestId)
-        && Objects.equals(this.origin, postV1AcquiringList400Response.origin);
+    GetV1DocumentsDownload400Response getV1DocumentsDownload400Response =
+        (GetV1DocumentsDownload400Response) o;
+    return Objects.equals(this.title, getV1DocumentsDownload400Response.title)
+        && Objects.equals(this.status, getV1DocumentsDownload400Response.status)
+        && Objects.equals(this.detail, getV1DocumentsDownload400Response.detail)
+        && Objects.equals(this.requestId, getV1DocumentsDownload400Response.requestId)
+        && Objects.equals(this.origin, getV1DocumentsDownload400Response.origin);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, title, detail, requestId, origin);
+    return Objects.hash(title, status, detail, requestId, origin);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class PostV1AcquiringList400Response {\n");
-    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("class GetV1DocumentsDownload400Response {\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
@@ -211,19 +213,14 @@ public class PostV1AcquiringList400Response {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
-    openapiFields.add("status");
     openapiFields.add("title");
+    openapiFields.add("status");
     openapiFields.add("detail");
     openapiFields.add("requestId");
     openapiFields.add("origin");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("status");
-    openapiRequiredFields.add("title");
-    openapiRequiredFields.add("detail");
-    openapiRequiredFields.add("requestId");
-    openapiRequiredFields.add("origin");
   }
 
   /**
@@ -231,59 +228,53 @@ public class PostV1AcquiringList400Response {
    *
    * @param jsonElement JSON Element
    * @throws IOException if the JSON Element is invalid with respect to
-   *     PostV1AcquiringList400Response
+   *     GetV1DocumentsDownload400Response
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
     if (jsonElement == null) {
-      if (!PostV1AcquiringList400Response.openapiRequiredFields
+      if (!GetV1DocumentsDownload400Response.openapiRequiredFields
           .isEmpty()) { // has required fields but JSON element is null
         throw new IllegalArgumentException(
             String.format(
-                "The required field(s) %s in PostV1AcquiringList400Response is not found in the empty JSON string",
-                PostV1AcquiringList400Response.openapiRequiredFields.toString()));
+                "The required field(s) %s in GetV1DocumentsDownload400Response is not found in the empty JSON string",
+                GetV1DocumentsDownload400Response.openapiRequiredFields.toString()));
       }
     }
 
     Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
     // check to see if the JSON string contains additional fields
     for (Map.Entry<String, JsonElement> entry : entries) {
-      if (!PostV1AcquiringList400Response.openapiFields.contains(entry.getKey())) {
+      if (!GetV1DocumentsDownload400Response.openapiFields.contains(entry.getKey())) {
         throw new IllegalArgumentException(
             String.format(
-                "The field `%s` in the JSON string is not defined in the `PostV1AcquiringList400Response` properties. JSON: %s",
+                "The field `%s` in the JSON string is not defined in the `GetV1DocumentsDownload400Response` properties. JSON: %s",
                 entry.getKey(), jsonElement.toString()));
       }
     }
-
-    // check to make sure all required properties/fields are present in the JSON string
-    for (String requiredField : PostV1AcquiringList400Response.openapiRequiredFields) {
-      if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-        throw new IllegalArgumentException(
-            String.format(
-                "The required field `%s` is not found in the JSON string: %s",
-                requiredField, jsonElement.toString()));
-      }
-    }
     JsonObject jsonObj = jsonElement.getAsJsonObject();
-    if (!jsonObj.get("title").isJsonPrimitive()) {
+    if ((jsonObj.get("title") != null && !jsonObj.get("title").isJsonNull())
+        && !jsonObj.get("title").isJsonPrimitive()) {
       throw new IllegalArgumentException(
           String.format(
               "Expected the field `title` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("title").toString()));
     }
-    if (!jsonObj.get("detail").isJsonPrimitive()) {
+    if ((jsonObj.get("detail") != null && !jsonObj.get("detail").isJsonNull())
+        && !jsonObj.get("detail").isJsonPrimitive()) {
       throw new IllegalArgumentException(
           String.format(
               "Expected the field `detail` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("detail").toString()));
     }
-    if (!jsonObj.get("requestId").isJsonPrimitive()) {
+    if ((jsonObj.get("requestId") != null && !jsonObj.get("requestId").isJsonNull())
+        && !jsonObj.get("requestId").isJsonPrimitive()) {
       throw new IllegalArgumentException(
           String.format(
               "Expected the field `requestId` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("requestId").toString()));
     }
-    if (!jsonObj.get("origin").isJsonPrimitive()) {
+    if ((jsonObj.get("origin") != null && !jsonObj.get("origin").isJsonNull())
+        && !jsonObj.get("origin").isJsonPrimitive()) {
       throw new IllegalArgumentException(
           String.format(
               "Expected the field `origin` to be a primitive type in the JSON string but got `%s`",
@@ -295,24 +286,25 @@ public class PostV1AcquiringList400Response {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-      if (!PostV1AcquiringList400Response.class.isAssignableFrom(type.getRawType())) {
-        return null; // this class only serializes 'PostV1AcquiringList400Response' and its subtypes
+      if (!GetV1DocumentsDownload400Response.class.isAssignableFrom(type.getRawType())) {
+        return null; // this class only serializes 'GetV1DocumentsDownload400Response' and its
+        // subtypes
       }
       final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-      final TypeAdapter<PostV1AcquiringList400Response> thisAdapter =
-          gson.getDelegateAdapter(this, TypeToken.get(PostV1AcquiringList400Response.class));
+      final TypeAdapter<GetV1DocumentsDownload400Response> thisAdapter =
+          gson.getDelegateAdapter(this, TypeToken.get(GetV1DocumentsDownload400Response.class));
 
       return (TypeAdapter<T>)
-          new TypeAdapter<PostV1AcquiringList400Response>() {
+          new TypeAdapter<GetV1DocumentsDownload400Response>() {
             @Override
-            public void write(JsonWriter out, PostV1AcquiringList400Response value)
+            public void write(JsonWriter out, GetV1DocumentsDownload400Response value)
                 throws IOException {
               JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
               elementAdapter.write(out, obj);
             }
 
             @Override
-            public PostV1AcquiringList400Response read(JsonReader in) throws IOException {
+            public GetV1DocumentsDownload400Response read(JsonReader in) throws IOException {
               JsonElement jsonElement = elementAdapter.read(in);
               validateJsonElement(jsonElement);
               return thisAdapter.fromJsonTree(jsonElement);
@@ -322,19 +314,19 @@ public class PostV1AcquiringList400Response {
   }
 
   /**
-   * Create an instance of PostV1AcquiringList400Response given an JSON string
+   * Create an instance of GetV1DocumentsDownload400Response given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of PostV1AcquiringList400Response
+   * @return An instance of GetV1DocumentsDownload400Response
    * @throws IOException if the JSON string is invalid with respect to
-   *     PostV1AcquiringList400Response
+   *     GetV1DocumentsDownload400Response
    */
-  public static PostV1AcquiringList400Response fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, PostV1AcquiringList400Response.class);
+  public static GetV1DocumentsDownload400Response fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, GetV1DocumentsDownload400Response.class);
   }
 
   /**
-   * Convert an instance of PostV1AcquiringList400Response to an JSON string
+   * Convert an instance of GetV1DocumentsDownload400Response to an JSON string
    *
    * @return JSON string
    */

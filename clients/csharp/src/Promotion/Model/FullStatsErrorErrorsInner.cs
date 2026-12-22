@@ -46,6 +46,9 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         /// Детали ошибки
         /// </summary>
         /// <value>Детали ошибки</value>
+        /*
+        <example>scope is not allowed for this resource</example>
+        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 

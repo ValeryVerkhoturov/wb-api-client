@@ -57,7 +57,7 @@ public class PostV2BarcodesResponse200 {
 
   @SerializedName(SERIALIZED_NAME_ADDITIONAL_ERRORS)
   @jakarta.annotation.Nullable
-  private String additionalErrors;
+  private Object additionalErrors;
 
   public PostV2BarcodesResponse200() {}
 
@@ -127,7 +127,7 @@ public class PostV2BarcodesResponse200 {
   }
 
   public PostV2BarcodesResponse200 additionalErrors(
-      @jakarta.annotation.Nullable String additionalErrors) {
+      @jakarta.annotation.Nullable Object additionalErrors) {
     this.additionalErrors = additionalErrors;
     return this;
   }
@@ -138,11 +138,11 @@ public class PostV2BarcodesResponse200 {
    * @return additionalErrors
    */
   @jakarta.annotation.Nullable
-  public String getAdditionalErrors() {
+  public Object getAdditionalErrors() {
     return additionalErrors;
   }
 
-  public void setAdditionalErrors(@jakarta.annotation.Nullable String additionalErrors) {
+  public void setAdditionalErrors(@jakarta.annotation.Nullable Object additionalErrors) {
     this.additionalErrors = additionalErrors;
   }
 
@@ -246,13 +246,6 @@ public class PostV2BarcodesResponse200 {
           String.format(
               "Expected the field `errorText` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("errorText").toString()));
-    }
-    if ((jsonObj.get("additionalErrors") != null && !jsonObj.get("additionalErrors").isJsonNull())
-        && !jsonObj.get("additionalErrors").isJsonPrimitive()) {
-      throw new IllegalArgumentException(
-          String.format(
-              "Expected the field `additionalErrors` to be a primitive type in the JSON string but got `%s`",
-              jsonObj.get("additionalErrors").toString()));
     }
   }
 

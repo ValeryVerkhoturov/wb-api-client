@@ -32,50 +32,6 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
     public partial class ModelsSupply : IValidatableObject
     {
         /// <summary>
-        /// ID статуса поставки:   - &#x60;1&#x60; — Не запланировано   - &#x60;2&#x60; — Запланировано   - &#x60;3&#x60; — Отгрузка разрешена   - &#x60;4&#x60; — Идёт приёмка   - &#x60;5&#x60; — Принято   - &#x60;6&#x60; — Отгружено на воротах 
-        /// </summary>
-        /// <value>ID статуса поставки:   - &#x60;1&#x60; — Не запланировано   - &#x60;2&#x60; — Запланировано   - &#x60;3&#x60; — Отгрузка разрешена   - &#x60;4&#x60; — Идёт приёмка   - &#x60;5&#x60; — Принято   - &#x60;6&#x60; — Отгружено на воротах </value>
-        public enum StatusIDEnum
-        {
-            /// <summary>
-            /// Enum NUMBER_1 for value: 1
-            /// </summary>
-            NUMBER_1 = 1,
-
-            /// <summary>
-            /// Enum NUMBER_2 for value: 2
-            /// </summary>
-            NUMBER_2 = 2,
-
-            /// <summary>
-            /// Enum NUMBER_3 for value: 3
-            /// </summary>
-            NUMBER_3 = 3,
-
-            /// <summary>
-            /// Enum NUMBER_4 for value: 4
-            /// </summary>
-            NUMBER_4 = 4,
-
-            /// <summary>
-            /// Enum NUMBER_5 for value: 5
-            /// </summary>
-            NUMBER_5 = 5,
-
-            /// <summary>
-            /// Enum NUMBER_6 for value: 6
-            /// </summary>
-            NUMBER_6 = 6
-        }
-
-
-        /// <summary>
-        /// ID статуса поставки:   - &#x60;1&#x60; — Не запланировано   - &#x60;2&#x60; — Запланировано   - &#x60;3&#x60; — Отгрузка разрешена   - &#x60;4&#x60; — Идёт приёмка   - &#x60;5&#x60; — Принято   - &#x60;6&#x60; — Отгружено на воротах 
-        /// </summary>
-        /// <value>ID статуса поставки:   - &#x60;1&#x60; — Не запланировано   - &#x60;2&#x60; — Запланировано   - &#x60;3&#x60; — Отгрузка разрешена   - &#x60;4&#x60; — Идёт приёмка   - &#x60;5&#x60; — Принято   - &#x60;6&#x60; — Отгружено на воротах </value>
-        [DataMember(Name = "statusID", EmitDefaultValue = false)]
-        public StatusIDEnum? StatusID { get; set; }
-        /// <summary>
         /// Initializes a new instance of the <see cref="ModelsSupply" /> class.
         /// </summary>
         /// <param name="phone">Телефон пользователя, создавшего поставку.</param>
@@ -85,10 +41,10 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// <param name="supplyDate">Плановая дата отгрузки поставки.</param>
         /// <param name="factDate">Дата фактической отгрузки поставки.</param>
         /// <param name="updatedDate">Дата изменения поставки.</param>
-        /// <param name="statusID">ID статуса поставки:   - &#x60;1&#x60; — Не запланировано   - &#x60;2&#x60; — Запланировано   - &#x60;3&#x60; — Отгрузка разрешена   - &#x60;4&#x60; — Идёт приёмка   - &#x60;5&#x60; — Принято   - &#x60;6&#x60; — Отгружено на воротах .</param>
+        /// <param name="statusID">statusID.</param>
         /// <param name="boxTypeID">ID типа поставки:   - &#x60;0&#x60; — Без коробов (виртуальная поставка)   - &#x60;1&#x60; и &#x60;2&#x60; — Короба   - &#x60;5&#x60; — Монопаллеты   - &#x60;6&#x60; — Суперсейф .</param>
         /// <param name="isBoxOnPallet">Тип поставки — **Поштучная палета**:   - &#x60;true&#x60; — да   - &#x60;false&#x60; — нет    Поле возвращается только при &#x60;\&quot;boxTypeID\&quot;: 2&#x60; .</param>
-        public ModelsSupply(string phone = default(string), long? supplyID = default(long?), long preorderID = default(long), string createDate = default(string), string supplyDate = default(string), string factDate = default(string), string updatedDate = default(string), StatusIDEnum? statusID = default(StatusIDEnum?), Object boxTypeID = default(Object), bool isBoxOnPallet = default(bool))
+        public ModelsSupply(string phone = default(string), long? supplyID = default(long?), long preorderID = default(long), string createDate = default(string), string supplyDate = default(string), string factDate = default(string), string updatedDate = default(string), long statusID = default(long), long boxTypeID = default(long), bool isBoxOnPallet = default(bool))
         {
             this.Phone = phone;
             this.SupplyID = supplyID;
@@ -152,11 +108,20 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         public string UpdatedDate { get; set; }
 
         /// <summary>
+        /// Gets or Sets StatusID
+        /// </summary>
+        [DataMember(Name = "statusID", EmitDefaultValue = false)]
+        public long StatusID { get; set; }
+
+        /// <summary>
         /// ID типа поставки:   - &#x60;0&#x60; — Без коробов (виртуальная поставка)   - &#x60;1&#x60; и &#x60;2&#x60; — Короба   - &#x60;5&#x60; — Монопаллеты   - &#x60;6&#x60; — Суперсейф 
         /// </summary>
         /// <value>ID типа поставки:   - &#x60;0&#x60; — Без коробов (виртуальная поставка)   - &#x60;1&#x60; и &#x60;2&#x60; — Короба   - &#x60;5&#x60; — Монопаллеты   - &#x60;6&#x60; — Суперсейф </value>
-        [DataMember(Name = "boxTypeID", EmitDefaultValue = true)]
-        public Object BoxTypeID { get; set; }
+        /*
+        <example>2</example>
+        */
+        [DataMember(Name = "boxTypeID", EmitDefaultValue = false)]
+        public long BoxTypeID { get; set; }
 
         /// <summary>
         /// Тип поставки — **Поштучная палета**:   - &#x60;true&#x60; — да   - &#x60;false&#x60; — нет    Поле возвращается только при &#x60;\&quot;boxTypeID\&quot;: 2&#x60; 

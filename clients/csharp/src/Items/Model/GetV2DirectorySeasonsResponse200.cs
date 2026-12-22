@@ -38,7 +38,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// <param name="error">Флаг ошибки.</param>
         /// <param name="errorText">Описание ошибки.</param>
         /// <param name="additionalErrors">Дополнительные ошибки.</param>
-        public GetV2DirectorySeasonsResponse200(List<string> data = default(List<string>), bool error = default(bool), string errorText = default(string), string additionalErrors = default(string))
+        public GetV2DirectorySeasonsResponse200(List<string> data = default(List<string>), bool error = default(bool), string errorText = default(string), Object additionalErrors = default(Object))
         {
             this.Data = data;
             this.Error = error;
@@ -67,6 +67,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Описание ошибки
         /// </summary>
         /// <value>Описание ошибки</value>
+        /*
+        <example>Error text</example>
+        */
         [DataMember(Name = "errorText", EmitDefaultValue = false)]
         public string ErrorText { get; set; }
 
@@ -74,8 +77,11 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Дополнительные ошибки
         /// </summary>
         /// <value>Дополнительные ошибки</value>
+        /*
+        <example>Additional errors</example>
+        */
         [DataMember(Name = "additionalErrors", EmitDefaultValue = true)]
-        public string AdditionalErrors { get; set; }
+        public Object AdditionalErrors { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

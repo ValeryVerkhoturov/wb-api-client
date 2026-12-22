@@ -51,13 +51,13 @@ public class InventoryRequest {
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Long limit = 250000l;
+  private Long limit = 250000;
 
   public static final String SERIALIZED_NAME_OFFSET = "offset";
 
   @SerializedName(SERIALIZED_NAME_OFFSET)
   @jakarta.annotation.Nullable
-  private Long offset = 0l;
+  private Long offset = 0;
 
   public InventoryRequest() {}
 
@@ -121,7 +121,7 @@ public class InventoryRequest {
   }
 
   /**
-   * Количество строк в ответе maximum: 250000
+   * Количество элементов на одной странице (пагинация) maximum: 250000.0
    *
    * @return limit
    */
@@ -140,7 +140,7 @@ public class InventoryRequest {
   }
 
   /**
-   * Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11
+   * Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11
    * элемента
    *
    * @return offset

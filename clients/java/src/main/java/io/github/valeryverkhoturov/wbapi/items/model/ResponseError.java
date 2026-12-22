@@ -59,7 +59,7 @@ public class ResponseError {
   }
 
   /**
-   * Данные ошибки
+   * Данные ответа
    *
    * @return data
    */

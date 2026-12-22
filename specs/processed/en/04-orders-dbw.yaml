@@ -1691,7 +1691,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -1747,7 +1747,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -1824,9 +1824,7 @@ components:
           isError: false
       properties:
         requestId:
-          type: string
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           items:
@@ -1862,8 +1860,7 @@ components:
           isError: false
       properties:
         requestId:
-          type: string
-          description: Unique ID of the request
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           items:
@@ -1888,13 +1885,7 @@ components:
     api.BatchErrorResponse:
       properties:
         code:
-          type: integer
-          description: |
-            Error code:
-              - `404`
-              - `409`
-          example: 404
-          format: int64
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -1905,13 +1896,7 @@ components:
     api.BatchErrorDeliverResponse:
       properties:
         code:
-          type: integer
-          description: |
-            Error code:
-              - `404`
-              - `409`
-          example: 404
-          format: int64
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -1957,8 +1942,7 @@ components:
       type: object
       properties:
         requestId:
-          type: string
-          description: Unique request ID. Displayed for responses with errors
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           items:
@@ -1969,12 +1953,7 @@ components:
                   type: object
                   properties:
                     code:
-                      type: integer
-                      description: |
-                        Error code:
-                          - `404`
-                          - `409`
-                      format: int64
+                      $ref: '#/components/schemas/Code'
                     detail:
                       type: string
                       description: |
@@ -2172,9 +2151,7 @@ components:
       type: object
       properties:
         requestId:
-          type: string
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         orders:
           type: array
           description: Assembly orders label identifiers and validation statuses
@@ -2266,22 +2243,15 @@ components:
     api.BatchError:
       properties:
         detail:
-          type: string
-          description: Error details
+          description: Error description
           nullable: true
-          example:
+          type: string
         origin:
-          type: string
-          description: WB internal service ID
-          example: dbw-public-api
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         title:
-          type: string
-          description: Error title
-          example: IncorrectRequest
+          $ref: '#/components/schemas/Title'
       type: object
     Error:
       type: object
@@ -2292,13 +2262,15 @@ components:
           description: Error code
           nullable: false
         message:
+          allOf:
+          - $ref: '#/components/schemas/Message'
           type: string
-          description: Error description
           nullable: false
         data:
-          type: object
-          description: Additional data for the error
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
+          type: object
     OrdersRequestAPI:
       properties:
         orders:
@@ -2424,10 +2396,10 @@ components:
             - [Details for the Acquiring Expenses Reports by Period](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           example: f884001e44e511edb8780242ac120002
         createdAt:
+          allOf:
+          - $ref: '#/components/schemas/CreatedAt'
           type: string
           nullable: false
-          description: Order creation date
-          example: '2022-05-04T07:56:29Z'
         skus:
           type: array
           nullable: false
@@ -2573,10 +2545,7 @@ components:
             - [Details for the Acquiring Expenses Reports by Period](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           example: f884001e44e511edb8780242ac120002
         createdAt:
-          type: string
-          nullable: false
-          description: Order creation date
-          example: '2022-05-04T07:56:29Z'
+          $ref: '#/components/schemas/CreatedAt'
         skus:
           type: array
           nullable: false
@@ -2701,6 +2670,17 @@ components:
                 description: Assembly order ID
                 example: 1234567890
                 format: int64
+    CreatedAt:
+      type: string
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Creation date and time
+    Message:
+      type: string
+      description: Error description
+      example: Error description
+    AdditionalErrors:
+      description: Additional errors
+      example: Additional errors
     Response4XX:
       type: object
       properties:
@@ -2728,6 +2708,23 @@ components:
         timestamp:
           type: string
           description: Request date and time
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
+    Code:
+      type: integer
+      description: Internal error code
+      example: 404
+      format: int64
     GetV3DbwOrdersNewResponse200:
       type: object
       nullable: false

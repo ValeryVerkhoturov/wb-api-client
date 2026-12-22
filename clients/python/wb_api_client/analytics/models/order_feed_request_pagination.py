@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -35,11 +34,11 @@ class OrderFeedRequestPagination(BaseModel):
         alias="snapshotTime",
     )
     offset: Optional[StrictInt] = Field(
-        default=0,
-        description="Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента",
+        default=None,
+        description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента",
     )
-    limit: Optional[Annotated[int, Field(le=10000, strict=True)]] = Field(
-        default=50, description="Количество заказов в ответе"
+    limit: Optional[StrictInt] = Field(
+        default=None, description="Количество элементов на одной странице (пагинация)"
     )
     __properties: ClassVar[List[str]] = ["snapshotTime", "offset", "limit"]
 
@@ -94,8 +93,8 @@ class OrderFeedRequestPagination(BaseModel):
         _obj = cls.model_validate(
             {
                 "snapshotTime": obj.get("snapshotTime"),
-                "offset": obj.get("offset") if obj.get("offset") is not None else 0,
-                "limit": obj.get("limit") if obj.get("limit") is not None else 50,
+                "offset": obj.get("offset"),
+                "limit": obj.get("limit"),
             }
         )
         return _obj

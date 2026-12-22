@@ -29,14 +29,16 @@ class ResponseFeedbackQuestionErr(BaseModel):
     """  # noqa: E501
 
     data: Optional[Dict[str, Any]] = None
-    error: Optional[StrictBool] = Field(default=None, description="Есть ли ошибка")
+    error: Optional[StrictBool] = Field(default=None, description="Флаг ошибки")
     error_text: Optional[StrictStr] = Field(
         default=None, description="Описание ошибки", alias="errorText"
     )
     additional_errors: Optional[List[StrictStr]] = Field(
         default=None, description="Дополнительные ошибки", alias="additionalErrors"
     )
-    request_id: Optional[StrictStr] = Field(default=None, alias="requestId")
+    request_id: Optional[StrictStr] = Field(
+        default=None, description="ID запроса", alias="requestId"
+    )
     __properties: ClassVar[List[str]] = [
         "data",
         "error",

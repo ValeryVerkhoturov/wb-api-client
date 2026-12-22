@@ -65,7 +65,7 @@ public class ResponseBodyContentError400 {
   }
 
   /**
-   * Данные ошибки
+   * Данные ответа
    *
    * @return data
    */

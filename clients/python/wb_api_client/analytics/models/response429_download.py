@@ -32,7 +32,7 @@ class Response429Download(BaseModel):
     detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     code: Optional[StrictStr] = Field(default=None, description="Внутренний код ошибки")
     request_id: Optional[StrictStr] = Field(
-        default=None, description="Уникальный ID запроса", alias="requestId"
+        default=None, description="ID запроса", alias="requestId"
     )
     origin: Optional[StrictStr] = Field(
         default=None, description="ID внутреннего сервиса WB"

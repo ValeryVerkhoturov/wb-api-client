@@ -5352,6 +5352,17 @@ components:
           example:
           - 1234567
           - 63453471
+    PlacementType:
+      type: string
+      enum:
+      - combined
+      - search
+      - recommendation
+      description: |
+        Места размещения:
+          - `search` — поиск
+          - `recommendation` — рекомендации
+          - `combined` — поиск и рекомендации
     V1SetNormQueryBidsRequestItem:
       type: object
       required:
@@ -5819,17 +5830,6 @@ components:
           format: double
           description: |
             Затраты на продвижение товаров в конкретном поисковом кластере кампании
-    PlacementType:
-      type: string
-      enum:
-      - combined
-      - search
-      - recommendation
-      description: |
-        Места размещения:
-          - `search` — поиск
-          - `recommendation` — рекомендации
-          - `combined` — поиск и рекомендации
     V0GetNormQueryStatsRequest:
       type: object
       required:
@@ -6138,26 +6138,15 @@ components:
       type: object
       properties:
         detail:
-          type: string
-          description: Детали ошибки
-          example: some nms are not belong to advert
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
-          example: camp-api-public-cache
+          $ref: '#/components/schemas/Origin'
         request_id:
-          description: Уникальный ID запроса
-          type: string
-          example: 123e4567-e89b-12d3-a456-426614174000
+          $ref: '#/components/schemas/RequestId'
         status:
-          type: integer
-          description: HTTP статус-код
-          example: 400
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Заголовок ошибки
-          example: Invalid Params
+          $ref: '#/components/schemas/Title'
     ResponseWithReturn:
       type: object
       properties:
@@ -6373,25 +6362,15 @@ components:
       type: object
       properties:
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
-          example: camp-api-public-cache
+          $ref: '#/components/schemas/Origin'
         request_id:
-          type: string
-          description: Уникальный ID запроса
-          example: 6023d2950af564838f9b44a279d2140c
+          $ref: '#/components/schemas/RequestId'
         status:
-          type: integer
-          description: HTTP статус-код
-          example: 400
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Заголовок ошибки
-          example: invalid payload
+          $ref: '#/components/schemas/Title'
     StatInterval:
       additionalProperties: false
       type: object
@@ -6980,27 +6959,20 @@ components:
             type: object
             properties:
               detail:
-                type: string
-                description: Детали ошибки
+                $ref: '#/components/schemas/Detail'
               field:
                 type: string
                 description: Параметр с ошибкой
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
+          $ref: '#/components/schemas/Origin'
         request_id:
-          type: string
-          description: ID запроса
+          $ref: '#/components/schemas/RequestId'
         status:
-          type: integer
-          description: HTTP статус-код
-          format: int64
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
         type:
           type: string
           description: Тип ошибки
@@ -7009,21 +6981,15 @@ components:
       description: Неправильный запрос
       properties:
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
         status:
-          type: integer
-          description: HTTP статус-код
-          format: int64
+          $ref: '#/components/schemas/Status'
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: ID запроса
+          $ref: '#/components/schemas/RequestId'
         errors:
           type: array
           items:
@@ -7033,8 +6999,7 @@ components:
                 type: string
                 description: Параметр, где произошла ошибка
               message:
-                type: string
-                description: Текст ошибки
+                $ref: '#/components/schemas/Message'
               value:
                 description: Значение параметра, где произошла ошибка
     VideoStats:
@@ -7164,6 +7129,27 @@ components:
           type: number
           format: double
           description: Доля рекламных расходов, %
+    Detail:
+      type: string
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+    Origin:
+      type: string
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+    RequestId:
+      type: string
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Status:
+      type: integer
+      description: HTTP статус-код
+      example: 403
+      format: int64
+    Title:
+      type: string
+      description: Заголовок ошибки
+      example: Forbidden
     Response4XX:
       type: object
       properties:
@@ -7191,6 +7177,14 @@ components:
         timestamp:
           type: string
           description: Дата и время запроса
+    ErrorText:
+      type: string
+      description: Описание ошибки
+      example: Error text
+    Message:
+      type: string
+      description: Описание ошибки
+      example: Error description
     Http400Response:
       type: object
       properties:
@@ -8195,7 +8189,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -8293,7 +8287,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -8323,8 +8317,7 @@ components:
             type: object
             properties:
               errorText:
-                type: string
-                description: Текст ошибки
+                $ref: '#/components/schemas/ErrorText'
           examples:
             PromoCompletedOrNotExist:
               description: Акция завершена, или акция с данным ID не существует
@@ -8338,9 +8331,7 @@ components:
             type: object
             properties:
               errorText:
-                type: string
-                description: Текст ошибки
-                example: Invalid query params
+                $ref: '#/components/schemas/ErrorText'
     ResponsePromoItemsLists:
       description: Успешно
       content:
@@ -8385,9 +8376,7 @@ components:
             type: object
             properties:
               errorText:
-                description: Текст ошибки
-                type: string
-                example: Unprocessable entity
+                $ref: '#/components/schemas/ErrorText'
     PromosGetByIDSuccessResponse:
       description: Успешно
       content:
@@ -8562,9 +8551,7 @@ components:
             type: object
             properties:
               errorText:
-                type: string
-                description: Текст ошибки
-                example: Failed to parse data
+                $ref: '#/components/schemas/ErrorText'
   examples:
     V2GetConfigResponseExmpl:
       value:

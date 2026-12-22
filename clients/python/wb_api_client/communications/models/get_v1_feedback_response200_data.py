@@ -22,14 +22,14 @@ from typing import Any, ClassVar, Dict, List, Optional
 from wb_api_client.communications.models.get_v1_feedback_response200_data_answer import (
     GetV1FeedbackResponse200DataAnswer,
 )
-from wb_api_client.communications.models.get_v1_feedback_response200_data_product_details import (
-    GetV1FeedbackResponse200DataProductDetails,
-)
 from wb_api_client.communications.models.get_v1_feedback_response200_data_video import (
     GetV1FeedbackResponse200DataVideo,
 )
 from wb_api_client.communications.models.get_v1_feedbacks_response200_data_feedbacks_inner_photo_links_inner import (
     GetV1FeedbacksResponse200DataFeedbacksInnerPhotoLinksInner,
+)
+from wb_api_client.communications.models.get_v1_feedbacks_response200_data_feedbacks_inner_product_details import (
+    GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails,
 )
 from typing import Optional, Set
 from typing_extensions import Self
@@ -60,9 +60,9 @@ class GetV1FeedbackResponse200Data(BaseModel):
         default=None,
         description="Статус отзыва:   - `none` - не обработан (новый)   - `wbRu` - обработан ",
     )
-    product_details: Optional[GetV1FeedbackResponse200DataProductDetails] = Field(
-        default=None, alias="productDetails"
-    )
+    product_details: Optional[
+        GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails
+    ] = Field(default=None, alias="productDetails")
     photo_links: Optional[
         List[GetV1FeedbacksResponse200DataFeedbacksInnerPhotoLinksInner]
     ] = Field(
@@ -292,7 +292,7 @@ class GetV1FeedbackResponse200Data(BaseModel):
                 ),
                 "state": obj.get("state"),
                 "productDetails": (
-                    GetV1FeedbackResponse200DataProductDetails.from_dict(
+                    GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails.from_dict(
                         obj["productDetails"]
                     )
                     if obj.get("productDetails") is not None

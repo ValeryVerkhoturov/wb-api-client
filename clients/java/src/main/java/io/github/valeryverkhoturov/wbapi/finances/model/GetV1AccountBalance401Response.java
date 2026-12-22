@@ -147,7 +147,7 @@ public class GetV1AccountBalance401Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

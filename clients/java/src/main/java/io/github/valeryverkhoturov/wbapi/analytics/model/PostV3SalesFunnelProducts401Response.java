@@ -148,7 +148,7 @@ public class PostV3SalesFunnelProducts401Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

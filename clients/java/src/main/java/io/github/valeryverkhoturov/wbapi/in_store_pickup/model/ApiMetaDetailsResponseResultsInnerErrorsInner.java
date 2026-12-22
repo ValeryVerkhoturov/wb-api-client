@@ -64,7 +64,7 @@ public class ApiMetaDetailsResponseResultsInnerErrorsInner {
   }
 
   /**
-   * Код ошибки
+   * Внутренний код ошибки
    *
    * @return code
    */

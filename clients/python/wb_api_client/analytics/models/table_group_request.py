@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from wb_api_client.analytics.models.order_by_gr_te import OrderByGrTe
 from wb_api_client.analytics.models.past_period import PastPeriod
 from wb_api_client.analytics.models.period import Period
@@ -61,10 +60,12 @@ class TableGroupRequest(BaseModel):
         description="Показать данные по поисковым запросам без учёта подменного артикула",
         alias="includeSearchTexts",
     )
-    limit: Annotated[int, Field(le=1000, strict=True)] = Field(
-        description="Количество групп товаров в ответе"
+    limit: StrictInt = Field(
+        description="Количество элементов на одной странице (пагинация)"
     )
-    offset: StrictInt = Field(description="После какого элемента выдавать данные")
+    offset: StrictInt = Field(
+        description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента"
+    )
     __properties: ClassVar[List[str]] = [
         "currentPeriod",
         "pastPeriod",

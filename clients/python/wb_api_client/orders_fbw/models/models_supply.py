@@ -17,15 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import (
-    BaseModel,
-    ConfigDict,
-    Field,
-    StrictBool,
-    StrictInt,
-    StrictStr,
-    field_validator,
-)
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -61,12 +53,8 @@ class ModelsSupply(BaseModel):
     updated_date: Optional[StrictStr] = Field(
         default=None, description="Дата изменения поставки", alias="updatedDate"
     )
-    status_id: Optional[StrictInt] = Field(
-        default=None,
-        description="ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах ",
-        alias="statusID",
-    )
-    box_type_id: Optional[Any] = Field(
+    status_id: Optional[Any] = Field(default=None, alias="statusID")
+    box_type_id: Optional[StrictInt] = Field(
         default=None,
         description="ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф ",
         alias="boxTypeID",
@@ -88,16 +76,6 @@ class ModelsSupply(BaseModel):
         "boxTypeID",
         "isBoxOnPallet",
     ]
-
-    @field_validator("status_id")
-    def status_id_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set([1, 2, 3, 4, 5, 6]):
-            raise ValueError("must be one of enum values (1, 2, 3, 4, 5, 6)")
-        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -155,11 +133,6 @@ class ModelsSupply(BaseModel):
         # and model_fields_set contains the field
         if self.updated_date is None and "updated_date" in self.model_fields_set:
             _dict["updatedDate"] = None
-
-        # set to None if box_type_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.box_type_id is None and "box_type_id" in self.model_fields_set:
-            _dict["boxTypeID"] = None
 
         return _dict
 

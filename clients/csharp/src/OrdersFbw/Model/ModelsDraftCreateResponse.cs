@@ -34,21 +34,21 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ModelsDraftCreateResponse" /> class.
         /// </summary>
-        /// <param name="draftId">ID черновика.</param>
-        public ModelsDraftCreateResponse(string draftId = default(string))
+        /// <param name="draftId">ID черновика поставки.</param>
+        public ModelsDraftCreateResponse(Guid draftId = default(Guid))
         {
             this.DraftId = draftId;
         }
 
         /// <summary>
-        /// ID черновика
+        /// ID черновика поставки
         /// </summary>
-        /// <value>ID черновика</value>
+        /// <value>ID черновика поставки</value>
         /*
         <example>cd20d135-f13f-47a0-903c-3bd268b92047</example>
         */
         [DataMember(Name = "draftId", EmitDefaultValue = false)]
-        public string DraftId { get; set; }
+        public Guid DraftId { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

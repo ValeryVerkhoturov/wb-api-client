@@ -78,7 +78,7 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// </summary>
         /// <value>HTTP статус-код</value>
         /*
-        <example>400</example>
+        <example>403</example>
         */
         [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
         public long Status { get; set; }
@@ -88,7 +88,7 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// </summary>
         /// <value>Заголовок ошибки</value>
         /*
-        <example>GetReportDetailByPeriodNBAndNNB decode error</example>
+        <example>Forbidden</example>
         */
         [DataMember(Name = "title", IsRequired = true, EmitDefaultValue = true)]
         public string Title { get; set; }
@@ -98,7 +98,7 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// </summary>
         /// <value>Детали ошибки</value>
         /*
-        <example>GetReportDetailByPeriodNBAndNNB decode error: Key: &#39;FinancialDetailedByPeriodRequestV4.DateTo&#39; Error:Field validation for &#39;DateTo&#39; failed on the &#39;required&#39; tag</example>
+        <example>scope is not allowed for this resource</example>
         */
         [DataMember(Name = "detail", IsRequired = true, EmitDefaultValue = true)]
         public string Detail { get; set; }
@@ -108,7 +108,7 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// </summary>
         /// <value>ID запроса</value>
         /*
-        <example>b065c204-c5f7-431b-b12c-d4c2cc6347ec</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
         [DataMember(Name = "requestId", IsRequired = true, EmitDefaultValue = true)]
         public string RequestId { get; set; }
@@ -118,7 +118,7 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
         /*
-        <example>open-api-finreports</example>
+        <example>ag-marketplace</example>
         */
         [DataMember(Name = "origin", IsRequired = true, EmitDefaultValue = true)]
         public string Origin { get; set; }

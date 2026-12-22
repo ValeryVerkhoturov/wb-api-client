@@ -34,7 +34,7 @@ class UpdateSupplyShippingMethod(BaseModel):
         alias="shippingDt",
     )
     shipping_point_id: StrictInt = Field(
-        description="ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)",
+        description="ID пункта отгрузки. Можно получить в [списке пунктов отгрузки поставки](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints)",
         alias="shippingPointId",
     )
     shipping_type: StrictStr = Field(

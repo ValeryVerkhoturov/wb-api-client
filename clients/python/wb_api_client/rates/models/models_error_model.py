@@ -30,12 +30,12 @@ class ModelsErrorModel(BaseModel):
 
     status: Optional[StrictInt] = Field(default=None, description="HTTP статус-код")
     title: Optional[StrictStr] = Field(default=None, description="ID ошибки")
-    detail: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     request_id: Optional[StrictStr] = Field(
         default=None, description="ID запроса", alias="requestId"
     )
     origin: Optional[StrictStr] = Field(
-        default=None, description="Сервис, вернувший ошибку"
+        default=None, description="ID внутреннего сервиса WB"
     )
     __properties: ClassVar[List[str]] = [
         "status",

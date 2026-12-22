@@ -34,7 +34,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ResponseBodyContentError400" /> class.
         /// </summary>
-        /// <param name="data">Данные ошибки.</param>
+        /// <param name="data">Данные ответа.</param>
         /// <param name="error">Флаг ошибки.</param>
         /// <param name="errorText">Описание ошибки.</param>
         /// <param name="additionalErrors">Дополнительные ошибки.</param>
@@ -47,12 +47,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         }
 
         /// <summary>
-        /// Данные ошибки
+        /// Данные ответа
         /// </summary>
-        /// <value>Данные ошибки</value>
-        /*
-        <example>{}</example>
-        */
+        /// <value>Данные ответа</value>
         [DataMember(Name = "data", EmitDefaultValue = true)]
         public Object Data { get; set; }
 
@@ -61,7 +58,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>Флаг ошибки</value>
         /*
-        <example>true</example>
+        <example>false</example>
         */
         [DataMember(Name = "error", EmitDefaultValue = true)]
         public bool Error { get; set; }
@@ -71,7 +68,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>Описание ошибки</value>
         /*
-        <example>Bad request</example>
+        <example>Error text</example>
         */
         [DataMember(Name = "errorText", EmitDefaultValue = false)]
         public string ErrorText { get; set; }
@@ -81,7 +78,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>Дополнительные ошибки</value>
         /*
-        <example>{}</example>
+        <example>Additional errors</example>
         */
         [DataMember(Name = "additionalErrors", EmitDefaultValue = true)]
         public Object AdditionalErrors { get; set; }

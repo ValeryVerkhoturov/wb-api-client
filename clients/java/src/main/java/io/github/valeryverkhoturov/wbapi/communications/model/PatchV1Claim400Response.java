@@ -78,7 +78,7 @@ public class PatchV1Claim400Response {
   }
 
   /**
-   * Описание ошибки
+   * Детали ошибки
    *
    * @return detail
    */

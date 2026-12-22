@@ -57,7 +57,7 @@ namespace ValeryVerkhoturov.WbApiClient.General.Model
         /// </summary>
         /// <value>Описание ошибки</value>
         /*
-        <example>expected string</example>
+        <example>Error description</example>
         */
         [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }

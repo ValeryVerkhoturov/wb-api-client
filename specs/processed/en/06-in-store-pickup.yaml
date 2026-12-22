@@ -1530,8 +1530,7 @@ components:
       type: object
       properties:
         requestId:
-          type: string
-          description: Unique request ID
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           description: Response data
@@ -1615,13 +1614,15 @@ components:
           description: Error code
           nullable: false
         message:
+          allOf:
+          - $ref: '#/components/schemas/Message'
           type: string
-          description: Error description
           nullable: false
         data:
-          type: object
-          description: Additional data enriching the error
+          allOf:
+          - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
+          type: object
     api.CheckIdentityRequest:
       type: object
       properties:
@@ -1640,9 +1641,11 @@ components:
         code:
           type: string
         data:
+          allOf:
+          - $ref: '#/components/schemas/Data'
           type: object
         message:
-          type: string
+          $ref: '#/components/schemas/Message'
     api.NewOrder:
       type: object
       properties:
@@ -1681,8 +1684,7 @@ components:
             - [Details for the Acquiring Expenses Reports by Report ID](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailedReportId)
             - [Details for the Acquiring Expenses Reports by Period](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
         createdAt:
-          type: string
-          description: Date and time the assembly order was created
+          $ref: '#/components/schemas/CreatedAt'
         warehouseAddress:
           type: string
           description: |
@@ -1834,9 +1836,7 @@ components:
           description: Item size ID in WB systems
           example: 12345676
         createdAt:
-          type: string
-          description: Date and time the assembly order was created
-          example: '2025-03-21T09:53:31Z'
+          $ref: '#/components/schemas/CreatedAt'
         price:
           type: integer
           description: |
@@ -2131,32 +2131,18 @@ components:
       properties:
         detail:
           type: object
-          nullable: true
           description: Error details
-          example: {}
+          nullable: true
         origin:
-          type: string
-          description: WB internal service ID
-          example: market-public-api
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         title:
-          type: string
-          description: Error title
-          example: IncorrectRequest
+          $ref: '#/components/schemas/Title'
     api.BatchErrorResponse:
       properties:
         code:
-          type: integer
-          description: |
-            Error code:
-              - `404`
-              - `409`
-              - `400`
-          example: 404
-          format: int64
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -2170,14 +2156,7 @@ components:
     api.BatchErrorFinalPriceResponse:
       properties:
         code:
-          type: integer
-          description: |
-            Error code:
-              - `404` — `NotFound`
-              - `400` — `StatusMismatch`
-              - `422` — `PriceNotCalculated`
-          example: 404
-          format: int64
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -2189,14 +2168,7 @@ components:
     api.BatchCustomsDeclarationErrorResponse:
       properties:
         code:
-          type: integer
-          description: |
-            Error code:
-              - `404`
-              - `409`
-              - `400`
-          example: 404
-          format: int64
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -2209,30 +2181,16 @@ components:
     api.MetaErrorResponse:
       properties:
         code:
-          type: integer
-          description: Error code
-          example: 404
-          format: int64
+          $ref: '#/components/schemas/Code'
         detail:
-          type: string
-          description: |
-            - `NotFound` — the assembly order is not found
-            - `IncorrectRequestBody` — incorrect request
-            - `IncorrectRequest` — incorrect parameter
-          example: NotFound
+          $ref: '#/components/schemas/Detail'
       type: object
     api.OrdersErrorResponse:
       properties:
         code:
-          type: integer
-          description: Error code
-          example: 404
-          format: int64
+          $ref: '#/components/schemas/Code'
         detail:
-          type: string
-          description: |
-            - `NotFound` — the assembly order is not found
-          example: NotFound
+          $ref: '#/components/schemas/Detail'
       type: object
     api.OrdersRequestV2:
       type: object
@@ -2263,8 +2221,7 @@ components:
           isError: false
       properties:
         requestId:
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           items:
             $ref: '#/components/schemas/api.StatusSetResponse'
@@ -2283,8 +2240,7 @@ components:
           isError: false
       properties:
         requestId:
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           items:
             $ref: '#/components/schemas/api.StatusSetCustomsDeclarationResponse'
@@ -2346,8 +2302,7 @@ components:
               decision: imeiAlreadySold
       properties:
         requestId:
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           items:
             type: object
@@ -2363,9 +2318,7 @@ components:
                 items:
                   properties:
                     code:
-                      type: integer
-                      description: Error code
-                      format: int64
+                      $ref: '#/components/schemas/Code'
                     detail:
                       type: string
                       description: |
@@ -2408,8 +2361,7 @@ components:
           isError: false
       properties:
         requestId:
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           items:
             $ref: '#/components/schemas/api.OrdersResponse'
@@ -2445,8 +2397,7 @@ components:
           isError: false
       properties:
         requestId:
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           items:
             $ref: '#/components/schemas/api.MetaSetResponse'
@@ -2511,9 +2462,7 @@ components:
       type: object
       properties:
         requestId:
-          type: string
-          description: Unique request ID
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         orders:
           type: array
           description: Assembly orders label identifiers and validation statuses
@@ -2638,6 +2587,17 @@ components:
           items:
             type: integer
             format: int64
+    CreatedAt:
+      type: string
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Creation date and time
+    Message:
+      type: string
+      description: Error description
+      example: Error description
+    AdditionalErrors:
+      description: Additional errors
+      example: Additional errors
     Response4XX:
       type: object
       properties:
@@ -2665,6 +2625,29 @@ components:
         timestamp:
           type: string
           description: Request date and time
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Code:
+      type: integer
+      description: Internal error code
+      example: 404
+      format: int64
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
+    Data:
+      description: Response data
+    Detail:
+      type: string
+      description: Error description
+      example: scope is not allowed for this resource
   responses:
     '401':
       description: Unauthorized
@@ -2684,7 +2667,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -2740,7 +2723,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID

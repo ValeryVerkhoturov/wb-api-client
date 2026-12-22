@@ -34,7 +34,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BrandsResponseErrorErrorsInner" /> class.
         /// </summary>
-        /// <param name="message">Текст ошибки.</param>
+        /// <param name="message">Описание ошибки.</param>
         /// <param name="location">Параметр, где произошла ошибка.</param>
         /// <param name="value">Значение параметра, где произошла ошибка.</param>
         public BrandsResponseErrorErrorsInner(string message = default(string), string location = default(string), Object value = default(Object))
@@ -45,9 +45,12 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         }
 
         /// <summary>
-        /// Текст ошибки
+        /// Описание ошибки
         /// </summary>
-        /// <value>Текст ошибки</value>
+        /// <value>Описание ошибки</value>
+        /*
+        <example>Error description</example>
+        */
         [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }
 

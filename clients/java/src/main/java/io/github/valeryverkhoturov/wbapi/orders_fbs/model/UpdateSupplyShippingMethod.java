@@ -143,8 +143,8 @@ public class UpdateSupplyShippingMethod {
   }
 
   /**
-   * ID пункта отгрузки. Можно получить с помощью [отдельного
-   * метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
+   * ID пункта отгрузки. Можно получить в [списке пунктов отгрузки
+   * поставки](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints)
    *
    * @return shippingPointId
    */

@@ -34,7 +34,7 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PostV3DbsOrdersStatusReceiveResponse200ResultsInnerErrorsInner" /> class.
         /// </summary>
-        /// <param name="code">Код ошибки.</param>
+        /// <param name="code">Внутренний код ошибки.</param>
         /// <param name="detail">- &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция невозможна для этого статуса сборочного задания - &#x60;SGTINIsNotFilled&#x60; — обязательный [код маркировки](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin) не указан .</param>
         public PostV3DbsOrdersStatusReceiveResponse200ResultsInnerErrorsInner(long code = default(long), string detail = default(string))
         {
@@ -43,9 +43,9 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         }
 
         /// <summary>
-        /// Код ошибки
+        /// Внутренний код ошибки
         /// </summary>
-        /// <value>Код ошибки</value>
+        /// <value>Внутренний код ошибки</value>
         /*
         <example>404</example>
         */
@@ -56,9 +56,6 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// - &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция невозможна для этого статуса сборочного задания - &#x60;SGTINIsNotFilled&#x60; — обязательный [код маркировки](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin) не указан 
         /// </summary>
         /// <value>- &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция невозможна для этого статуса сборочного задания - &#x60;SGTINIsNotFilled&#x60; — обязательный [код маркировки](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin) не указан </value>
-        /*
-        <example>NotFound</example>
-        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 

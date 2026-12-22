@@ -35,8 +35,7 @@ class GetV1Claims200Response(BaseModel):
         default=None, description="Заявки"
     )
     total: Optional[StrictInt] = Field(
-        default=None,
-        description="Количество заявок, соответствующих параметрам запроса. Без учёта `limit` и `offset`",
+        default=None, description="Количество элементов в ответе"
     )
     __properties: ClassVar[List[str]] = ["claims", "total"]
 

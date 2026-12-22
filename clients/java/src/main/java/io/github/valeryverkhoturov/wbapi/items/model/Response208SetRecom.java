@@ -122,7 +122,7 @@ public class Response208SetRecom {
   }
 
   /**
-   * Детали ответа
+   * Детали ошибки
    *
    * @return detail
    */

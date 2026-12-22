@@ -29,7 +29,7 @@ class ModelsDraftCreateResponse(BaseModel):
     """  # noqa: E501
 
     draft_id: Optional[StrictStr] = Field(
-        default=None, description="ID черновика", alias="draftId"
+        default=None, description="ID черновика поставки", alias="draftId"
     )
     __properties: ClassVar[List[str]] = ["draftId"]
 

@@ -34,16 +34,17 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RespondSuccessResponse" /> class.
         /// </summary>
-        /// <param name="data">data.</param>
+        /// <param name="data">Данные ответа.</param>
         public RespondSuccessResponse(Object data = default(Object))
         {
             this.Data = data;
         }
 
         /// <summary>
-        /// Gets or Sets Data
+        /// Данные ответа
         /// </summary>
-        [DataMember(Name = "data", EmitDefaultValue = false)]
+        /// <value>Данные ответа</value>
+        [DataMember(Name = "data", EmitDefaultValue = true)]
         public Object Data { get; set; }
 
         /// <summary>

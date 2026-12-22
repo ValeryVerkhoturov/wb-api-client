@@ -49,9 +49,6 @@ from wb_api_client.communications.models.get_v1_feedback_response200_data import
 from wb_api_client.communications.models.get_v1_feedback_response200_data_answer import (
     GetV1FeedbackResponse200DataAnswer,
 )
-from wb_api_client.communications.models.get_v1_feedback_response200_data_product_details import (
-    GetV1FeedbackResponse200DataProductDetails,
-)
 from wb_api_client.communications.models.get_v1_feedback_response200_data_video import (
     GetV1FeedbackResponse200DataVideo,
 )
@@ -216,9 +213,6 @@ from wb_api_client.communications.models.patch_v1_questions_request_one_of1_answ
 )
 from wb_api_client.communications.models.patch_v1_questions_response200 import (
     PatchV1QuestionsResponse200,
-)
-from wb_api_client.communications.models.post_v1_feedbacks_answer403_response import (
-    PostV1FeedbacksAnswer403Response,
 )
 from wb_api_client.communications.models.post_v1_feedbacks_answer_request import (
     PostV1FeedbacksAnswerRequest,

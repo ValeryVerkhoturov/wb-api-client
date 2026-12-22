@@ -78,7 +78,7 @@ public class ApiError {
   }
 
   /**
-   * Get data
+   * Данные ответа
    *
    * @return data
    */
@@ -97,7 +97,7 @@ public class ApiError {
   }
 
   /**
-   * Get message
+   * Описание ошибки
    *
    * @return message
    */

@@ -78,7 +78,7 @@ public class GetV1Claims400Response {
   }
 
   /**
-   * Описание ошибки
+   * Детали ошибки
    *
    * @return detail
    */

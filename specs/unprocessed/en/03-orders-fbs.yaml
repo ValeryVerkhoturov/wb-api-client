@@ -5108,30 +5108,23 @@ components:
             type: object
             properties:
               title:
-                type: string
-                description: Error title
+                $ref: '#/components/schemas/Title'
               detail:
-                type: string
-                description: Error details
+                $ref: '#/components/schemas/Detail'
               code:
                 type: string
                 description: Internal error code
               requestId:
-                type: string
-                description: Unique request ID
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: WB internal service ID
+                $ref: '#/components/schemas/Origin'
               status:
                 type: number
                 description: HTTP status code
               statusText:
-                type: string
-                description: Text of the HTTP status code
+                $ref: '#/components/schemas/StatusText'
               timestamp:
-                type: string
-                format: date-time
-                description: Request date and time
+                $ref: '#/components/schemas/Timestamp'
           example:
             title: unauthorized
             detail: 'token problem; token is malformed: could not base64 decode signature: illegal base64 data at input byte 84'
@@ -5208,30 +5201,23 @@ components:
             type: object
             properties:
               title:
-                type: string
-                description: Error title
+                $ref: '#/components/schemas/Title'
               detail:
-                type: string
-                description: Error details
+                $ref: '#/components/schemas/Detail'
               code:
                 type: string
                 description: Internal error code
               requestId:
-                type: string
-                description: Unique request ID
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: WB internal service ID
+                $ref: '#/components/schemas/Origin'
               status:
                 type: number
                 description: HTTP status code
               statusText:
-                type: string
-                description: Text of the HTTP status code
+                $ref: '#/components/schemas/StatusText'
               timestamp:
-                type: string
-                format: date-time
-                description: Request date and time
+                $ref: '#/components/schemas/Timestamp'
           example:
             title: too many requests
             detail: limited by c122a060-a7fb-4bb4-abb0-32fd4e18d489
@@ -5267,7 +5253,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -5308,7 +5294,7 @@ components:
                 description: Internal error code
               requestId:
                 type: string
-                description: Unique request ID
+                description: Request ID
               origin:
                 type: string
                 description: WB internal service ID
@@ -5430,9 +5416,7 @@ components:
           example: RAL 3017
           nullable: true
         createdAt:
-          description: Date when the order was created
-          type: string
-          example: '2022-05-04'
+          $ref: '#/components/schemas/CreatedAt'
         crossBorder:
           description: Cross-border order information
           type: object
@@ -5636,13 +5620,15 @@ components:
           description: Error code
           nullable: false
         message:
+          allOf:
+            - $ref: '#/components/schemas/Message'
           type: string
-          description: Error description
           nullable: false
         data:
-          type: object
-          description: Additional data for the error
+          allOf:
+            - $ref: '#/components/schemas/Data'
           nullable: true
+          type: object
     ArhiveOrderError400:
       required:
         - title
@@ -5652,8 +5638,7 @@ components:
           description: Error code
           type: string
         detail:
-          description: Error details
-          type: string
+          $ref: '#/components/schemas/Detail'
         errors:
           description: Error data
           items:
@@ -5662,24 +5647,19 @@ components:
                 description: Parameter where the error occurred
                 type: string
               message:
-                description: Error text
-                type: string
+                $ref: '#/components/schemas/Message'
               value:
                 description: Value of the parameter where the error occurred
             type: object
           type: array
         origin:
-          description: WB internal service ID
-          type: string
+          $ref: '#/components/schemas/Origin'
         requestId:
-          description: Unique request ID
-          type: string
+          $ref: '#/components/schemas/RequestId'
         status:
-          description: HTTP status code
-          type: integer
+          $ref: '#/components/schemas/Status'
         title:
-          description: Error title
-          type: string
+          $ref: '#/components/schemas/Title'
       type: object
     ApiErrorV3:
       required:
@@ -5687,11 +5667,9 @@ components:
         - detail
       properties:
         title:
-          description: Error title
-          type: string
+          $ref: '#/components/schemas/Title'
         detail:
-          description: Error details
-          type: string
+          $ref: '#/components/schemas/Detail'
       type: object
     409SupplyDeliverError:
       type: object
@@ -5702,8 +5680,9 @@ components:
           description: Error code
           nullable: false
         message:
+          allOf:
+            - $ref: '#/components/schemas/Message'
           type: string
-          description: Error description
           nullable: false
         data:
           type: object
@@ -5886,11 +5865,10 @@ components:
               - [Details for the Acquiring Expenses Reports by Period](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           example: f884001e44e511edb8780242ac120002
         createdAt:
+          allOf:
+            - $ref: '#/components/schemas/CreatedAt'
           type: string
-          format: date-time
           nullable: false
-          description: Assembly order creation date (RFC3339). Time zone — UTC
-          example: '2022-05-04T07:56:29Z'
         offices:
           type: array
           nullable: true
@@ -6065,11 +6043,10 @@ components:
               - `true` — closed
               - `false` — open
         createdAt:
+          allOf:
+            - $ref: '#/components/schemas/CreatedAt'
           type: string
-          format: date-time
           nullable: false
-          description: Supply creation date (RFC3339)
-          example: '2022-05-04T07:56:29Z'
         closedAt:
           type: string
           format: date-time
@@ -6308,11 +6285,10 @@ components:
               - [Details for the Acquiring Expenses Reports by Period](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           example: f884001e44e511edb8780242ac120002
         createdAt:
+          allOf:
+            - $ref: '#/components/schemas/CreatedAt'
           type: string
-          format: date-time
           nullable: false
-          description: Assembly order creation date (RFC3339)
-          example: '2022-05-04T07:56:29Z'
         offices:
           type: array
           nullable: true
@@ -6740,11 +6716,9 @@ components:
           type: string
           description: Error code
         message:
-          type: string
-          description: Error description
+          $ref: '#/components/schemas/Message'
         data:
-          type: object
-          description: Additional data for the error
+          $ref: '#/components/schemas/Data'
     UpdateSuppliesDispatchMethodRequest:
       type: object
       required:
@@ -6812,7 +6786,7 @@ components:
           type: string
           example: '2026-08-31'
         shippingPointId:
-          description: Dispatch point ID. You can get it using a [separate method](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
+          description: Dispatch point ID. You can get it with a [supply dispatch points list](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints)
           type: integer
           example: 100
         shippingType:
@@ -7054,6 +7028,37 @@ components:
           description: Electronic waybill ID
           format: uuid
           example: 550e8400-e29b-41d4-a716-445676543567
+    Title:
+      type: string
+      description: Error title
+      example: Forbidden
+    Detail:
+      type: string
+      description: Error description
+      example: scope is not allowed for this resource
+    RequestId:
+      type: string
+      description: Request ID
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Origin:
+      type: string
+      description: WB internal service ID
+      example: ag-marketplace
+    StatusText:
+      type: string
+      description: Text of the HTTP status code
+      example: Forbidden
+    Timestamp:
+      type: string
+      format: date-time
+      description: Request date and time
+      example: '2024-09-30T06:52:38Z'
+    Message:
+      type: string
+      description: Error description
+      example: Error description
+    Data:
+      description: Response data
     Response4XX:
       type: object
       required:
@@ -7090,3 +7095,12 @@ components:
           type: string
           format: date-time
           description: Request date and time
+    CreatedAt:
+      type: string
+      format: date-time
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Creation date and time
+    Status:
+      type: integer
+      description: HTTP status code
+      example: 403

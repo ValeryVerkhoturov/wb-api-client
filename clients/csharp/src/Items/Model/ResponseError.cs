@@ -34,7 +34,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ResponseError" /> class.
         /// </summary>
-        /// <param name="data">Данные ошибки.</param>
+        /// <param name="data">Данные ответа.</param>
         /// <param name="error">Флаг ошибки.</param>
         /// <param name="errorText">Описание ошибки.</param>
         public ResponseError(Object data = default(Object), bool error = default(bool), string errorText = default(string))
@@ -45,9 +45,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         }
 
         /// <summary>
-        /// Данные ошибки
+        /// Данные ответа
         /// </summary>
-        /// <value>Данные ошибки</value>
+        /// <value>Данные ответа</value>
         [DataMember(Name = "data", EmitDefaultValue = true)]
         public Object Data { get; set; }
 
@@ -55,6 +55,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Флаг ошибки
         /// </summary>
         /// <value>Флаг ошибки</value>
+        /*
+        <example>false</example>
+        */
         [DataMember(Name = "error", EmitDefaultValue = true)]
         public bool Error { get; set; }
 
@@ -62,6 +65,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Описание ошибки
         /// </summary>
         /// <value>Описание ошибки</value>
+        /*
+        <example>Error text</example>
+        */
         [DataMember(Name = "errorText", EmitDefaultValue = false)]
         public string ErrorText { get; set; }
 

@@ -17,25 +17,31 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 
 
-class PostV1AcquiringDetailedReportId404Response(BaseModel):
+class GetV1DocumentsDownload400Response(BaseModel):
     """
-    PostV1AcquiringDetailedReportId404Response
+    GetV1DocumentsDownload400Response
     """  # noqa: E501
 
-    status: StrictInt = Field(description="HTTP статус-код")
-    title: StrictStr = Field(description="Заголовок ошибки")
-    detail: StrictStr = Field(description="Детали ошибки")
-    request_id: StrictStr = Field(description="ID запроса", alias="requestId")
-    origin: StrictStr = Field(description="ID внутреннего сервиса WB")
+    title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки")
+    status: Optional[Union[StrictFloat, StrictInt]] = Field(
+        default=None, description="HTTP статус-код"
+    )
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
+    request_id: Optional[StrictStr] = Field(
+        default=None, description="ID запроса", alias="requestId"
+    )
+    origin: Optional[StrictStr] = Field(
+        default=None, description="ID внутреннего сервиса WB"
+    )
     __properties: ClassVar[List[str]] = [
-        "status",
         "title",
+        "status",
         "detail",
         "requestId",
         "origin",
@@ -58,7 +64,7 @@ class PostV1AcquiringDetailedReportId404Response(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of PostV1AcquiringDetailedReportId404Response from a JSON string"""
+        """Create an instance of GetV1DocumentsDownload400Response from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -82,7 +88,7 @@ class PostV1AcquiringDetailedReportId404Response(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of PostV1AcquiringDetailedReportId404Response from a dict"""
+        """Create an instance of GetV1DocumentsDownload400Response from a dict"""
         if obj is None:
             return None
 
@@ -91,8 +97,8 @@ class PostV1AcquiringDetailedReportId404Response(BaseModel):
 
         _obj = cls.model_validate(
             {
-                "status": obj.get("status"),
                 "title": obj.get("title"),
+                "status": obj.get("status"),
                 "detail": obj.get("detail"),
                 "requestId": obj.get("requestId"),
                 "origin": obj.get("origin"),

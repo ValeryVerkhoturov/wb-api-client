@@ -32,46 +32,87 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
     public partial class TableOfficeItem : IValidatableObject
     {
         /// <summary>
+        /// Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ 
+        /// </summary>
+        /// <value>Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ </value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum CargoTypeEnum
+        {
+            /// <summary>
+            /// Enum XLRG for value: XLRG
+            /// </summary>
+            [EnumMember(Value = "XLRG")]
+            XLRG = 1,
+
+            /// <summary>
+            /// Enum Empty for value: 
+            /// </summary>
+            [EnumMember(Value = "")]
+            Empty = 2
+        }
+
+
+        /// <summary>
+        /// Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ 
+        /// </summary>
+        /// <value>Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ </value>
+        [DataMember(Name = "cargoType", EmitDefaultValue = false)]
+        public CargoTypeEnum? CargoType { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="TableOfficeItem" /> class.
         /// </summary>
-        /// <param name="regionName">[Страна отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
-        /// <param name="officeID">[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
-        /// <param name="officeName">[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) .</param>
+        /// <param name="regionName">[Регион отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;628) .</param>
+        /// <param name="countryName">Страна отгрузки.</param>
+        /// <param name="officeID">[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) .</param>
+        /// <param name="officeName">[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) .</param>
+        /// <param name="cargoType">Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ .</param>
         /// <param name="metrics">Метрики склада.</param>
-        public TableOfficeItem(string regionName = default(string), long officeID = default(long), string officeName = default(string), TableCommonMetrics metrics = default(TableCommonMetrics))
+        public TableOfficeItem(string regionName = default(string), string countryName = default(string), long officeID = default(long), string officeName = default(string), CargoTypeEnum? cargoType = default(CargoTypeEnum?), TableCommonMetrics metrics = default(TableCommonMetrics))
         {
             this.RegionName = regionName;
+            this.CountryName = countryName;
             this.OfficeID = officeID;
             this.OfficeName = officeName;
+            this.CargoType = cargoType;
             this.Metrics = metrics;
         }
 
         /// <summary>
-        /// [Страна отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;605) 
+        /// [Регион отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;628) 
         /// </summary>
-        /// <value>[Страна отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;605) </value>
+        /// <value>[Регион отгрузки](https://dev.wildberries.ru/release-notes?id&#x3D;628) </value>
         /*
-        <example>Россия</example>
+        <example>Центральный</example>
         */
         [DataMember(Name = "regionName", EmitDefaultValue = false)]
         public string RegionName { get; set; }
 
         /// <summary>
-        /// [ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) 
+        /// Страна отгрузки
         /// </summary>
-        /// <value>[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) </value>
+        /// <value>Страна отгрузки</value>
         /*
-        <example>-999999</example>
+        <example>Россия</example>
+        */
+        [DataMember(Name = "countryName", EmitDefaultValue = false)]
+        public string CountryName { get; set; }
+
+        /// <summary>
+        /// [ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) 
+        /// </summary>
+        /// <value>[ID склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) </value>
+        /*
+        <example>-1000070</example>
         */
         [DataMember(Name = "officeID", EmitDefaultValue = false)]
         public long OfficeID { get; set; }
 
         /// <summary>
-        /// [Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) 
+        /// [Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) 
         /// </summary>
-        /// <value>[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;605) </value>
+        /// <value>[Название склада](https://dev.wildberries.ru/release-notes?id&#x3D;628) </value>
         /*
-        <example>Склад WB РФ</example>
+        <example>Склад WB</example>
         */
         [DataMember(Name = "officeName", EmitDefaultValue = false)]
         public string OfficeName { get; set; }
@@ -92,8 +133,10 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class TableOfficeItem {\n");
             sb.Append("  RegionName: ").Append(RegionName).Append("\n");
+            sb.Append("  CountryName: ").Append(CountryName).Append("\n");
             sb.Append("  OfficeID: ").Append(OfficeID).Append("\n");
             sb.Append("  OfficeName: ").Append(OfficeName).Append("\n");
+            sb.Append("  CargoType: ").Append(CargoType).Append("\n");
             sb.Append("  Metrics: ").Append(Metrics).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

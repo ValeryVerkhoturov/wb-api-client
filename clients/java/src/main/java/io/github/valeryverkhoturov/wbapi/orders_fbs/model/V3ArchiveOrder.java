@@ -191,7 +191,7 @@ public class V3ArchiveOrder {
   }
 
   /**
-   * Дата создания заказа
+   * Дата и время создания
    *
    * @return createdAt
    */

@@ -34,9 +34,7 @@ class SetRecomResErrorsInner(BaseModel):
     recom_nm: Optional[StrictStr] = Field(
         default=None, description="Значение параметра `recomNm`", alias="recomNm"
     )
-    message: Optional[StrictStr] = Field(
-        default=None, description="Сообщение об ошибке"
-    )
+    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
     __properties: ClassVar[List[str]] = ["mainNm", "recomNm", "message"]
 
     model_config = ConfigDict(

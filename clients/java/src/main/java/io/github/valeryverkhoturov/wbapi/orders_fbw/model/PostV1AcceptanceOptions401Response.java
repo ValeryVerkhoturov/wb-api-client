@@ -148,7 +148,7 @@ public class PostV1AcceptanceOptions401Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

@@ -28,12 +28,12 @@ class ApiError(BaseModel):
     ApiError
     """  # noqa: E501
 
-    detail: Optional[Dict[str, Any]] = Field(default=None, description="Детали ошибки")
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     origin: Optional[StrictStr] = Field(
         default=None, description="ID внутреннего сервиса WB"
     )
     request_id: Optional[StrictStr] = Field(
-        default=None, description="Уникальный ID запроса", alias="requestId"
+        default=None, description="ID запроса", alias="requestId"
     )
     title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки")
     __properties: ClassVar[List[str]] = ["detail", "origin", "requestId", "title"]

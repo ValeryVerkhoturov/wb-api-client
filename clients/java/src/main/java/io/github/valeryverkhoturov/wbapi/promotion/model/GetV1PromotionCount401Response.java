@@ -147,7 +147,7 @@ public class GetV1PromotionCount401Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

@@ -35,10 +35,10 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Initializes a new instance of the <see cref="GetV2DirectoryTnvedAllResponse200" /> class.
         /// </summary>
         /// <param name="data">Данные.</param>
-        /// <param name="error">Флаг наличия ошибки.</param>
-        /// <param name="errorText">Текст ошибки.</param>
+        /// <param name="error">Флаг ошибки.</param>
+        /// <param name="errorText">Описание ошибки.</param>
         /// <param name="additionalErrors">Дополнительные ошибки.</param>
-        public GetV2DirectoryTnvedAllResponse200(List<GetV2DirectoryTnvedAllResponse200DataInner> data = default(List<GetV2DirectoryTnvedAllResponse200DataInner>), bool error = default(bool), string errorText = default(string), string additionalErrors = default(string))
+        public GetV2DirectoryTnvedAllResponse200(List<GetV2DirectoryTnvedAllResponse200DataInner> data = default(List<GetV2DirectoryTnvedAllResponse200DataInner>), bool error = default(bool), string errorText = default(string), Object additionalErrors = default(Object))
         {
             this.Data = data;
             this.Error = error;
@@ -54,9 +54,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public List<GetV2DirectoryTnvedAllResponse200DataInner> Data { get; set; }
 
         /// <summary>
-        /// Флаг наличия ошибки
+        /// Флаг ошибки
         /// </summary>
-        /// <value>Флаг наличия ошибки</value>
+        /// <value>Флаг ошибки</value>
         /*
         <example>false</example>
         */
@@ -64,9 +64,12 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public bool Error { get; set; }
 
         /// <summary>
-        /// Текст ошибки
+        /// Описание ошибки
         /// </summary>
-        /// <value>Текст ошибки</value>
+        /// <value>Описание ошибки</value>
+        /*
+        <example>Error text</example>
+        */
         [DataMember(Name = "errorText", EmitDefaultValue = false)]
         public string ErrorText { get; set; }
 
@@ -74,8 +77,11 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Дополнительные ошибки
         /// </summary>
         /// <value>Дополнительные ошибки</value>
+        /*
+        <example>Additional errors</example>
+        */
         [DataMember(Name = "additionalErrors", EmitDefaultValue = true)]
-        public string AdditionalErrors { get; set; }
+        public Object AdditionalErrors { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

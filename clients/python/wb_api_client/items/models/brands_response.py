@@ -37,7 +37,7 @@ class BrandsResponse(BaseModel):
         description="Параметр пагинации. Укажите это значение в запросе, чтобы получить следующий пакет данных. Если поле отсутствует, вы получили все данные",
     )
     total: Optional[StrictInt] = Field(
-        default=None, description="Общее количество брендов предмета"
+        default=None, description="Количество элементов в ответе"
     )
     __properties: ClassVar[List[str]] = ["brands", "next", "total"]
 

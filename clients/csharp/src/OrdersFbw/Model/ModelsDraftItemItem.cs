@@ -97,6 +97,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// Артикул WB
         /// </summary>
         /// <value>Артикул WB</value>
+        /*
+        <example>12345678</example>
+        */
         [DataMember(Name = "nmId", EmitDefaultValue = false)]
         public long NmId { get; set; }
 
@@ -111,6 +114,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// Размер товара
         /// </summary>
         /// <value>Размер товара</value>
+        /*
+        <example>XL</example>
+        */
         [DataMember(Name = "techSize", EmitDefaultValue = false)]
         public string TechSize { get; set; }
 
@@ -125,6 +131,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// Артикул продавца
         /// </summary>
         /// <value>Артикул продавца</value>
+        /*
+        <example>АртикулПродавца</example>
+        */
         [DataMember(Name = "vendorCode", EmitDefaultValue = false)]
         public string VendorCode { get; set; }
 

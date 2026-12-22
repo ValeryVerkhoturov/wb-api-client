@@ -141,7 +141,7 @@ public class PostV2CardsUploadAddResponse413 {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

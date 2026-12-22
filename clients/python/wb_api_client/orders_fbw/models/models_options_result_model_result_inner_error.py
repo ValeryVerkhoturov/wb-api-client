@@ -28,8 +28,8 @@ class ModelsOptionsResultModelResultInnerError(BaseModel):
     Данные ошибки. При наличии
     """  # noqa: E501
 
-    title: Optional[StrictStr] = Field(default=None, description="ID ошибки")
-    detail: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
+    title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки")
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     __properties: ClassVar[List[str]] = ["title", "detail"]
 
     model_config = ConfigDict(

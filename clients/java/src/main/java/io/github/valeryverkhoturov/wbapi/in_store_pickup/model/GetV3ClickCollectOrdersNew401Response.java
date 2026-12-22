@@ -148,7 +148,7 @@ public class GetV3ClickCollectOrdersNew401Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

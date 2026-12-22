@@ -53,7 +53,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>HTTP статус-код</value>
         /*
-        <example>400</example>
+        <example>403</example>
         */
         [DataMember(Name = "status", EmitDefaultValue = false)]
         public long Status { get; set; }
@@ -63,7 +63,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>Заголовок ошибки</value>
         /*
-        <example>Bad Request</example>
+        <example>Forbidden</example>
         */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
@@ -73,7 +73,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>Детали ошибки</value>
         /*
-        <example>Invalid data format</example>
+        <example>scope is not allowed for this resource</example>
         */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
@@ -83,7 +83,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>ID запроса</value>
         /*
-        <example>4b387d2e-13b0-4be7-a34c-be01fb35fd2d</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
@@ -93,7 +93,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
         /*
-        <example>discounts-prices</example>
+        <example>ag-marketplace</example>
         */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }

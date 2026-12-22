@@ -154,7 +154,7 @@ public class GetV1SellerEventsResponse400 {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

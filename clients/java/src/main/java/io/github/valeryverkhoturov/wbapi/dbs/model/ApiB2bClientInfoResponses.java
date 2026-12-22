@@ -56,7 +56,7 @@ public class ApiB2bClientInfoResponses {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

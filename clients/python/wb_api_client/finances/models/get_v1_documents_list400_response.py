@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,12 +29,10 @@ class GetV1DocumentsList400Response(BaseModel):
     """  # noqa: E501
 
     title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки")
-    status: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="HTTP статус-код"
-    )
-    detail: Optional[StrictStr] = Field(default=None, description="Детализация ошибки")
+    status: Optional[StrictInt] = Field(default=None, description="HTTP статус-код")
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     request_id: Optional[StrictStr] = Field(
-        default=None, description="Уникальный ID запроса", alias="requestId"
+        default=None, description="ID запроса", alias="requestId"
     )
     origin: Optional[StrictStr] = Field(
         default=None, description="ID внутреннего сервиса WB"

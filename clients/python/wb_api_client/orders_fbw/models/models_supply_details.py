@@ -25,7 +25,6 @@ from pydantic import (
     StrictFloat,
     StrictInt,
     StrictStr,
-    field_validator,
 )
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
@@ -40,11 +39,7 @@ class ModelsSupplyDetails(BaseModel):
     phone: Optional[StrictStr] = Field(
         default=None, description="Телефон пользователя, создавшего поставку"
     )
-    status_id: Optional[StrictInt] = Field(
-        default=None,
-        description="ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах ",
-        alias="statusID",
-    )
+    status_id: Optional[Any] = Field(default=None, alias="statusID")
     virtual_type_id: Optional[StrictInt] = Field(
         default=None,
         description='ID типа виртуальной поставки. Отображается только для поставок с `"boxTypeID":0`.   - `0` — Перенос остатков   - `1` — Обезличка   - `4` — QR-поставка   - `5` — Допринято   - `6` — Скан-приёмка ',
@@ -186,16 +181,6 @@ class ModelsSupplyDetails(BaseModel):
         "isBoxOnPallet",
         "correctedQuantity",
     ]
-
-    @field_validator("status_id")
-    def status_id_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set([1, 2, 3, 4, 5, 6]):
-            raise ValueError("must be one of enum values (1, 2, 3, 4, 5, 6)")
-        return value
 
     model_config = ConfigDict(
         populate_by_name=True,

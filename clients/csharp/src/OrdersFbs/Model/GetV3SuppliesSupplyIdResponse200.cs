@@ -124,7 +124,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         /// <param name="isB2b">Признак B2B-продажи:   - &#x60;true&#x60; — B2B-продажа   - &#x60;false&#x60; — не B2B-продажа   - &#x60;null&#x60; — признак отсутствует, сборочные задания не добавлены к поставке .</param>
         /// <param name="isPickupPointShipmentAllowed">Можно ли отгрузить заказ на ПВЗ:   - &#x60;false&#x60; — нет   - &#x60;true&#x60; — да .</param>
         /// <param name="done">Флаг закрытия поставки:   - &#x60;true&#x60; — закрыта   - &#x60;false&#x60; — открыта .</param>
-        /// <param name="createdAt">Дата создания поставки (RFC3339).</param>
+        /// <param name="createdAt">Дата и время создания.</param>
         /// <param name="closedAt">Дата закрытия поставки (RFC3339).</param>
         /// <param name="scanDt">Дата сканирования поставки (RFC3339). Если &#x60;\&quot;scanDt\&quot;:null&#x60;, поставка не сканировалась.</param>
         /// <param name="name">Наименование поставки.</param>
@@ -197,11 +197,11 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbs.Model
         public bool Done { get; set; }
 
         /// <summary>
-        /// Дата создания поставки (RFC3339)
+        /// Дата и время создания
         /// </summary>
-        /// <value>Дата создания поставки (RFC3339)</value>
+        /// <value>Дата и время создания</value>
         /*
-        <example>2022-05-04T07:56:29Z</example>
+        <example>2026-05-28T18:10:43.375306+03:00</example>
         */
         [DataMember(Name = "createdAt", EmitDefaultValue = false)]
         public string CreatedAt { get; set; }

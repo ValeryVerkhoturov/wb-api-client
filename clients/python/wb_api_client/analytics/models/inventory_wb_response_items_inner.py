@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -36,18 +36,26 @@ class InventoryWbResponseItemsInner(BaseModel):
     )
     warehouse_id: Optional[StrictInt] = Field(
         default=None,
-        description="[ID склада](https://dev.wildberries.ru/release-notes?id=605) ",
+        description="[ID склада](https://dev.wildberries.ru/release-notes?id=628) ",
         alias="warehouseId",
     )
     warehouse_name: Optional[StrictStr] = Field(
         default=None,
-        description="[Название склада](https://dev.wildberries.ru/release-notes?id=605) ",
+        description="[Название склада](https://dev.wildberries.ru/release-notes?id=628) ",
         alias="warehouseName",
     )
     region_name: Optional[StrictStr] = Field(
         default=None,
-        description="[Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605) ",
+        description="[Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628) ",
         alias="regionName",
+    )
+    country_name: Optional[StrictStr] = Field(
+        default=None, description="Страна отгрузки", alias="countryName"
+    )
+    cargo_type: Optional[StrictStr] = Field(
+        default=None,
+        description='Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `""` — другие товары, кроме СГТ ',
+        alias="cargoType",
     )
     quantity: Optional[StrictInt] = Field(
         default=None,
@@ -65,10 +73,22 @@ class InventoryWbResponseItemsInner(BaseModel):
         "warehouseId",
         "warehouseName",
         "regionName",
+        "countryName",
+        "cargoType",
         "quantity",
         "inWayToClient",
         "inWayFromClient",
     ]
+
+    @field_validator("cargo_type")
+    def cargo_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(["XLRG", ""]):
+            raise ValueError("must be one of enum values ('XLRG', '')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -125,6 +145,8 @@ class InventoryWbResponseItemsInner(BaseModel):
                 "warehouseId": obj.get("warehouseId"),
                 "warehouseName": obj.get("warehouseName"),
                 "regionName": obj.get("regionName"),
+                "countryName": obj.get("countryName"),
+                "cargoType": obj.get("cargoType"),
                 "quantity": obj.get("quantity"),
                 "inWayToClient": obj.get("inWayToClient"),
                 "inWayFromClient": obj.get("inWayFromClient"),

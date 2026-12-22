@@ -38,7 +38,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// <param name="title">Заголовок ошибки.</param>
         /// <param name="origin">ID внутреннего сервиса WB.</param>
         /// <param name="detail">Детали ошибки.</param>
-        /// <param name="requestId">Уникальный ID запроса.</param>
+        /// <param name="requestId">ID запроса.</param>
         /// <param name="error">Текст ошибки.</param>
         public GetV1SellerDownloadIdResponse400(decimal status = default(decimal), string title = default(string), string origin = default(string), string detail = default(string), string requestId = default(string), string error = default(string))
         {
@@ -61,6 +61,9 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// Заголовок ошибки
         /// </summary>
         /// <value>Заголовок ошибки</value>
+        /*
+        <example>Forbidden</example>
+        */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
 
@@ -68,6 +71,9 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// ID внутреннего сервиса WB
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
+        /*
+        <example>ag-marketplace</example>
+        */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }
 
@@ -75,13 +81,19 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// Детали ошибки
         /// </summary>
         /// <value>Детали ошибки</value>
+        /*
+        <example>scope is not allowed for this resource</example>
+        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 
         /// <summary>
-        /// Уникальный ID запроса
+        /// ID запроса
         /// </summary>
-        /// <value>Уникальный ID запроса</value>
+        /// <value>ID запроса</value>
+        /*
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
+        */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
 

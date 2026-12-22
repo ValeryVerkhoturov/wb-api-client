@@ -37,7 +37,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// <param name="title">Заголовок ошибки.</param>
         /// <param name="detail">Детали ошибки.</param>
         /// <param name="code">Внутренний код ошибки.</param>
-        /// <param name="requestId">Уникальный ID запроса.</param>
+        /// <param name="requestId">ID запроса.</param>
         /// <param name="origin">ID внутреннего сервиса WB.</param>
         /// <param name="status">HTTP статус-код.</param>
         /// <param name="statusText">Расшифровка HTTP статус-кода.</param>
@@ -76,9 +76,9 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         public string Code { get; set; }
 
         /// <summary>
-        /// Уникальный ID запроса
+        /// ID запроса
         /// </summary>
-        /// <value>Уникальный ID запроса</value>
+        /// <value>ID запроса</value>
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
 

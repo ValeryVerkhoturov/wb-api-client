@@ -34,10 +34,10 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="FinancialReportsDetailedReportIdReq" /> class.
         /// </summary>
-        /// <param name="limit">Количество строк в ответе (default to 100000).</param>
+        /// <param name="limit">Количество элементов на одной странице (пагинация).</param>
         /// <param name="rrdId">ID строки ответа. Необходим для получения отчёта частями. Начинайте загрузку отчёта с &#x60;\&quot;rrdid\&quot;:0&#x60;. В последующих запросах передавайте значение &#x60;rrdId&#x60; из последней строки предыдущего ответа. Повторяйте запрос, пока не получите ответ &#x60;204&#x60; (default to 0).</param>
         /// <param name="fields">Список полей, которые вернутся в ответе. Если параметр не указан, возвращаются все поля.</param>
-        public FinancialReportsDetailedReportIdReq(long limit = 100000, long rrdId = 0, List<string> fields = default(List<string>))
+        public FinancialReportsDetailedReportIdReq(long limit = default(long), long rrdId = 0, List<string> fields = default(List<string>))
         {
             this.Limit = limit;
             this.RrdId = rrdId;
@@ -45,11 +45,11 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         }
 
         /// <summary>
-        /// Количество строк в ответе
+        /// Количество элементов на одной странице (пагинация)
         /// </summary>
-        /// <value>Количество строк в ответе</value>
+        /// <value>Количество элементов на одной странице (пагинация)</value>
         /*
-        <example>21100</example>
+        <example>1000</example>
         */
         [DataMember(Name = "limit", EmitDefaultValue = false)]
         public long Limit { get; set; }
@@ -102,12 +102,6 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Limit (long) maximum
-            if (this.Limit > (long)100000)
-            {
-                yield return new ValidationResult("Invalid value for Limit, must be a value less than or equal to 100000.", new[] { "Limit" });
-            }
-
             yield break;
         }
     }

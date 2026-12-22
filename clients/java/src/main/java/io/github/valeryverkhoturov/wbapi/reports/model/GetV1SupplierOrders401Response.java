@@ -147,7 +147,7 @@ public class GetV1SupplierOrders401Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

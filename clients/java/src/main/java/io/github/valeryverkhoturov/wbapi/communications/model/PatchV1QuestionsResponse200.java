@@ -86,7 +86,7 @@ public class PatchV1QuestionsResponse200 {
   }
 
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    *
    * @return error
    */

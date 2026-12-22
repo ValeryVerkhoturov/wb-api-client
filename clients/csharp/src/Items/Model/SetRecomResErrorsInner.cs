@@ -36,7 +36,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <param name="mainNm">Значение параметра &#x60;nmId&#x60;.</param>
         /// <param name="recomNm">Значение параметра &#x60;recomNm&#x60;.</param>
-        /// <param name="message">Сообщение об ошибке.</param>
+        /// <param name="message">Описание ошибки.</param>
         public SetRecomResErrorsInner(string mainNm = default(string), string recomNm = default(string), string message = default(string))
         {
             this.MainNm = mainNm;
@@ -65,11 +65,11 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public string RecomNm { get; set; }
 
         /// <summary>
-        /// Сообщение об ошибке
+        /// Описание ошибки
         /// </summary>
-        /// <value>Сообщение об ошибке</value>
+        /// <value>Описание ошибки</value>
         /*
-        <example>The item has no photo</example>
+        <example>Error description</example>
         */
         [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }

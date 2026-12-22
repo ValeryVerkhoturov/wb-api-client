@@ -28,18 +28,14 @@ class ModelsSupplyAcceptedMoreThanYearAgo(BaseModel):
     ModelsSupplyAcceptedMoreThanYearAgo
     """  # noqa: E501
 
-    status: Optional[StrictInt] = Field(default=None, description="HTTP-статус код")
-    title: Optional[StrictStr] = Field(
-        default=None, description="Краткое описание ошибки"
-    )
-    detail: Optional[StrictStr] = Field(
-        default=None, description="Подробное описание ошибки"
-    )
+    status: Optional[StrictInt] = Field(default=None, description="HTTP статус-код")
+    title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки")
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     request_id: Optional[StrictStr] = Field(
         default=None, description="ID запроса", alias="requestId"
     )
     origin: Optional[StrictStr] = Field(
-        default=None, description="Сервис, в котором произошла ошибка"
+        default=None, description="ID внутреннего сервиса WB"
     )
     __properties: ClassVar[List[str]] = [
         "status",

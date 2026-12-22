@@ -53,7 +53,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// </summary>
         /// <value>HTTP статус-код</value>
         /*
-        <example>451</example>
+        <example>403</example>
         */
         [DataMember(Name = "status", EmitDefaultValue = false)]
         public long Status { get; set; }
@@ -63,7 +63,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// </summary>
         /// <value>Заголовок ошибки</value>
         /*
-        <example>Unavailable for Legal Reasons</example>
+        <example>Forbidden</example>
         */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
@@ -73,7 +73,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
         /*
-        <example>proxy-chats</example>
+        <example>ag-marketplace</example>
         */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }
@@ -83,7 +83,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// </summary>
         /// <value>Детали ошибки</value>
         /*
-        <example>moderation error</example>
+        <example>scope is not allowed for this resource</example>
         */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
@@ -93,7 +93,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// </summary>
         /// <value>ID запроса</value>
         /*
-        <example>62f59a4ce21064f20b1bbc28c85f38d8</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }

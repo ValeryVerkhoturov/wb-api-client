@@ -208,12 +208,6 @@ public class JSON {
         new io.github.valeryverkhoturov.wbapi.promotion.model
             .GetV1CalendarPromotionsNomenclatures200ResponseData.CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.promotion.model
-            .GetV1CalendarPromotionsNomenclatures400Response.CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.promotion.model
-            .GetV1CalendarPromotionsNomenclatures422Response.CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.promotion.model.GetV1CountResponse200
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
@@ -224,9 +218,6 @@ public class JSON {
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.promotion.model.GetV1PromotionCount401Response
-            .CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.promotion.model.GetV1PromotionCount403Response
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.promotion.model.GetV1PromotionCountResponse200
@@ -321,9 +312,6 @@ public class JSON {
     gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.promotion.model
             .PostV1CalendarPromotionsUpload200ResponseData.CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.promotion.model
-            .PostV1CalendarPromotionsUpload422Response.CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.promotion.model.PostV1CalendarPromotionsUploadRequest
             .CustomTypeAdapterFactory());

@@ -34,7 +34,7 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ApiMetaDetailsResponseResultsInnerErrorsInner" /> class.
         /// </summary>
-        /// <param name="code">Код ошибки.</param>
+        /// <param name="code">Внутренний код ошибки.</param>
         /// <param name="detail">- &#x60;NotFound&#x60; — сборочное задание не найдено - &#x60;StatusMismatch&#x60; — операция невозможна для этого статуса сборочного задания - &#x60;MetaValidationFail&#x60; — идентификаторы маркировки не прошли проверку .</param>
         /// <param name="metaDetails">Ошибки проверки идентификаторов маркировки.</param>
         public ApiMetaDetailsResponseResultsInnerErrorsInner(long code = default(long), string detail = default(string), List<ApiMetaDetailsResponseResultsInnerErrorsInnerMetaDetailsInner> metaDetails = default(List<ApiMetaDetailsResponseResultsInnerErrorsInnerMetaDetailsInner>))
@@ -45,9 +45,12 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         }
 
         /// <summary>
-        /// Код ошибки
+        /// Внутренний код ошибки
         /// </summary>
-        /// <value>Код ошибки</value>
+        /// <value>Внутренний код ошибки</value>
+        /*
+        <example>404</example>
+        */
         [DataMember(Name = "code", EmitDefaultValue = false)]
         public long Code { get; set; }
 

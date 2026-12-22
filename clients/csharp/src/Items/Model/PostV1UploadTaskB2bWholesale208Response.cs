@@ -41,7 +41,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <param name="status">HTTP статус-код (required).</param>
         /// <param name="title">Заголовок ответа (required).</param>
-        /// <param name="detail">Детали ответа (required).</param>
+        /// <param name="detail">Детали ошибки (required).</param>
         /// <param name="requestId">ID запроса (required).</param>
         /// <param name="origin">ID внутреннего сервиса WB (required).</param>
         public PostV1UploadTaskB2bWholesale208Response(long status = default(long), string title = default(string), string detail = default(string), string requestId = default(string), string origin = default(string))
@@ -78,7 +78,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>HTTP статус-код</value>
         /*
-        <example>208</example>
+        <example>403</example>
         */
         [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
         public long Status { get; set; }
@@ -94,11 +94,11 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public string Title { get; set; }
 
         /// <summary>
-        /// Детали ответа
+        /// Детали ошибки
         /// </summary>
-        /// <value>Детали ответа</value>
+        /// <value>Детали ошибки</value>
         /*
-        <example>This task already exists</example>
+        <example>scope is not allowed for this resource</example>
         */
         [DataMember(Name = "detail", IsRequired = true, EmitDefaultValue = true)]
         public string Detail { get; set; }
@@ -108,7 +108,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>ID запроса</value>
         /*
-        <example>4b387d2e-13b0-4be7-a34c-be01fb35fd2d</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
         [DataMember(Name = "requestId", IsRequired = true, EmitDefaultValue = true)]
         public string RequestId { get; set; }
@@ -118,7 +118,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
         /*
-        <example>discounts-prices</example>
+        <example>ag-marketplace</example>
         */
         [DataMember(Name = "origin", IsRequired = true, EmitDefaultValue = true)]
         public string Origin { get; set; }

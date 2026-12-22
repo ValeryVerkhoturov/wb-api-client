@@ -37,7 +37,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// <param name="title">Заголовок ошибки.</param>
         /// <param name="status">HTTP статус-код.</param>
         /// <param name="detail">Детали ошибки.</param>
-        /// <param name="requestId">Уникальный ID запроса.</param>
+        /// <param name="requestId">ID запроса.</param>
         /// <param name="origin">ID внутреннего сервиса WB.</param>
         public Response403Retentions(string title = default(string), long status = default(long), string detail = default(string), string requestId = default(string), string origin = default(string))
         {
@@ -53,7 +53,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Заголовок ошибки</value>
         /*
-        <example>access denied</example>
+        <example>Forbidden</example>
         */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
@@ -73,17 +73,17 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>Детали ошибки</value>
         /*
-        <example>abac: access denied</example>
+        <example>scope is not allowed for this resource</example>
         */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 
         /// <summary>
-        /// Уникальный ID запроса
+        /// ID запроса
         /// </summary>
-        /// <value>Уникальный ID запроса</value>
+        /// <value>ID запроса</value>
         /*
-        <example>31db50b5-14c0-4f4e-965e-6e1f9607ee78</example>
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
         */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
@@ -93,7 +93,7 @@ namespace ValeryVerkhoturov.WbApiClient.Reports.Model
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
         /*
-        <example>dimension-penalty</example>
+        <example>ag-marketplace</example>
         */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }

@@ -28,8 +28,8 @@ class ApiB2bClientInfoResponseErrorsInner(BaseModel):
     ApiB2bClientInfoResponseErrorsInner
     """  # noqa: E501
 
-    code: Optional[StrictInt] = Field(default=None, description="Код ошибки")
-    detail: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
+    code: Optional[StrictInt] = Field(default=None, description="Внутренний код ошибки")
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     __properties: ClassVar[List[str]] = ["code", "detail"]
 
     model_config = ConfigDict(

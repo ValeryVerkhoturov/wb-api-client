@@ -40,7 +40,7 @@ public class ApiOrdersResponses {
 
   @SerializedName(SERIALIZED_NAME_REQUEST_ID)
   @jakarta.annotation.Nullable
-  private Object requestId = null;
+  private String requestId;
 
   public static final String SERIALIZED_NAME_RESULTS = "results";
 
@@ -50,22 +50,22 @@ public class ApiOrdersResponses {
 
   public ApiOrdersResponses() {}
 
-  public ApiOrdersResponses requestId(@jakarta.annotation.Nullable Object requestId) {
+  public ApiOrdersResponses requestId(@jakarta.annotation.Nullable String requestId) {
     this.requestId = requestId;
     return this;
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */
   @jakarta.annotation.Nullable
-  public Object getRequestId() {
+  public String getRequestId() {
     return requestId;
   }
 
-  public void setRequestId(@jakarta.annotation.Nullable Object requestId) {
+  public void setRequestId(@jakarta.annotation.Nullable String requestId) {
     this.requestId = requestId;
   }
 
@@ -175,6 +175,13 @@ public class ApiOrdersResponses {
       }
     }
     JsonObject jsonObj = jsonElement.getAsJsonObject();
+    if ((jsonObj.get("requestId") != null && !jsonObj.get("requestId").isJsonNull())
+        && !jsonObj.get("requestId").isJsonPrimitive()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `requestId` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("requestId").toString()));
+    }
     if (jsonObj.get("results") != null && !jsonObj.get("results").isJsonNull()) {
       JsonArray jsonArrayresults = jsonObj.getAsJsonArray("results");
       if (jsonArrayresults != null) {

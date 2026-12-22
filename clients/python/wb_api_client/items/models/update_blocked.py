@@ -29,7 +29,7 @@ class UpdateBlocked(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictStr] = Field(default=None, description="Код ошибки")
-    message: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
+    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
     __properties: ClassVar[List[str]] = ["code", "message"]
 
     model_config = ConfigDict(

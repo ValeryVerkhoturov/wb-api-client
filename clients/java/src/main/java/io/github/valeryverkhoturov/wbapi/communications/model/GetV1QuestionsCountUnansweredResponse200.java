@@ -89,7 +89,7 @@ public class GetV1QuestionsCountUnansweredResponse200 {
   }
 
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    *
    * @return error
    */

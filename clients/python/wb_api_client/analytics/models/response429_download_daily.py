@@ -31,7 +31,7 @@ class Response429DownloadDaily(BaseModel):
     title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки")
     detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
     request_id: Optional[StrictStr] = Field(
-        default=None, description="Уникальный ID запроса", alias="requestId"
+        default=None, description="ID запроса", alias="requestId"
     )
     origin: Optional[StrictStr] = Field(
         default=None, description="ID внутреннего сервиса WB"

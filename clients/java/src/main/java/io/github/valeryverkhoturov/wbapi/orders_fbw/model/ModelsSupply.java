@@ -17,7 +17,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
 import com.google.gson.TypeAdapterFactory;
-import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
@@ -76,80 +75,17 @@ public class ModelsSupply {
   @jakarta.annotation.Nullable
   private String updatedDate;
 
-  /**
-   * ID статуса поставки: - &#x60;1&#x60; — Не запланировано - &#x60;2&#x60; — Запланировано -
-   * &#x60;3&#x60; — Отгрузка разрешена - &#x60;4&#x60; — Идёт приёмка - &#x60;5&#x60; — Принято -
-   * &#x60;6&#x60; — Отгружено на воротах
-   */
-  @JsonAdapter(StatusIDEnum.Adapter.class)
-  public enum StatusIDEnum {
-    NUMBER_1(1l),
-
-    NUMBER_2(2l),
-
-    NUMBER_3(3l),
-
-    NUMBER_4(4l),
-
-    NUMBER_5(5l),
-
-    NUMBER_6(6l);
-
-    private Long value;
-
-    StatusIDEnum(Long value) {
-      this.value = value;
-    }
-
-    public Long getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static StatusIDEnum fromValue(Long value) {
-      for (StatusIDEnum b : StatusIDEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<StatusIDEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final StatusIDEnum enumeration)
-          throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public StatusIDEnum read(final JsonReader jsonReader) throws IOException {
-        Long value = jsonReader.nextLong();
-        return StatusIDEnum.fromValue(value);
-      }
-    }
-
-    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-      Long value = jsonElement.getAsLong();
-      StatusIDEnum.fromValue(value);
-    }
-  }
-
   public static final String SERIALIZED_NAME_STATUS_I_D = "statusID";
 
   @SerializedName(SERIALIZED_NAME_STATUS_I_D)
   @jakarta.annotation.Nullable
-  private StatusIDEnum statusID;
+  private Long statusID;
 
   public static final String SERIALIZED_NAME_BOX_TYPE_I_D = "boxTypeID";
 
   @SerializedName(SERIALIZED_NAME_BOX_TYPE_I_D)
   @jakarta.annotation.Nullable
-  private Object boxTypeID = null;
+  private Long boxTypeID;
 
   public static final String SERIALIZED_NAME_IS_BOX_ON_PALLET = "isBoxOnPallet";
 
@@ -293,28 +229,26 @@ public class ModelsSupply {
     this.updatedDate = updatedDate;
   }
 
-  public ModelsSupply statusID(@jakarta.annotation.Nullable StatusIDEnum statusID) {
+  public ModelsSupply statusID(@jakarta.annotation.Nullable Long statusID) {
     this.statusID = statusID;
     return this;
   }
 
   /**
-   * ID статуса поставки: - &#x60;1&#x60; — Не запланировано - &#x60;2&#x60; — Запланировано -
-   * &#x60;3&#x60; — Отгрузка разрешена - &#x60;4&#x60; — Идёт приёмка - &#x60;5&#x60; — Принято -
-   * &#x60;6&#x60; — Отгружено на воротах
+   * Get statusID
    *
    * @return statusID
    */
   @jakarta.annotation.Nullable
-  public StatusIDEnum getStatusID() {
+  public Long getStatusID() {
     return statusID;
   }
 
-  public void setStatusID(@jakarta.annotation.Nullable StatusIDEnum statusID) {
+  public void setStatusID(@jakarta.annotation.Nullable Long statusID) {
     this.statusID = statusID;
   }
 
-  public ModelsSupply boxTypeID(@jakarta.annotation.Nullable Object boxTypeID) {
+  public ModelsSupply boxTypeID(@jakarta.annotation.Nullable Long boxTypeID) {
     this.boxTypeID = boxTypeID;
     return this;
   }
@@ -326,11 +260,11 @@ public class ModelsSupply {
    * @return boxTypeID
    */
   @jakarta.annotation.Nullable
-  public Object getBoxTypeID() {
+  public Long getBoxTypeID() {
     return boxTypeID;
   }
 
-  public void setBoxTypeID(@jakarta.annotation.Nullable Object boxTypeID) {
+  public void setBoxTypeID(@jakarta.annotation.Nullable Long boxTypeID) {
     this.boxTypeID = boxTypeID;
   }
 
@@ -504,7 +438,7 @@ public class ModelsSupply {
     }
     // validate the optional field `statusID`
     if (jsonObj.get("statusID") != null && !jsonObj.get("statusID").isJsonNull()) {
-      StatusIDEnum.validateJsonElement(jsonObj.get("statusID"));
+      Long.validateJsonElement(jsonObj.get("statusID"));
     }
   }
 

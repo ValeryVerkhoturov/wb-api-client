@@ -35,8 +35,8 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         /// Initializes a new instance of the <see cref="ApiError" /> class.
         /// </summary>
         /// <param name="code">code.</param>
-        /// <param name="data">data.</param>
-        /// <param name="message">message.</param>
+        /// <param name="data">Данные ответа.</param>
+        /// <param name="message">Описание ошибки.</param>
         public ApiError(string code = default(string), Object data = default(Object), string message = default(string))
         {
             this.Code = code;
@@ -51,14 +51,19 @@ namespace ValeryVerkhoturov.WbApiClient.InStorePickup.Model
         public string Code { get; set; }
 
         /// <summary>
-        /// Gets or Sets Data
+        /// Данные ответа
         /// </summary>
-        [DataMember(Name = "data", EmitDefaultValue = false)]
+        /// <value>Данные ответа</value>
+        [DataMember(Name = "data", EmitDefaultValue = true)]
         public Object Data { get; set; }
 
         /// <summary>
-        /// Gets or Sets Message
+        /// Описание ошибки
         /// </summary>
+        /// <value>Описание ошибки</value>
+        /*
+        <example>Error description</example>
+        */
         [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }
 

@@ -34,13 +34,13 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ModelsDraftItem" /> class.
         /// </summary>
-        /// <param name="draftId">ID черновика.</param>
+        /// <param name="draftId">ID черновика поставки.</param>
         /// <param name="phone">Телефон пользователя, создавшего черновик.</param>
-        /// <param name="createdAt">Дата и время создания черновика.</param>
-        /// <param name="updatedAt">Дата и время последнего обновления черновика.</param>
+        /// <param name="createdAt">Дата и время создания.</param>
+        /// <param name="updatedAt">Дата и время обновления.</param>
         /// <param name="skuQuantity">Количество баркодов.</param>
         /// <param name="itemQuantity">Количество единиц товара.</param>
-        public ModelsDraftItem(string draftId = default(string), string phone = default(string), string createdAt = default(string), string updatedAt = default(string), long skuQuantity = default(long), long itemQuantity = default(long))
+        public ModelsDraftItem(Guid draftId = default(Guid), string phone = default(string), string createdAt = default(string), string updatedAt = default(string), long skuQuantity = default(long), long itemQuantity = default(long))
         {
             this.DraftId = draftId;
             this.Phone = phone;
@@ -51,11 +51,14 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         }
 
         /// <summary>
-        /// ID черновика
+        /// ID черновика поставки
         /// </summary>
-        /// <value>ID черновика</value>
+        /// <value>ID черновика поставки</value>
+        /*
+        <example>cd20d135-f13f-47a0-903c-3bd268b92047</example>
+        */
         [DataMember(Name = "draftId", EmitDefaultValue = false)]
-        public string DraftId { get; set; }
+        public Guid DraftId { get; set; }
 
         /// <summary>
         /// Телефон пользователя, создавшего черновик
@@ -65,16 +68,22 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         public string Phone { get; set; }
 
         /// <summary>
-        /// Дата и время создания черновика
+        /// Дата и время создания
         /// </summary>
-        /// <value>Дата и время создания черновика</value>
+        /// <value>Дата и время создания</value>
+        /*
+        <example>2026-05-28T18:10:43.375306+03:00</example>
+        */
         [DataMember(Name = "createdAt", EmitDefaultValue = false)]
         public string CreatedAt { get; set; }
 
         /// <summary>
-        /// Дата и время последнего обновления черновика
+        /// Дата и время обновления
         /// </summary>
-        /// <value>Дата и время последнего обновления черновика</value>
+        /// <value>Дата и время обновления</value>
+        /*
+        <example>2026-05-28T18:10:43.375306+03:00</example>
+        */
         [DataMember(Name = "updatedAt", EmitDefaultValue = false)]
         public string UpdatedAt { get; set; }
 

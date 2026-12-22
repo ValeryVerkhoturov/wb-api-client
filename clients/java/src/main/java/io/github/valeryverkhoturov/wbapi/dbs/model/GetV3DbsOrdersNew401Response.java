@@ -147,7 +147,7 @@ public class GetV3DbsOrdersNew401Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

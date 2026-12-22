@@ -86,7 +86,7 @@ public class PostV1FeedbacksOrderReturnResponse200 {
   }
 
   /**
-   * Есть ли ошибка
+   * Флаг ошибки
    *
    * @return error
    */

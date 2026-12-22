@@ -133,7 +133,7 @@ public class GetV1AnalyticsBannedProducsBlockedResponse400 {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

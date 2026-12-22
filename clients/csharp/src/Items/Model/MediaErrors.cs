@@ -35,10 +35,10 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Initializes a new instance of the <see cref="MediaErrors" /> class.
         /// </summary>
         /// <param name="additionalErrors">Дополнительные ошибки.</param>
-        /// <param name="data">Данные ошибки.</param>
+        /// <param name="data">Данные ответа.</param>
         /// <param name="error">Флаг ошибки.</param>
         /// <param name="errorText">Описание ошибки.</param>
-        public MediaErrors(string additionalErrors = default(string), Object data = default(Object), bool error = default(bool), string errorText = default(string))
+        public MediaErrors(Object additionalErrors = default(Object), Object data = default(Object), bool error = default(bool), string errorText = default(string))
         {
             this.AdditionalErrors = additionalErrors;
             this.Data = data;
@@ -50,13 +50,16 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Дополнительные ошибки
         /// </summary>
         /// <value>Дополнительные ошибки</value>
+        /*
+        <example>Additional errors</example>
+        */
         [DataMember(Name = "additionalErrors", EmitDefaultValue = true)]
-        public string AdditionalErrors { get; set; }
+        public Object AdditionalErrors { get; set; }
 
         /// <summary>
-        /// Данные ошибки
+        /// Данные ответа
         /// </summary>
-        /// <value>Данные ошибки</value>
+        /// <value>Данные ответа</value>
         [DataMember(Name = "data", EmitDefaultValue = true)]
         public Object Data { get; set; }
 
@@ -64,6 +67,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Флаг ошибки
         /// </summary>
         /// <value>Флаг ошибки</value>
+        /*
+        <example>false</example>
+        */
         [DataMember(Name = "error", EmitDefaultValue = true)]
         public bool Error { get; set; }
 
@@ -71,6 +77,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Описание ошибки
         /// </summary>
         /// <value>Описание ошибки</value>
+        /*
+        <example>Error text</example>
+        */
         [DataMember(Name = "errorText", EmitDefaultValue = false)]
         public string ErrorText { get; set; }
 

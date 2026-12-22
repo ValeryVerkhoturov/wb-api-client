@@ -35,7 +35,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// Initializes a new instance of the <see cref="PostV1FeedbacksOrderReturnResponse200" /> class.
         /// </summary>
         /// <param name="data">data.</param>
-        /// <param name="error">Есть ли ошибка.</param>
+        /// <param name="error">Флаг ошибки.</param>
         /// <param name="errorText">Описание ошибки.</param>
         /// <param name="additionalErrors">Дополнительные ошибки.</param>
         public PostV1FeedbacksOrderReturnResponse200(Object data = default(Object), bool error = default(bool), string errorText = default(string), List<string> additionalErrors = default(List<string>))
@@ -53,9 +53,12 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         public Object Data { get; set; }
 
         /// <summary>
-        /// Есть ли ошибка
+        /// Флаг ошибки
         /// </summary>
-        /// <value>Есть ли ошибка</value>
+        /// <value>Флаг ошибки</value>
+        /*
+        <example>false</example>
+        */
         [DataMember(Name = "error", EmitDefaultValue = true)]
         public bool Error { get; set; }
 
@@ -63,6 +66,9 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// Описание ошибки
         /// </summary>
         /// <value>Описание ошибки</value>
+        /*
+        <example>Error text</example>
+        */
         [DataMember(Name = "errorText", EmitDefaultValue = false)]
         public string ErrorText { get; set; }
 

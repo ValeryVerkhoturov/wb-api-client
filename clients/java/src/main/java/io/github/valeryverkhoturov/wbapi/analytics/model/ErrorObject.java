@@ -103,7 +103,7 @@ public class ErrorObject {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

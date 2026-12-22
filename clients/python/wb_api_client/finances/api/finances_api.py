@@ -120,7 +120,7 @@ class FinancesApi:
             "200": "GetV1AccountBalanceResponse200",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -184,7 +184,7 @@ class FinancesApi:
             "200": "GetV1AccountBalanceResponse200",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -248,7 +248,7 @@ class FinancesApi:
             "200": "GetV1AccountBalanceResponse200",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -369,7 +369,7 @@ class FinancesApi:
             "200": "GetCategories",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -442,7 +442,7 @@ class FinancesApi:
             "200": "GetCategories",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -515,7 +515,7 @@ class FinancesApi:
             "200": "GetCategories",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -640,10 +640,10 @@ class FinancesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetDoc",
-            "400": "GetV1DocumentsList400Response",
+            "400": "GetV1DocumentsDownload400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -715,10 +715,10 @@ class FinancesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetDoc",
-            "400": "GetV1DocumentsList400Response",
+            "400": "GetV1DocumentsDownload400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -790,10 +790,10 @@ class FinancesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetDoc",
-            "400": "GetV1DocumentsList400Response",
+            "400": "GetV1DocumentsDownload400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -985,7 +985,7 @@ class FinancesApi:
             "400": "GetV1DocumentsList400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -1119,7 +1119,7 @@ class FinancesApi:
             "400": "GetV1DocumentsList400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -1253,7 +1253,7 @@ class FinancesApi:
             "400": "GetV1DocumentsList400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -1413,7 +1413,7 @@ class FinancesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "List[AcquiringReportsDetailedRes]",
             "204": None,
-            "400": "PostV1AcquiringList400Response",
+            "400": "PostV1SalesReportsList400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
             "403": "Response4XX",
@@ -1483,7 +1483,7 @@ class FinancesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "List[AcquiringReportsDetailedRes]",
             "204": None,
-            "400": "PostV1AcquiringList400Response",
+            "400": "PostV1SalesReportsList400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
             "403": "Response4XX",
@@ -1553,7 +1553,7 @@ class FinancesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "List[AcquiringReportsDetailedRes]",
             "204": None,
-            "400": "PostV1AcquiringList400Response",
+            "400": "PostV1SalesReportsList400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
             "403": "Response4XX",
@@ -1688,11 +1688,11 @@ class FinancesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "List[AcquiringReportsDetailedRes]",
             "204": None,
-            "400": "PostV1AcquiringList400Response",
+            "400": "PostV1SalesReportsList400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
             "403": "Response4XX",
-            "404": "PostV1AcquiringDetailedReportId404Response",
+            "404": "PostV1SalesReportsList400Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -1763,11 +1763,11 @@ class FinancesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "List[AcquiringReportsDetailedRes]",
             "204": None,
-            "400": "PostV1AcquiringList400Response",
+            "400": "PostV1SalesReportsList400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
             "403": "Response4XX",
-            "404": "PostV1AcquiringDetailedReportId404Response",
+            "404": "PostV1SalesReportsList400Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -1838,11 +1838,11 @@ class FinancesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "List[AcquiringReportsDetailedRes]",
             "204": None,
-            "400": "PostV1AcquiringList400Response",
+            "400": "PostV1SalesReportsList400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
             "403": "Response4XX",
-            "404": "PostV1AcquiringDetailedReportId404Response",
+            "404": "PostV1SalesReportsList400Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -1973,7 +1973,7 @@ class FinancesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "List[AcquiringReportListRes]",
             "204": None,
-            "400": "PostV1AcquiringList400Response",
+            "400": "PostV1SalesReportsList400Response",
             "401": "GetV1AccountBalance401Response",
             "403": "Response4XX",
             "429": "GetV1AccountBalance401Response",
@@ -2042,7 +2042,7 @@ class FinancesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "List[AcquiringReportListRes]",
             "204": None,
-            "400": "PostV1AcquiringList400Response",
+            "400": "PostV1SalesReportsList400Response",
             "401": "GetV1AccountBalance401Response",
             "403": "Response4XX",
             "429": "GetV1AccountBalance401Response",
@@ -2111,7 +2111,7 @@ class FinancesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "List[AcquiringReportListRes]",
             "204": None,
-            "400": "PostV1AcquiringList400Response",
+            "400": "PostV1SalesReportsList400Response",
             "401": "GetV1AccountBalance401Response",
             "403": "Response4XX",
             "429": "GetV1AccountBalance401Response",
@@ -2240,10 +2240,10 @@ class FinancesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetDocs",
-            "400": "GetV1DocumentsList400Response",
+            "400": "GetV1DocumentsDownload400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -2309,10 +2309,10 @@ class FinancesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetDocs",
-            "400": "GetV1DocumentsList400Response",
+            "400": "GetV1DocumentsDownload400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -2378,10 +2378,10 @@ class FinancesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetDocs",
-            "400": "GetV1DocumentsList400Response",
+            "400": "GetV1DocumentsDownload400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -2512,7 +2512,7 @@ class FinancesApi:
             "400": "PostV1SalesReportsList400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -2582,7 +2582,7 @@ class FinancesApi:
             "400": "PostV1SalesReportsList400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -2652,7 +2652,7 @@ class FinancesApi:
             "400": "PostV1SalesReportsList400Response",
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
-            "403": "GetV1AccountBalance403Response",
+            "403": "GetV1AccountBalance401Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -2793,7 +2793,7 @@ class FinancesApi:
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
             "403": "Response4XX",
-            "404": "PostV1SalesReportsDetailedReportId404Response",
+            "404": "PostV1SalesReportsList400Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -2873,7 +2873,7 @@ class FinancesApi:
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
             "403": "Response4XX",
-            "404": "PostV1SalesReportsDetailedReportId404Response",
+            "404": "PostV1SalesReportsList400Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(
@@ -2953,7 +2953,7 @@ class FinancesApi:
             "401": "GetV1AccountBalance401Response",
             "402": "GetV1AccountBalance402Response",
             "403": "Response4XX",
-            "404": "PostV1SalesReportsDetailedReportId404Response",
+            "404": "PostV1SalesReportsList400Response",
             "429": "GetV1AccountBalance401Response",
         }
         response_data = self.api_client.call_api(

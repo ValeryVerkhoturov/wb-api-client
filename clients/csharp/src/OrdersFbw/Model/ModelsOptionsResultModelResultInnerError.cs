@@ -34,8 +34,8 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ModelsOptionsResultModelResultInnerError" /> class.
         /// </summary>
-        /// <param name="title">ID ошибки.</param>
-        /// <param name="detail">Описание ошибки.</param>
+        /// <param name="title">Заголовок ошибки.</param>
+        /// <param name="detail">Детали ошибки.</param>
         public ModelsOptionsResultModelResultInnerError(string title = default(string), string detail = default(string))
         {
             this.Title = title;
@@ -43,16 +43,22 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         }
 
         /// <summary>
-        /// ID ошибки
+        /// Заголовок ошибки
         /// </summary>
-        /// <value>ID ошибки</value>
+        /// <value>Заголовок ошибки</value>
+        /*
+        <example>Forbidden</example>
+        */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
 
         /// <summary>
-        /// Описание ошибки
+        /// Детали ошибки
         /// </summary>
-        /// <value>Описание ошибки</value>
+        /// <value>Детали ошибки</value>
+        /*
+        <example>scope is not allowed for this resource</example>
+        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 

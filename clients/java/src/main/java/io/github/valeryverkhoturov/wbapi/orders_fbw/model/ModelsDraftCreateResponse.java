@@ -27,6 +27,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 
 /** ModelsDraftCreateResponse */
 @jakarta.annotation.Generated(
@@ -37,26 +38,26 @@ public class ModelsDraftCreateResponse {
 
   @SerializedName(SERIALIZED_NAME_DRAFT_ID)
   @jakarta.annotation.Nullable
-  private String draftId;
+  private UUID draftId;
 
   public ModelsDraftCreateResponse() {}
 
-  public ModelsDraftCreateResponse draftId(@jakarta.annotation.Nullable String draftId) {
+  public ModelsDraftCreateResponse draftId(@jakarta.annotation.Nullable UUID draftId) {
     this.draftId = draftId;
     return this;
   }
 
   /**
-   * ID черновика
+   * ID черновика поставки
    *
    * @return draftId
    */
   @jakarta.annotation.Nullable
-  public String getDraftId() {
+  public UUID getDraftId() {
     return draftId;
   }
 
-  public void setDraftId(@jakarta.annotation.Nullable String draftId) {
+  public void setDraftId(@jakarta.annotation.Nullable UUID draftId) {
     this.draftId = draftId;
   }
 

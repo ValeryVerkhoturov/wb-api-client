@@ -37,7 +37,7 @@ public class CommonResponseProperties {
 
   @SerializedName(SERIALIZED_NAME_DATA)
   @jakarta.annotation.Nullable
-  private Object data;
+  private Object data = null;
 
   public CommonResponseProperties() {}
 

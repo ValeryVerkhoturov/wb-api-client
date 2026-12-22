@@ -34,7 +34,7 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ApiB2bClientInfoResponses" /> class.
         /// </summary>
-        /// <param name="requestId">Уникальный ID запроса.</param>
+        /// <param name="requestId">ID запроса.</param>
         /// <param name="results">results.</param>
         public ApiB2bClientInfoResponses(string requestId = default(string), List<ApiB2bClientInfoResponse> results = default(List<ApiB2bClientInfoResponse>))
         {
@@ -43,9 +43,12 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         }
 
         /// <summary>
-        /// Уникальный ID запроса
+        /// ID запроса
         /// </summary>
-        /// <value>Уникальный ID запроса</value>
+        /// <value>ID запроса</value>
+        /*
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
+        */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
 

@@ -34,8 +34,8 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ApiB2bClientInfoResponseErrorsInner" /> class.
         /// </summary>
-        /// <param name="code">Код ошибки.</param>
-        /// <param name="detail">Описание ошибки.</param>
+        /// <param name="code">Внутренний код ошибки.</param>
+        /// <param name="detail">Детали ошибки.</param>
         public ApiB2bClientInfoResponseErrorsInner(long code = default(long), string detail = default(string))
         {
             this.Code = code;
@@ -43,16 +43,22 @@ namespace ValeryVerkhoturov.WbApiClient.Dbs.Model
         }
 
         /// <summary>
-        /// Код ошибки
+        /// Внутренний код ошибки
         /// </summary>
-        /// <value>Код ошибки</value>
+        /// <value>Внутренний код ошибки</value>
+        /*
+        <example>404</example>
+        */
         [DataMember(Name = "code", EmitDefaultValue = false)]
         public long Code { get; set; }
 
         /// <summary>
-        /// Описание ошибки
+        /// Детали ошибки
         /// </summary>
-        /// <value>Описание ошибки</value>
+        /// <value>Детали ошибки</value>
+        /*
+        <example>scope is not allowed for this resource</example>
+        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 

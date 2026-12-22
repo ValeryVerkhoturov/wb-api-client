@@ -147,7 +147,7 @@ public class GetPing401Response {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

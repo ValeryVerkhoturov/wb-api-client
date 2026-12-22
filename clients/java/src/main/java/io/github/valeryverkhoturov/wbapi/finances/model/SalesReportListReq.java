@@ -50,13 +50,13 @@ public class SalesReportListReq {
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Long limit = 1000l;
+  private Long limit = 1000;
 
   public static final String SERIALIZED_NAME_OFFSET = "offset";
 
   @SerializedName(SERIALIZED_NAME_OFFSET)
   @jakarta.annotation.Nullable
-  private Long offset = 0l;
+  private Long offset = 0;
 
   /** Периодичность отчётов: - &#x60;weekly&#x60; — еженедельные - &#x60;daily&#x60; — ежедневные */
   @JsonAdapter(PeriodEnum.Adapter.class)
@@ -169,7 +169,7 @@ public class SalesReportListReq {
   }
 
   /**
-   * Количество отчётов в ответе maximum: 1000
+   * Количество элементов на одной странице (пагинация) maximum: 1000.0
    *
    * @return limit
    */
@@ -188,7 +188,7 @@ public class SalesReportListReq {
   }
 
   /**
-   * Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнётся с 11
+   * Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11
    * элемента
    *
    * @return offset

@@ -37,7 +37,7 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <param name="title">Заголовок ошибки.</param>
         /// <param name="detail">Детали ошибки.</param>
         /// <param name="code">Внутренний код ошибки.</param>
-        /// <param name="requestId">Уникальный ID запроса.</param>
+        /// <param name="requestId">ID запроса.</param>
         /// <param name="origin">ID внутреннего сервиса WB.</param>
         /// <param name="status">HTTP статус-код.</param>
         /// <param name="statusText">Расшифровка HTTP статус-кода.</param>
@@ -58,6 +58,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// Заголовок ошибки
         /// </summary>
         /// <value>Заголовок ошибки</value>
+        /*
+        <example>Forbidden</example>
+        */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
 
@@ -65,6 +68,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// Детали ошибки
         /// </summary>
         /// <value>Детали ошибки</value>
+        /*
+        <example>scope is not allowed for this resource</example>
+        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 
@@ -76,9 +82,12 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public string Code { get; set; }
 
         /// <summary>
-        /// Уникальный ID запроса
+        /// ID запроса
         /// </summary>
-        /// <value>Уникальный ID запроса</value>
+        /// <value>ID запроса</value>
+        /*
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
+        */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
 
@@ -86,6 +95,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// ID внутреннего сервиса WB
         /// </summary>
         /// <value>ID внутреннего сервиса WB</value>
+        /*
+        <example>ag-marketplace</example>
+        */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }
 
@@ -100,6 +112,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// Расшифровка HTTP статус-кода
         /// </summary>
         /// <value>Расшифровка HTTP статус-кода</value>
+        /*
+        <example>Forbidden</example>
+        */
         [DataMember(Name = "statusText", EmitDefaultValue = false)]
         public string StatusText { get; set; }
 
@@ -107,6 +122,9 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// Дата и время запроса
         /// </summary>
         /// <value>Дата и время запроса</value>
+        /*
+        <example>2024-09-30T06:52:38Z</example>
+        */
         [DataMember(Name = "timestamp", EmitDefaultValue = false)]
         public string Timestamp { get; set; }
 

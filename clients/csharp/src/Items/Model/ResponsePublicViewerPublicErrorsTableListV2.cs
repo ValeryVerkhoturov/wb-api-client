@@ -56,6 +56,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Флаг ошибки
         /// </summary>
         /// <value>Флаг ошибки</value>
+        /*
+        <example>false</example>
+        */
         [DataMember(Name = "error", EmitDefaultValue = true)]
         public bool Error { get; set; }
 
@@ -63,6 +66,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Описание ошибки
         /// </summary>
         /// <value>Описание ошибки</value>
+        /*
+        <example>Error text</example>
+        */
         [DataMember(Name = "errorText", EmitDefaultValue = false)]
         public string ErrorText { get; set; }
 
@@ -70,6 +76,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Дополнительные ошибки
         /// </summary>
         /// <value>Дополнительные ошибки</value>
+        /*
+        <example>Additional errors</example>
+        */
         [DataMember(Name = "additionalErrors", EmitDefaultValue = true)]
         public Object AdditionalErrors { get; set; }
 

@@ -53,7 +53,7 @@ class V3ArchiveOrder(BaseModel):
         default=None, description="Код цвета для колеруемых товаров", alias="colorCode"
     )
     created_at: Optional[StrictStr] = Field(
-        default=None, description="Дата создания заказа", alias="createdAt"
+        default=None, description="Дата и время создания", alias="createdAt"
     )
     cross_border: Optional[V3ArchiveOrderCrossBorder] = Field(
         default=None, alias="crossBorder"

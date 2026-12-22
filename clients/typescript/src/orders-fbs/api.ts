@@ -89,13 +89,13 @@ export interface ArhiveOrderError400 {
    */
   origin?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ArhiveOrderError400
    */
   requestId?: string;
   /**
-   * HTTP статус-код ответа
+   * HTTP статус-код
    * @type {number}
    * @memberof ArhiveOrderError400
    */
@@ -120,7 +120,7 @@ export interface ArhiveOrderError400ErrorsInner {
    */
   location?: string;
   /**
-   * Текст ошибки
+   * Описание ошибки
    * @type {string}
    * @memberof ArhiveOrderError400ErrorsInner
    */
@@ -220,6 +220,61 @@ export interface GetSuppliesWaybillStatusResponse {
    * @memberof GetSuppliesWaybillStatusResponse
    */
   results?: Array<SupplyWaybillStatus>;
+}
+/**
+ *
+ * @export
+ * @interface GetV3FbsOrdersArchive401Response
+ */
+export interface GetV3FbsOrdersArchive401Response {
+  /**
+   * Заголовок ошибки
+   * @type {string}
+   * @memberof GetV3FbsOrdersArchive401Response
+   */
+  title?: string;
+  /**
+   * Детали ошибки
+   * @type {string}
+   * @memberof GetV3FbsOrdersArchive401Response
+   */
+  detail?: string;
+  /**
+   * Внутренний код ошибки
+   * @type {string}
+   * @memberof GetV3FbsOrdersArchive401Response
+   */
+  code?: string;
+  /**
+   * ID запроса
+   * @type {string}
+   * @memberof GetV3FbsOrdersArchive401Response
+   */
+  requestId?: string;
+  /**
+   * ID внутреннего сервиса WB
+   * @type {string}
+   * @memberof GetV3FbsOrdersArchive401Response
+   */
+  origin?: string;
+  /**
+   * HTTP статус-код
+   * @type {number}
+   * @memberof GetV3FbsOrdersArchive401Response
+   */
+  status?: number;
+  /**
+   * Расшифровка HTTP статус-кода
+   * @type {string}
+   * @memberof GetV3FbsOrdersArchive401Response
+   */
+  statusText?: string;
+  /**
+   * Дата и время запроса
+   * @type {string}
+   * @memberof GetV3FbsOrdersArchive401Response
+   */
+  timestamp?: string;
 }
 /**
  *
@@ -340,61 +395,6 @@ export interface GetV3FbsSettingsAutoreturnsSubcategoriesRestrictedResponse200Da
 /**
  *
  * @export
- * @interface GetV3FbsSuppliesSupplyIdShippingPoints403Response
- */
-export interface GetV3FbsSuppliesSupplyIdShippingPoints403Response {
-  /**
-   * Заголовок ошибки
-   * @type {string}
-   * @memberof GetV3FbsSuppliesSupplyIdShippingPoints403Response
-   */
-  title?: string;
-  /**
-   * Детали ошибки
-   * @type {string}
-   * @memberof GetV3FbsSuppliesSupplyIdShippingPoints403Response
-   */
-  detail?: string;
-  /**
-   * Внутренний код ошибки
-   * @type {string}
-   * @memberof GetV3FbsSuppliesSupplyIdShippingPoints403Response
-   */
-  code?: string;
-  /**
-   * ID запроса
-   * @type {string}
-   * @memberof GetV3FbsSuppliesSupplyIdShippingPoints403Response
-   */
-  requestId?: string;
-  /**
-   * ID внутреннего сервиса WB
-   * @type {string}
-   * @memberof GetV3FbsSuppliesSupplyIdShippingPoints403Response
-   */
-  origin?: string;
-  /**
-   * HTTP статус-код
-   * @type {number}
-   * @memberof GetV3FbsSuppliesSupplyIdShippingPoints403Response
-   */
-  status?: number;
-  /**
-   * Расшифровка HTTP статус-кода
-   * @type {string}
-   * @memberof GetV3FbsSuppliesSupplyIdShippingPoints403Response
-   */
-  statusText?: string;
-  /**
-   * Дата и время запроса
-   * @type {string}
-   * @memberof GetV3FbsSuppliesSupplyIdShippingPoints403Response
-   */
-  timestamp?: string;
-}
-/**
- *
- * @export
  * @interface GetV3OrdersNewResponse200
  */
 export interface GetV3OrdersNewResponse200 {
@@ -449,7 +449,7 @@ export interface GetV3PassesOffices401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof GetV3PassesOffices401Response
    */
@@ -599,7 +599,7 @@ export interface GetV3SuppliesSupplyIdResponse200 {
    */
   done?: boolean;
   /**
-   * Дата создания поставки (RFC3339)
+   * Дата и время создания
    * @type {string}
    * @memberof GetV3SuppliesSupplyIdResponse200
    */
@@ -827,11 +827,11 @@ export interface ModelError {
    */
   message?: string;
   /**
-   * Дополнительные данные ошибки
-   * @type {object}
+   * Данные ответа
+   * @type {any}
    * @memberof ModelError
    */
-  data?: object | null;
+  data?: any | null;
 }
 /**
  *
@@ -888,7 +888,7 @@ export interface Order {
    */
   rid?: string;
   /**
-   * Дата создания сборочного задания (RFC3339). Часовой пояс — UTC
+   * Дата и время создания
    * @type {string}
    * @memberof Order
    */
@@ -1135,7 +1135,7 @@ export interface OrderNew {
    */
   rid?: string;
   /**
-   * Дата создания сборочного задания (RFC3339)
+   * Дата и время создания
    * @type {string}
    * @memberof OrderNew
    */
@@ -2313,7 +2313,7 @@ export interface Supply {
    */
   done?: boolean;
   /**
-   * Дата создания поставки (RFC3339)
+   * Дата и время создания
    * @type {string}
    * @memberof Supply
    */
@@ -2659,7 +2659,7 @@ export interface UpdateSupplyShippingMethod {
    */
   shippingDt?: string;
   /**
-   * ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
+   * ID пункта отгрузки. Можно получить в [списке пунктов отгрузки поставки](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints)
    * @type {number}
    * @memberof UpdateSupplyShippingMethod
    */
@@ -2812,11 +2812,11 @@ export interface V3APIError {
    */
   message?: string;
   /**
-   * Дополнительные данные ошибки
-   * @type {object}
+   * Данные ответа
+   * @type {any}
    * @memberof V3APIError
    */
-  data?: object;
+  data?: any;
 }
 /**
  * Архивное сборочное задание
@@ -2837,7 +2837,7 @@ export interface V3ArchiveOrder {
    */
   colorCode?: string | null;
   /**
-   * Дата создания заказа
+   * Дата и время создания
    * @type {string}
    * @memberof V3ArchiveOrder
    */

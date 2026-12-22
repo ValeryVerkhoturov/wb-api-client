@@ -29,18 +29,16 @@ class ModelsDraftItem(BaseModel):
     """  # noqa: E501
 
     draft_id: Optional[StrictStr] = Field(
-        default=None, description="ID черновика", alias="draftId"
+        default=None, description="ID черновика поставки", alias="draftId"
     )
     phone: Optional[StrictStr] = Field(
         default=None, description="Телефон пользователя, создавшего черновик"
     )
     created_at: Optional[StrictStr] = Field(
-        default=None, description="Дата и время создания черновика", alias="createdAt"
+        default=None, description="Дата и время создания", alias="createdAt"
     )
     updated_at: Optional[StrictStr] = Field(
-        default=None,
-        description="Дата и время последнего обновления черновика",
-        alias="updatedAt",
+        default=None, description="Дата и время обновления", alias="updatedAt"
     )
     sku_quantity: Optional[StrictInt] = Field(
         default=None, description="Количество баркодов", alias="skuQuantity"

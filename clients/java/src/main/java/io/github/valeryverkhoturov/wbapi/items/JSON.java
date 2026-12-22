@@ -199,9 +199,6 @@ public class JSON {
         new io.github.valeryverkhoturov.wbapi.items.model.GetV2ListGoodsSizeNm200ResponseData
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(
-        new io.github.valeryverkhoturov.wbapi.items.model.GetV2ObjectAll403Response
-            .CustomTypeAdapterFactory());
-    gsonBuilder.registerTypeAdapterFactory(
         new io.github.valeryverkhoturov.wbapi.items.model.GetV2ObjectAllResponse200
             .CustomTypeAdapterFactory());
     gsonBuilder.registerTypeAdapterFactory(

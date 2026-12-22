@@ -32,54 +32,10 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
     public partial class ModelsSupplyDetails : IValidatableObject
     {
         /// <summary>
-        /// ID статуса поставки:   - &#x60;1&#x60; — Не запланировано   - &#x60;2&#x60; — Запланировано   - &#x60;3&#x60; — Отгрузка разрешена   - &#x60;4&#x60; — Идёт приёмка   - &#x60;5&#x60; — Принято   - &#x60;6&#x60; — Отгружено на воротах 
-        /// </summary>
-        /// <value>ID статуса поставки:   - &#x60;1&#x60; — Не запланировано   - &#x60;2&#x60; — Запланировано   - &#x60;3&#x60; — Отгрузка разрешена   - &#x60;4&#x60; — Идёт приёмка   - &#x60;5&#x60; — Принято   - &#x60;6&#x60; — Отгружено на воротах </value>
-        public enum StatusIDEnum
-        {
-            /// <summary>
-            /// Enum NUMBER_1 for value: 1
-            /// </summary>
-            NUMBER_1 = 1,
-
-            /// <summary>
-            /// Enum NUMBER_2 for value: 2
-            /// </summary>
-            NUMBER_2 = 2,
-
-            /// <summary>
-            /// Enum NUMBER_3 for value: 3
-            /// </summary>
-            NUMBER_3 = 3,
-
-            /// <summary>
-            /// Enum NUMBER_4 for value: 4
-            /// </summary>
-            NUMBER_4 = 4,
-
-            /// <summary>
-            /// Enum NUMBER_5 for value: 5
-            /// </summary>
-            NUMBER_5 = 5,
-
-            /// <summary>
-            /// Enum NUMBER_6 for value: 6
-            /// </summary>
-            NUMBER_6 = 6
-        }
-
-
-        /// <summary>
-        /// ID статуса поставки:   - &#x60;1&#x60; — Не запланировано   - &#x60;2&#x60; — Запланировано   - &#x60;3&#x60; — Отгрузка разрешена   - &#x60;4&#x60; — Идёт приёмка   - &#x60;5&#x60; — Принято   - &#x60;6&#x60; — Отгружено на воротах 
-        /// </summary>
-        /// <value>ID статуса поставки:   - &#x60;1&#x60; — Не запланировано   - &#x60;2&#x60; — Запланировано   - &#x60;3&#x60; — Отгрузка разрешена   - &#x60;4&#x60; — Идёт приёмка   - &#x60;5&#x60; — Принято   - &#x60;6&#x60; — Отгружено на воротах </value>
-        [DataMember(Name = "statusID", EmitDefaultValue = false)]
-        public StatusIDEnum? StatusID { get; set; }
-        /// <summary>
         /// Initializes a new instance of the <see cref="ModelsSupplyDetails" /> class.
         /// </summary>
         /// <param name="phone">Телефон пользователя, создавшего поставку.</param>
-        /// <param name="statusID">ID статуса поставки:   - &#x60;1&#x60; — Не запланировано   - &#x60;2&#x60; — Запланировано   - &#x60;3&#x60; — Отгрузка разрешена   - &#x60;4&#x60; — Идёт приёмка   - &#x60;5&#x60; — Принято   - &#x60;6&#x60; — Отгружено на воротах .</param>
+        /// <param name="statusID">statusID.</param>
         /// <param name="virtualTypeID">ID типа виртуальной поставки. Отображается только для поставок с &#x60;\&quot;boxTypeID\&quot;:0&#x60;.   - &#x60;0&#x60; — Перенос остатков   - &#x60;1&#x60; — Обезличка   - &#x60;4&#x60; — QR-поставка   - &#x60;5&#x60; — Допринято   - &#x60;6&#x60; — Скан-приёмка .</param>
         /// <param name="boxTypeID">ID типа поставки:   - &#x60;0&#x60; — Без коробов (виртуальная поставка)   - &#x60;1&#x60; и &#x60;2&#x60; — Короба   - &#x60;5&#x60; — Монопаллеты   - &#x60;6&#x60; — Суперсейф .</param>
         /// <param name="createDate">Дата и время создания поставки.</param>
@@ -106,7 +62,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// <param name="discrepancies">Расхождения между заявленным и фактическим количеством товара в поставке.  Только при &#x60;\&quot;statusID\&quot;:5&#x60;.</param>
         /// <param name="isBoxOnPallet">Тип поставки — **Поштучная палета**:   - &#x60;true&#x60; — да   - &#x60;false&#x60; — нет    Поле возвращается только при &#x60;\&quot;boxTypeID\&quot;: 2&#x60; .</param>
         /// <param name="correctedQuantity">Количество товаров по Акту корректировки, которое не входит в &#x60;acceptedQuantity&#x60;. Возвращается только для поставок &#x60;\&quot;boxTypeID\&quot;: 5&#x60; в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки. Если расхождения обнаружатся после приёмки поставки, значение будет изменено.</param>
-        public ModelsSupplyDetails(string phone = default(string), StatusIDEnum? statusID = default(StatusIDEnum?), long virtualTypeID = default(long), long boxTypeID = default(long), string createDate = default(string), string supplyDate = default(string), string factDate = default(string), string updatedDate = default(string), long warehouseID = default(long), string warehouseName = default(string), long? actualWarehouseID = default(long?), string actualWarehouseName = default(string), long? transitWarehouseID = default(long?), string transitWarehouseName = default(string), decimal? acceptanceCost = default(decimal?), decimal? paidAcceptanceCoefficient = default(decimal?), string rejectReason = default(string), string supplierAssignName = default(string), string storageCoef = default(string), string deliveryCoef = default(string), long quantity = default(long), long readyForSaleQuantity = default(long), long acceptedQuantity = default(long), long unloadingQuantity = default(long), long? depersonalizedQuantity = default(long?), long discrepancies = default(long), bool isBoxOnPallet = default(bool), long correctedQuantity = default(long))
+        public ModelsSupplyDetails(string phone = default(string), long statusID = default(long), long virtualTypeID = default(long), long boxTypeID = default(long), string createDate = default(string), string supplyDate = default(string), string factDate = default(string), string updatedDate = default(string), long warehouseID = default(long), string warehouseName = default(string), long? actualWarehouseID = default(long?), string actualWarehouseName = default(string), long? transitWarehouseID = default(long?), string transitWarehouseName = default(string), decimal? acceptanceCost = default(decimal?), decimal? paidAcceptanceCoefficient = default(decimal?), string rejectReason = default(string), string supplierAssignName = default(string), string storageCoef = default(string), string deliveryCoef = default(string), long quantity = default(long), long readyForSaleQuantity = default(long), long acceptedQuantity = default(long), long unloadingQuantity = default(long), long? depersonalizedQuantity = default(long?), long discrepancies = default(long), bool isBoxOnPallet = default(bool), long correctedQuantity = default(long))
         {
             this.Phone = phone;
             this.StatusID = statusID;
@@ -146,6 +102,12 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         public string Phone { get; set; }
 
         /// <summary>
+        /// Gets or Sets StatusID
+        /// </summary>
+        [DataMember(Name = "statusID", EmitDefaultValue = false)]
+        public long StatusID { get; set; }
+
+        /// <summary>
         /// ID типа виртуальной поставки. Отображается только для поставок с &#x60;\&quot;boxTypeID\&quot;:0&#x60;.   - &#x60;0&#x60; — Перенос остатков   - &#x60;1&#x60; — Обезличка   - &#x60;4&#x60; — QR-поставка   - &#x60;5&#x60; — Допринято   - &#x60;6&#x60; — Скан-приёмка 
         /// </summary>
         /// <value>ID типа виртуальной поставки. Отображается только для поставок с &#x60;\&quot;boxTypeID\&quot;:0&#x60;.   - &#x60;0&#x60; — Перенос остатков   - &#x60;1&#x60; — Обезличка   - &#x60;4&#x60; — QR-поставка   - &#x60;5&#x60; — Допринято   - &#x60;6&#x60; — Скан-приёмка </value>
@@ -156,6 +118,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// ID типа поставки:   - &#x60;0&#x60; — Без коробов (виртуальная поставка)   - &#x60;1&#x60; и &#x60;2&#x60; — Короба   - &#x60;5&#x60; — Монопаллеты   - &#x60;6&#x60; — Суперсейф 
         /// </summary>
         /// <value>ID типа поставки:   - &#x60;0&#x60; — Без коробов (виртуальная поставка)   - &#x60;1&#x60; и &#x60;2&#x60; — Короба   - &#x60;5&#x60; — Монопаллеты   - &#x60;6&#x60; — Суперсейф </value>
+        /*
+        <example>2</example>
+        */
         [DataMember(Name = "boxTypeID", EmitDefaultValue = false)]
         public long BoxTypeID { get; set; }
 
@@ -261,6 +226,9 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// Коэффициент хранения
         /// </summary>
         /// <value>Коэффициент хранения</value>
+        /*
+        <example>215</example>
+        */
         [DataMember(Name = "storageCoef", EmitDefaultValue = true)]
         public string StorageCoef { get; set; }
 

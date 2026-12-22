@@ -53,7 +53,7 @@ public class ModelsOptionsResultModelResultInnerError {
   }
 
   /**
-   * ID ошибки
+   * Заголовок ошибки
    *
    * @return title
    */
@@ -73,7 +73,7 @@ public class ModelsOptionsResultModelResultInnerError {
   }
 
   /**
-   * Описание ошибки
+   * Детали ошибки
    *
    * @return detail
    */

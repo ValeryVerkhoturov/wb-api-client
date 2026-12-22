@@ -34,7 +34,7 @@ class ErrorResponse(BaseModel):
         default=None, description="ID запроса", alias="requestId"
     )
     origin: Optional[StrictStr] = Field(
-        default=None, description="Название внутреннего сервиса"
+        default=None, description="ID внутреннего сервиса WB"
     )
     status: Optional[Union[StrictFloat, StrictInt]] = Field(
         default=None, description="HTTP статус-код"

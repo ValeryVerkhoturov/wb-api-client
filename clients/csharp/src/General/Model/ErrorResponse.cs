@@ -37,7 +37,7 @@ namespace ValeryVerkhoturov.WbApiClient.General.Model
         /// <param name="title">Заголовок ошибки.</param>
         /// <param name="detail">Детали ошибки.</param>
         /// <param name="requestId">ID запроса.</param>
-        /// <param name="origin">Название внутреннего сервиса.</param>
+        /// <param name="origin">ID внутреннего сервиса WB.</param>
         /// <param name="status">HTTP статус-код.</param>
         public ErrorResponse(string title = default(string), string detail = default(string), string requestId = default(string), string origin = default(string), decimal status = default(decimal))
         {
@@ -52,6 +52,9 @@ namespace ValeryVerkhoturov.WbApiClient.General.Model
         /// Заголовок ошибки
         /// </summary>
         /// <value>Заголовок ошибки</value>
+        /*
+        <example>Forbidden</example>
+        */
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title { get; set; }
 
@@ -59,6 +62,9 @@ namespace ValeryVerkhoturov.WbApiClient.General.Model
         /// Детали ошибки
         /// </summary>
         /// <value>Детали ошибки</value>
+        /*
+        <example>scope is not allowed for this resource</example>
+        */
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail { get; set; }
 
@@ -66,13 +72,19 @@ namespace ValeryVerkhoturov.WbApiClient.General.Model
         /// ID запроса
         /// </summary>
         /// <value>ID запроса</value>
+        /*
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
+        */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
 
         /// <summary>
-        /// Название внутреннего сервиса
+        /// ID внутреннего сервиса WB
         /// </summary>
-        /// <value>Название внутреннего сервиса</value>
+        /// <value>ID внутреннего сервиса WB</value>
+        /*
+        <example>ag-marketplace</example>
+        */
         [DataMember(Name = "origin", EmitDefaultValue = false)]
         public string Origin { get; set; }
 

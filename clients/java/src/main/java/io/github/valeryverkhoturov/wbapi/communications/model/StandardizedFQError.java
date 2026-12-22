@@ -84,7 +84,7 @@ public class StandardizedFQError {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

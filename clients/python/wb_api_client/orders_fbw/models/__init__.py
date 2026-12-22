@@ -97,7 +97,4 @@ from wb_api_client.orders_fbw.models.post_v1_acceptance_options401_response impo
 from wb_api_client.orders_fbw.models.post_v1_acceptance_options402_response import (
     PostV1AcceptanceOptions402Response,
 )
-from wb_api_client.orders_fbw.models.post_v1_acceptance_options403_response import (
-    PostV1AcceptanceOptions403Response,
-)
 from wb_api_client.orders_fbw.models.response4_xx import Response4XX

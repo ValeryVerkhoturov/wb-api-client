@@ -32,6 +32,33 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
     public partial class InventorySellerResponseItemsInner : IValidatableObject
     {
         /// <summary>
+        /// Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ 
+        /// </summary>
+        /// <value>Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ </value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum CargoTypeEnum
+        {
+            /// <summary>
+            /// Enum XLRG for value: XLRG
+            /// </summary>
+            [EnumMember(Value = "XLRG")]
+            XLRG = 1,
+
+            /// <summary>
+            /// Enum Empty for value: 
+            /// </summary>
+            [EnumMember(Value = "")]
+            Empty = 2
+        }
+
+
+        /// <summary>
+        /// Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ 
+        /// </summary>
+        /// <value>Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ </value>
+        [DataMember(Name = "cargoType", EmitDefaultValue = false)]
+        public CargoTypeEnum? CargoType { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="InventorySellerResponseItemsInner" /> class.
         /// </summary>
         /// <param name="nmId">Артикул WB.</param>
@@ -39,14 +66,18 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <param name="warehouseId">ID склада.</param>
         /// <param name="warehouseName">Название склада.</param>
         /// <param name="regionName">Регион отгрузки.</param>
+        /// <param name="countryName">Страна отгрузки.</param>
+        /// <param name="cargoType">Тип товара:   - &#x60;XLRG&#x60; — сверхгабаритный товар (СГТ)   - &#x60;\&quot;\&quot;&#x60; — другие товары, кроме СГТ .</param>
         /// <param name="quantity">Количество товара на складе, доступное покупателям для добавления в корзину.</param>
-        public InventorySellerResponseItemsInner(long nmId = default(long), long chrtId = default(long), long warehouseId = default(long), string warehouseName = default(string), string regionName = default(string), long quantity = default(long))
+        public InventorySellerResponseItemsInner(long nmId = default(long), long chrtId = default(long), long warehouseId = default(long), string warehouseName = default(string), string regionName = default(string), string countryName = default(string), CargoTypeEnum? cargoType = default(CargoTypeEnum?), long quantity = default(long))
         {
             this.NmId = nmId;
             this.ChrtId = chrtId;
             this.WarehouseId = warehouseId;
             this.WarehouseName = warehouseName;
             this.RegionName = regionName;
+            this.CountryName = countryName;
+            this.CargoType = cargoType;
             this.Quantity = quantity;
         }
 
@@ -95,10 +126,20 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// </summary>
         /// <value>Регион отгрузки</value>
         /*
-        <example>Дальневосточный и Сибирский</example>
+        <example>Сибирский</example>
         */
         [DataMember(Name = "regionName", EmitDefaultValue = false)]
         public string RegionName { get; set; }
+
+        /// <summary>
+        /// Страна отгрузки
+        /// </summary>
+        /// <value>Страна отгрузки</value>
+        /*
+        <example>Россия</example>
+        */
+        [DataMember(Name = "countryName", EmitDefaultValue = false)]
+        public string CountryName { get; set; }
 
         /// <summary>
         /// Количество товара на складе, доступное покупателям для добавления в корзину
@@ -123,6 +164,8 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
             sb.Append("  WarehouseId: ").Append(WarehouseId).Append("\n");
             sb.Append("  WarehouseName: ").Append(WarehouseName).Append("\n");
             sb.Append("  RegionName: ").Append(RegionName).Append("\n");
+            sb.Append("  CountryName: ").Append(CountryName).Append("\n");
+            sb.Append("  CargoType: ").Append(CargoType).Append("\n");
             sb.Append("  Quantity: ").Append(Quantity).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

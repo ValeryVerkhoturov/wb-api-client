@@ -56,7 +56,7 @@ public class ApiOrdersMetaDetailsResponse {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

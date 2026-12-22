@@ -56,7 +56,7 @@ public class ApiOrdersFinalPriceResponse {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

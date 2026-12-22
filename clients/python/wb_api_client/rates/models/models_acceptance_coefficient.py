@@ -79,7 +79,7 @@ class ModelsAcceptanceCoefficient(BaseModel):
     )
     storage_base_liter: Optional[StrictStr] = Field(
         default=None,
-        description="Стоимость хранения:   - для паллет — стоимость за одну паллету   - для коробов — стоимость хранения за первый литр ",
+        description="Стоимость хранения:   - **Для паллет** — стоимость за одну паллету   - **Для коробов** — стоимость хранения за первый литр ",
         alias="storageBaseLiter",
     )
     storage_additional_liter: Optional[StrictStr] = Field(

@@ -82,9 +82,6 @@ from wb_api_client.reports.models.get_v1_supplier_orders401_response import (
 from wb_api_client.reports.models.get_v1_supplier_orders402_response import (
     GetV1SupplierOrders402Response,
 )
-from wb_api_client.reports.models.get_v1_supplier_orders403_response import (
-    GetV1SupplierOrders403Response,
-)
 from wb_api_client.reports.models.get_v1_warehouse_remains_tasks_task_id_download_response200_inner import (
     GetV1WarehouseRemainsTasksTaskIdDownloadResponse200Inner,
 )

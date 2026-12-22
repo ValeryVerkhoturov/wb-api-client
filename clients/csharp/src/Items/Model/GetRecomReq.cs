@@ -35,11 +35,11 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Initializes a new instance of the <see cref="GetRecomReq" /> class.
         /// </summary>
         /// <param name="brandNames">Бренды.</param>
-        /// <param name="limit">Количество товаров в ответе (default to 20).</param>
+        /// <param name="limit">Количество элементов на одной странице (пагинация).</param>
         /// <param name="next">Курсор. Последний &#x60;nmId&#x60; в ответе (default to 0).</param>
         /// <param name="search">Поиск:   - по артикулу WB &#x60;nmId&#x60; — полное совпадение   - по артикулу продавца &#x60;vendorCode&#x60; — частичное совпадение .</param>
         /// <param name="subjectIds">ID предметов.</param>
-        public GetRecomReq(List<string> brandNames = default(List<string>), long limit = 20, long next = 0, string search = default(string), List<long> subjectIds = default(List<long>))
+        public GetRecomReq(List<string> brandNames = default(List<string>), long limit = default(long), long next = 0, string search = default(string), List<long> subjectIds = default(List<long>))
         {
             this.BrandNames = brandNames;
             this.Limit = limit;
@@ -59,9 +59,12 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public List<string> BrandNames { get; set; }
 
         /// <summary>
-        /// Количество товаров в ответе
+        /// Количество элементов на одной странице (пагинация)
         /// </summary>
-        /// <value>Количество товаров в ответе</value>
+        /// <value>Количество элементов на одной странице (пагинация)</value>
+        /*
+        <example>1000</example>
+        */
         [DataMember(Name = "limit", EmitDefaultValue = false)]
         public long Limit { get; set; }
 
@@ -128,18 +131,6 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Limit (long) maximum
-            if (this.Limit > (long)5000)
-            {
-                yield return new ValidationResult("Invalid value for Limit, must be a value less than or equal to 5000.", new[] { "Limit" });
-            }
-
-            // Limit (long) minimum
-            if (this.Limit < (long)0)
-            {
-                yield return new ValidationResult("Invalid value for Limit, must be a value greater than or equal to 0.", new[] { "Limit" });
-            }
-
             // Search (string) maxLength
             if (this.Search != null && this.Search.Length > 72)
             {

@@ -35,7 +35,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// Initializes a new instance of the <see cref="GetV1FeedbacksCountUnansweredResponse200" /> class.
         /// </summary>
         /// <param name="data">data.</param>
-        /// <param name="error">Есть ли ошибка.</param>
+        /// <param name="error">Флаг ошибки.</param>
         /// <param name="errorText">Описание ошибки.</param>
         /// <param name="additionalErrors">Дополнительные ошибки.</param>
         public GetV1FeedbacksCountUnansweredResponse200(GetV1FeedbacksCountUnansweredResponse200Data data = default(GetV1FeedbacksCountUnansweredResponse200Data), bool error = default(bool), string errorText = default(string), List<string> additionalErrors = default(List<string>))
@@ -53,9 +53,9 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         public GetV1FeedbacksCountUnansweredResponse200Data Data { get; set; }
 
         /// <summary>
-        /// Есть ли ошибка
+        /// Флаг ошибки
         /// </summary>
-        /// <value>Есть ли ошибка</value>
+        /// <value>Флаг ошибки</value>
         /*
         <example>false</example>
         */
@@ -66,6 +66,9 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// Описание ошибки
         /// </summary>
         /// <value>Описание ошибки</value>
+        /*
+        <example>Error text</example>
+        */
         [DataMember(Name = "errorText", EmitDefaultValue = false)]
         public string ErrorText { get; set; }
 

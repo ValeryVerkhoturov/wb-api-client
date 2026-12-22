@@ -35,7 +35,7 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         /// Initializes a new instance of the <see cref="ModelsOptionsResultModel" /> class.
         /// </summary>
         /// <param name="result">result.</param>
-        /// <param name="requestId">ID запроса при наличии ошибок.</param>
+        /// <param name="requestId">ID запроса.</param>
         public ModelsOptionsResultModel(List<ModelsOptionsResultModelResultInner> result = default(List<ModelsOptionsResultModelResultInner>), string requestId = default(string))
         {
             this.Result = result;
@@ -49,9 +49,12 @@ namespace ValeryVerkhoturov.WbApiClient.OrdersFbw.Model
         public List<ModelsOptionsResultModelResultInner> Result { get; set; }
 
         /// <summary>
-        /// ID запроса при наличии ошибок
+        /// ID запроса
         /// </summary>
-        /// <value>ID запроса при наличии ошибок</value>
+        /// <value>ID запроса</value>
+        /*
+        <example>2dbf6fc9-bad8-4ef9-a058-c938a8553ba5</example>
+        */
         [DataMember(Name = "requestId", EmitDefaultValue = false)]
         public string RequestId { get; set; }
 

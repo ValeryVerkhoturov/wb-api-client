@@ -28,9 +28,7 @@ class ApiBatchErrorResponse(BaseModel):
     ApiBatchErrorResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = Field(
-        default=None, description="Код ошибки:   - `404`   - `409` "
-    )
+    code: Optional[StrictInt] = Field(default=None, description="Внутренний код ошибки")
     detail: Optional[StrictStr] = Field(
         default=None,
         description="- `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого [статуса](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) сборочного задания ",

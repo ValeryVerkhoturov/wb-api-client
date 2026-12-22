@@ -27,6 +27,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 
 /** ModelsDraftItem */
 @jakarta.annotation.Generated(
@@ -37,7 +38,7 @@ public class ModelsDraftItem {
 
   @SerializedName(SERIALIZED_NAME_DRAFT_ID)
   @jakarta.annotation.Nullable
-  private String draftId;
+  private UUID draftId;
 
   public static final String SERIALIZED_NAME_PHONE = "phone";
 
@@ -71,22 +72,22 @@ public class ModelsDraftItem {
 
   public ModelsDraftItem() {}
 
-  public ModelsDraftItem draftId(@jakarta.annotation.Nullable String draftId) {
+  public ModelsDraftItem draftId(@jakarta.annotation.Nullable UUID draftId) {
     this.draftId = draftId;
     return this;
   }
 
   /**
-   * ID черновика
+   * ID черновика поставки
    *
    * @return draftId
    */
   @jakarta.annotation.Nullable
-  public String getDraftId() {
+  public UUID getDraftId() {
     return draftId;
   }
 
-  public void setDraftId(@jakarta.annotation.Nullable String draftId) {
+  public void setDraftId(@jakarta.annotation.Nullable UUID draftId) {
     this.draftId = draftId;
   }
 
@@ -115,7 +116,7 @@ public class ModelsDraftItem {
   }
 
   /**
-   * Дата и время создания черновика
+   * Дата и время создания
    *
    * @return createdAt
    */
@@ -134,7 +135,7 @@ public class ModelsDraftItem {
   }
 
   /**
-   * Дата и время последнего обновления черновика
+   * Дата и время обновления
    *
    * @return updatedAt
    */

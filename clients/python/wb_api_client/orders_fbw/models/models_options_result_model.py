@@ -33,7 +33,7 @@ class ModelsOptionsResultModel(BaseModel):
 
     result: Optional[List[ModelsOptionsResultModelResultInner]] = None
     request_id: Optional[StrictStr] = Field(
-        default=None, description="ID запроса при наличии ошибок", alias="requestId"
+        default=None, description="ID запроса", alias="requestId"
     )
     __properties: ClassVar[List[str]] = ["result", "requestId"]
 

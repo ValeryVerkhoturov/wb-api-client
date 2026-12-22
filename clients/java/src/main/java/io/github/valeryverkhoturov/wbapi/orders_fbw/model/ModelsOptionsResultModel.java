@@ -85,7 +85,7 @@ public class ModelsOptionsResultModel {
   }
 
   /**
-   * ID запроса при наличии ошибок
+   * ID запроса
    *
    * @return requestId
    */

@@ -103,7 +103,7 @@ public class ErrorObject403 {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */

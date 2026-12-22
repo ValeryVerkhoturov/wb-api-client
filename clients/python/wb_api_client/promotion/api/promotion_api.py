@@ -777,7 +777,7 @@ class PromotionApi:
             "200": "GetV0BidsRecommendations200Response",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -849,7 +849,7 @@ class PromotionApi:
             "200": "GetV0BidsRecommendations200Response",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -921,7 +921,7 @@ class PromotionApi:
             "200": "GetV0BidsRecommendations200Response",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -1319,7 +1319,7 @@ class PromotionApi:
             "200": None,
             "400": "ResponseAdvError1",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -1387,7 +1387,7 @@ class PromotionApi:
             "200": None,
             "400": "ResponseAdvError1",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -1455,7 +1455,7 @@ class PromotionApi:
             "200": None,
             "400": "ResponseAdvError1",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -1576,7 +1576,7 @@ class PromotionApi:
             "200": None,
             "400": "Http400Response",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "422": "str",
             "429": "GetV1PromotionCount401Response",
         }
@@ -1645,7 +1645,7 @@ class PromotionApi:
             "200": None,
             "400": "Http400Response",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "422": "str",
             "429": "GetV1PromotionCount401Response",
         }
@@ -1714,7 +1714,7 @@ class PromotionApi:
             "200": None,
             "400": "Http400Response",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "422": "str",
             "429": "GetV1PromotionCount401Response",
         }
@@ -2162,7 +2162,7 @@ class PromotionApi:
             "200": None,
             "400": "Http400Response",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "422": "str",
             "429": "GetV1PromotionCount401Response",
         }
@@ -2231,7 +2231,7 @@ class PromotionApi:
             "200": None,
             "400": "Http400Response",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "422": "str",
             "429": "GetV1PromotionCount401Response",
         }
@@ -2300,7 +2300,7 @@ class PromotionApi:
             "200": None,
             "400": "Http400Response",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "422": "str",
             "429": "GetV1PromotionCount401Response",
         }
@@ -2422,7 +2422,7 @@ class PromotionApi:
             "200": None,
             "400": "Http400Response",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "422": "str",
             "429": "GetV1PromotionCount401Response",
         }
@@ -2491,7 +2491,7 @@ class PromotionApi:
             "200": None,
             "400": "Http400Response",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "422": "str",
             "429": "GetV1PromotionCount401Response",
         }
@@ -2560,7 +2560,7 @@ class PromotionApi:
             "200": None,
             "400": "Http400Response",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "422": "str",
             "429": "GetV1PromotionCount401Response",
         }
@@ -2683,7 +2683,7 @@ class PromotionApi:
             "204": None,
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -2752,7 +2752,7 @@ class PromotionApi:
             "204": None,
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -2821,7 +2821,7 @@ class PromotionApi:
             "204": None,
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -2987,7 +2987,7 @@ class PromotionApi:
             "200": "List[GetV1AdvertsResponse200Inner]",
             "204": None,
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3100,7 +3100,7 @@ class PromotionApi:
             "200": "List[GetV1AdvertsResponse200Inner]",
             "204": None,
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3213,7 +3213,7 @@ class PromotionApi:
             "200": "List[GetV1AdvertsResponse200Inner]",
             "204": None,
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3355,7 +3355,7 @@ class PromotionApi:
             "200": "GetV1BalanceResponse200",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3419,7 +3419,7 @@ class PromotionApi:
             "200": "GetV1BalanceResponse200",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3483,7 +3483,7 @@ class PromotionApi:
             "200": "GetV1BalanceResponse200",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3632,7 +3632,7 @@ class PromotionApi:
             "400": "GetV1CalendarPromotions400Response",
             "401": "GetV1PromotionCount401Response",
             "402": "GetV1CalendarPromotions402Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3733,7 +3733,7 @@ class PromotionApi:
             "400": "GetV1CalendarPromotions400Response",
             "401": "GetV1PromotionCount401Response",
             "402": "GetV1CalendarPromotions402Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3834,7 +3834,7 @@ class PromotionApi:
             "400": "GetV1CalendarPromotions400Response",
             "401": "GetV1PromotionCount401Response",
             "402": "GetV1CalendarPromotions402Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3983,7 +3983,7 @@ class PromotionApi:
             "400": "GetV1CalendarPromotions400Response",
             "401": "GetV1PromotionCount401Response",
             "402": "GetV1CalendarPromotions402Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4059,7 +4059,7 @@ class PromotionApi:
             "400": "GetV1CalendarPromotions400Response",
             "401": "GetV1PromotionCount401Response",
             "402": "GetV1CalendarPromotions402Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4135,7 +4135,7 @@ class PromotionApi:
             "400": "GetV1CalendarPromotions400Response",
             "401": "GetV1PromotionCount401Response",
             "402": "GetV1CalendarPromotions402Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4277,11 +4277,11 @@ class PromotionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetV1CalendarPromotionsNomenclatures200Response",
-            "400": "GetV1CalendarPromotionsNomenclatures400Response",
+            "400": "GetV1CalendarPromotions400Response",
             "401": "GetV1PromotionCount401Response",
             "402": "GetV1CalendarPromotions402Response",
-            "403": "GetV1PromotionCount403Response",
-            "422": "GetV1CalendarPromotionsNomenclatures422Response",
+            "403": "GetV1PromotionCount401Response",
+            "422": "GetV1CalendarPromotions400Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4368,11 +4368,11 @@ class PromotionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetV1CalendarPromotionsNomenclatures200Response",
-            "400": "GetV1CalendarPromotionsNomenclatures400Response",
+            "400": "GetV1CalendarPromotions400Response",
             "401": "GetV1PromotionCount401Response",
             "402": "GetV1CalendarPromotions402Response",
-            "403": "GetV1PromotionCount403Response",
-            "422": "GetV1CalendarPromotionsNomenclatures422Response",
+            "403": "GetV1PromotionCount401Response",
+            "422": "GetV1CalendarPromotions400Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4459,11 +4459,11 @@ class PromotionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetV1CalendarPromotionsNomenclatures200Response",
-            "400": "GetV1CalendarPromotionsNomenclatures400Response",
+            "400": "GetV1CalendarPromotions400Response",
             "401": "GetV1PromotionCount401Response",
             "402": "GetV1CalendarPromotions402Response",
-            "403": "GetV1PromotionCount403Response",
-            "422": "GetV1CalendarPromotionsNomenclatures422Response",
+            "403": "GetV1PromotionCount401Response",
+            "422": "GetV1CalendarPromotions400Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4831,7 +4831,7 @@ class PromotionApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetV1CountResponse200",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4894,7 +4894,7 @@ class PromotionApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetV1CountResponse200",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4957,7 +4957,7 @@ class PromotionApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetV1CountResponse200",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5085,7 +5085,7 @@ class PromotionApi:
             "204": None,
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5165,7 +5165,7 @@ class PromotionApi:
             "204": None,
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5245,7 +5245,7 @@ class PromotionApi:
             "204": None,
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5366,7 +5366,7 @@ class PromotionApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetV1PromotionCountResponse200",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5429,7 +5429,7 @@ class PromotionApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetV1PromotionCountResponse200",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5492,7 +5492,7 @@ class PromotionApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "GetV1PromotionCountResponse200",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5610,7 +5610,7 @@ class PromotionApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "List[GetV1SupplierSubjectsResponse200Inner]",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "404": None,
             "429": "GetV1PromotionCount401Response",
         }
@@ -5681,7 +5681,7 @@ class PromotionApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "List[GetV1SupplierSubjectsResponse200Inner]",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "404": None,
             "429": "GetV1PromotionCount401Response",
         }
@@ -5752,7 +5752,7 @@ class PromotionApi:
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "List[GetV1SupplierSubjectsResponse200Inner]",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "404": None,
             "429": "GetV1PromotionCount401Response",
         }
@@ -5883,7 +5883,7 @@ class PromotionApi:
             "200": "List[GetV1UpdResponse200Inner]",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5960,7 +5960,7 @@ class PromotionApi:
             "200": "List[GetV1UpdResponse200Inner]",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6037,7 +6037,7 @@ class PromotionApi:
             "200": "List[GetV1UpdResponse200Inner]",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6182,7 +6182,7 @@ class PromotionApi:
             "200": "GetAdverts",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6269,7 +6269,7 @@ class PromotionApi:
             "200": "GetAdverts",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6356,7 +6356,7 @@ class PromotionApi:
             "200": "GetAdverts",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6518,7 +6518,7 @@ class PromotionApi:
             "200": "V3GetAdvertsResponse",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6617,7 +6617,7 @@ class PromotionApi:
             "200": "V3GetAdvertsResponse",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6716,7 +6716,7 @@ class PromotionApi:
             "200": "V3GetAdvertsResponse",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6868,7 +6868,7 @@ class PromotionApi:
             "200": "List[FullStatsItem]",
             "400": "FullStatsError",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6947,7 +6947,7 @@ class PromotionApi:
             "200": "List[FullStatsItem]",
             "400": "FullStatsError",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7026,7 +7026,7 @@ class PromotionApi:
             "200": "List[FullStatsItem]",
             "400": "FullStatsError",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7168,7 +7168,7 @@ class PromotionApi:
             "200": "V4FullStatsResponse",
             "400": "StandardizedBatchError",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7247,7 +7247,7 @@ class PromotionApi:
             "200": "V4FullStatsResponse",
             "400": "StandardizedBatchError",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7326,7 +7326,7 @@ class PromotionApi:
             "200": "V4FullStatsResponse",
             "400": "StandardizedBatchError",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7459,7 +7459,7 @@ class PromotionApi:
             "200": "PatchV0AuctionNmsResponse200",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7527,7 +7527,7 @@ class PromotionApi:
             "200": "PatchV0AuctionNmsResponse200",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7595,7 +7595,7 @@ class PromotionApi:
             "200": "PatchV0AuctionNmsResponse200",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7724,7 +7724,7 @@ class PromotionApi:
             "200": "PatchV1BidsResponse200",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7792,7 +7792,7 @@ class PromotionApi:
             "200": "PatchV1BidsResponse200",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7860,7 +7860,7 @@ class PromotionApi:
             "200": "PatchV1BidsResponse200",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -8784,7 +8784,7 @@ class PromotionApi:
             "200": "V0GetNormQueryListResponse",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -8852,7 +8852,7 @@ class PromotionApi:
             "200": "V0GetNormQueryListResponse",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -8920,7 +8920,7 @@ class PromotionApi:
             "200": "V0GetNormQueryListResponse",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -9579,7 +9579,7 @@ class PromotionApi:
             "200": None,
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "422": "str",
             "429": "GetV1PromotionCount401Response",
         }
@@ -9648,7 +9648,7 @@ class PromotionApi:
             "200": None,
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "422": "str",
             "429": "GetV1PromotionCount401Response",
         }
@@ -9717,7 +9717,7 @@ class PromotionApi:
             "200": None,
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "422": "str",
             "429": "GetV1PromotionCount401Response",
         }
@@ -9847,7 +9847,7 @@ class PromotionApi:
             "200": "PostV1BidsMinResponse200",
             "400": "StandardizedBatchError",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -9915,7 +9915,7 @@ class PromotionApi:
             "200": "PostV1BidsMinResponse200",
             "400": "StandardizedBatchError",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -9983,7 +9983,7 @@ class PromotionApi:
             "200": "PostV1BidsMinResponse200",
             "400": "StandardizedBatchError",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10116,7 +10116,7 @@ class PromotionApi:
             "200": "ResponseWithReturn",
             "400": "PostV1BudgetDepositResponse400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10188,7 +10188,7 @@ class PromotionApi:
             "200": "ResponseWithReturn",
             "400": "PostV1BudgetDepositResponse400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10260,7 +10260,7 @@ class PromotionApi:
             "200": "ResponseWithReturn",
             "400": "PostV1BudgetDepositResponse400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10392,11 +10392,11 @@ class PromotionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "PostV1CalendarPromotionsUpload200Response",
-            "400": "GetV1CalendarPromotionsNomenclatures400Response",
+            "400": "GetV1CalendarPromotions400Response",
             "401": "GetV1PromotionCount401Response",
             "402": "GetV1CalendarPromotions402Response",
-            "403": "GetV1PromotionCount403Response",
-            "422": "PostV1CalendarPromotionsUpload422Response",
+            "403": "GetV1PromotionCount401Response",
+            "422": "GetV1CalendarPromotions400Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10462,11 +10462,11 @@ class PromotionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "PostV1CalendarPromotionsUpload200Response",
-            "400": "GetV1CalendarPromotionsNomenclatures400Response",
+            "400": "GetV1CalendarPromotions400Response",
             "401": "GetV1PromotionCount401Response",
             "402": "GetV1CalendarPromotions402Response",
-            "403": "GetV1PromotionCount403Response",
-            "422": "PostV1CalendarPromotionsUpload422Response",
+            "403": "GetV1PromotionCount401Response",
+            "422": "GetV1CalendarPromotions400Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10532,11 +10532,11 @@ class PromotionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "PostV1CalendarPromotionsUpload200Response",
-            "400": "GetV1CalendarPromotionsNomenclatures400Response",
+            "400": "GetV1CalendarPromotions400Response",
             "401": "GetV1PromotionCount401Response",
             "402": "GetV1CalendarPromotions402Response",
-            "403": "GetV1PromotionCount403Response",
-            "422": "PostV1CalendarPromotionsUpload422Response",
+            "403": "GetV1PromotionCount401Response",
+            "422": "GetV1CalendarPromotions400Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -11926,7 +11926,7 @@ class PromotionApi:
             "200": "V1GetNormQueryStatsResponse",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -11994,7 +11994,7 @@ class PromotionApi:
             "200": "V1GetNormQueryStatsResponse",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12062,7 +12062,7 @@ class PromotionApi:
             "200": "V1GetNormQueryStatsResponse",
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12194,7 +12194,7 @@ class PromotionApi:
             "200": "List[PostV1StatsResponse200Inner]",
             "400": "ResponseAdvError1",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12265,7 +12265,7 @@ class PromotionApi:
             "200": "List[PostV1StatsResponse200Inner]",
             "400": "ResponseAdvError1",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12336,7 +12336,7 @@ class PromotionApi:
             "200": "List[PostV1StatsResponse200Inner]",
             "400": "ResponseAdvError1",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12467,7 +12467,7 @@ class PromotionApi:
             "200": "V2BudgetResponse",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12535,7 +12535,7 @@ class PromotionApi:
             "200": "V2BudgetResponse",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12603,7 +12603,7 @@ class PromotionApi:
             "200": "V2BudgetResponse",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12732,7 +12732,7 @@ class PromotionApi:
             "200": "int",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12800,7 +12800,7 @@ class PromotionApi:
             "200": "int",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12868,7 +12868,7 @@ class PromotionApi:
             "200": "int",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13002,7 +13002,7 @@ class PromotionApi:
             "200": "List[PostV2SupplierNmsResponse200Inner]",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13075,7 +13075,7 @@ class PromotionApi:
             "200": "List[PostV2SupplierNmsResponse200Inner]",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13148,7 +13148,7 @@ class PromotionApi:
             "200": "List[PostV2SupplierNmsResponse200Inner]",
             "400": "str",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13279,7 +13279,7 @@ class PromotionApi:
             "204": None,
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13347,7 +13347,7 @@ class PromotionApi:
             "204": None,
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13415,7 +13415,7 @@ class PromotionApi:
             "204": None,
             "400": "Response400",
             "401": "GetV1PromotionCount401Response",
-            "403": "GetV1PromotionCount403Response",
+            "403": "GetV1PromotionCount401Response",
             "429": "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(

@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "11.0.0"
+__version__ = "11.0.1"
 
 # import apis into sdk package
 from wb_api_client.promotion.api.promotion_api import PromotionApi
@@ -125,12 +125,6 @@ from wb_api_client.promotion.models.get_v1_calendar_promotions_nomenclatures200_
 from wb_api_client.promotion.models.get_v1_calendar_promotions_nomenclatures200_response_data import (
     GetV1CalendarPromotionsNomenclatures200ResponseData,
 )
-from wb_api_client.promotion.models.get_v1_calendar_promotions_nomenclatures400_response import (
-    GetV1CalendarPromotionsNomenclatures400Response,
-)
-from wb_api_client.promotion.models.get_v1_calendar_promotions_nomenclatures422_response import (
-    GetV1CalendarPromotionsNomenclatures422Response,
-)
 from wb_api_client.promotion.models.get_v1_count_response200 import (
     GetV1CountResponse200,
 )
@@ -142,9 +136,6 @@ from wb_api_client.promotion.models.get_v1_payments_response200_inner import (
 )
 from wb_api_client.promotion.models.get_v1_promotion_count401_response import (
     GetV1PromotionCount401Response,
-)
-from wb_api_client.promotion.models.get_v1_promotion_count403_response import (
-    GetV1PromotionCount403Response,
 )
 from wb_api_client.promotion.models.get_v1_promotion_count_response200 import (
     GetV1PromotionCountResponse200,
@@ -227,9 +218,6 @@ from wb_api_client.promotion.models.post_v1_calendar_promotions_upload200_respon
 )
 from wb_api_client.promotion.models.post_v1_calendar_promotions_upload200_response_data import (
     PostV1CalendarPromotionsUpload200ResponseData,
-)
-from wb_api_client.promotion.models.post_v1_calendar_promotions_upload422_response import (
-    PostV1CalendarPromotionsUpload422Response,
 )
 from wb_api_client.promotion.models.post_v1_calendar_promotions_upload_request import (
     PostV1CalendarPromotionsUploadRequest,

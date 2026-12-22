@@ -64,7 +64,7 @@ export interface ErrorsDraftError {
    */
   detail?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof ErrorsDraftError
    */
@@ -83,13 +83,13 @@ export interface ErrorsDraftError {
  */
 export interface GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response {
   /**
-   * Краткое описание ошибки
+   * Заголовок ошибки
    * @type {string}
    * @memberof GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response
    */
   title?: string;
   /**
-   * Подробное описание ошибки
+   * Детали ошибки
    * @type {string}
    * @memberof GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response
    */
@@ -107,13 +107,13 @@ export interface GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response {
    */
   requestId?: string;
   /**
-   * Сервис, в котором произошла ошибка
+   * ID внутреннего сервиса WB
    * @type {string}
    * @memberof GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response
    */
   origin?: string;
   /**
-   * HTTP-статус код
+   * HTTP статус-код
    * @type {number}
    * @memberof GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response
    */
@@ -328,7 +328,7 @@ export interface ModelsDraftAdditemsRequest {
  */
 export interface ModelsDraftCreateResponse {
   /**
-   * ID черновика
+   * ID черновика поставки
    * @type {string}
    * @memberof ModelsDraftCreateResponse
    */
@@ -367,7 +367,7 @@ export interface ModelsDraftDeleteitemsRequest {
  */
 export interface ModelsDraftItem {
   /**
-   * ID черновика
+   * ID черновика поставки
    * @type {string}
    * @memberof ModelsDraftItem
    */
@@ -379,13 +379,13 @@ export interface ModelsDraftItem {
    */
   phone?: string;
   /**
-   * Дата и время создания черновика
+   * Дата и время создания
    * @type {string}
    * @memberof ModelsDraftItem
    */
   createdAt?: string;
   /**
-   * Дата и время последнего обновления черновика
+   * Дата и время обновления
    * @type {string}
    * @memberof ModelsDraftItem
    */
@@ -483,13 +483,13 @@ export interface ModelsErrorModel {
    */
   status?: number;
   /**
-   * ID ошибки
+   * Заголовок ошибки
    * @type {string}
    * @memberof ModelsErrorModel
    */
   title?: string;
   /**
-   * Описание ошибки
+   * Детали ошибки
    * @type {string}
    * @memberof ModelsErrorModel
    */
@@ -501,7 +501,7 @@ export interface ModelsErrorModel {
    */
   requestId?: string;
   /**
-   * Сервис, вернувший ошибку
+   * ID внутреннего сервиса WB
    * @type {string}
    * @memberof ModelsErrorModel
    */
@@ -570,7 +570,7 @@ export interface ModelsGoodInSupply {
    */
   nmID?: number;
   /**
-   * Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не нужен   - `true` — нужен
+   * Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не требуется   - `true` — требуется
    * @type {boolean}
    * @memberof ModelsGoodInSupply
    */
@@ -783,7 +783,7 @@ export interface ModelsListDraftItemsResponse {
  */
 export interface ModelsListDraftsResponse {
   /**
-   * Общее количество черновиков
+   * Количество элементов в ответе
    * @type {number}
    * @memberof ModelsListDraftsResponse
    */
@@ -808,7 +808,7 @@ export interface ModelsOptionsResultModel {
    */
   result?: Array<ModelsOptionsResultModelResultInner>;
   /**
-   * ID запроса при наличии ошибок
+   * ID запроса
    * @type {string}
    * @memberof ModelsOptionsResultModel
    */
@@ -852,13 +852,13 @@ export interface ModelsOptionsResultModelResultInner {
  */
 export interface ModelsOptionsResultModelResultInnerError {
   /**
-   * ID ошибки
+   * Заголовок ошибки
    * @type {string}
    * @memberof ModelsOptionsResultModelResultInnerError
    */
   title?: string;
   /**
-   * Описание ошибки
+   * Детали ошибки
    * @type {string}
    * @memberof ModelsOptionsResultModelResultInnerError
    */
@@ -969,17 +969,17 @@ export interface ModelsSupply {
    */
   updatedDate?: string | null;
   /**
-   * ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
+   *
    * @type {number}
    * @memberof ModelsSupply
    */
-  statusID?: ModelsSupplyStatusIDEnum;
+  statusID?: number;
   /**
    * ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф
-   * @type {any}
+   * @type {number}
    * @memberof ModelsSupply
    */
-  boxTypeID?: any;
+  boxTypeID?: number;
   /**
    * Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2`
    * @type {boolean}
@@ -987,19 +987,6 @@ export interface ModelsSupply {
    */
   isBoxOnPallet?: boolean;
 }
-
-export const ModelsSupplyStatusIDEnum = {
-  NUMBER_1: 1,
-  NUMBER_2: 2,
-  NUMBER_3: 3,
-  NUMBER_4: 4,
-  NUMBER_5: 5,
-  NUMBER_6: 6,
-} as const;
-
-export type ModelsSupplyStatusIDEnum =
-  (typeof ModelsSupplyStatusIDEnum)[keyof typeof ModelsSupplyStatusIDEnum];
-
 /**
  *
  * @export
@@ -1007,19 +994,19 @@ export type ModelsSupplyStatusIDEnum =
  */
 export interface ModelsSupplyAcceptedMoreThanYearAgo {
   /**
-   * HTTP-статус код
+   * HTTP статус-код
    * @type {number}
    * @memberof ModelsSupplyAcceptedMoreThanYearAgo
    */
   status?: number;
   /**
-   * Краткое описание ошибки
+   * Заголовок ошибки
    * @type {string}
    * @memberof ModelsSupplyAcceptedMoreThanYearAgo
    */
   title?: string;
   /**
-   * Подробное описание ошибки
+   * Детали ошибки
    * @type {string}
    * @memberof ModelsSupplyAcceptedMoreThanYearAgo
    */
@@ -1031,7 +1018,7 @@ export interface ModelsSupplyAcceptedMoreThanYearAgo {
    */
   requestId?: string;
   /**
-   * Сервис, в котором произошла ошибка
+   * ID внутреннего сервиса WB
    * @type {string}
    * @memberof ModelsSupplyAcceptedMoreThanYearAgo
    */
@@ -1050,11 +1037,11 @@ export interface ModelsSupplyDetails {
    */
   phone?: string;
   /**
-   * ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
+   *
    * @type {number}
    * @memberof ModelsSupplyDetails
    */
-  statusID?: ModelsSupplyDetailsStatusIDEnum;
+  statusID?: number;
   /**
    * ID типа виртуальной поставки. Отображается только для поставок с `\"boxTypeID\":0`.   - `0` — Перенос остатков   - `1` — Обезличка   - `4` — QR-поставка   - `5` — Допринято   - `6` — Скан-приёмка
    * @type {number}
@@ -1212,19 +1199,6 @@ export interface ModelsSupplyDetails {
    */
   correctedQuantity?: number;
 }
-
-export const ModelsSupplyDetailsStatusIDEnum = {
-  NUMBER_1: 1,
-  NUMBER_2: 2,
-  NUMBER_3: 3,
-  NUMBER_4: 4,
-  NUMBER_5: 5,
-  NUMBER_6: 6,
-} as const;
-
-export type ModelsSupplyDetailsStatusIDEnum =
-  (typeof ModelsSupplyDetailsStatusIDEnum)[keyof typeof ModelsSupplyDetailsStatusIDEnum];
-
 /**
  *
  * @export
@@ -1355,7 +1329,7 @@ export interface PostV1AcceptanceOptions401Response {
    */
   code?: string;
   /**
-   * Уникальный ID запроса
+   * ID запроса
    * @type {string}
    * @memberof PostV1AcceptanceOptions401Response
    */
@@ -1403,61 +1377,6 @@ export interface PostV1AcceptanceOptions402Response {
    * @memberof PostV1AcceptanceOptions402Response
    */
   detail?: string;
-}
-/**
- *
- * @export
- * @interface PostV1AcceptanceOptions403Response
- */
-export interface PostV1AcceptanceOptions403Response {
-  /**
-   * Заголовок ошибки
-   * @type {string}
-   * @memberof PostV1AcceptanceOptions403Response
-   */
-  title?: string;
-  /**
-   * Детали ошибки
-   * @type {string}
-   * @memberof PostV1AcceptanceOptions403Response
-   */
-  detail?: string;
-  /**
-   * Внутренний код ошибки
-   * @type {string}
-   * @memberof PostV1AcceptanceOptions403Response
-   */
-  code?: string;
-  /**
-   * ID запроса
-   * @type {string}
-   * @memberof PostV1AcceptanceOptions403Response
-   */
-  requestId?: string;
-  /**
-   * ID внутреннего сервиса WB
-   * @type {string}
-   * @memberof PostV1AcceptanceOptions403Response
-   */
-  origin?: string;
-  /**
-   * HTTP статус-код
-   * @type {number}
-   * @memberof PostV1AcceptanceOptions403Response
-   */
-  status?: number;
-  /**
-   * Расшифровка HTTP статус-кода
-   * @type {string}
-   * @memberof PostV1AcceptanceOptions403Response
-   */
-  statusText?: string;
-  /**
-   * Дата и время запроса
-   * @type {string}
-   * @memberof PostV1AcceptanceOptions403Response
-   */
-  timestamp?: string;
 }
 /**
  *

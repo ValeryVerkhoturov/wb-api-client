@@ -88,8 +88,8 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <param name="positionCluster">Товары с какой средней позицией в поиске показывать в отчёте:   - &#x60;all&#x60; — все   - &#x60;firstHundred&#x60; — от 1 до 100   - &#x60;secondHundred&#x60; — от 101 до 200   - &#x60;below&#x60; — от 201 и ниже  (required).</param>
         /// <param name="includeSubstitutedSKUs">Показать данные по прямым запросам с [подменным артикулом](https://seller.wildberries.ru/help-center/article/A-524) (default to true).</param>
         /// <param name="includeSearchTexts">Показать данные по поисковым запросам без учёта подменного артикула (default to true).</param>
-        /// <param name="limit">Количество товаров в ответе (required).</param>
-        /// <param name="offset">После какого элемента выдавать данные (required).</param>
+        /// <param name="limit">Количество элементов на одной странице (пагинация) (required).</param>
+        /// <param name="offset">Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента (required).</param>
         public TableDetailsRequest(Period currentPeriod = default(Period), PastPeriod pastPeriod = default(PastPeriod), int subjectId = default(int), string brandName = default(string), long tagId = default(long), List<long> nmIds = default(List<long>), OrderByMainAndDetails orderBy = default(OrderByMainAndDetails), PositionClusterEnum positionCluster = default(PositionClusterEnum), bool includeSubstitutedSKUs = true, bool includeSearchTexts = true, long limit = default(long), long offset = default(long))
         {
             // to ensure "currentPeriod" is required (not null)
@@ -195,21 +195,21 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         public bool IncludeSearchTexts { get; set; }
 
         /// <summary>
-        /// Количество товаров в ответе
+        /// Количество элементов на одной странице (пагинация)
         /// </summary>
-        /// <value>Количество товаров в ответе</value>
+        /// <value>Количество элементов на одной странице (пагинация)</value>
         /*
-        <example>150</example>
+        <example>1000</example>
         */
         [DataMember(Name = "limit", IsRequired = true, EmitDefaultValue = true)]
         public long Limit { get; set; }
 
         /// <summary>
-        /// После какого элемента выдавать данные
+        /// Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента
         /// </summary>
-        /// <value>После какого элемента выдавать данные</value>
+        /// <value>Сколько элементов пропустить. Например, для значения &#x60;10&#x60; ответ начнется с 11 элемента</value>
         /*
-        <example>100</example>
+        <example>10</example>
         */
         [DataMember(Name = "offset", IsRequired = true, EmitDefaultValue = true)]
         public long Offset { get; set; }
@@ -254,12 +254,6 @@ namespace ValeryVerkhoturov.WbApiClient.Analytics.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Limit (long) maximum
-            if (this.Limit > (long)1000)
-            {
-                yield return new ValidationResult("Invalid value for Limit, must be a value less than or equal to 1000.", new[] { "Limit" });
-            }
-
             yield break;
         }
     }

@@ -35,7 +35,7 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         /// Initializes a new instance of the <see cref="GetV1Claims200Response" /> class.
         /// </summary>
         /// <param name="claims">Заявки.</param>
-        /// <param name="total">Количество заявок, соответствующих параметрам запроса. Без учёта &#x60;limit&#x60; и &#x60;offset&#x60;.</param>
+        /// <param name="total">Количество элементов в ответе.</param>
         public GetV1Claims200Response(List<GetV1Claims200ResponseClaimsInner> claims = default(List<GetV1Claims200ResponseClaimsInner>), long total = default(long))
         {
             this.Claims = claims;
@@ -50,9 +50,12 @@ namespace ValeryVerkhoturov.WbApiClient.Communications.Model
         public List<GetV1Claims200ResponseClaimsInner> Claims { get; set; }
 
         /// <summary>
-        /// Количество заявок, соответствующих параметрам запроса. Без учёта &#x60;limit&#x60; и &#x60;offset&#x60;
+        /// Количество элементов в ответе
         /// </summary>
-        /// <value>Количество заявок, соответствующих параметрам запроса. Без учёта &#x60;limit&#x60; и &#x60;offset&#x60;</value>
+        /// <value>Количество элементов в ответе</value>
+        /*
+        <example>1</example>
+        */
         [DataMember(Name = "total", EmitDefaultValue = false)]
         public long Total { get; set; }
 

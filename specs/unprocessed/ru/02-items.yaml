@@ -308,18 +308,14 @@ paths:
                           type: boolean
                           example: true
                   error:
-                    description: Флаг наличия ошибки
-                    type: boolean
-                    example: false
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    description: Описание ошибки
-                    type: string
-                    example: ''
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
-                    description: Дополнительные ошибки
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
                     type: string
-                    example: ''
         '400':
           description: Неправильный запрос
           content:
@@ -452,14 +448,13 @@ paths:
                           type: string
                           description: Название родительской категории
                   error:
-                    type: boolean
-                    description: Флаг наличия ошибки
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    type: string
-                    description: Описание ошибки
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
-                    description: Дополнительные ошибки
                     type: string
               example:
                 data:
@@ -618,15 +613,14 @@ paths:
                           type: boolean
                           description: "Как передать характеристику в запросах на\_[cоздание](./item-management#tag/listingItems/operation/postV2CardsUpload),\_[создание с присоединением](./item-management#tag/listingItems/operation/postV2CardsUploadAdd)\_и\_[редактирование](./item-management#tag/listings/operation/postV2CardsUpdate) карточек товара:\n  -  `true` — в соответствующем параметре запроса\n  -  `false` — внутри массива `characteristics`\n"
                   error:
-                    type: boolean
-                    description: Флаг наличия ошибки
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    type: string
-                    description: Описание ошибки
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
-                    type: string
-                    description: Дополнительные ошибки
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
+                    type: string
                 example:
                   data:
                     - charcID: 54337
@@ -740,18 +734,14 @@ paths:
                           type: string
                           example: оранжевый
                   error:
-                    description: Флаг ошибки
-                    type: boolean
-                    example: false
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    description: Описание ошибки
-                    type: string
-                    example: ''
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
-                    description: Дополнительные ошибки
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
                     type: string
-                    example: ''
         '400':
           description: Неправильный запрос
           content:
@@ -840,18 +830,14 @@ paths:
                       type: string
                       example: Мужской
                   error:
-                    description: Флаг ошибки
-                    type: boolean
-                    example: false
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    description: Описание ошибки
-                    type: string
-                    example: ''
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
-                    description: Дополнительные ошибки
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
                     type: string
-                    example: ''
         '400':
           description: Неправильный запрос
           content:
@@ -956,18 +942,14 @@ paths:
                           type: string
                           example: Китайская Народная Республика
                   error:
-                    description: Флаг ошибки
-                    type: boolean
-                    example: false
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    description: Описание ошибки
-                    type: string
-                    example: ''
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
-                    description: Дополнительные ошибки
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
                     type: string
-                    example: ''
         '400':
           description: Неправильный запрос
           content:
@@ -1056,18 +1038,14 @@ paths:
                       type: string
                       example: демисезон
                   error:
-                    description: Флаг ошибки
-                    type: boolean
-                    example: false
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    description: Описание ошибки
-                    type: string
-                    example: ''
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
-                    description: Дополнительные ошибки
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
                     type: string
-                    example: ''
         '400':
           description: Неправильный запрос
           content:
@@ -1154,15 +1132,14 @@ paths:
                     items:
                       type: string
                   error:
-                    type: boolean
-                    description: Флаг наличия ошибки
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    type: string
-                    description: Описание ошибки
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
                     type: string
-                    description: Дополнительные ошибки
               example:
                 data:
                   - '0'
@@ -1288,16 +1265,14 @@ paths:
                             - `true` — код маркировки [Честного знака](https://честныйзнак.рф/) требуется
                             - `false` — код маркировки [Честного знака](https://честныйзнак.рф/) не требуется
                   error:
-                    type: boolean
-                    description: Флаг наличия ошибки
-                    example: false
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    type: string
-                    description: Описание ошибки
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
                     type: string
-                    description: Дополнительные ошибки
               example:
                 data:
                   - tnved: '6106903000'
@@ -1415,18 +1390,14 @@ paths:
                           description: Текстовое описание товаров, которые входят в группу
                           example: Бумага для офисной техники прочая
                   error:
-                    type: boolean
-                    description: Флаг наличия ошибки
-                    example: false
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    type: string
-                    description: Текст ошибки
-                    example: ''
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
                     type: string
-                    example: null
-                    description: Дополнительные ошибки
         '400':
           description: Неправильный запрос
           content:
@@ -1547,18 +1518,14 @@ paths:
                           description: Текстовое описание товаров, которые входят в группу
                           example: Бумага для офисной техники прочая
                   error:
-                    type: boolean
-                    description: Флаг наличия ошибки
-                    example: false
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    type: string
-                    description: Текст ошибки
-                    example: ''
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
                     type: string
-                    example: null
-                    description: Дополнительные ошибки
         '400':
           description: Неправильный запрос
           content:
@@ -1667,18 +1634,14 @@ paths:
                           description: Текстовое описание товаров, которые входят в группу
                           example: Бумага для офисной техники прочая
                   error:
-                    type: boolean
-                    description: Флаг наличия ошибки
-                    example: false
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    type: string
-                    description: Текст ошибки
-                    example: ''
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
                     type: string
-                    example: null
-                    description: Дополнительные ошибки
         '400':
           description: Неправильный запрос
           content:
@@ -1837,18 +1800,14 @@ paths:
                         description: Имя ярлыка
                         type: string
                   error:
-                    description: Флаг ошибки
-                    type: boolean
-                    example: false
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    description: Описание ошибки
-                    type: string
-                    example: ''
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
-                    description: Дополнительные ошибки
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
                     type: string
-                    example: ''
               example:
                 data:
                   - id: 1
@@ -2665,8 +2624,6 @@ paths:
                                 reason:
                                   $ref: '#/components/schemas/reasonListing'
                                 createdAt:
-                                  type: string
-                                  format: date-time
                                   description: Дата и время проверки карточки товара
                             issues:
                               type: array
@@ -2759,11 +2716,9 @@ paths:
                                   - `DEF1DD` — зеленый
                                   - `FFECC7` — желтый
                         createdAt:
-                          type: string
-                          description: Дата и время создания
+                          $ref: '#/components/schemas/CreatedAt'
                         updatedAt:
-                          type: string
-                          description: Дата и время изменения
+                          $ref: '#/components/schemas/UpdatedAt'
                   cursor:
                     type: object
                     description: Пагинатор
@@ -3331,26 +3286,21 @@ paths:
                 type: object
                 properties:
                   title:
-                    type: string
-                    description: Заголовок ошибки
+                    $ref: '#/components/schemas/Title'
                   detail:
-                    type: string
-                    description: Детали ошибки
+                    $ref: '#/components/schemas/Detail'
                   code:
                     type: string
                     description: Внутренний код ошибки
                   requestId:
-                    type: string
-                    description: Уникальный ID запроса
+                    $ref: '#/components/schemas/RequestId'
                   origin:
-                    type: string
-                    description: ID внутреннего сервиса WB
+                    $ref: '#/components/schemas/Origin'
                   status:
                     type: number
                     description: HTTP статус-код
                   statusText:
-                    type: string
-                    description: Расшифровка HTTP статус-кода
+                    $ref: '#/components/schemas/StatusText'
               example:
                 title: request body too long
                 detail: https://openapi.wildberries.ru/content/api/ru/
@@ -3566,14 +3516,13 @@ paths:
                     type: object
                     nullable: true
                   error:
-                    description: Флаг ошибки
-                    type: boolean
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    description: Описание ошибки
-                    type: string
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
-                    description: Дополнительные ошибки
                     type: object
               example:
                 data: null
@@ -3675,14 +3624,13 @@ paths:
                     type: object
                     nullable: true
                   error:
-                    description: Флаг ошибки
-                    type: boolean
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    description: Описание ошибки
-                    type: string
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
-                    description: Дополнительные ошибки
                     type: object
               example:
                 data: null
@@ -3991,8 +3939,7 @@ paths:
                               value:
                                 description: Значение характеристики. Тип значения зависит от типа характеристики
                         createdAt:
-                          type: string
-                          description: Date and time the item was listed
+                          $ref: '#/components/schemas/CreatedAt'
                         trashedAt:
                           type: string
                           description: Дата и время помещения в корзину
@@ -4135,15 +4082,14 @@ paths:
                         description: Количество оплаченных лимитов
                         type: integer
                   error:
-                    description: Флаг ошибки
-                    type: boolean
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    description: Описание ошибки
-                    type: string
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
-                    description: Дополнительные ошибки
-                    type: string
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
+                    type: string
               example:
                 data:
                   freeLimits: 1500
@@ -4237,18 +4183,14 @@ paths:
                       type: string
                       example: '5032781145187'
                   error:
-                    description: Флаг ошибки
-                    type: boolean
-                    example: false
+                    $ref: '#/components/schemas/fieldsErrors_Error'
                   errorText:
-                    description: Описание ошибки
-                    type: string
-                    example: ''
+                    $ref: '#/components/schemas/ErrorText'
                   additionalErrors:
-                    description: Дополнительные ошибки
+                    allOf:
+                      - $ref: '#/components/schemas/AdditionalErrors'
                     nullable: true
                     type: string
-                    example: ''
         '401':
           $ref: '#/components/responses/401'
         '402':
@@ -4495,26 +4437,21 @@ paths:
                 type: object
                 properties:
                   title:
-                    type: string
-                    description: Заголовок ошибки
+                    $ref: '#/components/schemas/Title'
                   detail:
-                    type: string
-                    description: Детали ошибки
+                    $ref: '#/components/schemas/Detail'
                   code:
                     type: string
                     description: Внутренний код ошибки
                   requestId:
-                    type: string
-                    description: Уникальный ID запроса
+                    $ref: '#/components/schemas/RequestId'
                   origin:
-                    type: string
-                    description: ID внутреннего сервиса WB
+                    $ref: '#/components/schemas/Origin'
                   status:
                     type: number
                     description: HTTP статус-код
                   statusText:
-                    type: string
-                    description: Расшифровка HTTP статус-кода
+                    $ref: '#/components/schemas/StatusText'
               example:
                 title: request body too long
                 detail: https://openapi.wildberries.ru/content/api/ru/
@@ -4845,26 +4782,21 @@ paths:
                 type: object
                 properties:
                   title:
-                    type: string
-                    description: Заголовок ошибки
+                    $ref: '#/components/schemas/Title'
                   detail:
-                    type: string
-                    description: Детали ошибки
+                    $ref: '#/components/schemas/Detail'
                   code:
                     type: string
                     description: Внутренний код ошибки
                   requestId:
-                    type: string
-                    description: Уникальный ID запроса
+                    $ref: '#/components/schemas/RequestId'
                   origin:
-                    type: string
-                    description: ID внутреннего сервиса WB
+                    $ref: '#/components/schemas/Origin'
                   status:
                     type: number
                     description: HTTP статус-код
                   statusText:
-                    type: string
-                    description: Расшифровка HTTP статус-кода
+                    $ref: '#/components/schemas/StatusText'
               example:
                 title: request body too long
                 detail: https://openapi.wildberries.ru/content/api/ru/
@@ -6343,7 +6275,7 @@ paths:
 
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
-        | 1 мин | 3 запроса | 20 сек | 2 запроса |
+        | 1 мин | 300 запросов | 200 мс | 20 запросов |
 
         Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов
 
@@ -6581,7 +6513,7 @@ paths:
 
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
-        | 1 мин | 3 запроса | 20 сек | 2 запроса |
+        | 1 мин | 300 запросов | 200 мс | 20 запросов |
 
         Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов
 
@@ -7266,9 +7198,7 @@ components:
           description: Параметр пагинации. Укажите это значение в запросе, чтобы получить следующий пакет данных. Если поле отсутствует, вы получили все данные
           example: 1212
         total:
-          type: integer
-          description: Общее количество брендов предмета
-          example: 344534
+          $ref: '#/components/schemas/Total'
     BrandsResponseError:
       type: object
       required:
@@ -7278,25 +7208,20 @@ components:
         - requestId
       properties:
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Уникальный ID запроса
+          $ref: '#/components/schemas/RequestId'
         errors:
           type: array
           items:
             type: object
             properties:
               message:
-                type: string
-                description: Текст ошибки
+                $ref: '#/components/schemas/Message'
               location:
                 type: string
                 description: Параметр, где произошла ошибка
@@ -7332,16 +7257,14 @@ components:
       type: object
       properties:
         data:
-          type: object
+          allOf:
+            - $ref: '#/components/schemas/Data'
           nullable: true
-          example: null
-          description: Данные ответа
+          type: object
         error:
-          description: Флаг ошибки
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Описание ошибки
-          type: string
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
           description: Дополнительные ошибки
           oneOf:
@@ -7409,23 +7332,19 @@ components:
       type: object
       properties:
         data:
+          allOf:
+            - $ref: '#/components/schemas/Data'
           type: object
-          example: {}
           nullable: true
-          description: Данные ошибки
         error:
-          description: Флаг ошибки
-          type: boolean
-          example: true
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Описание ошибки
-          type: string
-          example: Bad request
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+            - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
-          description: Дополнительные ошибки
           type: object
-          example: {}
     responseBodyContentError400InvalidSyntax:
       type: string
       example: 'path arguments could not be decoded: strconv.Atoi: parsing "%D1%82": invalid syntax'
@@ -7433,18 +7352,18 @@ components:
       type: object
       properties:
         data:
+          allOf:
+            - $ref: '#/components/schemas/Data'
+          nullable: true
           type: object
-          nullable: true
-          description: Данные ошибки
         error:
-          description: Флаг ошибки
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Описание ошибки
-          type: string
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+            - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
-          description: Дополнительные ошибки
           type: string
       example:
         data: null
@@ -7455,19 +7374,19 @@ components:
       type: object
       properties:
         data:
+          allOf:
+            - $ref: '#/components/schemas/Data'
+          nullable: true
           type: object
-          nullable: true
-          description: Данные ошибки
         error:
-          description: Флаг ошибки
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Описание ошибки
-          type: string
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
-          description: Дополнительные ошибки
-          type: string
+          allOf:
+            - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
+          type: string
       example:
         data: null
         error: false
@@ -7482,32 +7401,36 @@ components:
       type: object
       properties:
         additionalErrors:
-          type: string
+          allOf:
+            - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
-          description: Дополнительные ошибки
+          type: string
         data:
-          type: object
+          allOf:
+            - $ref: '#/components/schemas/Data'
           nullable: true
-          description: Данные ошибки
+          type: object
         error:
-          type: boolean
-          description: Флаг ошибки
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          type: string
-          description: Описание ошибки
+          $ref: '#/components/schemas/ErrorText'
+      example:
+        additionalErrors: null
+        data: null
+        error: true
+        errorText: Failed to deserialize the JSON body into the target type
     ResponseError:
       type: object
       properties:
         data:
-          type: object
+          allOf:
+            - $ref: '#/components/schemas/Data'
           nullable: true
-          description: Данные ошибки
+          type: object
         error:
-          type: boolean
-          description: Флаг ошибки
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          type: string
-          description: Описание ошибки
+          $ref: '#/components/schemas/ErrorText'
     ResponseErrorV3:
       type: object
       required:
@@ -7518,25 +7441,15 @@ components:
         - origin
       properties:
         status:
-          type: integer
-          description: HTTP статус-код
-          example: 400
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Заголовок ошибки
-          example: Bad Request
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Детали ошибки
-          example: Invalid data format
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: ID запроса
-          example: 4b387d2e-13b0-4be7-a34c-be01fb35fd2d
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
-          example: discounts-prices
+          $ref: '#/components/schemas/Origin'
     RequestAlreadyExistsError:
       type: object
       properties:
@@ -7551,11 +7464,9 @@ components:
               description: "Флаг дублирования загрузки: `true`\_— такая загрузка уже есть\n"
               type: boolean
         error:
-          description: Флаг ошибки
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Описание ошибки
-          type: string
+          $ref: '#/components/schemas/ErrorText'
     UpdateBlocked:
       required:
         - code
@@ -7566,8 +7477,7 @@ components:
           type: string
           description: Код ошибки
         message:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Message'
     StocksWarehouseError:
       type: array
       items:
@@ -7600,8 +7510,7 @@ components:
             description: Код ошибки
             type: string
           message:
-            description: Детали ошибки
-            type: string
+            $ref: '#/components/schemas/Message'
     TaskCreated:
       type: object
       properties:
@@ -7617,13 +7526,9 @@ components:
               description: "Флаг дублирования загрузки: `true`\_— такая загрузка уже есть\n"
               example: false
         error:
-          description: Флаг ошибки
-          type: boolean
-          example: false
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Описание ошибки
-          type: string
-          example: ''
+          $ref: '#/components/schemas/ErrorText'
     Items:
       type: array
       description: "Товары, цены и скидки для них. Максимум 1\_000\_товаров. В запросе цена и скидка не могут отсутствовать одновременно.\n<br><br>\nЕсли новая цена товара со скидкой будет меньше [порогового значения](https://seller.wildberries.ru/instructions/ru/ru/material/price-quarantine#2ef3641a-5165-41db-9ac7-e4374c9fc3f1), товар попадёт в\_[карантин](https://seller.wildberries.ru/instructions/ru/ru/material/price-quarantine) и будет продаваться по\_старой цене. Ошибка об\_этом будет в [детализации загрузки](./item-management#tag/pricesAndDiscounts/operation/getV2HistoryGoodsTask).\n<br><br>\nВы можете изменить цену или скидку с помощью API либо вывести товар из\_карантина в\_[личном кабинете](https://seller.wildberries.ru/discount-and-prices/quarantine)\n"
@@ -7907,9 +7812,9 @@ components:
         status:
           $ref: '#/components/schemas/ItemStatusBuffer'
         errorText:
+          allOf:
+            - $ref: '#/components/schemas/ErrorText'
           type: string
-          example: null
-          description: Описание ошибки
           nullable: true
     GoodHistory:
       type: object
@@ -8036,8 +7941,7 @@ components:
           type: string
           description: Код ошибки
         message:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
     QuarantineItems:
       type: object
       properties:
@@ -8235,14 +8139,13 @@ components:
         data:
           $ref: '#/components/schemas/models.ErrorTableListPublicRespV2'
         error:
-          description: Флаг ошибки
-          type: boolean
+          $ref: '#/components/schemas/fieldsErrors_Error'
         errorText:
-          description: Описание ошибки
-          type: string
+          $ref: '#/components/schemas/ErrorText'
         additionalErrors:
+          allOf:
+            - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
-          description: Дополнительные ошибки
           type: object
     models.ErrorTableListPublicRespV2:
       type: object
@@ -8391,8 +8294,8 @@ components:
           example:
             - Comma
         limit:
-          description: Количество товаров в ответе
-          type: integer
+          allOf:
+            - $ref: '#/components/schemas/Limit'
           default: 20
           maximum: 5000
           minimum: 0
@@ -8515,21 +8418,13 @@ components:
         - title
       properties:
         requestId:
-          description: ID запроса
-          type: string
-          example: a03341a9-7b2c-41fd-9902-12a2705f0d24
+          $ref: '#/components/schemas/RequestId'
         origin:
-          description: ID внутреннего сервиса WB
-          type: string
-          example: recoms
+          $ref: '#/components/schemas/Origin'
         title:
-          description: Заголовок ошибки
-          type: string
-          example: Bad Request
+          $ref: '#/components/schemas/Title'
         detail:
-          description: Детали ошибки
-          type: string
-          example: Search string length limit exceeded, maximum 72 required
+          $ref: '#/components/schemas/Detail'
     SetRecomReq:
       type: object
       description: Запрос на добавление или замену рекомендаций
@@ -8623,9 +8518,7 @@ components:
                 type: string
                 example: '5870244'
               message:
-                description: Сообщение об ошибке
-                type: string
-                example: The item has no photo
+                $ref: '#/components/schemas/Message'
     response208SetRecom:
       type: object
       required:
@@ -8635,21 +8528,15 @@ components:
         - title
       properties:
         requestId:
-          description: ID запроса
-          type: string
-          example: a03341a9-7b2c-41fd-9902-12a2705f0d24
+          $ref: '#/components/schemas/RequestId'
         origin:
-          description: ID внутреннего сервиса WB
-          type: string
-          example: recoms
+          $ref: '#/components/schemas/Origin'
         title:
           description: Заголовок ответа
           type: string
           example: Already Reported
         detail:
-          description: Детали ответа
-          type: string
-          example: Recommendations already set
+          $ref: '#/components/schemas/Detail'
     response400SetRecom:
       type: object
       required:
@@ -8659,21 +8546,13 @@ components:
         - title
       properties:
         requestId:
-          description: ID запроса
-          type: string
-          example: a03341a9-7b2c-41fd-9902-12a2705f0d24
+          $ref: '#/components/schemas/RequestId'
         origin:
-          description: ID внутреннего сервиса WB
-          type: string
-          example: recoms
+          $ref: '#/components/schemas/Origin'
         title:
-          description: Заголовок ошибки
-          type: string
-          example: Bad Request
+          $ref: '#/components/schemas/Title'
         detail:
-          description: Детали ошибки
-          type: string
-          example: incorrect request body format
+          $ref: '#/components/schemas/Detail'
     documentsRequest:
       type: object
       properties:
@@ -8746,6 +8625,19 @@ components:
           - `product_group_not_registered` — Добавлена неверная товарная группа в системе маркировки
           - `kiz_required` — Этот товар нельзя продавать в России без кода маркировки Честного Знака
           - `kiz_certificate_missing` — Нет подтверждения, что на товар нанесена необходимая маркировка
+    fieldsErrors_Error:
+      type: boolean
+      description: Флаг ошибки
+      example: false
+    ErrorText:
+      type: string
+      description: Описание ошибки
+      example: Error text
+    AdditionalErrors:
+      description: Дополнительные ошибки
+      example: Additional errors
+    Data:
+      description: Данные ответа
     Response4XX:
       type: object
       required:
@@ -8782,6 +8674,52 @@ components:
           type: string
           format: date-time
           description: Дата и время запроса
+    Total:
+      type: integer
+      description: Количество элементов в ответе
+      example: 1
+    Title:
+      type: string
+      description: Заголовок ошибки
+      example: Forbidden
+    Detail:
+      type: string
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+    Origin:
+      type: string
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+    RequestId:
+      type: string
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Message:
+      type: string
+      description: Описание ошибки
+      example: Error description
+    CreatedAt:
+      type: string
+      format: date-time
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Дата и время создания
+    UpdatedAt:
+      type: string
+      format: date-time
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Дата и время обновления
+    StatusText:
+      type: string
+      description: Расшифровка HTTP статус-кода
+      example: Forbidden
+    Limit:
+      type: integer
+      description: Количество элементов на одной странице (пагинация)
+      example: 1000
+    Status:
+      type: integer
+      description: HTTP статус-код
+      example: 403
   parameters:
     Warehouse:
       name: warehouseId
@@ -8971,7 +8909,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -9071,7 +9009,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -9199,13 +9137,9 @@ components:
                     items:
                       $ref: '#/components/schemas/ItemsList'
               error:
-                type: boolean
-                description: Флаг ошибки
-                example: false
+                $ref: '#/components/schemas/fieldsErrors_Error'
               errorText:
-                type: string
-                description: Описание ошибки
-                example: ''
+                $ref: '#/components/schemas/ErrorText'
     ResponseGoodHistories:
       description: Успешно
       content:
@@ -9251,13 +9185,9 @@ components:
                     items:
                       $ref: '#/components/schemas/GoodBufferHistory'
               error:
-                type: boolean
-                description: Флаг ошибки
-                example: false
+                $ref: '#/components/schemas/fieldsErrors_Error'
               errorText:
-                type: string
-                description: Описание ошибки
-                example: ''
+                $ref: '#/components/schemas/ErrorText'
     ResponseTaskHistory:
       description: Успешно
       content:
@@ -9268,13 +9198,9 @@ components:
               data:
                 $ref: '#/components/schemas/SellerTaskMetadata'
               error:
-                type: boolean
-                description: Флаг ошибки
-                example: false
+                $ref: '#/components/schemas/fieldsErrors_Error'
               errorText:
-                description: Описание ошибки
-                type: string
-                example: ''
+                $ref: '#/components/schemas/ErrorText'
     ResponseTaskBuffer:
       description: Успешно
       content:
@@ -9285,13 +9211,9 @@ components:
               data:
                 $ref: '#/components/schemas/SellerTaskMetadataBuffer'
               error:
-                type: boolean
-                description: Флаг ошибки
-                example: false
+                $ref: '#/components/schemas/fieldsErrors_Error'
               errorText:
-                type: string
-                description: Описание ошибки
-                example: ''
+                $ref: '#/components/schemas/ErrorText'
     ResponseSizeLists:
       description: Успешно
       content:
@@ -9310,12 +9232,9 @@ components:
                     items:
                       $ref: '#/components/schemas/SizeGood'
               error:
-                description: Флаг ошибки
-                type: boolean
-                example: false
+                $ref: '#/components/schemas/fieldsErrors_Error'
               errorText:
-                description: Описание ошибки
-                type: string
+                $ref: '#/components/schemas/ErrorText'
     SuccessTaskResponse:
       description: Успешно
       content:
@@ -9417,13 +9336,9 @@ components:
                     items:
                       $ref: '#/components/schemas/QuarantineItems'
               error:
-                description: Флаг ошибки
-                type: boolean
-                example: false
+                $ref: '#/components/schemas/fieldsErrors_Error'
               errorText:
-                description: Описание ошибки
-                type: string
-                example: ''
+                $ref: '#/components/schemas/ErrorText'
     Response208:
       description: Такая загрузка уже есть
       content:
@@ -9453,25 +9368,17 @@ components:
               - origin
             properties:
               status:
-                type: integer
-                description: HTTP статус-код
-                example: 208
+                $ref: '#/components/schemas/Status'
               title:
                 type: string
                 description: Заголовок ответа
                 example: Already Reported
               detail:
-                type: string
-                description: Детали ответа
-                example: This task already exists
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: ID запроса
-                example: 4b387d2e-13b0-4be7-a34c-be01fb35fd2d
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: ID внутреннего сервиса WB
-                example: discounts-prices
+                $ref: '#/components/schemas/Origin'
           examples:
             Result208:
               $ref: '#/components/examples/Result208V3'

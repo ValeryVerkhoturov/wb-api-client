@@ -105,7 +105,7 @@ public class PostV2NmReportDownloadsRetryResponse400 {
   }
 
   /**
-   * Уникальный ID запроса
+   * ID запроса
    *
    * @return requestId
    */
