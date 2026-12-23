@@ -3639,7 +3639,7 @@ paths:
       - BearerAuth: []
       summary: Add Item to the Promo
       description: |-
-        Creates a item upload for the promo.
+        Creates an item upload for the promo.
         The upload status can be checked using [separate methods](https://dev.wildberries.ru/openapi/item-management#tag/pricesAndDiscounts/operation/getV2HistoryTasks).
         Not applicable for auto promos
 

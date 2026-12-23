@@ -2471,9 +2471,9 @@ components:
         isZeroOrder:
           type: boolean
           description: |
-            Indicator of an order for a item with zero inventory:
-              - `false` — the order is made for a item with a non-zero inventory
-              - `true` — the order is made for a item with zero inventory. Such an order can be canceled without a cancellation fee
+            Indicator of an order for an item with zero inventory:
+              - `false` — the order is made for an item with a non-zero inventory
+              - `true` — the order is made for an item with zero inventory. Such an order can be canceled without a cancellation fee
           example: false
     Order:
       type: object
@@ -2623,9 +2623,9 @@ components:
         isZeroOrder:
           type: boolean
           description: |
-            Indicator of an order for a item with zero inventory:
-              - `false` — the order is made for a item with a non-zero inventory
-              - `true` — the order is made for a item with zero inventory. Such an order can be canceled without a cancellation fee
+            Indicator of an order for an item with zero inventory:
+              - `false` — the order is made for an item with a non-zero inventory
+              - `true` — the order is made for an item with zero inventory. Such an order can be canceled without a cancellation fee
           example: false
     DeliveryDatesInfoResp:
       type: object

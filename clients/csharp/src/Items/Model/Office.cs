@@ -59,9 +59,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         [DataMember(Name = "cargoType", EmitDefaultValue = false)]
         public CargoTypeEnum? CargoType { get; set; }
         /// <summary>
-        /// Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (ЕDBS) 
+        /// Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (EDBS) 
         /// </summary>
-        /// <value>Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (ЕDBS) </value>
+        /// <value>Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (EDBS) </value>
         public enum DeliveryTypeEnum
         {
             /// <summary>
@@ -92,9 +92,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
 
 
         /// <summary>
-        /// Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (ЕDBS) 
+        /// Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (EDBS) 
         /// </summary>
-        /// <value>Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (ЕDBS) </value>
+        /// <value>Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (EDBS) </value>
         /*
         <example>1</example>
         */
@@ -111,7 +111,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// <param name="longitude">Долгота.</param>
         /// <param name="latitude">Широта.</param>
         /// <param name="cargoType">Тип товара, который принимает склад:   - &#x60;1&#x60; — малогабаритный товар (МГТ)   - &#x60;3&#x60; — крупногабаритный товар (КГТ+) .</param>
-        /// <param name="deliveryType">Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (ЕDBS) .</param>
+        /// <param name="deliveryType">Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (EDBS) .</param>
         /// <param name="selected">Признак того, что склад уже выбран продавцом.</param>
         public Office(string federalDistrict = default(string), string address = default(string), string name = default(string), string city = default(string), long id = default(long), decimal longitude = default(decimal), decimal latitude = default(decimal), CargoTypeEnum? cargoType = default(CargoTypeEnum?), DeliveryTypeEnum? deliveryType = default(DeliveryTypeEnum?), bool selected = default(bool))
         {

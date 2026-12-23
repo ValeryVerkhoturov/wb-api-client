@@ -5967,9 +5967,9 @@ components:
         isZeroOrder:
           type: boolean
           description: |
-            Indicator of an order for a item with zero inventory:
-              - `false` — the order is made for a item with a non-zero inventory
-              - `true` — the order is made for a item with zero inventory. Such an order can be canceled without a cancellation fee
+            Indicator of an order for an item with zero inventory:
+              - `false` — the order is made for an item with a non-zero inventory
+              - `true` — the order is made for an item with zero inventory. Such an order can be canceled without a cancellation fee
           example: false
         trackNumber:
           type: string
@@ -6227,7 +6227,7 @@ components:
         optionalMeta:
           description: |
             List of label identifiers that can to be added to the assembly order.  <br>
-            A supply with the assembly order without these label identifiers can be transferred to the delivery, but label identifiers may be required, for example, when a customer returns a item
+            A supply with the assembly order without these label identifiers can be transferred to the delivery, but label identifiers may be required, for example, when a customer returns an item
           items:
             type: string
           type: array
@@ -6397,9 +6397,9 @@ components:
         isZeroOrder:
           type: boolean
           description: |
-            Indicator of an order for a item with zero inventory:
-              - `false` — the order is made for a item with a non-zero inventory
-              - `true` — the order is made for a item with zero inventory. Such an order can be canceled without a cancellation fee
+            Indicator of an order for an item with zero inventory:
+              - `false` — the order is made for an item with a non-zero inventory
+              - `true` — the order is made for an item with zero inventory. Such an order can be canceled without a cancellation fee
           example: false
         isPickupPointShipmentAllowed:
           type: boolean

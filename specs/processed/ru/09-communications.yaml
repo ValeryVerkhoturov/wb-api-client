@@ -3306,7 +3306,6 @@ components:
         data:
           allOf:
           - $ref: '#/components/schemas/Data'
-          type: object
     Error:
       type: boolean
       description: Флаг ошибки

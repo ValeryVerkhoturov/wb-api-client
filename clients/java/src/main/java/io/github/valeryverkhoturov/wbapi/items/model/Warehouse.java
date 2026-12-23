@@ -29,7 +29,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/** Данные о складе продавца */
+/** Данные склада продавца */
 @jakarta.annotation.Generated(
     value = "org.openapitools.codegen.languages.JavaClientCodegen",
     comments = "Generator version: 7.10.0")
@@ -45,6 +45,12 @@ public class Warehouse {
   @SerializedName(SERIALIZED_NAME_OFFICE_ID)
   @jakarta.annotation.Nullable
   private Long officeId;
+
+  public static final String SERIALIZED_NAME_STORE_ID = "storeId";
+
+  @SerializedName(SERIALIZED_NAME_STORE_ID)
+  @jakarta.annotation.Nullable
+  private Long storeId;
 
   public static final String SERIALIZED_NAME_ID = "id";
 
@@ -115,9 +121,9 @@ public class Warehouse {
   private CargoTypeEnum cargoType;
 
   /**
-   * Тип доставки, который принимает склад: - &#x60;1&#x60; — доставка на склад WB (FBS) -
-   * &#x60;2&#x60; — доставка силами продавца (DBS) - &#x60;3&#x60; — Деливери WB (DBW) -
-   * &#x60;5&#x60; — самовывоз (C&amp;C) - &#x60;6&#x60; — экспресс-доставка силами продавца (ЕDBS)
+   * Тип доставки: - &#x60;1&#x60; — доставка на склад WB (FBS) - &#x60;2&#x60; — доставка силами
+   * продавца (DBS) - &#x60;3&#x60; — Деливери WB (DBW) - &#x60;5&#x60; — самовывоз (C&amp;C) -
+   * &#x60;6&#x60; — экспресс-доставка силами продавца (EDBS)
    */
   @JsonAdapter(DeliveryTypeEnum.Adapter.class)
   public enum DeliveryTypeEnum {
@@ -201,7 +207,7 @@ public class Warehouse {
   }
 
   /**
-   * Название склада продавца
+   * Название склада
    *
    * @return name
    */
@@ -233,13 +239,32 @@ public class Warehouse {
     this.officeId = officeId;
   }
 
+  public Warehouse storeId(@jakarta.annotation.Nullable Long storeId) {
+    this.storeId = storeId;
+    return this;
+  }
+
+  /**
+   * Внутренний технический ID склада
+   *
+   * @return storeId
+   */
+  @jakarta.annotation.Nullable
+  public Long getStoreId() {
+    return storeId;
+  }
+
+  public void setStoreId(@jakarta.annotation.Nullable Long storeId) {
+    this.storeId = storeId;
+  }
+
   public Warehouse id(@jakarta.annotation.Nullable Long id) {
     this.id = id;
     return this;
   }
 
   /**
-   * ID склада продавца
+   * ID склада
    *
    * @return id
    */
@@ -278,9 +303,9 @@ public class Warehouse {
   }
 
   /**
-   * Тип доставки, который принимает склад: - &#x60;1&#x60; — доставка на склад WB (FBS) -
-   * &#x60;2&#x60; — доставка силами продавца (DBS) - &#x60;3&#x60; — Деливери WB (DBW) -
-   * &#x60;5&#x60; — самовывоз (C&amp;C) - &#x60;6&#x60; — экспресс-доставка силами продавца (ЕDBS)
+   * Тип доставки: - &#x60;1&#x60; — доставка на склад WB (FBS) - &#x60;2&#x60; — доставка силами
+   * продавца (DBS) - &#x60;3&#x60; — Деливери WB (DBW) - &#x60;5&#x60; — самовывоз (C&amp;C) -
+   * &#x60;6&#x60; — экспресс-доставка силами продавца (EDBS)
    *
    * @return deliveryType
    */
@@ -344,6 +369,7 @@ public class Warehouse {
     Warehouse warehouse = (Warehouse) o;
     return Objects.equals(this.name, warehouse.name)
         && Objects.equals(this.officeId, warehouse.officeId)
+        && Objects.equals(this.storeId, warehouse.storeId)
         && Objects.equals(this.id, warehouse.id)
         && Objects.equals(this.cargoType, warehouse.cargoType)
         && Objects.equals(this.deliveryType, warehouse.deliveryType)
@@ -353,7 +379,8 @@ public class Warehouse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, officeId, id, cargoType, deliveryType, isDeleting, isProcessing);
+    return Objects.hash(
+        name, officeId, storeId, id, cargoType, deliveryType, isDeleting, isProcessing);
   }
 
   @Override
@@ -362,6 +389,7 @@ public class Warehouse {
     sb.append("class Warehouse {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    officeId: ").append(toIndentedString(officeId)).append("\n");
+    sb.append("    storeId: ").append(toIndentedString(storeId)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    cargoType: ").append(toIndentedString(cargoType)).append("\n");
     sb.append("    deliveryType: ").append(toIndentedString(deliveryType)).append("\n");
@@ -389,6 +417,7 @@ public class Warehouse {
     openapiFields = new HashSet<String>();
     openapiFields.add("name");
     openapiFields.add("officeId");
+    openapiFields.add("storeId");
     openapiFields.add("id");
     openapiFields.add("cargoType");
     openapiFields.add("deliveryType");

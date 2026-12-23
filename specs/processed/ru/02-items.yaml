@@ -240,6 +240,9 @@ paths:
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
         | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+        ---
+
         Исключение — методы:
 
         * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -323,6 +326,9 @@ paths:
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
         | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+        ---
+
         Исключение — методы:
 
         * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -434,6 +440,9 @@ paths:
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
         | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+        ---
+
         Исключение — методы:
 
         * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -683,6 +692,9 @@ paths:
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
         | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+        ---
+
         Исключение — методы:
 
         * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -932,6 +944,9 @@ paths:
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
         | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+        ---
+
         Исключение — методы:
 
         * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -1860,7 +1875,7 @@ paths:
         [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
-        | 1 мин | 80 запросов | 750 мс | 5 запросов |
+        | 1 мин | 100 запросов | 600 мс | 5 запросов |
 
         ---
 
@@ -2151,7 +2166,7 @@ paths:
 
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
-        | 1 мин | 8 запросов | 7500 мс | 5 запросов |
+        | 1 мин | 10 запросов | 6 сек | 5 запросов |
 
         ---
 
@@ -2332,6 +2347,9 @@ paths:
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
         | 1 мин | 10 запросов | 6 сек | 5 запросов |
+
+        ---
+
         Исключение — методы:
 
         * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -2590,6 +2608,9 @@ paths:
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
         | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+        ---
+
         Исключение — методы:
 
         * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -2920,6 +2941,9 @@ paths:
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
         | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+        ---
+
         Исключение — методы:
 
         * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -3179,6 +3203,9 @@ paths:
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
         | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+        ---
+
         Исключение — методы:
 
         * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -3250,7 +3277,7 @@ paths:
       tags:
       - Items
       summary: Создание карточек товаров
-      description: "Метод создаёт карточки товаров c указанием описаний и характеристик товаров.\n\nЕсть две формы запроса: для создания отдельных и объединённых карточек товаров\n\nГабариты товаров можно указать только в `сантиметрах`, вес товара с упаковкой — в `килограммах`.\n\nСоздание карточки товара происходит асинхронно. Синхронизация новой карточки с сервисами может занимать до 30 минут. В течение этого времени невозможно добавить остатки на склады и настроить цены.\n В песочнице карточка товара создаётся сразу, без ожидания.\n\nОдним запросом можно создать максимум 100 отдельных карточек товаров или 100 групп [объединённых](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров по 30 карточек в каждой. Максимальный размер запроса 10 Мб.\nЕсли ответ `Успешно` (`200`), но какие-то карточки не создались, проверьте [список несозданных карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsErrorList).\n\nЧтобы прикрепить документы к карточке товара, передайте данные документов в объекте запроса `documents`.\nЧтобы подтвердить, что для товара не требуются документы, передайте `true` в параметре `excludeDocuments`.\n\nПроверка документов выполняется асинхронно и может занимать до 3 дней. При изменении карточки или документа проверка запускается повторно.\nРезультаты проверки отображаются в [списке карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2GetCardsList), объект `documents`:\n- результат по каждому документу в полях `verdict` объекта `items`. Если `verdict` не возвращается в ответе — проверка документа ещё не завершена\n- итоговый общий результат по карточке в поле `overallVerdict`. При общей проверке карточки учитываются не только результаты проверки документов, но и другие данные. Например, наличие обязательной маркировки и сведения из внешних реестров. Если `overallVerdict` не возвращается в ответе — проверка карточки ещё не завершена\n\nТипы документов, которые вы можете добавить для товара, указаны в [характеристиках предмета](https://dev.wildberries.ru/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId).\n\nПри этом не все документы, которые вы можете добавить, обязательны и проходят проверку — вы самостоятельно определяете, какие разрешительные документы требуются для товара в соответствии с законодательством.\n\n[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов категории **Контент**:\n| Период | Лимит | Интервал | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 10 запросов | 6 сек | 5 запросов |\nИсключение — методы:\n\n* [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)\n* [создания карточек товаров с присоединением](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUploadAdd)\n* [редактирования карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsUpdate)\n* [восстановления карточек товаров из корзины](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsRecover)\n* [получения списка рекомендаций в карточках товаров](https://dev.wildberries.ru/openapi/item-management#tag/recommendations/operation/postV1RecommendationsList)\n* [установки рекомендаций для товаров](https://dev.wildberries.ru/openapi/item-management#tag/recommendations/operation/postV1RecommendationsSet)\n\n---\n\nВ [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.\n\nLibrary doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v2-cards-upload"
+      description: "Метод создаёт карточки товаров c указанием описаний и характеристик товаров.\n\nЕсть две формы запроса: для создания отдельных и объединённых карточек товаров\n\nГабариты товаров можно указать только в `сантиметрах`, вес товара с упаковкой — в `килограммах`.\n\nСоздание карточки товара происходит асинхронно. Синхронизация новой карточки с сервисами может занимать до 30 минут. В течение этого времени невозможно добавить остатки на склады и настроить цены.\n В песочнице карточка товара создаётся сразу, без ожидания.\n\nОдним запросом можно создать максимум 100 отдельных карточек товаров или 100 групп [объединённых](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров по 30 карточек в каждой. Максимальный размер запроса 10 Мб.\nЕсли ответ `Успешно` (`200`), но какие-то карточки не создались, проверьте [список несозданных карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsErrorList).\n\nЧтобы прикрепить документы к карточке товара, передайте данные документов в объекте запроса `documents`.\nЧтобы подтвердить, что для товара не требуются документы, передайте `true` в параметре `excludeDocuments`.\n\nПроверка документов выполняется асинхронно и может занимать до 3 дней. При изменении карточки или документа проверка запускается повторно.\nРезультаты проверки отображаются в [списке карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2GetCardsList), объект `documents`:\n- результат по каждому документу в полях `verdict` объекта `items`. Если `verdict` не возвращается в ответе — проверка документа ещё не завершена\n- итоговый общий результат по карточке в поле `overallVerdict`. При общей проверке карточки учитываются не только результаты проверки документов, но и другие данные. Например, наличие обязательной маркировки и сведения из внешних реестров. Если `overallVerdict` не возвращается в ответе — проверка карточки ещё не завершена\n\nТипы документов, которые вы можете добавить для товара, указаны в [характеристиках предмета](https://dev.wildberries.ru/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId).\n\nПри этом не все документы, которые вы можете добавить, обязательны и проходят проверку — вы самостоятельно определяете, какие разрешительные документы требуются для товара в соответствии с законодательством.\n\n[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов категории **Контент**:\n| Период | Лимит | Интервал | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 10 запросов | 6 сек | 5 запросов |\n\n---\n\nИсключение — методы:\n\n* [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)\n* [создания карточек товаров с присоединением](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUploadAdd)\n* [редактирования карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsUpdate)\n* [восстановления карточек товаров из корзины](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsRecover)\n* [получения списка рекомендаций в карточках товаров](https://dev.wildberries.ru/openapi/item-management#tag/recommendations/operation/postV1RecommendationsList)\n* [установки рекомендаций для товаров](https://dev.wildberries.ru/openapi/item-management#tag/recommendations/operation/postV1RecommendationsSet)\n\n---\n\nВ [песочнице](https://dev.wildberries.ru/sandbox) — максимум 1 запрос в секунду суммарно для всех методов **Контента**.\n\nLibrary doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/post-content-v2-cards-upload"
       requestBody:
         content:
           application/json:
@@ -5230,6 +5257,9 @@ paths:
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
         | 1 мин | 300 запросов | 200 мс | 20 запросов |
+
+        ---
+
         Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
         ---
@@ -5465,6 +5495,9 @@ paths:
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
         | 1 мин | 300 запросов | 200 мс | 20 запросов |
+
+        ---
+
         Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
         ---
@@ -6899,7 +6932,7 @@ components:
               - `2` — доставка силами продавца (DBS)
               - `3` — Деливери WB (DBW)
               - `5` — самовывоз (C&C)
-              - `6` — экспресс-доставка силами продавца (ЕDBS)
+              - `6` — экспресс-доставка силами продавца (EDBS)
           enum:
           - 1
           - 2
@@ -6914,25 +6947,27 @@ components:
           description: Признак того, что склад уже выбран продавцом
     Warehouse:
       type: object
-      description: Данные о складе продавца
+      description: Данные склада продавца
       properties:
         name:
           type: string
-          nullable: false
-          description: Название склада продавца
-          example: ул. Троицкая, Подольск, Московская обл.
+          description: Название склада
+          example: EDBS тест ред
         officeId:
           type: integer
           format: int64
-          nullable: false
           description: ID склада WB
-          example: 15
+          example: 3090175
+        storeId:
+          type: integer
+          format: int64
+          description: Внутренний технический ID склада
+          example: 50238052
         id:
           type: integer
           format: int64
-          nullable: false
-          description: ID склада продавца
-          example: 1
+          description: ID склада
+          example: 1749474
         cargoType:
           description: |
             Тип товара:
@@ -6949,23 +6984,22 @@ components:
         deliveryType:
           type: integer
           description: |
-            Тип доставки, который принимает склад:
+            Тип доставки:
               - `1` — доставка на склад WB (FBS)
               - `2` — доставка силами продавца (DBS)
               - `3` — Деливери WB (DBW)
               - `5` — самовывоз (C&C)
-              - `6` — экспресс-доставка силами продавца (ЕDBS)
+              - `6` — экспресс-доставка силами продавца (EDBS)
           enum:
           - 1
           - 2
           - 3
           - 5
           - 6
-          example: 1
+          example: 6
           format: int64
         isDeleting:
           type: boolean
-          nullable: false
           description: |
             Склад удаляется:
               - `false` — нет
@@ -6975,7 +7009,6 @@ components:
           example: false
         isProcessing:
           type: boolean
-          nullable: false
           description: |
             Данные склада обновляются:
               - `false` — нет

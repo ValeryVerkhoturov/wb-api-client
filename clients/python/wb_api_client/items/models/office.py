@@ -59,7 +59,7 @@ class Office(BaseModel):
     )
     delivery_type: Optional[StrictInt] = Field(
         default=None,
-        description="Тип доставки, который принимает склад:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (ЕDBS) ",
+        description="Тип доставки, который принимает склад:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (EDBS) ",
         alias="deliveryType",
     )
     selected: Optional[StrictBool] = Field(

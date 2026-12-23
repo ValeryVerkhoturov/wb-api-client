@@ -1833,7 +1833,7 @@ paths:
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
         | Period | Limit | Interval | Burst |
         | --- | --- | --- | --- |
-        | 1 min | 80 requests | 750 ms | 5 requests |
+        | 1 min | 100 requests | 600 ms | 5 requests |
 
         ---
 
@@ -2130,7 +2130,7 @@ paths:
 
         | Period | Limit | Interval | Burst |
         | --- | --- | --- | --- |
-        | 1 min | 8 requests | 7500 ms | 5 requests |
+        | 1 min | 10 requests | 6 s | 5 requests |
 
         ---
 
@@ -5171,7 +5171,7 @@ paths:
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for all **inventory** methods except for the [deleting inventory](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId) method:
         | Period | Limit | Interval | Burst |
         | --- | --- | --- | --- |
-        | 1 min | 300 requests | 200 ms | 20 requests |
+        | 1 min | 3 requests | 20 s | 2 requests |
         One request with `4XX` response codes is counted as 10 requests.
 
         ---
@@ -5406,7 +5406,7 @@ paths:
         [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for all **inventory** methods except for the [deleting inventory](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId) method:
         | Period | Limit | Interval | Burst |
         | --- | --- | --- | --- |
-        | 1 min | 300 requests | 200 ms | 20 requests |
+        | 1 min | 3 requests | 20 s | 2 requests |
         One request with `4XX` response codes is counted as 10 requests.
 
         ---

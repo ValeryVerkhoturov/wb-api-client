@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "11.0.1"
+__version__ = "11.1.0"
 
 # import apis into sdk package
 from wb_api_client.dbs.api.dbs_api import DbsApi

@@ -33,16 +33,17 @@ from typing_extensions import Self
 
 class Warehouse(BaseModel):
     """
-    Данные о складе продавца
+    Данные склада продавца
     """  # noqa: E501
 
-    name: Optional[StrictStr] = Field(
-        default=None, description="Название склада продавца"
-    )
+    name: Optional[StrictStr] = Field(default=None, description="Название склада")
     office_id: Optional[StrictInt] = Field(
         default=None, description="ID склада WB", alias="officeId"
     )
-    id: Optional[StrictInt] = Field(default=None, description="ID склада продавца")
+    store_id: Optional[StrictInt] = Field(
+        default=None, description="Внутренний технический ID склада", alias="storeId"
+    )
+    id: Optional[StrictInt] = Field(default=None, description="ID склада")
     cargo_type: Optional[StrictInt] = Field(
         default=None,
         description="Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+) ",
@@ -50,7 +51,7 @@ class Warehouse(BaseModel):
     )
     delivery_type: Optional[StrictInt] = Field(
         default=None,
-        description="Тип доставки, который принимает склад:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (ЕDBS) ",
+        description="Тип доставки:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (EDBS) ",
         alias="deliveryType",
     )
     is_deleting: Optional[StrictBool] = Field(
@@ -66,6 +67,7 @@ class Warehouse(BaseModel):
     __properties: ClassVar[List[str]] = [
         "name",
         "officeId",
+        "storeId",
         "id",
         "cargoType",
         "deliveryType",
@@ -145,6 +147,7 @@ class Warehouse(BaseModel):
             {
                 "name": obj.get("name"),
                 "officeId": obj.get("officeId"),
+                "storeId": obj.get("storeId"),
                 "id": obj.get("id"),
                 "cargoType": obj.get("cargoType"),
                 "deliveryType": obj.get("deliveryType"),

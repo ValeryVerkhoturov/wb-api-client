@@ -1576,7 +1576,7 @@ paths:
         - HeaderApiKey: []
       summary: Return Item by Feedback ID
       description: |
-        The method allows requesting a return for a item for which a feedback has been left.
+        The method allows requesting a return for an item for which a feedback has been left.
         <br>Return is available for feedbacks with `"isAbleReturnProductOrders": true`
 
         <div class="description_limit">
@@ -4137,7 +4137,6 @@ components:
         data:
           allOf:
             - $ref: '#/components/schemas/Data'
-          type: object
       required:
         - data
     Error:
@@ -4485,7 +4484,7 @@ components:
                       description: Price currency code
                     srid:
                       type: string
-                      description: Unique order ID for which a item claim was created
+                      description: Unique order ID for which an item claim was created
                     origin_id_info:
                       type: string
                       description: Result of [IMEI](https://seller.wildberries.ru/instructions/ru/ru/material/items-labeling-in-fbs#imei) verification for a return via a Wildberries pickup point.<br>The value indicates whether the IMEI specified by the seller or scanned during acceptance at a Wildberries warehouse matches the IMEI from the buyer's application, which allows for more efficient [return application processing](./customer-communication#tag/buyersReturns/operation/patchV1Claim).<br>Applicable only to **Apple** items of the `Smartphones` subject (`"subjectId":515`) with a price of 40,000 rubles and above, taking into account the seller discount ([only](./item-management#tag/pricesAndDiscounts/operation/postV2UploadTask) `price` and `discount` parameters and fields)

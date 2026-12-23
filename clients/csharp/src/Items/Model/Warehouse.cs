@@ -26,7 +26,7 @@ using OpenAPIDateConverter = ValeryVerkhoturov.WbApiClient.Items.Client.OpenAPID
 namespace ValeryVerkhoturov.WbApiClient.Items.Model
 {
     /// <summary>
-    /// Данные о складе продавца
+    /// Данные склада продавца
     /// </summary>
     [DataContract(Name = "Warehouse")]
     public partial class Warehouse : IValidatableObject
@@ -64,9 +64,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         [DataMember(Name = "cargoType", EmitDefaultValue = false)]
         public CargoTypeEnum? CargoType { get; set; }
         /// <summary>
-        /// Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (ЕDBS) 
+        /// Тип доставки:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (EDBS) 
         /// </summary>
-        /// <value>Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (ЕDBS) </value>
+        /// <value>Тип доставки:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (EDBS) </value>
         public enum DeliveryTypeEnum
         {
             /// <summary>
@@ -97,28 +97,30 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
 
 
         /// <summary>
-        /// Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (ЕDBS) 
+        /// Тип доставки:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (EDBS) 
         /// </summary>
-        /// <value>Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (ЕDBS) </value>
+        /// <value>Тип доставки:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (EDBS) </value>
         /*
-        <example>1</example>
+        <example>6</example>
         */
         [DataMember(Name = "deliveryType", EmitDefaultValue = false)]
         public DeliveryTypeEnum? DeliveryType { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="Warehouse" /> class.
         /// </summary>
-        /// <param name="name">Название склада продавца.</param>
+        /// <param name="name">Название склада.</param>
         /// <param name="officeId">ID склада WB.</param>
-        /// <param name="id">ID склада продавца.</param>
+        /// <param name="storeId">Внутренний технический ID склада.</param>
+        /// <param name="id">ID склада.</param>
         /// <param name="cargoType">Тип товара:   - &#x60;1&#x60; — малогабаритный товар (МГТ)   - &#x60;2&#x60; — сверхгабаритный товар (СГТ)   - &#x60;3&#x60; — крупногабаритный товар (КГТ+) .</param>
-        /// <param name="deliveryType">Тип доставки, который принимает склад:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (ЕDBS) .</param>
+        /// <param name="deliveryType">Тип доставки:   - &#x60;1&#x60; — доставка на склад WB (FBS)   - &#x60;2&#x60; — доставка силами продавца (DBS)   - &#x60;3&#x60; — Деливери WB (DBW)   - &#x60;5&#x60; — самовывоз (C&amp;C)   - &#x60;6&#x60; — экспресс-доставка силами продавца (EDBS) .</param>
         /// <param name="isDeleting">Склад удаляется:   - &#x60;false&#x60; — нет   - &#x60;true&#x60; — да  После удаления склад пропадёт из списка .</param>
         /// <param name="isProcessing">Данные склада обновляются:   - &#x60;false&#x60; — нет   - &#x60;true&#x60; — да, обновление и удаление остатков недоступно  Обновление данных может занимать несколько минут .</param>
-        public Warehouse(string name = default(string), long officeId = default(long), long id = default(long), CargoTypeEnum? cargoType = default(CargoTypeEnum?), DeliveryTypeEnum? deliveryType = default(DeliveryTypeEnum?), bool isDeleting = default(bool), bool isProcessing = default(bool))
+        public Warehouse(string name = default(string), long officeId = default(long), long storeId = default(long), long id = default(long), CargoTypeEnum? cargoType = default(CargoTypeEnum?), DeliveryTypeEnum? deliveryType = default(DeliveryTypeEnum?), bool isDeleting = default(bool), bool isProcessing = default(bool))
         {
             this.Name = name;
             this.OfficeId = officeId;
+            this.StoreId = storeId;
             this.Id = id;
             this.CargoType = cargoType;
             this.DeliveryType = deliveryType;
@@ -127,11 +129,11 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         }
 
         /// <summary>
-        /// Название склада продавца
+        /// Название склада
         /// </summary>
-        /// <value>Название склада продавца</value>
+        /// <value>Название склада</value>
         /*
-        <example>ул. Троицкая, Подольск, Московская обл.</example>
+        <example>EDBS тест ред</example>
         */
         [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
@@ -141,17 +143,27 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// </summary>
         /// <value>ID склада WB</value>
         /*
-        <example>15</example>
+        <example>3090175</example>
         */
         [DataMember(Name = "officeId", EmitDefaultValue = false)]
         public long OfficeId { get; set; }
 
         /// <summary>
-        /// ID склада продавца
+        /// Внутренний технический ID склада
         /// </summary>
-        /// <value>ID склада продавца</value>
+        /// <value>Внутренний технический ID склада</value>
         /*
-        <example>1</example>
+        <example>50238052</example>
+        */
+        [DataMember(Name = "storeId", EmitDefaultValue = false)]
+        public long StoreId { get; set; }
+
+        /// <summary>
+        /// ID склада
+        /// </summary>
+        /// <value>ID склада</value>
+        /*
+        <example>1749474</example>
         */
         [DataMember(Name = "id", EmitDefaultValue = false)]
         public long Id { get; set; }
@@ -186,6 +198,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
             sb.Append("class Warehouse {\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  OfficeId: ").Append(OfficeId).Append("\n");
+            sb.Append("  StoreId: ").Append(StoreId).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  CargoType: ").Append(CargoType).Append("\n");
             sb.Append("  DeliveryType: ").Append(DeliveryType).Append("\n");
