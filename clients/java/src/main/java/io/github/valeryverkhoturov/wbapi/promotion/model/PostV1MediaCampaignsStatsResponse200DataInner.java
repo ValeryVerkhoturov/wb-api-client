@@ -220,7 +220,7 @@ public class PostV1MediaCampaignsStatsResponse200DataInner {
   }
 
   /**
-   * Затраты, ₽
+   * Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽
    *
    * @return sum
    */

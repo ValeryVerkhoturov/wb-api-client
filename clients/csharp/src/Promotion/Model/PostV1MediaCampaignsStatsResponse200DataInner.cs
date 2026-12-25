@@ -39,7 +39,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         /// <param name="clicks">Количество кликов.</param>
         /// <param name="ctr">Кликабельность — отношение числа кликов к количеству показов, %.</param>
         /// <param name="reach">Количество уникальных пользователей, увидевших рекламу.</param>
-        /// <param name="sum">Затраты, ₽.</param>
+        /// <param name="sum">Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽.</param>
         /// <param name="currency">Валюта.</param>
         /// <param name="cpc">Стоимость клика, ₽.</param>
         /// <param name="cpm">Стоимость за 1000 показов, ₽. Возвращается для кампаний с оплатой CPM.</param>
@@ -100,9 +100,9 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         public long Reach { get; set; }
 
         /// <summary>
-        /// Затраты, ₽
+        /// Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽
         /// </summary>
-        /// <value>Затраты, ₽</value>
+        /// <value>Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽</value>
         [DataMember(Name = "sum", EmitDefaultValue = false)]
         public string Sum { get; set; }
 

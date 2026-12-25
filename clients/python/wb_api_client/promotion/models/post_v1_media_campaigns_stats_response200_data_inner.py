@@ -43,7 +43,10 @@ class PostV1MediaCampaignsStatsResponse200DataInner(BaseModel):
         default=None,
         description="Количество уникальных пользователей, увидевших рекламу",
     )
-    sum: Optional[StrictStr] = Field(default=None, description="Затраты, ₽")
+    sum: Optional[StrictStr] = Field(
+        default=None,
+        description="Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽",
+    )
     currency: Optional[StrictStr] = Field(default=None, description="Валюта")
     cpc: Optional[StrictStr] = Field(default=None, description="Стоимость клика, ₽")
     cpm: Optional[StrictStr] = Field(

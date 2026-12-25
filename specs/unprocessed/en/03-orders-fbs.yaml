@@ -6853,7 +6853,7 @@ components:
                 - incorrect supply ID
                 - destination warehouse is not located in the Russian Federation
               - `404 NotFound` — supply not found
-              - `404 LogisticsWaybillNotFound` — waybill not found
+              - `409 LogisticsWaybillNotFound` — waybill not found
               - `409 SupplyAlreadyScanned` — the supply or its shipping units have already been scanned at the dispatch point
               - `409 SupplyShippingRequired` — the supply dispatch point is not specified
               - `409 UnsuitableShippingType` — the dispatch method is not specified or the dispatch method is not `transportCompany`

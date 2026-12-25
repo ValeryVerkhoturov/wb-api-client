@@ -2458,7 +2458,7 @@ export interface PostV1MediaCampaignsStatsResponse200DataInner {
    */
   reach?: number;
   /**
-   * Затраты, ₽
+   * Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽
    * @type {string}
    * @memberof PostV1MediaCampaignsStatsResponse200DataInner
    */
@@ -5665,7 +5665,7 @@ export interface V4FullStatsRow {
    */
   cpc?: number;
   /**
-   * Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `\"conversionType\":\"direct\"`
+   * Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `\"conversionType\":\"direct\"`. Может отличаться от фактических списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd)
    * @type {number}
    * @memberof V4FullStatsRow
    */

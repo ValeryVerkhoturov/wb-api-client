@@ -346,7 +346,8 @@ public class V4FullStatsRow {
   /**
    * Затраты в базовых единицах валюты [профиля
    * продавца](https://cmp.wildberries.ru/campaigns/finances). Только для
-   * &#x60;\&quot;conversionType\&quot;:\&quot;direct\&quot;&#x60;
+   * &#x60;\&quot;conversionType\&quot;:\&quot;direct\&quot;&#x60;. Может отличаться от фактических
+   * списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd)
    *
    * @return sum
    */

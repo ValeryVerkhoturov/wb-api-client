@@ -5080,7 +5080,8 @@ paths:
                           description: Number of unique users who saw the ad
                         sum:
                           type: string
-                          description: Expenses, ₽
+                          description: |
+                            The total amount of costs in rubles. Includes promo bonuses: 1 promo bonus equals ₽1
                         currency:
                           type: string
                           description: Currency
@@ -5871,7 +5872,9 @@ components:
           nullable: false
           type: number
           format: double
-          description: Costs in the base units of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency. Only for `"conversionType":"direct"`
+          description: |
+            Costs in the base units of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency. Only for `"conversionType":"direct"`.<br>
+            May differ from the actual costs in the [cost history](./promotion#tag/finances/operation/getV1Upd)
         atbs:
           nullable: false
           type: integer
@@ -8089,7 +8092,7 @@ components:
             type: integer
             format: int64
             minimum: 1
-            maximum: 100
+            maxItems: 100
         dateFrom:
           type: string
           format: date
@@ -8112,7 +8115,7 @@ components:
             type: integer
             format: int64
             minimum: 1
-            maximum: 100
+            maxItems: 100
     MediaCreativesStats:
       type: object
       properties:
@@ -8123,7 +8126,7 @@ components:
             type: integer
             format: int64
             minimum: 1
-            maximum: 100
+            maxItems: 100
     Attribution:
       type: object
       required:

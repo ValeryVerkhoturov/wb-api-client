@@ -6181,7 +6181,7 @@ paths:
 
         | Period | Limit | Interval | Burst |
         | --- | --- | --- | --- |
-        | 1 min | 3 requests | 20 s | 2 requests |
+        | 1 min | 300 requests | 200 ms | 2 requests |
 
         One request with <code>4XX</code> response codes is counted as 10 requests.
 
@@ -6419,7 +6419,7 @@ paths:
 
         | Period | Limit | Interval | Burst |
         | --- | --- | --- | --- |
-        | 1 min | 3 requests | 20 s | 2 requests |
+        | 1 min | 300 requests | 200 ms | 2 requests |
 
         One request with <code>4XX</code> response codes is counted as 10 requests.
 
@@ -7981,21 +7981,23 @@ components:
       properties:
         name:
           type: string
-          nullable: false
-          description: Name
+          description: Warehouse name
           example: Kosmonavtov 14
         officeId:
           type: integer
           format: int64
-          nullable: false
-          description: Office ID
-          example: 15
+          description: WB office ID
+          example: 3090175
+        storeId:
+          type: integer
+          format: int64
+          description: Warehouse internal technical ID
+          example: 50238052
         id:
           type: integer
           format: int64
-          nullable: false
-          description: ID
-          example: 1
+          description: Warehouse ID
+          example: 1749474
         cargoType:
           description: |
             The type of items:
@@ -8011,7 +8013,7 @@ components:
         deliveryType:
           type: integer
           description: |
-            The type of deliveries:
+            The type of delivery:
               - `1` — Fulfillment By Seller (FBS)
               - `2` — Delivery By Seller (DBS)
               - `3` — Delivery WB (DBW)
@@ -8023,10 +8025,9 @@ components:
             - 3
             - 5
             - 6
-          example: 1
+          example: 6
         isDeleting:
           type: boolean
-          nullable: false
           description: |
             Warehouse is being deleted:
               - `false` — no
@@ -8036,7 +8037,6 @@ components:
           example: false
         isProcessing:
           type: boolean
-          nullable: false
           description: |
             Warehouse is being updated:
               - `false` — no

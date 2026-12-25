@@ -67,7 +67,7 @@ class V4FullStatsRow(BaseModel):
     )
     sum: Optional[Union[StrictFloat, StrictInt]] = Field(
         default=None,
-        description='Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `"conversionType":"direct"`',
+        description='Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `"conversionType":"direct"`. Может отличаться от фактических списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd)',
     )
     atbs: Optional[StrictInt] = Field(
         default=None, description="Сколько раз товар добавили в корзину"

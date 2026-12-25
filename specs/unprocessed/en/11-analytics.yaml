@@ -5406,7 +5406,7 @@ components:
         buyoutPercent:
           type: integer
           format: int
-          description: Buyout Percentage. Percentage of visitors who ordered a item and successfully completed the purchase. Excludes items still in transit to the buyer, %
+          description: Buyout Percentage. Percentage of visitors who ordered an item and successfully completed the purchase. Excludes items still in transit to the buyer, %
       required:
         - addToCartPercent
         - cartToOrderPercent

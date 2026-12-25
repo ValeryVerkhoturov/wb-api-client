@@ -56,7 +56,7 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         /// <param name="clicks">Количество кликов. Только для &#x60;\&quot;conversionType\&quot;:\&quot;direct\&quot;&#x60;.</param>
         /// <param name="ctr">Кликабельность — отношение числа кликов к количеству показов, %.</param>
         /// <param name="cpc">Стоимость клика в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).</param>
-        /// <param name="sum">Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для &#x60;\&quot;conversionType\&quot;:\&quot;direct\&quot;&#x60;.</param>
+        /// <param name="sum">Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для &#x60;\&quot;conversionType\&quot;:\&quot;direct\&quot;&#x60;. Может отличаться от фактических списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd).</param>
         /// <param name="atbs">Сколько раз товар добавили в корзину.</param>
         /// <param name="orders">Количество заказов.</param>
         /// <param name="cr">Отношение количества заказов к общему количеству кликов.</param>
@@ -143,9 +143,9 @@ namespace ValeryVerkhoturov.WbApiClient.Promotion.Model
         public double Cpc { get; set; }
 
         /// <summary>
-        /// Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для &#x60;\&quot;conversionType\&quot;:\&quot;direct\&quot;&#x60;
+        /// Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для &#x60;\&quot;conversionType\&quot;:\&quot;direct\&quot;&#x60;. Может отличаться от фактических списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd)
         /// </summary>
-        /// <value>Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для &#x60;\&quot;conversionType\&quot;:\&quot;direct\&quot;&#x60;</value>
+        /// <value>Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для &#x60;\&quot;conversionType\&quot;:\&quot;direct\&quot;&#x60;. Может отличаться от фактических списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd)</value>
         [DataMember(Name = "sum", EmitDefaultValue = false)]
         public double Sum { get; set; }
 

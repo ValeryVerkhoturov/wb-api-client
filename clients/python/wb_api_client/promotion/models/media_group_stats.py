@@ -29,7 +29,7 @@ class MediaGroupStats(BaseModel):
     MediaGroupStats
     """  # noqa: E501
 
-    group_ids: Optional[List[Annotated[int, Field(le=100, strict=True, ge=1)]]] = Field(
+    group_ids: Optional[List[Annotated[int, Field(strict=True, ge=1)]]] = Field(
         default=None, description="ID групп объявлений", alias="groupIds"
     )
     __properties: ClassVar[List[str]] = ["groupIds"]
