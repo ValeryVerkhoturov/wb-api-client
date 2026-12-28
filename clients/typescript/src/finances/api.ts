@@ -872,7 +872,7 @@ export interface SalesReportListRes {
    */
   currency?: string;
   /**
-   * Тип отчёта:   - `1` — основной   - `2` — по выкупам
+   * Тип отчёта:   - `1` — основной   - `2` — по выкупам
    * @type {number}
    * @memberof SalesReportListRes
    */
@@ -908,7 +908,7 @@ export interface SalesReportListRes {
    */
   paidStorageSum?: string;
   /**
-   * Стоимость операций при приёмке
+   * Стоимость обработки товара
    * @type {string}
    * @memberof SalesReportListRes
    */
@@ -938,7 +938,7 @@ export interface SalesReportListRes {
    */
   cashbackAmountSum?: string;
   /**
-   * Компенсация скидки по программе лояльности
+   * В том числе Компенсация скидки по программе лояльности
    * @type {string}
    * @memberof SalesReportListRes
    */
@@ -955,6 +955,12 @@ export interface SalesReportListRes {
    * @memberof SalesReportListRes
    */
   paymentSchedule?: string;
+  /**
+   * Удержание Агентского НДС
+   * @type {string}
+   * @memberof SalesReportListRes
+   */
+  agencyVatSum?: string;
   /**
    * Итого к оплате
    * @type {string}
@@ -1426,7 +1432,7 @@ export interface SalesReportsDetailedRes {
    */
   deduction?: string;
   /**
-   * Операции на приёмке
+   * Операции при приёмке
    * @type {string}
    * @memberof SalesReportsDetailedRes
    */
@@ -1546,12 +1552,6 @@ export interface SalesReportsDetailedRes {
    */
   salePriceAffiliatedDiscountPrc?: number;
   /**
-   * Удержание Агентского НДС, %. Только для продавцов из Кыргызстана
-   * @type {number}
-   * @memberof SalesReportsDetailedRes
-   */
-  agencyVat?: number;
-  /**
    * Оптовая скидка для бизнеса, %
    * @type {number}
    * @memberof SalesReportsDetailedRes
@@ -1593,6 +1593,12 @@ export interface SalesReportsDetailedRes {
    * @memberof SalesReportsDetailedRes
    */
   utdUcdDate?: string;
+  /**
+   * Удержание Агентского НДС
+   * @type {string}
+   * @memberof SalesReportsDetailedRes
+   */
+  agencyVatAmount?: string;
   /**
    * ID корзины заказа — транзакции. Заказы в одной корзине покупателя будут иметь одинаковый `orderUid`
    * @type {string}

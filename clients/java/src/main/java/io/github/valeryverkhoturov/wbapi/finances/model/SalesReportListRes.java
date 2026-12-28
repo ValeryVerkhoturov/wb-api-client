@@ -71,7 +71,7 @@ public class SalesReportListRes {
   @jakarta.annotation.Nullable
   private String currency;
 
-  /** Тип отчёта: - &#x60;1&#x60; — основной - &#x60;2&#x60; — по выкупам */
+  /** Тип отчёта: - &#x60;1&#x60; — основной - &#x60;2&#x60; — по выкупам */
   @JsonAdapter(ReportTypeEnum.Adapter.class)
   public enum ReportTypeEnum {
     NUMBER_1(1l),
@@ -207,6 +207,12 @@ public class SalesReportListRes {
   @jakarta.annotation.Nullable
   private String paymentSchedule;
 
+  public static final String SERIALIZED_NAME_AGENCY_VAT_SUM = "agencyVatSum";
+
+  @SerializedName(SERIALIZED_NAME_AGENCY_VAT_SUM)
+  @jakarta.annotation.Nullable
+  private String agencyVatSum;
+
   public static final String SERIALIZED_NAME_BANK_PAYMENT_SUM = "bankPaymentSum";
 
   @SerializedName(SERIALIZED_NAME_BANK_PAYMENT_SUM)
@@ -336,7 +342,7 @@ public class SalesReportListRes {
   }
 
   /**
-   * Тип отчёта: - &#x60;1&#x60; — основной - &#x60;2&#x60; — по выкупам
+   * Тип отчёта: - &#x60;1&#x60; — основной - &#x60;2&#x60; — по выкупам
    *
    * @return reportType
    */
@@ -452,7 +458,7 @@ public class SalesReportListRes {
   }
 
   /**
-   * Стоимость операций при приёмке
+   * Стоимость обработки товара
    *
    * @return paidAcceptanceSum
    */
@@ -550,7 +556,7 @@ public class SalesReportListRes {
   }
 
   /**
-   * Компенсация скидки по программе лояльности
+   * В том числе Компенсация скидки по программе лояльности
    *
    * @return cashbackDiscountSum
    */
@@ -603,6 +609,25 @@ public class SalesReportListRes {
     this.paymentSchedule = paymentSchedule;
   }
 
+  public SalesReportListRes agencyVatSum(@jakarta.annotation.Nullable String agencyVatSum) {
+    this.agencyVatSum = agencyVatSum;
+    return this;
+  }
+
+  /**
+   * Удержание Агентского НДС
+   *
+   * @return agencyVatSum
+   */
+  @jakarta.annotation.Nullable
+  public String getAgencyVatSum() {
+    return agencyVatSum;
+  }
+
+  public void setAgencyVatSum(@jakarta.annotation.Nullable String agencyVatSum) {
+    this.agencyVatSum = agencyVatSum;
+  }
+
   public SalesReportListRes bankPaymentSum(@jakarta.annotation.Nullable String bankPaymentSum) {
     this.bankPaymentSum = bankPaymentSum;
     return this;
@@ -652,6 +677,7 @@ public class SalesReportListRes {
         && Objects.equals(
             this.cashbackCommissionChangeSum, salesReportListRes.cashbackCommissionChangeSum)
         && Objects.equals(this.paymentSchedule, salesReportListRes.paymentSchedule)
+        && Objects.equals(this.agencyVatSum, salesReportListRes.agencyVatSum)
         && Objects.equals(this.bankPaymentSum, salesReportListRes.bankPaymentSum);
   }
 
@@ -678,6 +704,7 @@ public class SalesReportListRes {
         cashbackDiscountSum,
         cashbackCommissionChangeSum,
         paymentSchedule,
+        agencyVatSum,
         bankPaymentSum);
   }
 
@@ -711,6 +738,7 @@ public class SalesReportListRes {
         .append(toIndentedString(cashbackCommissionChangeSum))
         .append("\n");
     sb.append("    paymentSchedule: ").append(toIndentedString(paymentSchedule)).append("\n");
+    sb.append("    agencyVatSum: ").append(toIndentedString(agencyVatSum)).append("\n");
     sb.append("    bankPaymentSum: ").append(toIndentedString(bankPaymentSum)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -752,6 +780,7 @@ public class SalesReportListRes {
     openapiFields.add("cashbackDiscountSum");
     openapiFields.add("cashbackCommissionChangeSum");
     openapiFields.add("paymentSchedule");
+    openapiFields.add("agencyVatSum");
     openapiFields.add("bankPaymentSum");
 
     // a set of required properties/fields (JSON key names)
@@ -912,6 +941,13 @@ public class SalesReportListRes {
           String.format(
               "Expected the field `paymentSchedule` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("paymentSchedule").toString()));
+    }
+    if ((jsonObj.get("agencyVatSum") != null && !jsonObj.get("agencyVatSum").isJsonNull())
+        && !jsonObj.get("agencyVatSum").isJsonPrimitive()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `agencyVatSum` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("agencyVatSum").toString()));
     }
     if ((jsonObj.get("bankPaymentSum") != null && !jsonObj.get("bankPaymentSum").isJsonNull())
         && !jsonObj.get("bankPaymentSum").isJsonPrimitive()) {

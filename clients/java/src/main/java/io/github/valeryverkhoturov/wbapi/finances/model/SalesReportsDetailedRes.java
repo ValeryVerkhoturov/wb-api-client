@@ -607,12 +607,6 @@ public class SalesReportsDetailedRes {
   @jakarta.annotation.Nullable
   private BigDecimal salePriceAffiliatedDiscountPrc;
 
-  public static final String SERIALIZED_NAME_AGENCY_VAT = "agencyVat";
-
-  @SerializedName(SERIALIZED_NAME_AGENCY_VAT)
-  @jakarta.annotation.Nullable
-  private BigDecimal agencyVat;
-
   public static final String SERIALIZED_NAME_SALE_PRICE_WHOLESALE_DISCOUNT_PRC =
       "salePriceWholesaleDiscountPrc";
 
@@ -657,6 +651,12 @@ public class SalesReportsDetailedRes {
   @SerializedName(SERIALIZED_NAME_UTD_UCD_DATE)
   @jakarta.annotation.Nullable
   private String utdUcdDate;
+
+  public static final String SERIALIZED_NAME_AGENCY_VAT_AMOUNT = "agencyVatAmount";
+
+  @SerializedName(SERIALIZED_NAME_AGENCY_VAT_AMOUNT)
+  @jakarta.annotation.Nullable
+  private String agencyVatAmount;
 
   public static final String SERIALIZED_NAME_ORDER_UID = "orderUid";
 
@@ -1952,7 +1952,7 @@ public class SalesReportsDetailedRes {
   }
 
   /**
-   * Операции на приёмке
+   * Операции при приёмке
    *
    * @return paidAcceptance
    */
@@ -2343,25 +2343,6 @@ public class SalesReportsDetailedRes {
     this.salePriceAffiliatedDiscountPrc = salePriceAffiliatedDiscountPrc;
   }
 
-  public SalesReportsDetailedRes agencyVat(@jakarta.annotation.Nullable BigDecimal agencyVat) {
-    this.agencyVat = agencyVat;
-    return this;
-  }
-
-  /**
-   * Удержание Агентского НДС, %. Только для продавцов из Кыргызстана
-   *
-   * @return agencyVat
-   */
-  @jakarta.annotation.Nullable
-  public BigDecimal getAgencyVat() {
-    return agencyVat;
-  }
-
-  public void setAgencyVat(@jakarta.annotation.Nullable BigDecimal agencyVat) {
-    this.agencyVat = agencyVat;
-  }
-
   public SalesReportsDetailedRes salePriceWholesaleDiscountPrc(
       @jakarta.annotation.Nullable BigDecimal salePriceWholesaleDiscountPrc) {
     this.salePriceWholesaleDiscountPrc = salePriceWholesaleDiscountPrc;
@@ -2502,6 +2483,26 @@ public class SalesReportsDetailedRes {
 
   public void setUtdUcdDate(@jakarta.annotation.Nullable String utdUcdDate) {
     this.utdUcdDate = utdUcdDate;
+  }
+
+  public SalesReportsDetailedRes agencyVatAmount(
+      @jakarta.annotation.Nullable String agencyVatAmount) {
+    this.agencyVatAmount = agencyVatAmount;
+    return this;
+  }
+
+  /**
+   * Удержание Агентского НДС
+   *
+   * @return agencyVatAmount
+   */
+  @jakarta.annotation.Nullable
+  public String getAgencyVatAmount() {
+    return agencyVatAmount;
+  }
+
+  public void setAgencyVatAmount(@jakarta.annotation.Nullable String agencyVatAmount) {
+    this.agencyVatAmount = agencyVatAmount;
   }
 
   public SalesReportsDetailedRes orderUid(@jakarta.annotation.Nullable String orderUid) {
@@ -2648,7 +2649,6 @@ public class SalesReportsDetailedRes {
         && Objects.equals(
             this.salePriceAffiliatedDiscountPrc,
             salesReportsDetailedRes.salePriceAffiliatedDiscountPrc)
-        && Objects.equals(this.agencyVat, salesReportsDetailedRes.agencyVat)
         && Objects.equals(
             this.salePriceWholesaleDiscountPrc,
             salesReportsDetailedRes.salePriceWholesaleDiscountPrc)
@@ -2662,6 +2662,7 @@ public class SalesReportsDetailedRes {
             salesReportsDetailedRes.buyerTaxRegistrationReasonCode)
         && Objects.equals(this.utdUcdNumber, salesReportsDetailedRes.utdUcdNumber)
         && Objects.equals(this.utdUcdDate, salesReportsDetailedRes.utdUcdDate)
+        && Objects.equals(this.agencyVatAmount, salesReportsDetailedRes.agencyVatAmount)
         && Objects.equals(this.orderUid, salesReportsDetailedRes.orderUid)
         && Objects.equals(this.srid, salesReportsDetailedRes.srid);
   }
@@ -2755,7 +2756,6 @@ public class SalesReportsDetailedRes {
         salePricePromocodeDiscountPrc,
         articleSubstitution,
         salePriceAffiliatedDiscountPrc,
-        agencyVat,
         salePriceWholesaleDiscountPrc,
         b2bCustomerTin,
         paidWithSocialCertificate,
@@ -2763,6 +2763,7 @@ public class SalesReportsDetailedRes {
         buyerTaxRegistrationReasonCode,
         utdUcdNumber,
         utdUcdDate,
+        agencyVatAmount,
         orderUid,
         srid);
   }
@@ -2877,7 +2878,6 @@ public class SalesReportsDetailedRes {
     sb.append("    salePriceAffiliatedDiscountPrc: ")
         .append(toIndentedString(salePriceAffiliatedDiscountPrc))
         .append("\n");
-    sb.append("    agencyVat: ").append(toIndentedString(agencyVat)).append("\n");
     sb.append("    salePriceWholesaleDiscountPrc: ")
         .append(toIndentedString(salePriceWholesaleDiscountPrc))
         .append("\n");
@@ -2893,6 +2893,7 @@ public class SalesReportsDetailedRes {
         .append("\n");
     sb.append("    utdUcdNumber: ").append(toIndentedString(utdUcdNumber)).append("\n");
     sb.append("    utdUcdDate: ").append(toIndentedString(utdUcdDate)).append("\n");
+    sb.append("    agencyVatAmount: ").append(toIndentedString(agencyVatAmount)).append("\n");
     sb.append("    orderUid: ").append(toIndentedString(orderUid)).append("\n");
     sb.append("    srid: ").append(toIndentedString(srid)).append("\n");
     sb.append("}");
@@ -3001,7 +3002,6 @@ public class SalesReportsDetailedRes {
     openapiFields.add("salePricePromocodeDiscountPrc");
     openapiFields.add("articleSubstitution");
     openapiFields.add("salePriceAffiliatedDiscountPrc");
-    openapiFields.add("agencyVat");
     openapiFields.add("salePriceWholesaleDiscountPrc");
     openapiFields.add("b2bCustomerTin");
     openapiFields.add("paidWithSocialCertificate");
@@ -3009,6 +3009,7 @@ public class SalesReportsDetailedRes {
     openapiFields.add("buyerTaxRegistrationReasonCode");
     openapiFields.add("utdUcdNumber");
     openapiFields.add("utdUcdDate");
+    openapiFields.add("agencyVatAmount");
     openapiFields.add("orderUid");
     openapiFields.add("srid");
 
@@ -3467,6 +3468,13 @@ public class SalesReportsDetailedRes {
           String.format(
               "Expected the field `utdUcdDate` to be a primitive type in the JSON string but got `%s`",
               jsonObj.get("utdUcdDate").toString()));
+    }
+    if ((jsonObj.get("agencyVatAmount") != null && !jsonObj.get("agencyVatAmount").isJsonNull())
+        && !jsonObj.get("agencyVatAmount").isJsonPrimitive()) {
+      throw new IllegalArgumentException(
+          String.format(
+              "Expected the field `agencyVatAmount` to be a primitive type in the JSON string but got `%s`",
+              jsonObj.get("agencyVatAmount").toString()));
     }
     if ((jsonObj.get("orderUid") != null && !jsonObj.get("orderUid").isJsonNull())
         && !jsonObj.get("orderUid").isJsonPrimitive()) {

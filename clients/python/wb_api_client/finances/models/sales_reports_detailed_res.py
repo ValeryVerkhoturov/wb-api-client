@@ -264,7 +264,7 @@ class SalesReportsDetailedRes(BaseModel):
     )
     deduction: Optional[StrictStr] = Field(default=None, description="Удержания")
     paid_acceptance: Optional[StrictStr] = Field(
-        default=None, description="Операции на приёмке", alias="paidAcceptance"
+        default=None, description="Операции при приёмке", alias="paidAcceptance"
     )
     order_id: Optional[StrictInt] = Field(
         default=None, description="ID сборочного задания", alias="orderId"
@@ -344,11 +344,6 @@ class SalesReportsDetailedRes(BaseModel):
         description="Скидка по подменному артикулу, %",
         alias="salePriceAffiliatedDiscountPrc",
     )
-    agency_vat: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None,
-        description="Удержание Агентского НДС, %. Только для продавцов из Кыргызстана",
-        alias="agencyVat",
-    )
     sale_price_wholesale_discount_prc: Optional[Union[StrictFloat, StrictInt]] = Field(
         default=None,
         description="Оптовая скидка для бизнеса, %",
@@ -377,6 +372,9 @@ class SalesReportsDetailedRes(BaseModel):
     )
     utd_ucd_date: Optional[StrictStr] = Field(
         default=None, description="Дата УПД или УКД", alias="utdUcdDate"
+    )
+    agency_vat_amount: Optional[StrictStr] = Field(
+        default=None, description="Удержание Агентского НДС", alias="agencyVatAmount"
     )
     order_uid: Optional[StrictStr] = Field(
         default=None,
@@ -474,7 +472,6 @@ class SalesReportsDetailedRes(BaseModel):
         "salePricePromocodeDiscountPrc",
         "articleSubstitution",
         "salePriceAffiliatedDiscountPrc",
-        "agencyVat",
         "salePriceWholesaleDiscountPrc",
         "b2bCustomerTin",
         "paidWithSocialCertificate",
@@ -482,6 +479,7 @@ class SalesReportsDetailedRes(BaseModel):
         "buyerTaxRegistrationReasonCode",
         "utdUcdNumber",
         "utdUcdDate",
+        "agencyVatAmount",
         "orderUid",
         "srid",
     ]
@@ -636,7 +634,6 @@ class SalesReportsDetailedRes(BaseModel):
                 "salePriceAffiliatedDiscountPrc": obj.get(
                     "salePriceAffiliatedDiscountPrc"
                 ),
-                "agencyVat": obj.get("agencyVat"),
                 "salePriceWholesaleDiscountPrc": obj.get(
                     "salePriceWholesaleDiscountPrc"
                 ),
@@ -648,6 +645,7 @@ class SalesReportsDetailedRes(BaseModel):
                 ),
                 "utdUcdNumber": obj.get("utdUcdNumber"),
                 "utdUcdDate": obj.get("utdUcdDate"),
+                "agencyVatAmount": obj.get("agencyVatAmount"),
                 "orderUid": obj.get("orderUid"),
                 "srid": obj.get("srid"),
             }

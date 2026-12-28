@@ -1134,7 +1134,7 @@ paths:
       - BearerAuth: []
       summary: Код ОКПД2 предмета
       description: |-
-        Метод возвращает список кодов ОКПД2 по ID [предмета](https://dev.wildberries.ru/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/paths/~1content~1v2~1object~1all/get) и фрагменту кода ОКПД2.
+        Метод возвращает список кодов ОКПД2 по ID [предмета](https://dev.wildberries.ru/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectAll) и фрагменту кода ОКПД2.
 
         [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов категории **Контент**:
         | Период | Лимит | Интервал | Всплеск |
@@ -3352,7 +3352,7 @@ paths:
                             quantum:
                               type: number
                               format: uint64
-                              description: Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enable":true`
+                              description: Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enabled":true`
                         dimensions:
                           description: |-
                             Габариты и вес товара \*\*c упаковкой\*\*.
@@ -3605,7 +3605,7 @@ paths:
                           quantum:
                             type: number
                             format: uint64
-                            description: Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enable":true`
+                            description: Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enabled":true`
                       title:
                         type: string
                         description: Наименование товара
@@ -5256,7 +5256,7 @@ paths:
         [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
-        | 1 мин | 300 запросов | 200 мс | 2 запроса |
+        | 1 мин | 300 запросов | 200 мс | 20 запросов |
 
         ---
 
@@ -5494,7 +5494,7 @@ paths:
         [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
-        | 1 мин | 300 запросов | 200 мс | 2 запроса |
+        | 1 мин | 300 запросов | 200 мс | 20 запросов |
 
         ---
 
@@ -8031,7 +8031,7 @@ components:
                   quantum:
                     type: number
                     format: uint64
-                    description: Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enable":true`
+                    description: Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enabled":true`
               dimensions:
                 description: Габариты и вес товара c упаковкой, см и кг
                 type: object
@@ -8393,7 +8393,7 @@ components:
                   quantum:
                     type: number
                     format: uint64
-                    description: Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enable":true`
+                    description: Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enabled":true`
               sizes:
                 type: array
                 description: Массив размеров

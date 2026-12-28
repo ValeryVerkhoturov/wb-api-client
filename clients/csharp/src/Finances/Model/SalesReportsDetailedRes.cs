@@ -127,7 +127,7 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// <param name="rebillLogisticOrg">Организатор перевозки.</param>
         /// <param name="paidStorage">Хранение.</param>
         /// <param name="deduction">Удержания.</param>
-        /// <param name="paidAcceptance">Операции на приёмке.</param>
+        /// <param name="paidAcceptance">Операции при приёмке.</param>
         /// <param name="orderId">ID сборочного задания.</param>
         /// <param name="kiz">Код маркировки [Честного знака](https://честныйзнак.рф).</param>
         /// <param name="isB2b">Признак B2B-продажи.</param>
@@ -147,7 +147,6 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// <param name="salePricePromocodeDiscountPrc">Скидка за промокод, %.</param>
         /// <param name="articleSubstitution">ID подменного артикула.</param>
         /// <param name="salePriceAffiliatedDiscountPrc">Скидка по подменному артикулу, %.</param>
-        /// <param name="agencyVat">Удержание Агентского НДС, %. Только для продавцов из Кыргызстана.</param>
         /// <param name="salePriceWholesaleDiscountPrc">Оптовая скидка для бизнеса, %.</param>
         /// <param name="b2bCustomerTin">ИНН B2B-покупателя.</param>
         /// <param name="paidWithSocialCertificate">Оплата социальным сертификатом.</param>
@@ -155,9 +154,10 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// <param name="buyerTaxRegistrationReasonCode">КПП B2B-покупателя.</param>
         /// <param name="utdUcdNumber">Номер УПД или УКД.</param>
         /// <param name="utdUcdDate">Дата УПД или УКД.</param>
+        /// <param name="agencyVatAmount">Удержание Агентского НДС.</param>
         /// <param name="orderUid">ID корзины заказа — транзакции. Заказы в одной корзине покупателя будут иметь одинаковый &#x60;orderUid&#x60;.</param>
         /// <param name="srid">ID заказа. В ответах методов сборочных заданий [FBS](./orders-fbs#tag/fbsAssemblyOrders), [DBW](./orders-dbw#tag/dbwAssemblyOrders), [DBS](./dbs#tag/dbsAssemblyOrders) и [Самовывоз](./in-store-pickup#tag/inStorePickupAssemblyOrders) &#x60;srid&#x60; равен &#x60;rid&#x60;.</param>
-        public SalesReportsDetailedRes(long reportId = default(long), string dateFrom = default(string), string dateTo = default(string), string createDate = default(string), string currency = default(string), ReportTypeEnum? reportType = default(ReportTypeEnum?), long rrdId = default(long), long giId = default(long), decimal dlvPrc = default(decimal), string fixTariffDateFrom = default(string), string fixTariffDateTo = default(string), string subjectName = default(string), long nmId = default(long), string brandName = default(string), string vendorCode = default(string), string title = default(string), string techSize = default(string), string sku = default(string), string docTypeName = default(string), long quantity = default(long), string retailPrice = default(string), string retailAmount = default(string), long salePercent = default(long), decimal commissionPercent = default(decimal), string officeName = default(string), string sellerOperName = default(string), string orderDt = default(string), string saleDt = default(string), string rrDate = default(string), long shkId = default(long), string retailPriceWithDisc = default(string), long deliveryAmount = default(long), long returnAmount = default(long), string deliveryService = default(string), string giBoxTypeName = default(string), decimal productDiscountForReport = default(decimal), decimal sellerPromo = default(decimal), decimal spp = default(decimal), decimal kvwBase = default(decimal), decimal kvw = default(decimal), decimal supRatingUp = default(decimal), decimal isKgvpV2 = default(decimal), string ppvzSalesCommission = default(string), string forPay = default(string), string ppvzReward = default(string), string acquiringFee = default(string), decimal acquiringPercent = default(decimal), string paymentProcessing = default(string), string acquiringBank = default(string), string vw = default(string), string vwNds = default(string), string ppvzOfficeName = default(string), long ppvzOfficeId = default(long), string ppvzSupplierName = default(string), string ppvzSupplierInn = default(string), string declarationNumber = default(string), string bonusTypeName = default(string), string stickerId = default(string), string country = default(string), bool srvDbs = default(bool), string penalty = default(string), string additionalPayment = default(string), string rebillLogisticCost = default(string), string rebillLogisticOrg = default(string), string paidStorage = default(string), string deduction = default(string), string paidAcceptance = default(string), long orderId = default(long), string kiz = default(string), bool isB2b = default(bool), string trbxId = default(string), string installmentCofinancingAmount = default(string), decimal wibesDiscountPercent = default(decimal), string cashbackAmount = default(string), string cashbackDiscount = default(string), string cashbackCommissionChange = default(string), string paymentSchedule = default(string), string deliveryMethod = default(string), long sellerPromoId = default(long), decimal sellerPromoDiscount = default(decimal), long loyaltyId = default(long), decimal loyaltyDiscount = default(decimal), string uuidPromocode = default(string), decimal salePricePromocodeDiscountPrc = default(decimal), string articleSubstitution = default(string), decimal salePriceAffiliatedDiscountPrc = default(decimal), decimal agencyVat = default(decimal), decimal salePriceWholesaleDiscountPrc = default(decimal), string b2bCustomerTin = default(string), bool paidWithSocialCertificate = default(bool), decimal warehouseLogisticsCoeff = default(decimal), string buyerTaxRegistrationReasonCode = default(string), string utdUcdNumber = default(string), string utdUcdDate = default(string), string orderUid = default(string), string srid = default(string))
+        public SalesReportsDetailedRes(long reportId = default(long), string dateFrom = default(string), string dateTo = default(string), string createDate = default(string), string currency = default(string), ReportTypeEnum? reportType = default(ReportTypeEnum?), long rrdId = default(long), long giId = default(long), decimal dlvPrc = default(decimal), string fixTariffDateFrom = default(string), string fixTariffDateTo = default(string), string subjectName = default(string), long nmId = default(long), string brandName = default(string), string vendorCode = default(string), string title = default(string), string techSize = default(string), string sku = default(string), string docTypeName = default(string), long quantity = default(long), string retailPrice = default(string), string retailAmount = default(string), long salePercent = default(long), decimal commissionPercent = default(decimal), string officeName = default(string), string sellerOperName = default(string), string orderDt = default(string), string saleDt = default(string), string rrDate = default(string), long shkId = default(long), string retailPriceWithDisc = default(string), long deliveryAmount = default(long), long returnAmount = default(long), string deliveryService = default(string), string giBoxTypeName = default(string), decimal productDiscountForReport = default(decimal), decimal sellerPromo = default(decimal), decimal spp = default(decimal), decimal kvwBase = default(decimal), decimal kvw = default(decimal), decimal supRatingUp = default(decimal), decimal isKgvpV2 = default(decimal), string ppvzSalesCommission = default(string), string forPay = default(string), string ppvzReward = default(string), string acquiringFee = default(string), decimal acquiringPercent = default(decimal), string paymentProcessing = default(string), string acquiringBank = default(string), string vw = default(string), string vwNds = default(string), string ppvzOfficeName = default(string), long ppvzOfficeId = default(long), string ppvzSupplierName = default(string), string ppvzSupplierInn = default(string), string declarationNumber = default(string), string bonusTypeName = default(string), string stickerId = default(string), string country = default(string), bool srvDbs = default(bool), string penalty = default(string), string additionalPayment = default(string), string rebillLogisticCost = default(string), string rebillLogisticOrg = default(string), string paidStorage = default(string), string deduction = default(string), string paidAcceptance = default(string), long orderId = default(long), string kiz = default(string), bool isB2b = default(bool), string trbxId = default(string), string installmentCofinancingAmount = default(string), decimal wibesDiscountPercent = default(decimal), string cashbackAmount = default(string), string cashbackDiscount = default(string), string cashbackCommissionChange = default(string), string paymentSchedule = default(string), string deliveryMethod = default(string), long sellerPromoId = default(long), decimal sellerPromoDiscount = default(decimal), long loyaltyId = default(long), decimal loyaltyDiscount = default(decimal), string uuidPromocode = default(string), decimal salePricePromocodeDiscountPrc = default(decimal), string articleSubstitution = default(string), decimal salePriceAffiliatedDiscountPrc = default(decimal), decimal salePriceWholesaleDiscountPrc = default(decimal), string b2bCustomerTin = default(string), bool paidWithSocialCertificate = default(bool), decimal warehouseLogisticsCoeff = default(decimal), string buyerTaxRegistrationReasonCode = default(string), string utdUcdNumber = default(string), string utdUcdDate = default(string), string agencyVatAmount = default(string), string orderUid = default(string), string srid = default(string))
         {
             this.ReportId = reportId;
             this.DateFrom = dateFrom;
@@ -245,7 +245,6 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
             this.SalePricePromocodeDiscountPrc = salePricePromocodeDiscountPrc;
             this.ArticleSubstitution = articleSubstitution;
             this.SalePriceAffiliatedDiscountPrc = salePriceAffiliatedDiscountPrc;
-            this.AgencyVat = agencyVat;
             this.SalePriceWholesaleDiscountPrc = salePriceWholesaleDiscountPrc;
             this.B2bCustomerTin = b2bCustomerTin;
             this.PaidWithSocialCertificate = paidWithSocialCertificate;
@@ -253,6 +252,7 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
             this.BuyerTaxRegistrationReasonCode = buyerTaxRegistrationReasonCode;
             this.UtdUcdNumber = utdUcdNumber;
             this.UtdUcdDate = utdUcdDate;
+            this.AgencyVatAmount = agencyVatAmount;
             this.OrderUid = orderUid;
             this.Srid = srid;
         }
@@ -899,9 +899,9 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         public string Deduction { get; set; }
 
         /// <summary>
-        /// Операции на приёмке
+        /// Операции при приёмке
         /// </summary>
-        /// <value>Операции на приёмке</value>
+        /// <value>Операции при приёмке</value>
         /*
         <example>865</example>
         */
@@ -1093,16 +1093,6 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         public decimal SalePriceAffiliatedDiscountPrc { get; set; }
 
         /// <summary>
-        /// Удержание Агентского НДС, %. Только для продавцов из Кыргызстана
-        /// </summary>
-        /// <value>Удержание Агентского НДС, %. Только для продавцов из Кыргызстана</value>
-        /*
-        <example>0</example>
-        */
-        [DataMember(Name = "agencyVat", EmitDefaultValue = false)]
-        public decimal AgencyVat { get; set; }
-
-        /// <summary>
         /// Оптовая скидка для бизнеса, %
         /// </summary>
         /// <value>Оптовая скидка для бизнеса, %</value>
@@ -1171,6 +1161,16 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         */
         [DataMember(Name = "utdUcdDate", EmitDefaultValue = false)]
         public string UtdUcdDate { get; set; }
+
+        /// <summary>
+        /// Удержание Агентского НДС
+        /// </summary>
+        /// <value>Удержание Агентского НДС</value>
+        /*
+        <example>12.33</example>
+        */
+        [DataMember(Name = "agencyVatAmount", EmitDefaultValue = false)]
+        public string AgencyVatAmount { get; set; }
 
         /// <summary>
         /// ID корзины заказа — транзакции. Заказы в одной корзине покупателя будут иметь одинаковый &#x60;orderUid&#x60;
@@ -1286,7 +1286,6 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
             sb.Append("  SalePricePromocodeDiscountPrc: ").Append(SalePricePromocodeDiscountPrc).Append("\n");
             sb.Append("  ArticleSubstitution: ").Append(ArticleSubstitution).Append("\n");
             sb.Append("  SalePriceAffiliatedDiscountPrc: ").Append(SalePriceAffiliatedDiscountPrc).Append("\n");
-            sb.Append("  AgencyVat: ").Append(AgencyVat).Append("\n");
             sb.Append("  SalePriceWholesaleDiscountPrc: ").Append(SalePriceWholesaleDiscountPrc).Append("\n");
             sb.Append("  B2bCustomerTin: ").Append(B2bCustomerTin).Append("\n");
             sb.Append("  PaidWithSocialCertificate: ").Append(PaidWithSocialCertificate).Append("\n");
@@ -1294,6 +1293,7 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
             sb.Append("  BuyerTaxRegistrationReasonCode: ").Append(BuyerTaxRegistrationReasonCode).Append("\n");
             sb.Append("  UtdUcdNumber: ").Append(UtdUcdNumber).Append("\n");
             sb.Append("  UtdUcdDate: ").Append(UtdUcdDate).Append("\n");
+            sb.Append("  AgencyVatAmount: ").Append(AgencyVatAmount).Append("\n");
             sb.Append("  OrderUid: ").Append(OrderUid).Append("\n");
             sb.Append("  Srid: ").Append(Srid).Append("\n");
             sb.Append("}\n");

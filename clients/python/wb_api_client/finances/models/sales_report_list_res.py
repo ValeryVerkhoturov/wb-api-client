@@ -54,7 +54,7 @@ class SalesReportListRes(BaseModel):
     currency: Optional[StrictStr] = Field(default=None, description="Валюта отчёта")
     report_type: Optional[StrictInt] = Field(
         default=None,
-        description="Тип отчёта:   - `1` — основной   - `2` — по выкупам ",
+        description="Тип отчёта:   - `1` — основной   - `2` — по выкупам ",
         alias="reportType",
     )
     retail_amount_sum: Optional[StrictStr] = Field(
@@ -74,7 +74,7 @@ class SalesReportListRes(BaseModel):
     )
     paid_acceptance_sum: Optional[StrictStr] = Field(
         default=None,
-        description="Стоимость операций при приёмке",
+        description="Стоимость обработки товара",
         alias="paidAcceptanceSum",
     )
     deduction_sum: Optional[StrictStr] = Field(
@@ -95,7 +95,7 @@ class SalesReportListRes(BaseModel):
     )
     cashback_discount_sum: Optional[StrictStr] = Field(
         default=None,
-        description="Компенсация скидки по программе лояльности",
+        description="В том числе Компенсация скидки по программе лояльности",
         alias="cashbackDiscountSum",
     )
     cashback_commission_change_sum: Optional[StrictStr] = Field(
@@ -107,6 +107,9 @@ class SalesReportListRes(BaseModel):
         default=None,
         description="Разовое изменение срока перечисления денежных средств",
         alias="paymentSchedule",
+    )
+    agency_vat_sum: Optional[StrictStr] = Field(
+        default=None, description="Удержание Агентского НДС", alias="agencyVatSum"
     )
     bank_payment_sum: Optional[StrictStr] = Field(
         default=None, description="Итого к оплате", alias="bankPaymentSum"
@@ -132,6 +135,7 @@ class SalesReportListRes(BaseModel):
         "cashbackDiscountSum",
         "cashbackCommissionChangeSum",
         "paymentSchedule",
+        "agencyVatSum",
         "bankPaymentSum",
     ]
 
@@ -215,6 +219,7 @@ class SalesReportListRes(BaseModel):
                 "cashbackDiscountSum": obj.get("cashbackDiscountSum"),
                 "cashbackCommissionChangeSum": obj.get("cashbackCommissionChangeSum"),
                 "paymentSchedule": obj.get("paymentSchedule"),
+                "agencyVatSum": obj.get("agencyVatSum"),
                 "bankPaymentSum": obj.get("bankPaymentSum"),
             }
         )

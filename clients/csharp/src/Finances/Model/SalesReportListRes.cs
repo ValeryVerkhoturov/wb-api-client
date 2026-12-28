@@ -32,9 +32,9 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
     public partial class SalesReportListRes : IValidatableObject
     {
         /// <summary>
-        /// Тип отчёта:   - &#x60;1&#x60; — основной   - &#x60;2&#x60; — по выкупам 
+        /// Тип отчёта:   - &#x60;1&#x60; — основной   - &#x60;2&#x60; — по выкупам 
         /// </summary>
-        /// <value>Тип отчёта:   - &#x60;1&#x60; — основной   - &#x60;2&#x60; — по выкупам </value>
+        /// <value>Тип отчёта:   - &#x60;1&#x60; — основной   - &#x60;2&#x60; — по выкупам </value>
         public enum ReportTypeEnum
         {
             /// <summary>
@@ -50,9 +50,9 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
 
 
         /// <summary>
-        /// Тип отчёта:   - &#x60;1&#x60; — основной   - &#x60;2&#x60; — по выкупам 
+        /// Тип отчёта:   - &#x60;1&#x60; — основной   - &#x60;2&#x60; — по выкупам 
         /// </summary>
-        /// <value>Тип отчёта:   - &#x60;1&#x60; — основной   - &#x60;2&#x60; — по выкупам </value>
+        /// <value>Тип отчёта:   - &#x60;1&#x60; — основной   - &#x60;2&#x60; — по выкупам </value>
         /*
         <example>1</example>
         */
@@ -67,22 +67,23 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         /// <param name="dateTo">Дата конца отчётного периода.</param>
         /// <param name="createDate">Дата формирования отчёта.</param>
         /// <param name="currency">Валюта отчёта.</param>
-        /// <param name="reportType">Тип отчёта:   - &#x60;1&#x60; — основной   - &#x60;2&#x60; — по выкупам .</param>
+        /// <param name="reportType">Тип отчёта:   - &#x60;1&#x60; — основной   - &#x60;2&#x60; — по выкупам .</param>
         /// <param name="retailAmountSum">Продажа.</param>
         /// <param name="forPaySum">К перечислению за товар.</param>
         /// <param name="avgSalePercent">Согласованная скидка, %.</param>
         /// <param name="deliveryServiceSum">Стоимость доставки.</param>
         /// <param name="paidStorageSum">Стоимость хранения.</param>
-        /// <param name="paidAcceptanceSum">Стоимость операций при приёмке.</param>
+        /// <param name="paidAcceptanceSum">Стоимость обработки товара.</param>
         /// <param name="deductionSum">Прочие удержания/выплаты.</param>
         /// <param name="penaltySum">Общая сумма штрафов.</param>
         /// <param name="additionalPaymentSum">Корректировка Вознаграждения Wildberries (ВВ).</param>
         /// <param name="cashbackAmountSum">Сумма баллов, удержанных по программе лояльности.</param>
-        /// <param name="cashbackDiscountSum">Компенсация скидки по программе лояльности.</param>
+        /// <param name="cashbackDiscountSum">В том числе Компенсация скидки по программе лояльности.</param>
         /// <param name="cashbackCommissionChangeSum">Стоимость участия в программе лояльности.</param>
         /// <param name="paymentSchedule">Разовое изменение срока перечисления денежных средств.</param>
+        /// <param name="agencyVatSum">Удержание Агентского НДС.</param>
         /// <param name="bankPaymentSum">Итого к оплате.</param>
-        public SalesReportListRes(long reportId = default(long), string sellerFinanceName = default(string), string dateFrom = default(string), string dateTo = default(string), string createDate = default(string), string currency = default(string), ReportTypeEnum? reportType = default(ReportTypeEnum?), string retailAmountSum = default(string), string forPaySum = default(string), decimal avgSalePercent = default(decimal), string deliveryServiceSum = default(string), string paidStorageSum = default(string), string paidAcceptanceSum = default(string), string deductionSum = default(string), string penaltySum = default(string), string additionalPaymentSum = default(string), string cashbackAmountSum = default(string), string cashbackDiscountSum = default(string), string cashbackCommissionChangeSum = default(string), string paymentSchedule = default(string), string bankPaymentSum = default(string))
+        public SalesReportListRes(long reportId = default(long), string sellerFinanceName = default(string), string dateFrom = default(string), string dateTo = default(string), string createDate = default(string), string currency = default(string), ReportTypeEnum? reportType = default(ReportTypeEnum?), string retailAmountSum = default(string), string forPaySum = default(string), decimal avgSalePercent = default(decimal), string deliveryServiceSum = default(string), string paidStorageSum = default(string), string paidAcceptanceSum = default(string), string deductionSum = default(string), string penaltySum = default(string), string additionalPaymentSum = default(string), string cashbackAmountSum = default(string), string cashbackDiscountSum = default(string), string cashbackCommissionChangeSum = default(string), string paymentSchedule = default(string), string agencyVatSum = default(string), string bankPaymentSum = default(string))
         {
             this.ReportId = reportId;
             this.SellerFinanceName = sellerFinanceName;
@@ -104,6 +105,7 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
             this.CashbackDiscountSum = cashbackDiscountSum;
             this.CashbackCommissionChangeSum = cashbackCommissionChangeSum;
             this.PaymentSchedule = paymentSchedule;
+            this.AgencyVatSum = agencyVatSum;
             this.BankPaymentSum = bankPaymentSum;
         }
 
@@ -218,9 +220,9 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         public string PaidStorageSum { get; set; }
 
         /// <summary>
-        /// Стоимость операций при приёмке
+        /// Стоимость обработки товара
         /// </summary>
-        /// <value>Стоимость операций при приёмке</value>
+        /// <value>Стоимость обработки товара</value>
         /*
         <example>243.81</example>
         */
@@ -268,9 +270,9 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         public string CashbackAmountSum { get; set; }
 
         /// <summary>
-        /// Компенсация скидки по программе лояльности
+        /// В том числе Компенсация скидки по программе лояльности
         /// </summary>
-        /// <value>Компенсация скидки по программе лояльности</value>
+        /// <value>В том числе Компенсация скидки по программе лояльности</value>
         /*
         <example>19</example>
         */
@@ -296,6 +298,16 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
         */
         [DataMember(Name = "paymentSchedule", EmitDefaultValue = false)]
         public string PaymentSchedule { get; set; }
+
+        /// <summary>
+        /// Удержание Агентского НДС
+        /// </summary>
+        /// <value>Удержание Агентского НДС</value>
+        /*
+        <example>24.68</example>
+        */
+        [DataMember(Name = "agencyVatSum", EmitDefaultValue = false)]
+        public string AgencyVatSum { get; set; }
 
         /// <summary>
         /// Итого к оплате
@@ -335,6 +347,7 @@ namespace ValeryVerkhoturov.WbApiClient.Finances.Model
             sb.Append("  CashbackDiscountSum: ").Append(CashbackDiscountSum).Append("\n");
             sb.Append("  CashbackCommissionChangeSum: ").Append(CashbackCommissionChangeSum).Append("\n");
             sb.Append("  PaymentSchedule: ").Append(PaymentSchedule).Append("\n");
+            sb.Append("  AgencyVatSum: ").Append(AgencyVatSum).Append("\n");
             sb.Append("  BankPaymentSum: ").Append(BankPaymentSum).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

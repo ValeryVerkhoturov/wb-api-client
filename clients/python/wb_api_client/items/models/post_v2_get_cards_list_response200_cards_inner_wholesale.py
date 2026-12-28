@@ -34,7 +34,7 @@ class PostV2GetCardsListResponse200CardsInnerWholesale(BaseModel):
     )
     quantum: Optional[Union[StrictFloat, StrictInt]] = Field(
         default=None,
-        description='Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enable":true`',
+        description='Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enabled":true`',
     )
     __properties: ClassVar[List[str]] = ["enabled", "quantum"]
 

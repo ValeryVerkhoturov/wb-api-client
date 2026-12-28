@@ -78,7 +78,7 @@ public class PostV2GetCardsListResponse200CardsInnerWholesale {
 
   /**
    * Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при
-   * &#x60;\&quot;enable\&quot;:true&#x60;
+   * &#x60;\&quot;enabled\&quot;:true&#x60;
    *
    * @return quantum
    */

@@ -35,7 +35,7 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         /// Initializes a new instance of the <see cref="PostV2GetCardsListResponse200CardsInnerWholesale" /> class.
         /// </summary>
         /// <param name="enabled">Предназначен ли товар для продажи только B2B-покупателям:   - &#x60;true&#x60; — товар предназначен для продажи только B2B-покупателям   - &#x60;false&#x60; — товар предназначен для продажи B2B и B2C-покупателям .</param>
-        /// <param name="quantum">Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при &#x60;\&quot;enable\&quot;:true&#x60;.</param>
+        /// <param name="quantum">Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при &#x60;\&quot;enabled\&quot;:true&#x60;.</param>
         public PostV2GetCardsListResponse200CardsInnerWholesale(bool enabled = default(bool), decimal quantum = default(decimal))
         {
             this.Enabled = enabled;
@@ -50,9 +50,9 @@ namespace ValeryVerkhoturov.WbApiClient.Items.Model
         public bool Enabled { get; set; }
 
         /// <summary>
-        /// Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при &#x60;\&quot;enable\&quot;:true&#x60;
+        /// Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при &#x60;\&quot;enabled\&quot;:true&#x60;
         /// </summary>
-        /// <value>Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при &#x60;\&quot;enable\&quot;:true&#x60;</value>
+        /// <value>Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при &#x60;\&quot;enabled\&quot;:true&#x60;</value>
         [DataMember(Name = "quantum", EmitDefaultValue = false)]
         public decimal Quantum { get; set; }
 
