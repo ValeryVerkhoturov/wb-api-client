@@ -87,13 +87,13 @@ public class ItemsRequest {
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Long limit = 50;
+  private Long limit = 50L;
 
   public static final String SERIALIZED_NAME_OFFSET = "offset";
 
   @SerializedName(SERIALIZED_NAME_OFFSET)
   @jakarta.annotation.Nullable
-  private Long offset = 0;
+  private Long offset = 0L;
 
   public ItemsRequest() {}
 

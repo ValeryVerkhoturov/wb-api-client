@@ -438,7 +438,12 @@ public class ModelsSupply {
     }
     // validate the optional field `statusID`
     if (jsonObj.get("statusID") != null && !jsonObj.get("statusID").isJsonNull()) {
-      Long.validateJsonElement(jsonObj.get("statusID"));
+      if (!jsonObj.get("statusID").isJsonPrimitive()) {
+        throw new IllegalArgumentException(
+            String.format(
+                "Expected the field `statusID` to be a primitive type in the JSON string but got `%s`",
+                jsonObj.get("statusID").toString()));
+      }
     }
   }
 

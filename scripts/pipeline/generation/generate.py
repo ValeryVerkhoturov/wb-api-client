@@ -229,6 +229,30 @@ def run_batch(plugin: Path) -> None:
     )
 
 
+_JAVA_LONG_DEFAULT_RE = re.compile(r"(private Long \w+ = -?\d+)(;)")
+_JAVA_LONG_VALIDATION_RE = re.compile(
+    r'(?m)^([ ]+)Long\.validateJsonElement\(jsonObj\.get\("([^"]+)"\)\);$'
+)
+
+
+def _java_fix_longs(text: str) -> str:
+    text = _JAVA_LONG_DEFAULT_RE.sub(r"\1L\2", text)
+
+    def replace(m: re.Match) -> str:
+        indent, name = m.group(1), m.group(2)
+        value = f'jsonObj.get("{name}")'
+        return (
+            f"{indent}if (!{value}.isJsonPrimitive()) {{\n"
+            f"{indent}  throw new IllegalArgumentException(\n"
+            f"{indent}      String.format(\n"
+            f'{indent}          "Expected the field `{name}` to be a primitive type in the JSON string but got `%s`",\n'
+            f"{indent}          {value}.toString()));\n"
+            f"{indent}}}"
+        )
+
+    return _JAVA_LONG_VALIDATION_RE.sub(replace, text)
+
+
 _RUST_UPLOAD_TODO_RE = re.compile(
     r"([ ]+)// TODO: support file upload for '(\w+)' parameter\n"
 )
@@ -301,6 +325,11 @@ def splice_spec(spec: Path) -> None:
     java_src = java_tmp / "src/main/java" / JAVA_GROUP_PATH / snake
     java_dest = CLIENTS_DIR / "java/src/main/java" / JAVA_GROUP_PATH / snake
     shutil.move(java_src, java_dest)
+    for source in java_dest.rglob("*.java"):
+        text = source.read_text(encoding="utf-8")
+        patched = _java_fix_longs(text)
+        if patched != text:
+            source.write_text(patched, encoding="utf-8")
 
     php_tmp = SCRATCH / f"php-{snake}"
     php_dest = CLIENTS_DIR / "php/src" / pascal

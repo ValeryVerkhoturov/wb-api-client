@@ -153,7 +153,7 @@ public class TableGroupRequestSt {
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Long limit = 100;
+  private Long limit = 100L;
 
   public static final String SERIALIZED_NAME_OFFSET = "offset";
 

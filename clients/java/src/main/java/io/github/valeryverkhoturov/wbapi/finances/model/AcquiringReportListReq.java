@@ -49,13 +49,13 @@ public class AcquiringReportListReq {
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Long limit = 1000;
+  private Long limit = 1000L;
 
   public static final String SERIALIZED_NAME_OFFSET = "offset";
 
   @SerializedName(SERIALIZED_NAME_OFFSET)
   @jakarta.annotation.Nullable
-  private Long offset = 0;
+  private Long offset = 0L;
 
   public AcquiringReportListReq() {}
 

@@ -51,13 +51,13 @@ public class InventoryRequest {
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Long limit = 250000;
+  private Long limit = 250000L;
 
   public static final String SERIALIZED_NAME_OFFSET = "offset";
 
   @SerializedName(SERIALIZED_NAME_OFFSET)
   @jakarta.annotation.Nullable
-  private Long offset = 0;
+  private Long offset = 0L;
 
   public InventoryRequest() {}
 

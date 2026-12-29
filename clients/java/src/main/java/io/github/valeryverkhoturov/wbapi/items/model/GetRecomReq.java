@@ -45,7 +45,7 @@ public class GetRecomReq {
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Long limit = 20;
+  private Long limit = 20L;
 
   public static final String SERIALIZED_NAME_NEXT = "next";
 

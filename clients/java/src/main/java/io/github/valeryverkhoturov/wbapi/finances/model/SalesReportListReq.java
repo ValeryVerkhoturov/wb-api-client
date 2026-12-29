@@ -50,13 +50,13 @@ public class SalesReportListReq {
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Long limit = 1000;
+  private Long limit = 1000L;
 
   public static final String SERIALIZED_NAME_OFFSET = "offset";
 
   @SerializedName(SERIALIZED_NAME_OFFSET)
   @jakarta.annotation.Nullable
-  private Long offset = 0;
+  private Long offset = 0L;
 
   /** Периодичность отчётов: - &#x60;weekly&#x60; — еженедельные - &#x60;daily&#x60; — ежедневные */
   @JsonAdapter(PeriodEnum.Adapter.class)

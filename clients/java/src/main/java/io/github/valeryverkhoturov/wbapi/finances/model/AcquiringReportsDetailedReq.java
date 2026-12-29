@@ -51,7 +51,7 @@ public class AcquiringReportsDetailedReq {
 
   @SerializedName(SERIALIZED_NAME_LIMIT)
   @jakarta.annotation.Nullable
-  private Long limit = 100000;
+  private Long limit = 100000L;
 
   public static final String SERIALIZED_NAME_RRD_ID = "rrdId";
 
