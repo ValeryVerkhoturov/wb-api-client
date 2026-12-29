@@ -246,6 +246,11 @@ def _rust_fix_file_uploads(text: str) -> str:
                 f"{indent}    }}\n"
                 f"{indent}}}\n"
             )
+        if re.search(rf"\b{name}: std::path::PathBuf", text):
+            return (
+                f"{indent}let local_var_part = reqwest::multipart::Part::file({name}).await?;\n"
+                f'{indent}local_var_form = local_var_form.part("{name}", local_var_part);\n'
+            )
         return (
             f"{indent}if let Some(local_var_file) = {name} {{\n"
             f"{indent}    let local_var_part = reqwest::multipart::Part::file(local_var_file).await?;\n"
